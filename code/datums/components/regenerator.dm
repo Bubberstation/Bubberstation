@@ -55,7 +55,7 @@
 /datum/component/regenerator/RegisterWithParent()
 	. = ..()
 	RegisterSignal(parent, COMSIG_MOB_APPLY_DAMAGE, PROC_REF(on_take_damage))
-	start_regenerating() // BUBBER EDIT ADDITION - lycans instantly regen
+	reset_regeneration_timer() // BUBBER EDIT ADDITION - lycans instantly regen
 
 /datum/component/regenerator/UnregisterFromParent()
 	. = ..()
