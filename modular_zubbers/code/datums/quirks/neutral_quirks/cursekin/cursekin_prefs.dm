@@ -50,24 +50,17 @@ GLOBAL_LIST_INIT(possible_lycan_tf_sounds, list(
 	savefile_identifier = PREFERENCE_CHARACTER
 	savefile_key = "cursekin_sfx"
 	can_randomize = FALSE
+	var/static/list/possible_lycan_tf_sounds = list(
+		"modular_zubbers/code/modules/customization/species/lycans/transform.ogg" = "Howl",
+		"modular_skyrat/modules/horrorform/sound/tear.ogg" = "Flesh Tearing",
+		"sound/effects/magic/mutate.ogg" = "Flesh Tearing (Magical)",
+		"sound/effects/magic/staff_change.ogg" = "Magical",
+	)
 
 /datum/preference/choiced/cursekin_sfx/compile_constant_data()
 	var/list/data = ..()
 
-	data[CHOICED_PREFERENCE_DISPLAY_NAMES] = GLOB.possible_lycan_tf_sounds
-
-	return data
-
-/datum/preference/choiced/cursekin_sfx
-	category = PREFERENCE_CATEGORY_MANUALLY_RENDERED
-	savefile_identifier = PREFERENCE_CHARACTER
-	savefile_key = "cursekin_sfx"
-	can_randomize = FALSE
-
-/datum/preference/choiced/cursekin_sfx/compile_constant_data()
-	var/list/data = ..()
-
-	data[CHOICED_PREFERENCE_DISPLAY_NAMES] = GLOB.possible_lycan_tf_sounds
+	data[CHOICED_PREFERENCE_DISPLAY_NAMES] = possible_lycan_tf_sounds
 
 	return data
 
@@ -77,7 +70,7 @@ GLOBAL_LIST_INIT(possible_lycan_tf_sounds, list(
 /datum/preference/choiced/cursekin_sfx/init_possible_values()
 	var/list/values = list()
 
-	for (var/entry in GLOB.possible_lycan_tf_sounds)
+	for (var/entry in possible_lycan_tf_sounds)
 		values += entry
 
 	return values
