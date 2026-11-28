@@ -120,7 +120,7 @@
 
 
 /mob/living/basic/npc/raider/meele
-
+	ai_controller = /datum/ai_controller/basic_controller/simple/simple_hostile
 	melee_damage_lower = 30
 	melee_damage_upper = 30
 	ranged = FALSE

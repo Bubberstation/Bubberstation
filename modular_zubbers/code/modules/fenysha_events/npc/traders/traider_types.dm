@@ -380,3 +380,11 @@
 		"Everything here is useful. Eventually.",
 		"Take a look. I won't bite.",
 	)
+
+/obj/effect/spawner/random/npc_trader
+	name = "random trader spawner"
+	loot = list(
+		/mob/living/basic/npc/trader/weapons,
+		/mob/living/basic/npc/trader/food,
+		/mob/living/basic/npc/trader/medical,
+	)

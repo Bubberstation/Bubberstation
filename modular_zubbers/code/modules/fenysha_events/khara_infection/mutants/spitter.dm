@@ -58,3 +58,8 @@
 
 
 /datum/ai_controller/basic_controller/khara_spitter
+	blackboard = list(
+		BB_TARGETING_STRATEGY = /datum/targeting_strategy/basic,
+	)
+	ai_movement = /datum/ai_movement/basic_avoidance
+	behavior_tree_json = "code/datums/ai/basic_mobs/simple_hostile_obstacles.bt.json"

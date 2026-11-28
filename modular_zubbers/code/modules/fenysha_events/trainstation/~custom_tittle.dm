@@ -206,6 +206,7 @@ img.bg {
 
 /datum/controller/subsystem/train_controller/proc/update_tittle_screen()
 	SStitle.title_html = TRAINSTATION_TITLE_HTML
+	SStitle.title_screens = list('modular_zubbers/icons/fenysha_events/lobby/trainstation_v3.png')
 	SStitle.change_title_screen('modular_zubbers/icons/fenysha_events/lobby/trainstation_v3.png')
 
 	SSticker.set_lobby_music('modular_zubbers/sound/fenysha_events/trainstation_lobbymusic.ogg', override = TRUE)

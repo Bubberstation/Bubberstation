@@ -306,6 +306,11 @@
 #undef BB_GROUP_LEADER
 
 /datum/ai_controller/basic_controller/arctic_mutant
+	blackboard = list(
+		BB_TARGETING_STRATEGY = /datum/targeting_strategy/basic,
+	)
+	ai_movement = /datum/ai_movement/basic_avoidance
+	behavior_tree_json = "code/datums/ai/basic_mobs/simple_hostile_obstacles.bt.json"
 
 /obj/effect/mob_spawn/ghost_role/human/arctic_mutant
 	name = "arctic mutant pod"
@@ -1006,6 +1011,7 @@
 		BB_AGGRO_RANGE = 20,
 	)
 	ai_movement = /datum/ai_movement/basic_avoidance
+	behavior_tree_json = "code/datums/ai/basic_mobs/simple_hostile_obstacles.bt.json"
 
 
 #undef MUTANT_BOSS_CHARGE_COOLDOWN
