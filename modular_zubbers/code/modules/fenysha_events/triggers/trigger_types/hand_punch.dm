@@ -30,7 +30,7 @@
 	if(use_time > 0)
 		INVOKE_ASYNC(src, PROC_REF(do_hand_act), user)
 	else
-		do_activate(user)
+		INVOKE_ASYNC(src, PROC_REF(do_activate), user)
 
 
 /datum/trigger_type/hand_punch/proc/do_hand_act(mob/living/user)
