@@ -1,6 +1,6 @@
-/datum/quirk/cocoa_allergy
-	name = "Cocoa Allergy"
-	desc = "Your physiology is unable to digest cocoa products properly, resulting in toxin build-up."
+/datum/quirk/theobromine_intolerance
+	name = "Theobromine Intolerance"
+	desc = "Your physiology is unable to digest theobromine properly, resulting in toxin build-up if cocoa products are consumed."
 	value = -1
 	medical_record_text = "Patient's physiology is unable to process theobromine. Excessive consumption will lead to fatal toxin build-up."
 	gain_text = span_danger("You feel like eating chocolate is a bad idea.")
