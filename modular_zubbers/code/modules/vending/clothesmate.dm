@@ -30,6 +30,8 @@
 				/obj/item/clothing/head/small_bow = 5,
 				/obj/item/clothing/head/soft/galfedcap = 5,
 				/obj/item/clothing/head/sweet_bow = 5,
+				/obj/item/clothing/head/soft/frontier_colonist = 5,
+				/obj/item/clothing/head/hats/colonial = 5,
 			),
 		),
 
@@ -53,6 +55,7 @@
 				/obj/item/clothing/gloves/elofy = 5,
 				/obj/item/clothing/gloves/fingerless/blutigen_wraps = 5,
 				/obj/item/clothing/gloves/skyy = 5,
+				/obj/item/clothing/gloves/frontier_colonist = 5,
 				/obj/item/clothing/mask/gas/nightlight = 5,
 				/obj/item/clothing/mask/gas/nightlight/fir22 = 5,
 				/obj/item/clothing/neck/cloak/colourable = 5,
@@ -70,6 +73,7 @@
 				/obj/item/clothing/neck/robe_cape = 5,
 				/obj/item/clothing/neck/scarf/pride = 5,
 				/obj/item/clothing/neck/wide_cape = 5,
+				/obj/item/clothing/neck/cloak/colonial = 5,
 				/obj/item/clothing/neck/syntech = 5,
 				/obj/item/clothing/neck/syntech/choker = 5,
 				/obj/item/clothing/neck/syntech/collar = 5,
@@ -134,6 +138,8 @@
 				/obj/item/clothing/under/pants/greyscale/big_pants = 5,
 				/obj/item/clothing/under/pants/greyscale/loose_pants = 5,
 				/obj/item/clothing/under/pants/greyscale/wide_leg = 5,
+				/obj/item/clothing/under/colonial = 5,
+				/obj/item/clothing/under/frontier_colonist = 5,
 			),
 		),
 
@@ -208,6 +214,8 @@
 				/obj/item/clothing/suit/greyscale/sweater = 5,
 				/obj/item/clothing/suit/greyscale/sweater/bow = 5,
 				/obj/item/clothing/suit/greyscale/furred_trenchcoat = 5,
+				/obj/item/clothing/suit/jacket/frontier_colonist/loadout = 5, //loadout versions because no armor
+				/obj/item/clothing/suit/jacket/frontier_colonist/short/loadout = 5, //loadout versions because no armor
 			),
 		),
 
@@ -230,6 +238,8 @@
 				/obj/item/clothing/shoes/sports = 5,
 				/obj/item/clothing/shoes/wraps/cloth = 5,
 				/obj/item/clothing/shoes/wraps/colourable = 5,
+				/obj/item/clothing/shoes/jackboots/colonial = 5,
+				/obj/item/clothing/shoes/jackboots/frontier_colonist/loadout = 5,
 			),
 		),
 
@@ -249,6 +259,10 @@
 				/obj/item/storage/backpack/saddlebags = 5,
 				/obj/item/umbrella = 20,
 				/obj/item/umbrella/parasol = 20,
+				/obj/item/storage/backpack/industrial/frontier_colonist = 5,
+				/obj/item/storage/backpack/industrial/frontier_colonist/satchel = 5,
+				/obj/item/storage/backpack/industrial/frontier_colonist/messenger = 5,
+				/obj/item/storage/belt/webbing/colonial_webbing = 10,
 			)
 		)
 	)
