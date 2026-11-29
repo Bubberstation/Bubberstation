@@ -11,5 +11,5 @@
 
 /datum/reagent/consumable/coco/on_mob_life(mob/living/carbon/affected_mob, seconds_per_tick, times_fired) //Turns out there's not that many foods labeled "chocolate" that actually contain cocoa but whatever
 	. = ..()
-	if(affected_mob)
+	if(affected_mob.has_quirk(/datum/quirk/theobromine_intolerance))
 		affected_mob.adjust_tox_loss(3 * seconds_per_tick)
