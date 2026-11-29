@@ -5,7 +5,7 @@
 	medical_record_text = "Patient's physiology is unable to process theobromine. Excessive consumption will lead to fatal toxin build-up."
 	gain_text = span_danger("You feel like eating chocolate is a bad idea.")
 	lose_text = span_notice("You feel like eating chocolate is a great idea!")
-	icon = FA_ICON_COOKIE-BITE
+	icon = FA_ICON_COOKIE_BITE
 	mail_goodies = list(/obj/item/food/chocolatebar, /obj/item/reagent_containers/cup/glass/waterbottle/tea) //Tea to remove some of the toxins if you do eat chocolate.
 	species_blacklist = list(SPECIES_VULP)
 
