@@ -190,6 +190,7 @@ GLOBAL_LIST_EMPTY(all_vampires)
 	RegisterSignal(current_mob, COMSIG_HUMAN_ON_HANDLE_BLOOD, PROC_REF(handle_blood))
 	RegisterSignal(current_mob, COMSIG_MOB_UPDATE_SIGHT, PROC_REF(on_update_sight))
 	RegisterSignal(current_mob, COMSIG_SPECIES_GAIN, PROC_REF(on_species_gain))
+	RegisterSignal(current_mob, COMSIG_LIVING_ENTER_STAMCRIT, PROC_REF(on_enter_stamcrit))
 
 	RegisterSignal(current_mob, COMSIG_LIVING_PET_ANIMAL, PROC_REF(on_pet_animal))
 	RegisterSignal(current_mob, COMSIG_LIVING_HUG_CARBON, PROC_REF(on_hug_carbon))
@@ -245,6 +246,7 @@ GLOBAL_LIST_EMPTY(all_vampires)
 		COMSIG_HUMAN_ON_HANDLE_BLOOD,
 		COMSIG_MOB_UPDATE_SIGHT,
 		COMSIG_SPECIES_GAIN,
+		COMSIG_LIVING_ENTER_STAMCRIT,
 		COMSIG_LIVING_PET_ANIMAL,
 		COMSIG_LIVING_HUG_CARBON,
 		COMSIG_LIVING_APPRAISE_ART,
@@ -728,8 +730,15 @@ GLOBAL_LIST_EMPTY(all_vampires)
 
 		examine_text += text
 
-	if(diablerie_count > 0 && HAS_TRAIT(examiner, TRAIT_SEE_DIABLERIE))
-		examine_text += span_cult_large("<br><EM>You can see the corrupted marks of a diablerist in [owner.current.p_their()] aura!</EM>")
+/datum/antagonist/vampire/proc/on_enter_stamcrit(mob/living/source)
+	SIGNAL_HANDLER
+	addtimer(CALLBACK(src, PROC_REF(end_stamcrit), source), VAMPIRE_STAMCRIT_DURATION, TIMER_UNIQUE | TIMER_OVERRIDE)
+
+/datum/antagonist/vampire/proc/end_stamcrit(mob/living/body)
+	if(QDELETED(body) || body != owner.current || !body.has_status_effect(/datum/status_effect/incapacitating/stamcrit))
+		return
+	body.set_stamina_loss(min(body.get_stamina_loss(), body.maxHealth - body.crit_threshold - 1))
+	body.remove_status_effect(/datum/status_effect/incapacitating/stamcrit)
 
 /// Low humanity shows on the skin, unless every body part is covered. Rock bottom shows from across the room.
 /datum/antagonist/vampire/proc/is_deathly_pale(mob/examiner)

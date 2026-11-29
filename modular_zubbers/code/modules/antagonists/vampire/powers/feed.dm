@@ -568,6 +568,9 @@
 	if(HAS_TRAIT(living_owner, TRAIT_FRENZY))
 		blood_to_take /= 2
 
+	var/feed_heal = blood_to_take * 0.1
+	living_owner.heal_overall_damage(brute = feed_heal, burn = feed_heal)
+
 	// Give vampire the blood^
 	var/vitae_absorbed = blood_to_take * FEED_VITAE_PER_BLOOD
 

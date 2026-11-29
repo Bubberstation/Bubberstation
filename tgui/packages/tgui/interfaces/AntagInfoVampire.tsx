@@ -411,7 +411,6 @@ const VampireGuide = () => {
               significant benefits:
               <Box fontSize="13px" ml={1}>
                 • Increased physical strength
-                <br />• Greater health pool
                 <br />• Faster feeding rate
                 <br />• Higher blood capacity
                 <br />• Additional discipline points to unlock new powers

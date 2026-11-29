@@ -5,8 +5,8 @@
 	active_background_icon_state = "tremere_power_gold_on"
 	base_background_icon_state = "tremere_power_gold_off"
 	power_explanation = "Activating Thaumaturgy will temporarily give you a Blood Shield.\n\
-		The blood shield has very good block power, but costs 15 Blood per hit to maintain.\n\
-		However, it is slightly less effective at blocking lasers or lethal energy projectiles."
+		The blood shield blocks about half of all attacks, but every blocked hit costs 15 Blood.\n\
+		It is much worse at blocking lasers and lethal energy projectiles."
 
 	vampire_power_flags = BP_AM_TOGGLE | BP_AM_STATIC_COOLDOWN
 	vampire_check_flags = BP_CANT_USE_IN_TORPOR | BP_CANT_USE_WHILE_STAKED | BP_CANT_USE_IN_FRENZY
@@ -53,7 +53,7 @@
 	icon_state = "blood_shield"
 	lefthand_file = 'modular_zubbers/icons/mob/inhands/antag/vampire_lefthand.dmi'
 	righthand_file = 'modular_zubbers/icons/mob/inhands/antag/vampire_righthand.dmi'
-	block_chance = 100
+	block_chance = 50
 
 /obj/item/shield/vampire/Initialize(mapload)
 	. = ..()
@@ -65,6 +65,15 @@
 		if(istype(hitby, /obj/projectile/energy) || istype(hitby, /obj/projectile/beam/laser))
 			final_block_chance -= 25
 	. = ..()
-	if(. && damage > 0)
+	if(!.)
+		return
+	var/stamina_damage = 0
+	if(isprojectile(hitby))
+		var/obj/projectile/projectile = hitby
+		stamina_damage = projectile.stamina
+	else if(istype(hitby, /obj/item/melee/baton))
+		var/obj/item/melee/baton/baton = hitby
+		stamina_damage = baton.stamina_damage
+	if(damage > 0 || stamina_damage > 0)
 		var/datum/antagonist/vampire/vampire = IS_VAMPIRE(owner)
 		vampire?.adjust_blood_volume(-15)

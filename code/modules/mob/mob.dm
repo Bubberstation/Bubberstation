@@ -305,7 +305,7 @@ GAME_VERB_PROC(/mob, Cell, "Cell", "Admin")
 		message = span_emote("<b>[src]</b>[separation][message]") // SKYRAT EDIT - Better emotes
 
 	for(var/mob/hearing_mob as anything in hearers)
-		if(!hearing_mob?.client)
+		if(!hearing_mob?.client && !HAS_TRAIT(hearing_mob, TRAIT_RELAYS_MESSAGES)) // BUBBER EDIT CHANGE - VAMPIRES - ORIGINAL: if(!hearing_mob?.client)
 			continue
 		if(self_message && hearing_mob == src)
 			continue

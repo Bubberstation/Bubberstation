@@ -28,7 +28,9 @@
 /// How many free levels the vampire gets gradually.
 #define VAMPIRE_FREE_LEVELS 3
 /// Vampire's default stamina resist.
-#define VAMPIRE_INHERENT_STAMINA_RESIST 0.75
+#define VAMPIRE_INHERENT_STAMINA_RESIST 0.5
+/// A stamina crit on a vampire ends after this long
+#define VAMPIRE_STAMCRIT_DURATION (5 SECONDS)
 
 /// When do we warn them about their low blood?
 #define VAMPIRE_LOW_BLOOD_WARNING 300
@@ -124,6 +126,8 @@
 #define COMSIG_LIVING_HUG_CARBON "living_hug_carbon"
 /// From base of /datum/element/art when appraising art: (atom/art_piece)
 #define COMSIG_LIVING_APPRAISE_ART "living_appraise_art"
+/// Sent from broadcast() after every radio hearer got the message: (list/radios, list/receive, atom/movable/virtualspeaker/virt, datum/language/language, message, frequency, frequency_name, frequency_color, list/spans, list/message_mods)
+#define COMSIG_GLOB_RADIO_BROADCAST "!radio_broadcast"
 
 /// Drinks blood the normal Vampire way.
 #define VAMPIRE_DRINK_NORMAL "vampire_drink_normal"
@@ -137,8 +141,8 @@
 #define TRAIT_BEINGSTAKED "beingstaked"
 /// This vampire is currently in a frenzy,
 #define TRAIT_FRENZY "frenzy"
-/// This vampire can tell if another vampire has committed diablere on examine.
-#define TRAIT_SEE_DIABLERIE "see_diablerie"
+/// A clientless mob that still gets visible messages, so it can pass them on to someone (like a psychic projection to its body)
+#define TRAIT_RELAYS_MESSAGES "relays_messages"
 /// Hides TRAIT_GENELESS if it's only from the same sources as TRAIT_FAKEGENES.
 #define TRAIT_FAKEGENES "fakegenes"
 /// You have special interactions with vampires and the occult.
