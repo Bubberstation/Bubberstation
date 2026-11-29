@@ -94,8 +94,3 @@
 	name = "Expie"
 	icon_state = "expie"
 	icon = 'modular_zubbers/icons/customization/snouts.dmi'
-
-/datum/sprite_accessory/snouts/mammal/expiealt
-	name = "Expie (Alt)"
-	icon_state = "expiealt"
-	icon = 'modular_zubbers/icons/customization/snouts.dmi'
