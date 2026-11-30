@@ -99,3 +99,134 @@
 /obj/item/organ/cyberimp/arm/toolkit/foamforce_implant/right_arm
 	zone = BODY_ZONE_R_ARM
 	slot = ORGAN_SLOT_RIGHT_ARM_AUG
+
+//S.A.Y.A ARMBLADES PORT FROM MONKESTATION 2.0 START
+
+/obj/item/organ/cyberimp/arm/toolkit/armblade/shield
+	name = "S.A.Y.A. arm defense system implants"
+	desc = "Shield blade implants that allow user to block upcoming attacks at the cost of mobility and offense."
+	items_to_create = list(/obj/item/melee/implantarmblade/shield)
+	icon = 'modular_zubbers/icons/obj/implants/SAYA_armblade.dmi'
+	icon_state = "shield_mantis"
+
+/obj/item/organ/cyberimp/arm/toolkit/armblade/shield/left_arm
+	zone = BODY_ZONE_L_ARM
+	slot = ORGAN_SLOT_LEFT_ARM_AUG
+
+/obj/item/organ/cyberimp/arm/toolkit/armblade/shield/right_arm
+	zone = BODY_ZONE_R_ARM
+	slot = ORGAN_SLOT_RIGHT_ARM_AUG
+
+/obj/item/melee/implantarmblade/shield
+	name = "S.A.Y.A. arm defense system"
+	desc = "Durable retractable blade made from hard materials, featuring a wide shield design. Purposefully sacrificing offensive capabilities and user mobility in favor of enhanced protection. Primarily issued to personnel safeguarding valuable targets. One of the many combat augmentations created by Muramasa Munitions."
+	icon = 'modular_zubbers/icons/obj/implants/SAYA_armblade.dmi'
+	icon_state = "shield_mantis"
+	inhand_icon_state = "shield_mantis"
+	lefthand_file = 'modular_zubbers/icons/obj/implants/swords_lefthand.dmi' //icons on the folderrrrrrrr
+	righthand_file = 'modular_zubbers/icons/obj/implants/swords_righthand.dmi'
+	block_sound = 'sound/items/weapons/block_shield.ogg'
+	force = 12
+	wound_bonus = 10
+	armour_penetration = 15
+	attack_speed = 10
+	var/in_stance = FALSE  //Toggle for the defensive stance.
+
+/obj/item/melee/implantarmblade/shield/Initialize(mapload)
+	. = ..()
+	//AddElement(/datum/element/manufacturer_examine, COMPANY_MURAMASA) //Remove this
+
+/obj/item/melee/implantarmblade/shield/attack_self(mob/living/user)
+	if (!in_stance)
+		var/obj/item/r_hand = user.get_held_items_for_side(RIGHT_HANDS, FALSE)
+		var/obj/item/l_hand = user.get_held_items_for_side(LEFT_HANDS, FALSE)
+		if(!istype(l_hand, r_hand))//Checks for if your hands are the same type (which they would be if you were dual wielding the shields.)
+			to_chat(user, span_warning("You must dual wield blades to enter the stance."))
+			return
+		if(!do_after(user, 1.5 SECONDS, user, IGNORE_USER_LOC_CHANGE, extra_checks = !CALLBACK(r_hand, PROC_REF(dropped)) || !CALLBACK(l_hand, PROC_REF(dropped))))
+			to_chat(user, span_warning("You were interrupted!"))
+			return
+		user.apply_status_effect(/datum/status_effect/shield_mantis_defense)
+		to_chat(user, span_notice("You enter defensive stance with your mantis blades."))
+		return
+	user.remove_status_effect(/datum/status_effect/shield_mantis_defense)
+	to_chat(user, span_notice("You stop blocking with your blades."))
+
+/obj/item/melee/implantarmblade/shield/attack(mob/living/target, mob/living/user)
+	if(in_stance && iscarbon(target))
+		user.disarm(target)
+	else
+		return . = ..()
+
+/obj/item/melee/implantarmblade/shield/dropped(mob/living/user)
+	. = ..()
+	if (!user.has_status_effect(/datum/status_effect/shield_mantis_defense))
+		return
+	user.remove_status_effect(/datum/status_effect/shield_mantis_defense)
+
+/datum/status_effect/shield_mantis_defense
+	id = "mantis_defensive"
+	alert_type =  /atom/movable/screen/alert/status_effect/shield_mantis_defense
+	//storing held items for when it was applied
+	var/obj/item/melee/implantarmblade/shield/r_hand = null
+	var/obj/item/melee/implantarmblade/shield/l_hand = null
+
+/datum/status_effect/shield_mantis_defense/on_apply()
+	. = ..()
+	r_hand = owner.get_held_items_for_side(RIGHT_HANDS, FALSE)
+	l_hand = owner.get_held_items_for_side(LEFT_HANDS, FALSE)
+	r_hand.block_chance += 50
+	l_hand.block_chance += 50
+	//ADD_TRAIT(owner, TRAIT_CANT_ATTACK, TRAIT_STATUS_EFFECT(id)) //Trait doesn't exist, remove it
+	owner.add_movespeed_modifier(/datum/movespeed_modifier/shield_blades)
+	owner.balloon_alert_to_viewers("starts blocking!")
+	r_hand.in_stance = TRUE
+	l_hand.in_stance = TRUE
+
+/datum/status_effect/shield_mantis_defense/on_remove()
+	. = ..()
+	r_hand.block_chance = initial(r_hand.block_chance) //Resets block chance for right and left hand
+	l_hand.block_chance = initial(l_hand.block_chance)
+	//REMOVE_TRAIT(owner, TRAIT_CANT_ATTACK, TRAIT_STATUS_EFFECT(id)) //Trait doesn't exist, remove it
+	owner.remove_movespeed_modifier(/datum/movespeed_modifier/shield_blades)
+	owner.balloon_alert_to_viewers("stops blocking!")
+	//Reset for stances here
+	r_hand.in_stance = FALSE
+	l_hand.in_stance = FALSE
+
+/datum/status_effect/shield_mantis_defense/tick() //could be a better way to do it?
+	. = ..()
+	if (owner.stat >= HARD_CRIT || owner.IsUnconscious() || HAS_TRAIT_FROM(owner, TRAIT_INCAPACITATED, STAMINA))
+		owner.remove_status_effect(/datum/status_effect/shield_mantis_defense)
+
+/atom/movable/screen/alert/status_effect/shield_mantis_defense
+	name = "Defensive stance"
+	desc = "You are blocking attacks and projectiles with your armblades. During that, you can't attack and will be slowed down."
+	icon = 'modular_zubbers/icons/obj/implants/SAYA_armblade.dmi'
+	icon_state = "shield_blade" //Put the icon on the folder
+
+//blocking with blades slow you down
+/datum/movespeed_modifier/shield_blades
+	multiplicative_slowdown = 1.25
+
+/obj/item/autosurgeon/saya_armblade
+	desc = "An autosurgeon that contains a S.A.Y.A armblade implant."
+	starting_organ = /obj/item/organ/cyberimp/arm/toolkit/armblade/shield
+
+/obj/item/autosurgeon/saya_armblade/r //left and right version to prevent the blueshield accidentally installing both on the same arm and needing surgery
+	name = "RIGHT S.A.Y.A. autosurgeon"
+	desc = "A single use autosurgeon that contains a S.A.Y.A. armblade augment. A screwdriver can be used to remove it, but implants can't be placed back in. \
+		A label to the side explains how the shielding functionalities only work when two identical implants are installed on different arms, and that after a number \
+		of complaints, the autosurgeons have been configured to only work with one arm specifically. This one has 'RIGHT' written on big red letters."
+	uses = 1
+	starting_organ = /obj/item/organ/cyberimp/arm/toolkit/armblade/shield/right_arm
+
+/obj/item/autosurgeon/saya_armblade/l
+	name = "LEFT S.A.Y.A. autosurgeon"
+	desc = "A single use autosurgeon that contains a S.A.Y.A. armblade augment. A screwdriver can be used to remove it, but implants can't be placed back in. \
+		A label to the side explains how the shielding functionalities only work when two identical implants are installed on different arms, and that after a number \
+		of complaints, the autosurgeons have been configured to only work with one arm specifically. This one has 'LEFT' written on big red letters."
+	uses = 1
+	starting_organ = /obj/item/organ/cyberimp/arm/toolkit/armblade/shield/left_arm
+
+//S.A.Y.A ARMBLADES PORT FROM MONKESTATION 2.0 END
