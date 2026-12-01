@@ -81,3 +81,4 @@
 /obj/item/weaponcrafting/gunkit/sks
 	name = "\improper Sakhno SKS semi-automatic rifle parts kit (lethal)"
 	desc = "A suitcase containing the necessary gun parts to construct a Sakhno SKS semi-automatic rifle. These things are all over the frontier worlds."
+

@@ -8,8 +8,8 @@ GLOBAL_VAR(lobby_title_asset_registered)
 	if(GLOB.lobby_title_asset_registered)
 		return
 	GLOB.lobby_title_asset_registered = TRUE
-	UNTIL(SStitle.icon)
-	SSassets.transport.register_asset(LOBBY_TITLE_ASSET_NAME, SStitle.icon)
+	UNTIL(SStitle.startup_splash)
+	SSassets.transport.register_asset(LOBBY_TITLE_ASSET_NAME, SStitle.startup_splash)
 
 /client/var/datum/lobby_menu/lobby_menu
 
