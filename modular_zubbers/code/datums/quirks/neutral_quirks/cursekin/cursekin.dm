@@ -8,7 +8,7 @@
 	icon = FA_ICON_PAW
 	quirk_flags = QUIRK_HUMAN_ONLY
 	mob_trait = TRAIT_LYCAN
-	species_blacklist = list(/datum/species/protean, /datum/species/synthetic, /datum/species/lycan)
+	species_blacklist = list(SPECIES_PROTEAN, SPECIES_SYNTH, SPECIES_LYCAN)
 	var/last_slot
 	var/to_text = "%OWNER turns %PRONOUN head to the sky and howls, growing into a terrible beast"
 	var/from_text = "%OWNER shrinks down, %PRONOUN fur receding"
