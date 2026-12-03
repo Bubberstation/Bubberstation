@@ -272,6 +272,10 @@
 		worn_icon_state = temp_icon_to_use
 	return ..()
 
+//BUBBER EDIT - Define used for shaded-charge weapons that have firemode-based labels on their icons
+#define SHADED_CHARGE_MODE_LABELED 2
+//BUBBER EDIT END
+
 /obj/item/gun/energy/update_overlays()
 	. = ..()
 
