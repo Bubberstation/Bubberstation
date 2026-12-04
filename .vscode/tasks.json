@@ -4,6 +4,10 @@
 		{
 			"type": "shell",
 			"command": "python tools/build_bt.py",
+			// FALLOUT EDIT - use the repo's bootstrap Python on Windows, so Python needn't be installed
+			"windows": {
+				"command": ".\\tools\\bootstrap\\python.bat tools/build_bt.py"
+			},
 			"group": "build",
 			"presentation": { "reveal": "silent", "panel": "shared" },
 			"label": "Compile BT Trees"

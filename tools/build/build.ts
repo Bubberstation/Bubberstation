@@ -201,6 +201,7 @@ export const BehaviorTreeCompilerTarget = new Juke.Target({
     'code/__DEFINES/**/*.dm',
     'modular_skyrat/**/*.bt.json',
     'modular_zubbers/**/*.bt.json', // BUBBER EDIT ADD
+    'modular_fallout/**/*.bt.json', // FALLOUT EDIT ADD
     'tools/build_bt.py',
   ],
   outputs: () => {
@@ -237,6 +238,7 @@ export const DmTarget = new Juke.Target({
     'interface/**',
     'modular_skyrat/**', ///SKYRAT EDIT ADDITION - Making the CBT work
     'modular_zubbers/**', ///BUBBER EDIT ADDITION - Making the CBT work
+    'modular_fallout/**', // FALLOUT EDIT - rebuild when our modular code changes
     'sound/**',
     'tgui/public/tgui.html',
     `${DME_NAME}.dme`,
