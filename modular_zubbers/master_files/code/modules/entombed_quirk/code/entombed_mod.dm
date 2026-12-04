@@ -4,14 +4,15 @@
 	extended_desc = "Some great aspect of someone's past has permanently bound them to this device, for better or worse."
 
 	default_skin = "standard"
-	armor_type = /datum/armor/mod_theme_civilian
-	resistance_flags = FIRE_PROOF | ACID_PROOF // It is better to die for the Emperor than live for yourself.
+	armor_type = /datum/armor/mod_theme
+	resistance_flags = LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF | INDESTRUCTIBLE // It is better to die for the Emperor than live for yourself.
 	max_heat_protection_temperature = FIRE_SUIT_MAX_TEMP_PROTECT
 	complexity_max = DEFAULT_MAX_COMPLEXITY - 2 // Sets the modsuit complexity to a total of 13 (functionally 10 as the default storage module consumes 3. ) to keep it in line with the civilian modsuit.
 	charge_drain = DEFAULT_CHARGE_DRAIN
-	slowdown_deployed = 0.95
+	slowdown_deployed = 0.75
 	inbuilt_modules = list(
-		/obj/item/mod/module/joint_torsion/entombed
+		/obj/item/mod/module/joint_torsion/entombed,
+		/obj/item/mod/module/status_readout/entombed
 	)
 	allowed_suit_storage = list(
 		/obj/item/tank/internals,
@@ -25,6 +26,13 @@
 	complexity = 0
 	power_per_step = DEFAULT_CHARGE_DRAIN * 0.4
 
+/obj/item/mod/module/status_readout/entombed
+	name = "low-power status readout module"
+	desc = "A stripped down version of the full status readout module, intended for life support MOD units. This version does not boost your sensor range. It is removable and not permanently attached."
+	complexity = 0
+	use_energy_cost = 0
+	sensor_boost = FALSE
+
 /obj/item/mod/module/plasma_stabilizer/entombed
 	name = "colony-stabilized interior seal"
 	desc = "Your colony has fully integrated the internal segments of your suit's plate into your skeleton, forming a hermetic seal between you and the outside world from which none of your atmosphere can escape. This is enough to allow your head to view the world with your helmet retracted."
@@ -34,9 +42,10 @@
 
 /obj/item/mod/control/pre_equipped/entombed
 	theme = /datum/mod_theme/standard/entombed
-	applied_cell = /obj/item/stock_parts/power_store/cell/high
+	applied_cell = /obj/item/stock_parts/power_store/cell/super
 	applied_modules = list(
-		/obj/item/mod/module/storage/large_capacity
+		/obj/item/mod/module/storage/large_capacity,
+		/obj/item/mod/module/flashlight
 	)
 
 // CUSTOM BEHAVIOR
