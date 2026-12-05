@@ -46,6 +46,7 @@
 	applied_modules = list(
 		/obj/item/mod/module/storage/large_capacity,
 		/obj/item/mod/module/flashlight
+		/obj/item/mod/module/hat_stabilizer
 	)
 
 // CUSTOM BEHAVIOR
