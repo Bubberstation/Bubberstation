@@ -1,6 +1,7 @@
 #define KHARA_SPREADING_MODIFIER 1.4
 #define KHARA_MUTATION_DELAY (3 MINUTES)
 #define KHARA_TUMOR_THRESHOLD_STAGE 5
+// #define KHARA_CAN_INFECT
 
 /datum/disease/khara
 	name = "Khara Infection"
@@ -48,6 +49,11 @@
 	COOLDOWN_DECLARE(stage_process_cd)
 	COOLDOWN_DECLARE(miasma_spread_cd)
 	COOLDOWN_DECLARE(symptom_cd)
+
+#ifndef KHARA_CAN_INFECT
+/datum/disease/khara/try_infect(mob/living/infectee, make_copy)
+	return FALSE
+#endif
 
 /datum/disease/khara/infect(mob/living/infectee, make_copy)
 	for(var/datum/disease/D in infectee.diseases)
@@ -762,6 +768,11 @@
 
 	COOLDOWN_DECLARE(heal_cd)
 
+#ifndef KHARA_CAN_INFECT
+/datum/disease/true_khara/try_infect(mob/living/infectee, make_copy)
+	return FALSE
+#endif
+
 /datum/disease/true_khara/register_disease_signals()
 	. = ..()
 
@@ -970,3 +981,4 @@
 #undef KHARA_SPREADING_MODIFIER
 #undef KHARA_MUTATION_DELAY
 #undef KHARA_TUMOR_THRESHOLD_STAGE
+// #undef KHARA_CAN_INFECT
