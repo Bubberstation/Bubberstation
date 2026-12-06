@@ -9,10 +9,9 @@
 	max_heat_protection_temperature = FIRE_SUIT_MAX_TEMP_PROTECT
 	complexity_max = DEFAULT_MAX_COMPLEXITY - 2 // Sets the modsuit complexity to a total of 13 (functionally 10 as the default storage module consumes 3. ) to keep it in line with the civilian modsuit.
 	charge_drain = DEFAULT_CHARGE_DRAIN
-	slowdown_deployed = 0.75
+	slowdown_deployed = 0.95
 	inbuilt_modules = list(
-		/obj/item/mod/module/joint_torsion/entombed,
-		/obj/item/mod/module/status_readout/entombed
+		/obj/item/mod/module/joint_torsion/entombed
 	)
 	allowed_suit_storage = list(
 		/obj/item/tank/internals,
@@ -25,13 +24,6 @@
 	removable = FALSE
 	complexity = 0
 	power_per_step = DEFAULT_CHARGE_DRAIN * 0.4
-
-/obj/item/mod/module/status_readout/entombed
-	name = "low-power status readout module"
-	desc = "A stripped down version of the full status readout module, intended for life support MOD units. This version does not boost your sensor range. It is removable and not permanently attached."
-	complexity = 0
-	use_energy_cost = 0
-	sensor_boost = FALSE
 
 /obj/item/mod/module/plasma_stabilizer/entombed
 	name = "colony-stabilized interior seal"
@@ -48,6 +40,16 @@
 		/obj/item/mod/module/flashlight,
 		/obj/item/mod/module/hat_stabilizer
 	)
+
+/datum/armor/mod_theme_entombed
+	melee = 5
+	bullet = 5
+	laser = 5
+	energy = 5
+	bio = 100
+	fire = 25
+	acid = 25
+	wound = 5
 
 // CUSTOM BEHAVIOR
 
