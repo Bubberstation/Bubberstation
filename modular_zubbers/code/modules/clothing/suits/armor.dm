@@ -433,6 +433,7 @@
 
 /obj/item/clothing/suit/armor/durability/holymelon
 	worn_icon_digi = 'modular_zubbers/icons/mob/clothing/suits/armor_digi.dmi'
+
 /obj/item/clothing/suit/armor/durability/barrelmelon
 	worn_icon_digi = 'modular_zubbers/icons/mob/clothing/suits/armor_digi.dmi'
 
