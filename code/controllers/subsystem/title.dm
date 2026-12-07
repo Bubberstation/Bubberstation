@@ -1,4 +1,3 @@
-/* SKYRAT EDIT REMOVAL
 SUBSYSTEM_DEF(title)
 	name = "Title Screen"
 	ss_flags = SS_NO_FIRE
@@ -39,7 +38,7 @@ SUBSYSTEM_DEF(title)
 
 	if(splash_turf)
 		splash_turf.icon = icon
-		splash_turf.handle_generic_titlescreen_sizes()
+		// splash_turf.handle_generic_titlescreen_sizes()
 
 	return SS_INIT_SUCCESS
 
@@ -67,4 +66,3 @@ SUBSYSTEM_DEF(title)
 	splash_turf = SStitle.splash_turf
 	file_path = SStitle.file_path
 	previous_icon = SStitle.previous_icon
-*/

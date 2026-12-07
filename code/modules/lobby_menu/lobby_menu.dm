@@ -8,8 +8,8 @@ GLOBAL_VAR(lobby_title_asset_registered)
 	if(GLOB.lobby_title_asset_registered)
 		return
 	GLOB.lobby_title_asset_registered = TRUE
-	UNTIL(SStitle.startup_splash)
-	SSassets.transport.register_asset(LOBBY_TITLE_ASSET_NAME, SStitle.startup_splash)
+	UNTIL(SStitle.icon)
+	SSassets.transport.register_asset(LOBBY_TITLE_ASSET_NAME, SStitle.icon)
 
 /client/var/datum/lobby_menu/lobby_menu
 
@@ -396,7 +396,6 @@ ADMIN_VERB(toggle_lobby_transparency, R_ADMIN, "Toggle Lobby Transparency", "Tog
 				"stationTraits" = get_station_traits(),
 				"traitFeedback" = feedback,
 			))
-
 	return TRUE
 
 #undef LOBBY_TITLE_ASSET_NAME

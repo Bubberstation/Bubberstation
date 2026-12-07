@@ -81,10 +81,8 @@
 	var/this_is_like_playing_right = alert(usr, "Are you sure you wish to observe?[less_input_message]", "Observe", "Yes", "No") //SKYRAT EDIT CHANGE
 	if(QDELETED(src) || !src.client || this_is_like_playing_right != "Yes")
 		ready = PLAYER_NOT_READY
-		show_title_screen() // SKYRAT EDIT ADDITION
 		return FALSE
 
-	hide_title_screen() // SKYRAT EDIT ADDITION - Skyrat Titlescreen
 	var/mob/dead/observer/observer = new()
 	spawning = TRUE
 
@@ -218,7 +216,6 @@
 
 	var/latejoin_period = CEILING(STATION_TIME_PASSED() / (5 MINUTES), 5)
 	SSblackbox.record_feedback("tally", "latejoin_time", 1, latejoin_period)
-	hide_title_screen()// SKYRAT EDIT ADDITION
 	mind.late_joiner = TRUE
 	var/atom/destination = mind.assigned_role.get_latejoin_spawn_point()
 	if(!destination)
@@ -311,8 +308,6 @@
  */
 /mob/dead/new_player/proc/create_character(atom/destination, forced_slot)
 	spawning = TRUE
-
-	hide_title_screen() // SKYRAT EDIT ADDITION - titlescreen
 
 	var/spawned_slot = isnum(forced_slot) ? forced_slot : LAZYACCESS(client.prefs.job_assigned_profiles, mind.assigned_role.title)
 	if(isnum(spawned_slot) && client.prefs.default_slot != spawned_slot)
