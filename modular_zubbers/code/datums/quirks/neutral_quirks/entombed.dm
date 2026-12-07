@@ -108,7 +108,7 @@
 		"Royal Purple" = ROYAL_PURPLE,
 		"Hazard Orange" = HAZARD_ORANGE,
 		"Cosmic Blue" = COSMIC_BLUE,
-		"Frontier Orange" = FRONTIER_ORANGE,
+		"Survival Orange" = SURVIVAL_ORANGE,
 		"PSC Green" = PSC_GREEN,
 	)
 
