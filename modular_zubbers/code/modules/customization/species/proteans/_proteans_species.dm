@@ -2,13 +2,13 @@
 	id = SPECIES_PROTEAN
 	examine_limb_id = SPECIES_PROTEAN
 
-	name = "protean"
+	name = "\improper Protean"
 	sexes = TRUE
 
 	siemens_coeff = 1.5 // Electricty messes you up.
 	payday_modifier = 1.0 // the normal amount
 
-	exotic_bloodtype = BLOOD_TYPE_NANITE_SLURRY
+	exotic_bloodtype = /datum/blood_type/nanite_slurry
 	digitigrade_customization = DIGITIGRADE_OPTIONAL
 
 	meat = /obj/item/stack/sheet/iron
@@ -45,8 +45,7 @@
 		// Needed to exist without dying and robot specific stuff.
 		TRAIT_NOBREATH,
 		TRAIT_ROCK_EATER,
-		TRAIT_STABLEHEART, // TODO: handle orchestrator code
-		TRAIT_NOHUNGER, // They will have metal stored in the stomach. Fuck nutrition code.
+		TRAIT_STABLEHEART,
 		TRAIT_LIMBATTACHMENT,
 
 		// Synthetic lifeforms
@@ -89,11 +88,12 @@
 	. = ..()
 	owner = gainer
 	equip_modsuit(gainer)
+	owner.AddElementTrait(TRAIT_METAL_HEAL, REF(src), /datum/element/metal_healing)
 	RegisterSignal(src, COMSIG_OUTFIT_EQUIP, PROC_REF(outfit_handling))
 	RegisterSignal(owner, COMSIG_CARBON_GAIN_ORGAN, PROC_REF(organ_reject))
 	protean_action = new(src)
 	protean_action.Grant(owner)
-	var/obj/item/mod/core/protean/core = species_modsuit.core
+	var/obj/item/mod/core/standard/protean/core = species_modsuit.core
 	if(!core)
 		CRASH("Protean: [gainer] failed to link to a core, and thus, have a functional suit!")
 	core.linked_species = src
@@ -119,6 +119,7 @@
 
 /datum/species/protean/on_species_loss(mob/living/carbon/human/gainer, datum/species/new_species, pref_load)
 	. = ..()
+	REMOVE_TRAIT(owner, TRAIT_METAL_HEAL, REF(src))
 	if(gainer)
 		UnregisterSignal(owner, COMSIG_CARBON_GAIN_ORGAN)
 	if(species_modsuit.stored_modsuit)
@@ -198,6 +199,7 @@
 		if(species_modsuit.install(module, owner, TRUE))
 			continue
 	species_modsuit.theme.set_up_parts(species_modsuit, species_modsuit.theme.default_skin)
+	species_modsuit.make_indestructible()
 	species_modsuit.update_static_data_for_all_viewers()
 
 /datum/species/protean/proc/unassimilate_modsuit(mob/living/user, forced = FALSE)
@@ -237,12 +239,13 @@
 	species_modsuit.theme = species_modsuit.stored_theme
 	species_modsuit.stored_theme = null
 	species_modsuit.theme.set_up_parts(species_modsuit, species_modsuit.theme.default_skin)
+	species_modsuit.make_indestructible()
 	species_modsuit.name = initial(species_modsuit.name)
 	species_modsuit.desc = initial(species_modsuit.desc)
 	species_modsuit.extended_desc = initial(species_modsuit.extended_desc)
 
-	if(user?.can_put_in_hand(species_modsuit.stored_modsuit, user.active_hand_index))
-		user.put_in_hand(species_modsuit.stored_modsuit, user.active_hand_index)
+	if(!user?.put_in_hand(species_modsuit.stored_modsuit, user.active_hand_index) && species_modsuit.stored_modsuit.loc == species_modsuit)
+		species_modsuit.stored_modsuit.forceMove(species_modsuit.drop_location()) // Never leave it orphaned inside us.
 
 	species_modsuit.stored_modsuit = null
 	update_static_data_for_all_viewers()
@@ -263,6 +266,7 @@
 
 	species_modsuit.theme = the_theme
 	species_modsuit.theme.set_up_parts(species_modsuit, the_theme.default_skin)
+	species_modsuit.make_indestructible()
 	update_static_data_for_all_viewers()
 
 /datum/species/protean/get_default_mutant_bodyparts()
@@ -294,7 +298,7 @@
 		SPECIES_PERK_TYPE = SPECIES_NEUTRAL_PERK,
 		SPECIES_PERK_ICON = FA_ICON_SQUARE_VIRUS,
 		SPECIES_PERK_NAME = "Protean Oddities",
-		SPECIES_PERK_DESC = "[plural_form] are inorganic beings. They are unable to gain nutrition from traditional foods. Instead, they must consume metals - Primarily, iron. \ In addition to this, [plural_form] are unable to be surgically or chemically headed; [plural_form] regenerate their body over time, consuming their nutrition to do so."
+		SPECIES_PERK_DESC = "[plural_form] are inorganic beings. They are unable to gain nutrition from traditional foods. Instead, they must consume metals - Primarily, iron. \ In addition to this, [plural_form] are unable to be surgically or chemically healed; [plural_form] regenerate their body over time, consuming their nutrition to do so."
 	))
 
 	return perk_descriptions
