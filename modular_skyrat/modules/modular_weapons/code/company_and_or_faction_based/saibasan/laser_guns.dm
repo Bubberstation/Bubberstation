@@ -205,16 +205,16 @@
 	if(slot & (ITEM_SLOT_BELT|ITEM_SLOT_BACK|ITEM_SLOT_SUITSTORE))
 		speak_up("worn")
 	else if(slot & ITEM_SLOT_HANDS)
-		RegisterSignal(user, COMSIG_MOB_CI_TOGGLED, PROC_REF(user_ci_toggled))
+		RegisterSignal(user, COMSIG_COMBAT_MODE_TOGGLED, PROC_REF(user_ci_toggled)) //CI REMOVAL EDIT
 		speak_up("pickup")
 		return
-	UnregisterSignal(user, COMSIG_MOB_CI_TOGGLED)
+	UnregisterSignal(user, COMSIG_COMBAT_MODE_TOGGLED) //CI REMOVAL EDIT
 
 /obj/item/gun/energy/modular_laser_rifle/dropped(mob/user, silent)
 	. = ..()
 	if(src in user.contents)
 		return // If they're still holding us or have us on them, dw about it
-	UnregisterSignal(user, COMSIG_MOB_CI_TOGGLED)
+	UnregisterSignal(user, COMSIG_COMBAT_MODE_TOGGLED) //CI REMOVAL EDIT
 	speak_up("putdown")
 
 /obj/item/gun/energy/modular_laser_rifle/process(seconds_per_tick)
@@ -228,8 +228,10 @@
 
 /// Triggers when a mob user toggles CI
 /obj/item/gun/energy/modular_laser_rifle/proc/user_ci_toggled(mob/living/source)
-	if(source.combat_indicator)
+	if(source.combat_mode) //CI REMOVAL EDIT
 		speak_up("combatmode")
+	else if(!source.combat_mode)
+		speak_up("combatoff")
 
 /obj/item/gun/energy/modular_laser_rifle/ui_action_click(mob/user, actiontype)
 	if(!istype(actiontype, /datum/action/item_action/toggle_personality))
