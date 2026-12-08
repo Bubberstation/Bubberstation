@@ -288,7 +288,7 @@
 		manage the internal reactor, was originally shipped with a more energetic personality-- since influenced by 'negligence' \
 		from users in wiping the intelligence's memory before resale or transport."
 
-/obj/item/gun/energy/modular_laser_rifle/carbine/emp_act(severity)
+/obj/item/gun/energy/modular_laser_rifle/emp_act(severity)
 	. = ..()
 	speak_up("emp", TRUE) // She gets very upset if you emp her
 
