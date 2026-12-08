@@ -106,8 +106,8 @@
 	max_integrity = 250
 	integrity_failure = 0.33
 	smoothing_flags = NONE
-	smoothing_groups = NONE
-	canSmoothWith = NONE
+	smoothing_groups = null
+	canSmoothWith = null
 	can_flip = FALSE
 
 
@@ -126,8 +126,8 @@
 	max_integrity = 250
 	integrity_failure = 0.33
 	smoothing_flags = NONE
-	smoothing_groups = NONE
-	canSmoothWith = NONE
+	smoothing_groups = null
+	canSmoothWith = null
 	can_flip = FALSE
 
 /obj/structure/table/train_shelf/make_climbable()
