@@ -51,6 +51,11 @@
 	},
 /turf/open/floor/engine/o2,
 /area/ruin/space/has_grav/port_tarkon/atmos)
+"am" = (
+/obj/effect/turf_decal/tile/blue/half,
+/obj/structure/alien/resin/wall,
+/turf/open/floor/iron/dark,
+/area/ruin/space/has_grav/port_tarkon/comms)
 "an" = (
 /obj/machinery/door/window/left/directional/west,
 /obj/machinery/door/window/right/directional/east,
@@ -675,9 +680,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/alien/resin,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/alien/resin/wall,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/comms)
 "cf" = (
@@ -787,6 +792,9 @@
 /obj/effect/mapping_helpers/apc/unlocked,
 /obj/effect/mapping_helpers/apc/full_charge,
 /obj/machinery/power/apc/auto_name/directional/west,
+/obj/item/stock_parts/power_store/cell/lead{
+	pixel_y = 10
+	},
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/power2)
 "cy" = (
@@ -1022,12 +1030,9 @@
 /turf/closed/wall,
 /area/ruin/space/has_grav/port_tarkon/mining)
 "dh" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/structure/alien/resin,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/iron/dark,
-/area/ruin/space/has_grav/port_tarkon/comms)
+/obj/machinery/light/small/directional/north,
+/turf/open/misc/asteroid/airless,
+/area/ruin/space/has_grav/port_tarkon/asteroid)
 "di" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
@@ -1279,6 +1284,7 @@
 "ec" = (
 /obj/structure/alien/egg/burst,
 /obj/structure/cable,
+/obj/machinery/light/directional/west,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/aiante)
 "ed" = (
@@ -1780,6 +1786,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/structure/trash_pile,
 /obj/effect/decal/cleanable/dirt,
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/atmos)
 "fF" = (
@@ -2007,6 +2014,7 @@
 /obj/item/ammo_box/speedloader/c357,
 /obj/item/mod/module/shooting_assistant,
 /obj/item/mod/module/scorpion_hook,
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/vault)
 "gp" = (
@@ -2628,6 +2636,7 @@
 /obj/item/storage/hypospraykit/cmo/combat,
 /obj/effect/decal/cleanable/cobweb,
 /obj/item/autosurgeon/syndicate/emaggedsurgerytoolset/single_use,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/vault)
 "ij" = (
@@ -2919,6 +2928,16 @@
 "je" = (
 /turf/open/floor/wood/parquet,
 /area/ruin/space/has_grav/port_tarkon/lounge)
+"jf" = (
+/obj/structure/safe/floor,
+/obj/item/reagent_containers/cup/glass/bottle/lizardwine,
+/obj/item/reagent_containers/cup/glass/bottle/champagne,
+/obj/item/reagent_containers/cup/glass/bottle/navy_rum,
+/obj/item/reagent_containers/cup/glass/bottle/yuyake,
+/obj/item/reagent_containers/cup/glass/bottle/wine,
+/obj/item/reagent_containers/cup/glass/bottle/absinthe/premium,
+/turf/open/floor/wood/large,
+/area/ruin/space/has_grav/port_tarkon/lounge)
 "jg" = (
 /obj/effect/spawner/structure/window/reinforced,
 /turf/open/floor/iron/dark,
@@ -3014,7 +3033,7 @@
 	dir = 8
 	},
 /obj/machinery/light_switch/directional/west,
-/obj/structure/alien/resin,
+/obj/structure/alien/resin/wall,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/comms)
 "jB" = (
@@ -3472,6 +3491,10 @@
 /obj/structure/alien/weeds/node,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/comms)
+"lh" = (
+/obj/structure/alien/resin/wall,
+/turf/open/floor/iron/dark,
+/area/ruin/space/has_grav/port_tarkon/comms)
 "li" = (
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/atmos)
@@ -3549,6 +3572,7 @@
 /obj/item/food/cake/lemon,
 /obj/item/kitchen/rollingpin/illegal,
 /obj/item/grenade/clusterbuster/cleaner,
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/vault)
 "lw" = (
@@ -3752,6 +3776,7 @@
 /obj/item/circuitboard/machine/ltsrbt,
 /obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/kill,
 /obj/item/mecha_parts/mecha_equipment/concealed_weapon_bay,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/vault)
 "mf" = (
@@ -3800,6 +3825,14 @@
 /obj/structure/cable,
 /turf/open/floor/grass,
 /area/ruin/space/has_grav/port_tarkon/garden)
+"mp" = (
+/obj/effect/turf_decal/tile/neutral/half{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron,
+/area/ruin/space/has_grav/port_tarkon/centerhall)
 "mq" = (
 /obj/effect/decal/cleanable/blood/gibs/robot_debris,
 /obj/effect/decal/cleanable/dirt,
@@ -3881,6 +3914,7 @@
 /obj/item/card/id/advanced/chameleon/elite/black,
 /obj/item/card/id/advanced/chameleon/elite/black,
 /obj/item/card/id/advanced/chameleon/elite/black,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/vault)
 "mF" = (
@@ -3990,6 +4024,7 @@
 	name = "Vault Report";
 	default_raw_text = "To whom it may concern: The vault has been sealed pending the end of the ongoing conflict. These supplies would piss off EITHER side if we get caught with them. Best to avoid getting all of us involved in a war that nobody wants to be a part of."
 	},
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/aichamber)
 "mW" = (
@@ -4652,6 +4687,7 @@
 /obj/item/storage/toolbox/guncase/m44a_shotgun,
 /obj/effect/decal/cleanable/cobweb/cobweb2,
 /obj/item/mod/module/power_kick,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/vault)
 "pl" = (
@@ -5058,6 +5094,12 @@
 "qt" = (
 /turf/closed/wall,
 /area/ruin/space/has_grav/port_tarkon)
+"qu" = (
+/obj/structure/bed/nest,
+/obj/effect/mob_spawn/corpse/human/assistant,
+/obj/machinery/light/directional/east,
+/turf/open/floor/plating,
+/area/ruin/space/has_grav/port_tarkon/aichamber)
 "qw" = (
 /obj/structure/barricade/wooden/crude,
 /obj/machinery/door/airlock/virology/glass,
@@ -5208,6 +5250,7 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
 	dir = 4
 	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/power1)
 "qT" = (
@@ -5216,7 +5259,6 @@
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/scienceaway)
 "qV" = (
-/obj/machinery/computer,
 /obj/machinery/light/directional/west{
 	dir = 1
 	},
@@ -5487,6 +5529,7 @@
 /area/ruin/space/has_grav/port_tarkon/trauma)
 "rP" = (
 /obj/effect/decal/cleanable/blood/gibs/robot_debris/up,
+/obj/machinery/light/directional/west,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/aichamber)
 "rR" = (
@@ -5504,7 +5547,7 @@
 /obj/effect/turf_decal/tile/blue/half{
 	dir = 1
 	},
-/obj/structure/alien/resin,
+/obj/structure/alien/resin/wall,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/comms)
 "rU" = (
@@ -5617,6 +5660,13 @@
 /obj/machinery/power/smes/super,
 /turf/open/floor/circuit,
 /area/ruin/space/has_grav/port_tarkon/aichamber)
+"sp" = (
+/obj/effect/turf_decal/tile/blue/half{
+	dir = 1
+	},
+/obj/structure/alien/weeds/node,
+/turf/open/floor/iron/white,
+/area/ruin/space/has_grav/port_tarkon/trauma)
 "sq" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4,
 /obj/effect/turf_decal/tile/brown{
@@ -5731,8 +5781,8 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/alien/resin,
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/alien/resin/wall,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/comms)
 "sH" = (
@@ -6175,14 +6225,8 @@
 /obj/structure/safe/floor,
 /obj/item/ai_module/law/supplied/freeform,
 /obj/item/circuitboard/aicore,
-/obj/item/stack/sheet/rglass,
-/obj/item/stack/sheet/rglass,
-/obj/item/stack/sheet/rglass,
-/obj/item/stack/sheet/rglass,
-/obj/item/stack/sheet/rglass,
-/obj/item/stack/sheet/rglass,
-/obj/item/stack/sheet/rglass,
 /obj/item/stack/cable_coil/thirty,
+/obj/item/ai_module/law/core/full/tarkon,
 /obj/item/brain_processor/positronic/sphere,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/aiante)
@@ -6619,6 +6663,7 @@
 /area/ruin/space/has_grav/port_tarkon/atmos)
 "vz" = (
 /obj/machinery/camera/preset/tarkon/directional/west,
+/obj/machinery/light/directional/west,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/aichamber)
 "vA" = (
@@ -6892,7 +6937,8 @@
 /obj/item/raw_anomaly_core/random,
 /obj/effect/spawner/random/exotic/tool,
 /obj/effect/spawner/random/exotic/tool,
-/obj/effect/decal/cleanable/dirt,
+/obj/effect/spawner/random/exotic/tool,
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/cargo)
 "wn" = (
@@ -6917,6 +6963,7 @@
 /obj/item/stack/sheet/mineral/uranium/five,
 /obj/item/stack/sheet/mineral/uranium/five,
 /obj/item/stack/sheet/mineral/uranium/five,
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/power2)
 "wr" = (
@@ -6940,6 +6987,7 @@
 /obj/machinery/power/apc/auto_name/directional/north,
 /obj/effect/mapping_helpers/apc/full_charge,
 /obj/effect/mapping_helpers/apc/unlocked,
+/obj/structure/alien/resin/wall,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/comms)
 "wx" = (
@@ -7465,8 +7513,8 @@
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/developement)
 "ym" = (
-/obj/structure/alien/resin,
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/alien/resin/wall,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/comms)
 "yn" = (
@@ -7597,6 +7645,7 @@
 /obj/item/screwdriver/advanced,
 /obj/item/multitool/advanced,
 /obj/item/mod/module/flamethrower,
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/vault)
 "yL" = (
@@ -7803,7 +7852,6 @@
 /obj/item/gun/ballistic/rifle/boltaction/surplus,
 /obj/item/gun/ballistic/rifle/boltaction/surplus,
 /obj/item/gun/ballistic/rifle/boltaction/surplus,
-/obj/machinery/light/small/directional/east,
 /obj/item/weaponcrafting/gunkit/sks,
 /obj/item/weaponcrafting/gunkit/sks,
 /obj/item/weaponcrafting/gunkit/sks,
@@ -7811,6 +7859,7 @@
 /area/ruin/space/has_grav/port_tarkon/cargo)
 "zt" = (
 /obj/machinery/door/airlock,
+/obj/structure/fans/tiny,
 /turf/open/floor/noslip,
 /area/ruin/space/has_grav/port_tarkon/dorms)
 "zu" = (
@@ -8260,7 +8309,7 @@
 /obj/effect/turf_decal/tile/blue{
 	dir = 8
 	},
-/obj/structure/alien/resin,
+/obj/structure/alien/resin/wall,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/comms)
 "AH" = (
@@ -9996,6 +10045,7 @@
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/port_tarkon/scienceaway)
 "Gm" = (
+/obj/structure/reagent_dispensers/watertank,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/forehall)
 "Gn" = (
@@ -10060,7 +10110,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/structure/cable,
 /obj/effect/turf_decal/tile/blue/diagonal_centre,
-/obj/structure/alien/resin,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/comms)
 "GA" = (
@@ -10211,6 +10260,7 @@
 /area/ruin/space/has_grav/port_tarkon/forehall)
 "Hb" = (
 /obj/item/kirbyplants/random,
+/obj/machinery/light/directional/east,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/aiante)
 "Hc" = (
@@ -10735,7 +10785,6 @@
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/port_tarkon/atmos)
 "IX" = (
-/obj/machinery/light/directional/north,
 /obj/machinery/light_switch/directional/north,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/power2)
@@ -10921,10 +10970,13 @@
 /turf/open/floor/wood/large,
 /area/ruin/space/has_grav/port_tarkon/dorms)
 "JH" = (
-/obj/effect/turf_decal/tile/blue/half,
-/obj/structure/alien/resin,
-/turf/open/floor/iron/dark,
-/area/ruin/space/has_grav/port_tarkon/comms)
+/obj/structure/bed/maint,
+/obj/item/toy/plush/nukeplushie{
+	name = "Mera Killer";
+	desc = "A stuffed toy that resembles a syndicate nuclear operative. The tag claims operatives to be purely fictitious. The mask and headgear seem to stubbornly refuse to come off."
+	},
+/turf/open/floor/iron,
+/area/ruin/space/has_grav/port_tarkon/secoff)
 "JI" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -11416,6 +11468,11 @@
 /obj/structure/cable,
 /turf/open/floor/grass,
 /area/ruin/space/has_grav/port_tarkon/park)
+"Lj" = (
+/obj/structure/alien/weeds/node,
+/obj/machinery/light/directional/east,
+/turf/open/floor/plating,
+/area/ruin/space/has_grav/port_tarkon/aiante)
 "Lk" = (
 /obj/machinery/light/small/directional/east,
 /obj/effect/decal/cleanable/dirt,
@@ -12289,6 +12346,14 @@
 /obj/machinery/rnd/production/circuit_imprinter,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/atmos)
+"Of" = (
+/obj/effect/mapping_helpers/broken_floor,
+/obj/item/toy/plush/skyrat/ian/small{
+	name = "scientific dog plush";
+	desc = "A plushie of an adorable dog! This one seems drawn to the explosions! Or are they drawn to him?"
+	},
+/turf/open/floor/plating/airless,
+/area/space/nearstation)
 "Og" = (
 /obj/effect/turf_decal/tile/purple/half,
 /obj/structure/alien/weeds/node,
@@ -13033,6 +13098,11 @@
 /obj/structure/cable,
 /turf/open/space/basic,
 /area/space/nearstation)
+"Qq" = (
+/obj/structure/alien/resin,
+/obj/machinery/light/directional/east,
+/turf/open/floor/circuit,
+/area/ruin/space/has_grav/port_tarkon/aichamber)
 "Qr" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
 	dir = 4
@@ -14770,6 +14840,10 @@
 /obj/structure/frame/machine/secured,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/atmos)
+"Vs" = (
+/obj/machinery/light/directional/west,
+/turf/open/floor/plating,
+/area/ruin/space/has_grav/port_tarkon/aiante)
 "Vt" = (
 /turf/closed/indestructible/reinforced,
 /area/ruin/space/has_grav/port_tarkon/vault)
@@ -15022,6 +15096,7 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
 	dir = 4
 	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/secoff)
 "Wi" = (
@@ -15495,9 +15570,10 @@
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/port_tarkon/trauma)
 "XG" = (
-/obj/structure/alien/resin,
-/turf/open/floor/iron/dark,
-/area/ruin/space/has_grav/port_tarkon/comms)
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/reagent_dispensers/watertank,
+/turf/open/floor/plating,
+/area/ruin/space/has_grav/port_tarkon/cargo)
 "XH" = (
 /obj/effect/turf_decal/tile/purple/half{
 	dir = 1
@@ -15615,6 +15691,7 @@
 /obj/item/disk/design_disk/bepis,
 /obj/effect/decal/cleanable/cobweb/cobweb2,
 /obj/item/mod/module/anomaly_locked/teleporter/prebuilt/locked,
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/vault)
 "Yc" = (
@@ -15979,7 +16056,7 @@
 "Zd" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock,
-/turf/open/floor/iron,
+/turf/open/floor/noslip,
 /area/ruin/space/has_grav/port_tarkon/dorms)
 "Ze" = (
 /obj/structure/cable,
@@ -16134,7 +16211,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/alien/resin,
+/obj/structure/alien/resin/wall,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/comms)
 "ZD" = (
@@ -16237,6 +16314,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/structure/disposalpipe/junction,
+/obj/machinery/light/cold/directional/east,
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/port_tarkon/viro)
 
@@ -18589,7 +18667,7 @@ za
 Vk
 Xh
 An
-QY
+Of
 WJ
 QY
 za
@@ -23363,7 +23441,7 @@ tm
 dL
 Ia
 is
-Zl
+sp
 RC
 bq
 JI
@@ -24965,8 +25043,8 @@ Kg
 xg
 VO
 xg
-VO
-VO
+xg
+mp
 VO
 lD
 NZ
@@ -24987,7 +25065,7 @@ dz
 Ug
 mb
 Lk
-jR
+JH
 Dq
 OP
 lR
@@ -25819,7 +25897,7 @@ jV
 Fy
 fe
 tP
-fe
+jf
 JQ
 fe
 Fy
@@ -26384,10 +26462,10 @@ ab
 ab
 Pa
 IJ
-Jq
+lh
 ZC
 ym
-JH
+td
 Pa
 ab
 ab
@@ -26509,7 +26587,7 @@ rS
 Gy
 oW
 SY
-td
+am
 Pa
 ab
 ia
@@ -27117,8 +27195,8 @@ ia
 Pa
 jc
 uA
-Jq
-Jq
+lh
+lh
 Qc
 uH
 fY
@@ -27239,8 +27317,8 @@ ia
 Pa
 Sg
 sG
-XG
-ym
+Jq
+Qc
 Qc
 uH
 oB
@@ -27299,7 +27377,7 @@ Bz
 Os
 Os
 Qk
-gV
+dh
 gV
 gV
 ia
@@ -27307,7 +27385,7 @@ ia
 ab
 xs
 tG
-tG
+XG
 En
 hC
 bf
@@ -27362,7 +27440,7 @@ Pa
 wu
 uA
 BM
-dh
+or
 QI
 or
 or
@@ -27968,7 +28046,7 @@ ab
 ia
 xu
 Jg
-RH
+Vs
 Fu
 UV
 rf
@@ -28709,12 +28787,12 @@ RH
 RH
 xu
 xy
-Ta
+Qq
 Ta
 kJ
 BP
 BP
-Yo
+qu
 GR
 wX
 wX
@@ -28822,7 +28900,7 @@ ab
 ia
 xu
 GZ
-js
+Lj
 vh
 KN
 js
