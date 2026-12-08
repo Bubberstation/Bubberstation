@@ -854,7 +854,7 @@
 		for(var/mob/living/L in range(1, current_center))
 			if(L == owner)
 				continue
-			if(L in affected_mobs || L.incorporeal_move)
+			if((L in affected_mobs) || L.incorporeal_move)
 				continue
 			affected_mobs += L
 

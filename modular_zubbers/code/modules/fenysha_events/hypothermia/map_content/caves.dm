@@ -204,7 +204,7 @@ GLOBAL_LIST_EMPTY(sneak_pod_list)
 		C.set_resting(TRUE, TRUE, TRUE)
 
 /obj/structure/sneak_pod/proc/is_still_crawling(mob/living/C)
-	return (C in crawlers && C.resting)
+	return ((C in crawlers) && C.resting)
 
 #undef TRAIT_CREVICE_CRAWLER
 

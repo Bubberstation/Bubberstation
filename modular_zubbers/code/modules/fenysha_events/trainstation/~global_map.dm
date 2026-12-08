@@ -650,7 +650,7 @@
 			else
 				// Look for an already connected station
 				for(var/datum/train_station/poss in SStrain_controller.known_stations)
-					if(near_station in poss.possible_next && poss != cargo_station)
+					if((near_station in poss.possible_next) && poss != cargo_station)
 						add_connection(cargo_station, poss, SStrain_controller.known_stations)
 						break
 
@@ -984,7 +984,7 @@
 /// Checks whether new_obj is within OVERLAP_MIN_DISTANCE of already placed objects (except ignore)
 /datum/train_global_map/proc/check_overlap(datum/trainmap_object/new_obj, list/ignore = list())
 	for(var/datum/trainmap_object/O in objects)
-		if(O in ignore || O == new_obj)
+		if((O in ignore) || (O == new_obj))
 			continue
 		var/dx = new_obj.position_x - O.position_x
 		var/dy = new_obj.position_y - O.position_y

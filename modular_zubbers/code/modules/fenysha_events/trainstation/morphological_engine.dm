@@ -430,7 +430,6 @@ GLOBAL_VAR(main_morph_engine)
 
 	var/continue_choosing = TRUE
 	while(continue_choosing && Adjacent(user) && !QDELETED(src) && !damaged)
-		for(var/i)
 		var/list/radial_choices = list(
 			"toggle_barrier" = create_radial_choice("Barrier ([pending_mode & MORPH_ENGINE_MODE_BARRIER ? "ON" : "OFF"])"),
 			"toggle_containment" = create_radial_choice("Containment ([pending_mode & MORPH_ENGINE_MODE_CONTAINMENT ? "ON" : "OFF"])"),
