@@ -9,6 +9,8 @@
 	// You can add a description if you want to enhance the atmosphere
 	desc = "You can hear gunshots in the distance. Santa's Factory is in trouble!"
 
+	threat_level = THREAT_LEVEL_RISKY
+
 /datum/train_station/hotel
 	name = "Hotel Trivago"
 	creator = "xPokee"
@@ -20,4 +22,16 @@
 	desc = "An older motel... You're not sure how it got its name but something about it fills you with soul and nostalgia. \
 			Hopefully the sheets are clean and there's no bedbugs!"
 
+	threat_level = THREAT_LEVEL_SAFE
+
 	station_flags = TRAINSTATION_NO_SELECTION | TRAINSTATION_FINAL_STATION
+
+/datum/train_station/cabinalone
+	name = "Cabin Alone"
+	creator = "OmegaTracing"
+
+	region = TRAINSTATION_REGION_THUNDRA
+	map_path = "_maps/modular_events/christmas/cabinalone.dmm"
+	possible_nearstations = list(/datum/train_station/near_station/static_mountaints)
+
+	threat_level = THREAT_LEVEL_DANGEROUS
