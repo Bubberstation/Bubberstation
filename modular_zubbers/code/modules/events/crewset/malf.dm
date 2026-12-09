@@ -81,3 +81,8 @@
 	for(var/datum/mind/new_malf in setup_minds)
 		GLOB.pre_setup_antags += new_malf
 		LAZYSET(SSjob.forced_occupations, new_malf.current, /datum/job/ai)
+
+/datum/round_event/antagonist/solo/malf_ai/roundstart/drop_setup_mind(datum/mind/antag_mind)
+	GLOB.pre_setup_antags -= antag_mind
+	LAZYREMOVE(SSjob.forced_occupations, antag_mind.current)
+	return ..()
