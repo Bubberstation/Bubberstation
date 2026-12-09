@@ -141,7 +141,7 @@
 	if(!user.has_status_effect(/datum/status_effect/shield_mantis_defense))
 		var/obj/item/r_hand = user.get_held_items_for_side(RIGHT_HANDS, FALSE)
 		var/obj/item/l_hand = user.get_held_items_for_side(LEFT_HANDS, FALSE)
-		if(!istype(src, r_hand) && !istype(src, l_hand))//Checks for if your hands are the same type (which they would be if you were dual wielding the shields.)
+		if(!istype(src, r_hand) || !istype(src, l_hand))//Checks for if your hands are the same type (which they would be if you were dual wielding the shields.)
 			to_chat(user, span_warning("You must dual wield blades to enter the stance."))
 			return
 		if(!do_after(user, 1.5 SECONDS, user, IGNORE_USER_LOC_CHANGE, extra_checks = !CALLBACK(r_hand, PROC_REF(dropped), user) || !CALLBACK(l_hand, PROC_REF(dropped), user)))
@@ -193,7 +193,7 @@
 	owner.balloon_alert_to_viewers("stops blocking!")
 	UnregisterSignal(owner, SIGNAL_ADDTRAIT(TRAIT_INCAPACITATED), COMSIG_MOB_STATCHANGE, COMSIG_LIVING_STATUS_UNCONSCIOUS)
 
-/datum/status_effect/shield_mantis_defense/proc/defense_check() //could be a better way to do it?
+/datum/status_effect/shield_mantis_defense/proc/defense_check()
 	if(owner.stat >= HARD_CRIT || owner.IsUnconscious() || HAS_TRAIT_FROM(owner, TRAIT_INCAPACITATED, STAMINA))
 		owner.remove_status_effect(/datum/status_effect/shield_mantis_defense)
 
