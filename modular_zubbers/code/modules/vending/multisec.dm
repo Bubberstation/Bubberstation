@@ -53,6 +53,7 @@
 					/obj/item/clothing/suit/armor/vest/peacekeeper/armadyne/armor = 6,
 					/obj/item/clothing/suit/armor/vest/caligram_parka_vest_tan = 6,
 					/obj/item/clothing/suit/toggle/jacket/zubber/bomber/sec = 6,
+					/obj/item/clothing/suit/armor/vest/soviet = 6,
 					/obj/item/clothing/suit/hooded/wintercoat/security = 6,
 					/obj/item/clothing/suit/toggle/jacket/sec = 6,
 					/obj/item/clothing/neck/security_cape = 6,
