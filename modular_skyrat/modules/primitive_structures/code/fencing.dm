@@ -9,6 +9,7 @@
 	resistance_flags = FLAMMABLE
 	flags_1 = ON_BORDER_1
 	custom_materials = list(/datum/material/wood = SHEET_MATERIAL_AMOUNT * 5)
+	item_deconstruct = /obj/item/stack/sheet/mineral/wood
 	/// If we randomize our icon on spawning
 	var/random_icons = TRUE
 
@@ -22,10 +23,6 @@
 		"fence_3",
 	)
 	update_appearance()
-
-// previously NO_DECONSTRUCTION
-/obj/structure/railing/wooden_fencing/wirecutter_act(mob/living/user, obj/item/I)
-	return NONE
 
 // Fence gates for the above mentioned fences
 
