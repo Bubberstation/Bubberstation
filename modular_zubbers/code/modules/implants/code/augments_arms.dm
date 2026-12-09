@@ -102,6 +102,8 @@
 
 //S.A.Y.A ARMBLADES PORT FROM MONKESTATION 2.0 START
 
+#define COMPANY_MURAMASA "It has <b>[span_blue("Muramasa Munitions")]</b> stamped onto it."
+
 /obj/item/organ/cyberimp/arm/toolkit/armblade/shield
 	name = "S.A.Y.A. arm defense system implants"
 	desc = "Shield blade implants that allow user to block upcoming attacks at the cost of mobility and offense."
@@ -112,10 +114,10 @@
 /obj/item/organ/cyberimp/arm/toolkit/armblade/shield/left_arm
 	zone = BODY_ZONE_L_ARM
 	slot = ORGAN_SLOT_LEFT_ARM_AUG
+	valid_zones = list(BODY_ZONE_L_ARM = ORGAN_SLOT_LEFT_ARM_AUG)
 
 /obj/item/organ/cyberimp/arm/toolkit/armblade/shield/right_arm
-	zone = BODY_ZONE_R_ARM
-	slot = ORGAN_SLOT_RIGHT_ARM_AUG
+	valid_zones = list(BODY_ZONE_R_ARM = ORGAN_SLOT_RIGHT_ARM_AUG)
 
 /obj/item/melee/implantarmblade/shield
 	name = "S.A.Y.A. arm defense system"
@@ -123,27 +125,26 @@
 	icon = 'modular_zubbers/icons/obj/implants/SAYA_armblade.dmi'
 	icon_state = "shield_mantis"
 	inhand_icon_state = "shield_mantis"
-	lefthand_file = 'modular_zubbers/icons/obj/implants/swords_lefthand.dmi' //icons on the folderrrrrrrr
+	lefthand_file = 'modular_zubbers/icons/obj/implants/swords_lefthand.dmi'
 	righthand_file = 'modular_zubbers/icons/obj/implants/swords_righthand.dmi'
 	block_sound = 'sound/items/weapons/block_shield.ogg'
 	force = 12
 	wound_bonus = 10
 	armour_penetration = 15
 	attack_speed = 10
-	var/in_stance = FALSE  //Toggle for the defensive stance.
 
 /obj/item/melee/implantarmblade/shield/Initialize(mapload)
 	. = ..()
-	//AddElement(/datum/element/manufacturer_examine, COMPANY_MURAMASA) //Remove this
+	AddElement(/datum/element/manufacturer_examine, COMPANY_MURAMASA)
 
 /obj/item/melee/implantarmblade/shield/attack_self(mob/living/user)
-	if (!in_stance)
+	if(!user.has_status_effect(/datum/status_effect/shield_mantis_defense))
 		var/obj/item/r_hand = user.get_held_items_for_side(RIGHT_HANDS, FALSE)
 		var/obj/item/l_hand = user.get_held_items_for_side(LEFT_HANDS, FALSE)
-		if(!istype(l_hand, r_hand))//Checks for if your hands are the same type (which they would be if you were dual wielding the shields.)
+		if(!istype(src, r_hand) && !istype(src, l_hand))//Checks for if your hands are the same type (which they would be if you were dual wielding the shields.)
 			to_chat(user, span_warning("You must dual wield blades to enter the stance."))
 			return
-		if(!do_after(user, 1.5 SECONDS, user, IGNORE_USER_LOC_CHANGE, extra_checks = !CALLBACK(r_hand, PROC_REF(dropped)) || !CALLBACK(l_hand, PROC_REF(dropped))))
+		if(!do_after(user, 1.5 SECONDS, user, IGNORE_USER_LOC_CHANGE, extra_checks = !CALLBACK(r_hand, PROC_REF(dropped), user) || !CALLBACK(l_hand, PROC_REF(dropped), user)))
 			to_chat(user, span_warning("You were interrupted!"))
 			return
 		user.apply_status_effect(/datum/status_effect/shield_mantis_defense)
@@ -153,14 +154,15 @@
 	to_chat(user, span_notice("You stop blocking with your blades."))
 
 /obj/item/melee/implantarmblade/shield/attack(mob/living/target, mob/living/user)
-	if(in_stance && iscarbon(target))
+	if(user.has_status_effect(/datum/status_effect/shield_mantis_defense) && iscarbon(target))
 		user.disarm(target)
+		user.changeNext_move(attack_speed)
 	else
 		return . = ..()
 
 /obj/item/melee/implantarmblade/shield/dropped(mob/living/user)
 	. = ..()
-	if (!user.has_status_effect(/datum/status_effect/shield_mantis_defense))
+	if(!user.has_status_effect(/datum/status_effect/shield_mantis_defense))
 		return
 	user.remove_status_effect(/datum/status_effect/shield_mantis_defense)
 
@@ -168,8 +170,8 @@
 	id = "mantis_defensive"
 	alert_type =  /atom/movable/screen/alert/status_effect/shield_mantis_defense
 	//storing held items for when it was applied
-	var/obj/item/melee/implantarmblade/shield/r_hand = null
-	var/obj/item/melee/implantarmblade/shield/l_hand = null
+	var/obj/item/melee/implantarmblade/shield/r_hand
+	var/obj/item/melee/implantarmblade/shield/l_hand
 
 /datum/status_effect/shield_mantis_defense/on_apply()
 	. = ..()
@@ -177,33 +179,29 @@
 	l_hand = owner.get_held_items_for_side(LEFT_HANDS, FALSE)
 	r_hand.block_chance += 50
 	l_hand.block_chance += 50
-	//ADD_TRAIT(owner, TRAIT_CANT_ATTACK, TRAIT_STATUS_EFFECT(id)) //Trait doesn't exist, remove it
 	owner.add_movespeed_modifier(/datum/movespeed_modifier/shield_blades)
 	owner.balloon_alert_to_viewers("starts blocking!")
-	r_hand.in_stance = TRUE
-	l_hand.in_stance = TRUE
+	RegisterSignal(owner, SIGNAL_ADDTRAIT(TRAIT_INCAPACITATED), PROC_REF(defense_check))
+	RegisterSignal(owner, COMSIG_MOB_STATCHANGE, PROC_REF(defense_check))
+	RegisterSignal(owner, COMSIG_LIVING_STATUS_UNCONSCIOUS, PROC_REF(defense_check))
 
 /datum/status_effect/shield_mantis_defense/on_remove()
 	. = ..()
 	r_hand.block_chance = initial(r_hand.block_chance) //Resets block chance for right and left hand
 	l_hand.block_chance = initial(l_hand.block_chance)
-	//REMOVE_TRAIT(owner, TRAIT_CANT_ATTACK, TRAIT_STATUS_EFFECT(id)) //Trait doesn't exist, remove it
 	owner.remove_movespeed_modifier(/datum/movespeed_modifier/shield_blades)
 	owner.balloon_alert_to_viewers("stops blocking!")
-	//Reset for stances here
-	r_hand.in_stance = FALSE
-	l_hand.in_stance = FALSE
+	UnregisterSignal(owner, SIGNAL_ADDTRAIT(TRAIT_INCAPACITATED), COMSIG_MOB_STATCHANGE, COMSIG_LIVING_STATUS_UNCONSCIOUS)
 
-/datum/status_effect/shield_mantis_defense/tick() //could be a better way to do it?
-	. = ..()
-	if (owner.stat >= HARD_CRIT || owner.IsUnconscious() || HAS_TRAIT_FROM(owner, TRAIT_INCAPACITATED, STAMINA))
+/datum/status_effect/shield_mantis_defense/proc/defense_check() //could be a better way to do it?
+	if(owner.stat >= HARD_CRIT || owner.IsUnconscious() || HAS_TRAIT_FROM(owner, TRAIT_INCAPACITATED, STAMINA))
 		owner.remove_status_effect(/datum/status_effect/shield_mantis_defense)
 
 /atom/movable/screen/alert/status_effect/shield_mantis_defense
 	name = "Defensive stance"
 	desc = "You are blocking attacks and projectiles with your armblades. During that, you can't attack and will be slowed down."
 	icon = 'modular_zubbers/icons/obj/implants/SAYA_armblade.dmi'
-	icon_state = "shield_blade" //Put the icon on the folder
+	icon_state = "shield_blade"
 
 //blocking with blades slow you down
 /datum/movespeed_modifier/shield_blades
