@@ -409,15 +409,15 @@
 	},
 /area/misc/condo)
 "bp" = (
-/obj/structure/cable,
-/obj/effect/turf_decal/bot,
-/obj/machinery{
-	icon = 'icons/obj/machines/engine/other.dmi';
-	icon_state = "portgen1_0";
-	base_icon_state = "portgen1";
-	density = 1
+/obj/machinery/door/airlock/external/glass/ruin{
+	id_tag = "silverfishportexternal"
 	},
-/turf/open/floor/mineral/plastitanium/pod/dark,
+/obj/effect/mapping_helpers/airlock/cyclelink_helper{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/cutaiwire,
+/obj/structure/fans/tiny/forcefield,
+/turf/open/floor/iron/shuttle/exploration/hazard,
 /area/misc/condo)
 "bq" = (
 /obj/structure/window/reinforced/survival_pod/spawner/directional/south,
@@ -466,43 +466,25 @@
 	},
 /area/misc/condo)
 "bA" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
-	dir = 1
+/obj/effect/spawner/structure/window/survival_pod,
+/obj/machinery/door/poddoor/shutters/preopen{
+	id = "silverfishbarshutters"
 	},
-/obj/machinery/light/small/directional/south,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/machinery/firealarm/directional/south,
-/obj/structure/sink/directional/east,
-/obj/machinery/button/door/directional/west{
-	id = "silverfishbathroom";
-	name = "Bathroom Bolt Control";
-	normaldoorcontrol = 1;
-	specialfunctions = 4;
-	pixel_y = 6
-	},
-/obj/machinery/button/door/directional/west{
-	pixel_y = -6;
-	name = "Quarters Shutters Control";
-	id = "silverfishbathroomshutters"
-	},
-/turf/open/floor/mineral/plastitanium/pod/light,
+/turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
 "bB" = (
 /obj/structure/toilet{
 	dir = 8
 	},
+/obj/structure/mirror/directional/north,
 /obj/structure/sink/directional/south,
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 8
 	},
-/obj/machinery/light/small/directional/south,
-/obj/structure/mirror{
-	dir = 1;
-	pixel_y = 28
-	},
+/obj/machinery/light/small/directional/north,
 /obj/machinery/button/door/directional/east{
-	id = "silverfishstarboardtoilet";
-	name = "Starboard Toilet Bolt Control";
+	id = "silverfishporttoilet";
+	name = "Port Toilet Bolt Control";
 	normaldoorcontrol = 1;
 	specialfunctions = 4
 	},
@@ -537,22 +519,11 @@
 /turf/open/floor/iron/colony/white/texture,
 /area/misc/condo)
 "bH" = (
-/obj/item/knife/kitchen{
-	dir = 1;
-	pixel_x = -13;
-	pixel_y = 4
+/obj/effect/spawner/structure/window/survival_pod,
+/obj/machinery/door/poddoor/shutters/preopen{
+	id = "silverfishbathroomshutters"
 	},
-/obj/item/kitchen/rollingpin{
-	dir = 1;
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/kitchen/spoon/soup_ladle,
-/obj/structure/table/reinforced/titaniumglass,
-/obj/machinery/button/door/directional/east{
-	id = "silverfishkitchenshutters"
-	},
-/turf/open/floor/iron/colony/white/texture,
+/turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
 "bI" = (
 /obj/structure/chair/comfy/shuttle{
@@ -689,11 +660,15 @@
 /turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
 "cb" = (
-/obj/effect/spawner/structure/window/survival_pod,
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "silverfishkitchenshutters"
+/obj/structure/cable,
+/obj/effect/turf_decal/bot,
+/obj/machinery{
+	icon = 'icons/obj/machines/engine/other.dmi';
+	icon_state = "portgen1_0";
+	base_icon_state = "portgen1";
+	density = 1
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/mineral/plastitanium/pod/dark,
 /area/misc/condo)
 "ce" = (
 /obj/structure/reagent_dispensers/watertank,
@@ -942,7 +917,7 @@
 "cQ" = (
 /obj/effect/spawner/structure/window/survival_pod,
 /obj/machinery/door/poddoor/shutters/preopen{
-	id = "silverfishquartersshutters"
+	id = "silverfishkitchenshutters"
 	},
 /turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
@@ -962,15 +937,26 @@
 /turf/open/floor/wood,
 /area/misc/condo)
 "cT" = (
-/obj/machinery/door/airlock/external/glass/ruin{
-	id_tag = "silverfishportexternal"
-	},
-/obj/effect/mapping_helpers/airlock/cyclelink_helper{
+/obj/structure/bed/pod{
 	dir = 4
 	},
-/obj/effect/mapping_helpers/airlock/cutaiwire,
-/obj/structure/fans/tiny/forcefield,
-/turf/open/floor/iron/shuttle/exploration/hazard,
+/obj/item/bedsheet/blue{
+	dir = 4
+	},
+/obj/item/toy/plush/moth/lovers,
+/obj/machinery/button/door/directional/west{
+	id = "silverfishquarters";
+	name = "Quarters Bolt Control";
+	normaldoorcontrol = 1;
+	specialfunctions = 4;
+	pixel_y = 6
+	},
+/obj/machinery/button/door/directional/west{
+	pixel_y = -6;
+	name = "Quarters Shutters Control";
+	id = "silverfishquartersshutters"
+	},
+/turf/open/floor/wood,
 /area/misc/condo)
 "cU" = (
 /obj/effect/turf_decal/trimline/yellow/warning{
@@ -984,11 +970,12 @@
 /turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
 "cV" = (
-/obj/effect/spawner/structure/window/survival_pod,
-/obj/machinery/door/poddoor/shutters/preopen{
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/machinery/button/door/directional/east{
 	id = "silverfishbarshutters"
 	},
-/turf/open/floor/plating/reinforced/airless,
+/obj/machinery/reagentgrinder,
+/turf/open/floor/wood,
 /area/misc/condo)
 "cZ" = (
 /turf/closed/wall/mineral/plastitanium/survival,
@@ -1020,12 +1007,11 @@
 	},
 /area/misc/condo)
 "di" = (
-/obj/structure/table/reinforced/plastitaniumglass,
-/obj/machinery/button/door/directional/east{
-	id = "silverfishbarshutters"
+/obj/effect/spawner/structure/window/survival_pod,
+/obj/machinery/door/poddoor/shutters/preopen{
+	id = "silverfishquartersshutters"
 	},
-/obj/machinery/reagentgrinder,
-/turf/open/floor/wood,
+/turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
 "dj" = (
 /obj/effect/turf_decal/trimline/yellow/warning{
@@ -1139,17 +1125,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/mineral/plastitanium/pod/light,
 /area/misc/condo)
-"fv" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
-	dir = 1
-	},
-/obj/machinery/door/airlock/survival_pod{
-	dir = 1;
-	id_tag = "silverfishquarters"
-	},
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/turf/open/floor/mineral/plastitanium/pod/light,
-/area/misc/condo)
 "hD" = (
 /obj/machinery/computer/operating{
 	dir = 4
@@ -1168,6 +1143,16 @@
 	dir = 4
 	},
 /turf/open/floor/iron/shuttle/exploration/hazard,
+/area/misc/condo)
+"jv" = (
+/obj/machinery/airalarm/directional/east{
+	req_access = null
+	},
+/obj/structure/sign/flag/mothic/directional/south,
+/obj/structure/bed/double,
+/obj/item/bedsheet/cosmos/double,
+/obj/item/toy/plush/myrthel_plush,
+/turf/open/floor/wood,
 /area/misc/condo)
 "kf" = (
 /obj/structure/window/reinforced/survival_pod/spawner/directional/east,
@@ -1195,30 +1180,27 @@
 	initial_gas_mix = "o2=22.01;n2=82.12;co2=0.11;TEMP=292.73"
 	},
 /area/misc/condo)
-"rH" = (
-/obj/structure/toilet{
-	dir = 8
-	},
-/obj/structure/mirror/directional/north,
-/obj/structure/sink/directional/south,
-/obj/machinery/atmospherics/components/unary/vent_pump/on{
-	dir = 8
-	},
-/obj/machinery/light/small/directional/north,
-/obj/machinery/button/door/directional/east{
-	id = "silverfishporttoilet";
-	name = "Port Toilet Bolt Control";
-	normaldoorcontrol = 1;
-	specialfunctions = 4
-	},
-/turf/open/floor/mineral/plastitanium/pod/light,
-/area/misc/condo)
 "tg" = (
-/obj/effect/spawner/structure/window/survival_pod,
-/obj/machinery/door/poddoor/shutters/preopen{
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
+	dir = 1
+	},
+/obj/machinery/light/small/directional/south,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/firealarm/directional/south,
+/obj/structure/sink/directional/east,
+/obj/machinery/button/door/directional/west{
+	id = "silverfishbathroom";
+	name = "Bathroom Bolt Control";
+	normaldoorcontrol = 1;
+	specialfunctions = 4;
+	pixel_y = 6
+	},
+/obj/machinery/button/door/directional/west{
+	pixel_y = -6;
+	name = "Bathroom Shutters Control";
 	id = "silverfishbathroomshutters"
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/mineral/plastitanium/pod/light,
 /area/misc/condo)
 "tW" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
@@ -1239,15 +1221,39 @@
 	},
 /turf/open/floor/wood,
 /area/misc/condo)
-"vL" = (
-/obj/machinery/airalarm/directional/east{
-	req_access = null
+"zN" = (
+/obj/effect/turf_decal/bot_red,
+/obj/item/clothing/mask/gas/atmos/frontier_colonist,
+/obj/item/tank/internals/emergency_oxygen/double,
+/obj/machinery/suit_storage_unit,
+/obj/item/mod/control/pre_equipped/frontier_colonist{
+	applied_cell = /obj/item/stock_parts/power_store/cell/super
 	},
-/obj/structure/sign/flag/mothic/directional/south,
-/obj/structure/bed/double,
-/obj/item/bedsheet/cosmos/double,
-/obj/item/toy/plush/myrthel_plush,
-/turf/open/floor/wood,
+/obj/machinery/button/door/directional/south{
+	id = "silverfishrearshutters"
+	},
+/turf/open/floor/mineral/plastitanium/pod/dark,
+/area/misc/condo)
+"Bk" = (
+/obj/structure/toilet{
+	dir = 8
+	},
+/obj/structure/sink/directional/south,
+/obj/machinery/atmospherics/components/unary/vent_pump/on{
+	dir = 8
+	},
+/obj/machinery/light/small/directional/south,
+/obj/structure/mirror{
+	dir = 1;
+	pixel_y = 28
+	},
+/obj/machinery/button/door/directional/east{
+	id = "silverfishstarboardtoilet";
+	name = "Starboard Toilet Bolt Control";
+	normaldoorcontrol = 1;
+	specialfunctions = 4
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
 /area/misc/condo)
 "Ck" = (
 /obj/structure/chair/office/tactical{
@@ -1289,34 +1295,33 @@
 /turf/open/floor/mineral/plastitanium/pod/light,
 /area/misc/condo)
 "Fx" = (
-/obj/structure/table/reinforced/plastitaniumglass,
-/obj/machinery/button/door{
-	id = "silverfishbridge";
-	name = "Window Shutters Control";
-	pixel_y = -5
+/obj/item/knife/kitchen{
+	dir = 1;
+	pixel_x = -13;
+	pixel_y = 4
 	},
-/obj/machinery{
-	icon = 'modular_skyrat/modules/aesthetics/intercom/icons/intercom.dmi';
-	icon_state = "intercom";
-	name = "intercom";
-	pixel_y = 5
+/obj/item/kitchen/rollingpin{
+	dir = 1;
+	pixel_x = -1;
+	pixel_y = 2
 	},
-/turf/open/floor/iron/shuttle/exploration/side{
-	dir = 8
+/obj/item/kitchen/spoon/soup_ladle,
+/obj/structure/table/reinforced/titaniumglass,
+/obj/machinery/button/door/directional/east{
+	id = "silverfishkitchenshutters"
 	},
+/turf/open/floor/iron/colony/white/texture,
 /area/misc/condo)
-"FU" = (
-/obj/effect/turf_decal/bot_red,
-/obj/item/clothing/mask/gas/atmos/frontier_colonist,
-/obj/item/tank/internals/emergency_oxygen/double,
-/obj/machinery/suit_storage_unit,
-/obj/item/mod/control/pre_equipped/frontier_colonist{
-	applied_cell = /obj/item/stock_parts/power_store/cell/super
+"JH" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
+	dir = 1
 	},
-/obj/machinery/button/door/directional/south{
-	id = "silverfishrearshutters"
+/obj/machinery/door/airlock/survival_pod{
+	dir = 1;
+	id_tag = "silverfishquarters"
 	},
-/turf/open/floor/mineral/plastitanium/pod/dark,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/mineral/plastitanium/pod/light,
 /area/misc/condo)
 "KW" = (
 /obj/machinery/light/small/directional/west,
@@ -1344,14 +1349,22 @@
 /obj/effect/spawner/structure/window/survival_pod,
 /turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
-"PT" = (
-/obj/machinery/computer{
-	dir = 8;
-	icon_screen = "cameras";
-	name = "navigation computer";
-	icon_keyboard = "security_key"
+"Qb" = (
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/machinery/button/door{
+	id = "silverfishbridge";
+	name = "Window Shutters Control";
+	pixel_y = -5
 	},
-/turf/open/floor/iron/shuttle/exploration/doubleside,
+/obj/machinery{
+	icon = 'modular_skyrat/modules/aesthetics/intercom/icons/intercom.dmi';
+	icon_state = "intercom";
+	name = "intercom";
+	pixel_y = 5
+	},
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 8
+	},
 /area/misc/condo)
 "QP" = (
 /obj/structure/chair/comfy/shuttle{
@@ -1393,27 +1406,14 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/iron/shuttle/exploration/blanktile,
 /area/misc/condo)
-"Yv" = (
-/obj/structure/bed/pod{
-	dir = 4
+"YG" = (
+/obj/machinery/computer{
+	dir = 8;
+	icon_screen = "cameras";
+	name = "navigation computer";
+	icon_keyboard = "security_key"
 	},
-/obj/item/bedsheet/blue{
-	dir = 4
-	},
-/obj/item/toy/plush/moth/lovers,
-/obj/machinery/button/door/directional/west{
-	id = "silverfishquarters";
-	name = "Quarters Bolt Control";
-	normaldoorcontrol = 1;
-	specialfunctions = 4;
-	pixel_y = 6
-	},
-/obj/machinery/button/door/directional/west{
-	pixel_y = -6;
-	name = "Quarters Shutters Control";
-	id = "silverfishquartersshutters"
-	},
-/turf/open/floor/wood,
+/turf/open/floor/iron/shuttle/exploration/doubleside,
 /area/misc/condo)
 "YO" = (
 /turf/closed/indestructible/hoteldoor{
@@ -1489,7 +1489,7 @@ cB
 cB
 cB
 cZ
-cT
+bp
 cZ
 aj
 br
@@ -1604,7 +1604,7 @@ cB
 cB
 cZ
 cZ
-bp
+cb
 aJ
 cZ
 aL
@@ -1613,7 +1613,7 @@ aN
 aO
 aR
 aR
-FU
+zN
 cZ
 aS
 da
@@ -1718,7 +1718,7 @@ cB
 cB
 cB
 cB
-cV
+bA
 tZ
 bv
 bE
@@ -1734,7 +1734,7 @@ bq
 bG
 dv
 bP
-cb
+cQ
 cB
 cB
 cB
@@ -1747,7 +1747,7 @@ cB
 cB
 cB
 cB
-cV
+bA
 aw
 bv
 bT
@@ -1763,7 +1763,7 @@ kf
 UI
 dv
 cf
-cb
+cQ
 cB
 cB
 cB
@@ -1805,7 +1805,7 @@ cB
 cB
 cB
 cB
-cV
+bA
 aD
 cM
 bS
@@ -1821,7 +1821,7 @@ cH
 dz
 dv
 db
-cb
+cQ
 cB
 cB
 cB
@@ -1834,8 +1834,8 @@ cB
 cB
 cB
 cB
+bA
 cV
-di
 cM
 cS
 cw
@@ -1844,13 +1844,13 @@ aB
 cL
 dk
 dd
-Fx
+Qb
 ac
 MS
 am
 dv
-bH
-cb
+Fx
+cQ
 cB
 cB
 cB
@@ -1870,14 +1870,14 @@ cZ
 cZ
 cZ
 dl
-PT
+YG
 bO
 bx
 dl
 cZ
 cZ
 cZ
-fv
+JH
 cZ
 cZ
 cB
@@ -1895,7 +1895,7 @@ cB
 cZ
 cv
 aa
-bA
+tg
 cZ
 Du
 dl
@@ -1907,7 +1907,7 @@ cU
 cZ
 cD
 cM
-Yv
+cT
 cZ
 cB
 cB
@@ -1925,7 +1925,7 @@ cZ
 cv
 dq
 aa
-tg
+bH
 bJ
 cB
 cB
@@ -1933,7 +1933,7 @@ cB
 cB
 cB
 ca
-cQ
+di
 cI
 du
 dn
@@ -1954,7 +1954,7 @@ cZ
 cZ
 Ew
 aa
-tg
+bH
 cB
 cB
 cB
@@ -1962,7 +1962,7 @@ cB
 cB
 cB
 cB
-cQ
+di
 ab
 ar
 cZ
@@ -1993,7 +1993,7 @@ cB
 cB
 cZ
 RX
-vL
+jv
 cZ
 az
 cB
@@ -2040,17 +2040,17 @@ cB
 cB
 NH
 cZ
-rH
-cZ
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cZ
 bB
+cZ
+cB
+cB
+cB
+cB
+cB
+cB
+cB
+cZ
+Bk
 cZ
 NH
 cB
