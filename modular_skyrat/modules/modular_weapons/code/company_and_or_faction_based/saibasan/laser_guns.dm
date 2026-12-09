@@ -2,6 +2,8 @@
 #define LONG_MOD_LASER_SPEECH "saibasan/long_modular_laser.json"
 /// File location for the short gun's speech
 #define SHORT_MOD_LASER_SPEECH "saibasan/short_modular_laser.json"
+/// File location for the NON CHARGING short gun's speech
+#define SHORT_MOD_LASER_NOCHARGE_SPEECH "saibasan/short_modular_laser_nocharge.json"
 /// How long the gun should wait between speaking to lessen spam
 #define MOD_LASER_SPEECH_COOLDOWN 2 SECONDS
 /// What color is the default kill mode for these guns, used to make sure the chat colors are right at roundstart
@@ -230,7 +232,7 @@
 /obj/item/gun/energy/modular_laser_rifle/proc/user_ci_toggled(mob/living/source)
 	if(source.combat_mode) //CI REMOVAL EDIT
 		speak_up("combatmode")
-	else if(!source.combat_mode)
+	else if(!source.combat_mode) //Just for fun
 		speak_up("combatoff")
 
 /obj/item/gun/energy/modular_laser_rifle/ui_action_click(mob/user, actiontype)
@@ -238,7 +240,7 @@
 		return ..()
 	playsound(src, 'sound/machines/beep/beep.ogg', 30, TRUE)
 	personality_mode = !personality_mode
-	speak_up("[personality_mode ? "pickup" : "putdown"]", ignores_personality_toggle = TRUE)
+	speak_up("[personality_mode ? "pickup" : "shutdown"]", ignores_personality_toggle = TRUE)
 	return ..()
 
 // Power cell for the big rifle
@@ -277,13 +279,17 @@
 		/datum/laser_weapon_mode/shotgun_small,
 		/datum/laser_weapon_mode/trickshot_disabler,
 	)
+	// NEEDS THIS TRUE FOR THE LOW CHARGE LINES TO PLAY (for some reason)
 	selfcharge = TRUE
-	self_charge_amount = 50
+	// This prevents it from actually recharging though (hopefully)
+	self_charge_amount = 0
 	default_selected_mode = "kill"
-	speech_json_file = SHORT_MOD_LASER_SPEECH
+	speech_json_file = SHORT_MOD_LASER_NOCHARGE_SPEECH
 	expanded_examine_text = "The Hoshi carbine is the latest line of man-portable Martian weapons platforms from \
 		Cybersun Industries. Like her older sister weapon, the Hyeseong rifle, CI used funding aid provided by TerraGov \
-		to develop a portable weapon fueled by a proprietary generator rumored to be fueled by superstable plasma - albeit slow to recharge. A \
+		to develop a portable weapon fueled by a proprietary generator rumored to be fueled by superstable plasma. They succeeded, \
+		however, this particular model has had the generator removed for budgetary reasons, \
+		and mounting points for an Advanced Energy Gun Parts Kit added instead. A \
 		lithe and mobile weapon, the Hoshi stars in close-quarters battle, trickshots, and versatility - though \
 		slightly less effective than other counterparts. Her onboard machine intelligence, at first devised to support the operator and \
 		manage the internal reactor, was originally shipped with a more energetic personality-- since influenced by 'negligence' \
@@ -295,10 +301,11 @@
 
 /obj/item/gun/energy/modular_laser_rifle/carbine/recharging
 	selfcharge = 1
+	self_charge_amount = 500
 	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT * 6, /datum/material/uranium = SHEET_MATERIAL_AMOUNT * 1.5, /datum/material/glass = SHEET_MATERIAL_AMOUNT, /datum/material/titanium = HALF_SHEET_MATERIAL_AMOUNT)
 	expanded_examine_text = "The Hoshi carbine is the latest line of man-portable Martian weapons platforms from \
 		Cybersun Industries. Like her older sister weapon, the Hyeseong rifle, CI used funding aid provided by TerraGov \
-		to develop a portable weapon fueled by a proprietary generator rumored to be fueled by superstable plasma - since upgraded with advanced parts. A \
+		to develop a portable weapon fueled by a proprietary generator rumored to be fueled by superstable plasma - this one upgraded with advanced parts. A \
 		lithe and mobile weapon, the Hoshi stars in close-quarters battle, trickshots, and versatility - though \
 		slightly less effective than other counterparts. Her onboard machine intelligence, at first devised to support the operator and \
 		manage the internal reactor, was originally shipped with a more energetic personality-- since influenced by 'negligence' \
