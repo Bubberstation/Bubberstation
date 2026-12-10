@@ -900,7 +900,9 @@ mutant_styles: The mutant style - taur bodytype, STYLE_TESHARI, etc. // SKYRAT E
 
 	// SKYRAT EDIT ADDITION START - Taur-friendly uniforms and suits
 	var/using_taur_variant = FALSE
-	if (isnull(override_file))
+	// Taur variant/cropping rendering only applies to WORN icons; items held in
+	// hands must not pick taur variant icons or get cropped/shifted.
+	if (isnull(override_file) && !isinhands)
 		if (mutant_styles & STYLE_TAUR_ALL)
 			if ((mutant_styles & STYLE_TAUR_SNAKE) && worn_icon_taur_snake)
 				override_file = worn_icon_taur_snake
@@ -956,7 +958,7 @@ mutant_styles: The mutant style - taur bodytype, STYLE_TESHARI, etc. // SKYRAT E
 	draw_target = color_atom_overlay(draw_target)
 
 	// SKYRAT EDIT ADDITION START - Taur-friendly uniforms and suits
-	if (mutant_styles & STYLE_TAUR_ALL)
+	if (!isinhands && mutant_styles & STYLE_TAUR_ALL)
 		if (!using_taur_variant)
 			var/cropping_state = DEFAULT_TAUR_CLIPPING_MASK
 			var/taur_cache_key = "[t_state]-[file2use]-[female_uniform]-[is_digi]-[type]-[greyscale_colors]-[cropping_state]"
@@ -966,7 +968,7 @@ mutant_styles: The mutant style - taur bodytype, STYLE_TESHARI, etc. // SKYRAT E
 				cropping_state = (taur ? taur.clothing_cropping_state : DEFAULT_TAUR_CLIPPING_MASK)
 				taur_cache_key = "[t_state]-[file2use]-[female_uniform]-[is_digi]-[type]-[greyscale_colors]-[cropping_state]"
 
-			draw_target = wear_taur_version(draw_target.icon_state, draw_target.icon, layer2use, female_uniform, greyscale_colors, cropping_state, taur_cache_key)
+			draw_target = wear_taur_version(draw_target.icon_state, draw_target.icon, layer2use, female_uniform, greyscale_colors, cropping_state, taur_cache_key, is_digi)
 		else
 			draw_target.pixel_w -= 16 // it doesnt look right otherwise
 	// SKYRAT EDIT ADDITION END
