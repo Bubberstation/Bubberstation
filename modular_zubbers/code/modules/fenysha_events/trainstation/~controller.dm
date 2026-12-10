@@ -88,6 +88,8 @@ SUBSYSTEM_DEF(train_controller)
 	var/stations_visited = 0
 	/// The last real station the train departed from (for correct display on the map)
 	var/datum/train_station/last_departed_station = null
+	/// A preset import is in progress; template parsing sleeps, so imports must not overlap
+	var/preset_importing = FALSE
 
 /**
  * Getters
@@ -1143,7 +1145,15 @@ SUBSYSTEM_DEF(train_controller)
 	if(!global_map)
 		to_chat(user, span_warning("The train global map is not initialized."))
 		return
+	if(preset_importing)
+		to_chat(user, span_warning("A map preset is already being loaded."))
+		return
 
+	preset_importing = TRUE
+	read_and_apply_map_preset(user)
+	preset_importing = FALSE
+
+/datum/controller/subsystem/train_controller/proc/read_and_apply_map_preset(mob/user)
 	var/preset_file = input(user, "Pick a train map preset (.json)", "Load Map Preset") as null|file
 	if(!preset_file)
 		return
@@ -1165,17 +1175,25 @@ SUBSYSTEM_DEF(train_controller)
 	if(!islist(entries) || !length(entries))
 		return
 
-	// Clear out template-based custom stations first so a re-import is idempotent
-	// (uploaded-file custom stations are left untouched).
-	for(var/datum/train_station/S in known_stations.Copy())
-		if(istype(S, /datum/train_station/custom) && istext(S.map_path))
-			if(S == loaded_station || S == planned_to_load)
-				continue
-			admin_delete_station(S, null)
-
+	// Existing template-based custom stations are reused rather than recreated, so
+	// a re-import is idempotent even for the loaded/planned station (which can't be
+	// deleted). Uploaded-file custom stations are left untouched.
 	var/list/by_type = list()
-	for(var/datum/train_station/S in known_stations)
-		by_type["[S.type]"] = S
+	var/list/custom_pool = list()
+	for(var/datum/train_station/S in known_stations.Copy())
+		if(istype(S, /datum/train_station/custom))
+			if(istext(S.map_path))
+				custom_pool += S
+			continue
+		var/datum/train_station/twin = by_type["[S.type]"]
+		if(!twin)
+			by_type["[S.type]"] = S
+			continue
+		if(S == loaded_station || S == planned_to_load)
+			by_type["[S.type]"] = S
+			admin_delete_station(twin, null)
+		else
+			admin_delete_station(S, null)
 
 	// Pass 1: resolve each entry to a station. `resolved` is parallel to `entries`
 	// by index, so entries can never collide on a shared id. `id_to_index` is only
@@ -1185,13 +1203,31 @@ SUBSYSTEM_DEF(train_controller)
 	var/list/id_to_index = list()
 	for(var/idx in 1 to length(entries))
 		var/list/entry = entries[idx]
+		if(!islist(entry) || !entry["is_custom"])
+			continue
+		for(var/datum/train_station/custom/existing as anything in custom_pool)
+			if(existing.map_path == entry["map_path"] && existing.name == entry["name"])
+				resolved[idx] = existing
+				custom_pool -= existing
+				break
+	for(var/idx in 1 to length(entries))
+		var/list/entry = entries[idx]
 		if(!islist(entry))
 			continue
 		if(entry["id"] != null)
 			id_to_index["[entry["id"]]"] = idx
 		if(entry["is_custom"])
+			if(resolved[idx])
+				continue
 			var/map_path = entry["map_path"]
 			if(!istext(map_path) || !map_path)
+				continue
+			for(var/datum/train_station/custom/existing as anything in custom_pool)
+				if(existing.map_path == map_path)
+					resolved[idx] = existing
+					custom_pool -= existing
+					break
+			if(resolved[idx])
 				continue
 			var/datum/train_station/custom/created = new(map_path, entry["name"])
 			if(!created.has_valid_template())
@@ -1218,6 +1254,11 @@ SUBSYSTEM_DEF(train_controller)
 						qdel(recreated)
 			if(is_preset_station(target))
 				resolved[idx] = target
+
+	for(var/datum/train_station/leftover as anything in custom_pool)
+		if(leftover == loaded_station || leftover == planned_to_load)
+			continue
+		admin_delete_station(leftover, null)
 
 	var/applied = 0
 	// Pass 2: positions, variables and near-stations.
