@@ -227,4 +227,5 @@
 	uses = 1
 	starting_organ = /obj/item/organ/cyberimp/arm/toolkit/armblade/shield/left_arm
 
+#undef COMPANY_MURAMASA
 //S.A.Y.A ARMBLADES PORT FROM MONKESTATION 2.0 END
