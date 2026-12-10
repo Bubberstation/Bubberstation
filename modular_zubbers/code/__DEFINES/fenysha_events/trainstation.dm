@@ -1,7 +1,7 @@
 #define TRAIN_STATION_DMM_DIR(_filename) ("_maps/modular_events/trainstation/" + _filename)
 
 #define ZTRAIT_TRAINSTATION "Trainstation"
-#define NO_TURF_MOVEMENT_1 (1<<26)
+#define NO_TURF_MOVEMENT_1 (1<<22) // BYOND bitflags stop at bit 23
 
 #define TRAIT_NO_STATION_UNLOAD "!no_unload"
 
