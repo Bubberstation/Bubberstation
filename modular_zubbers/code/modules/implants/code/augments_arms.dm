@@ -133,18 +133,30 @@
 	armour_penetration = 15
 	attack_speed = 10
 
+/obj/item/melee/implantarmblade/shield/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK, damage_type = BRUTE)
+	if(attack_type == OVERWHELMING_ATTACK)
+		return FALSE
+
+	if(attack_type == LEAP_ATTACK) //nowhere near big enough to actually stop someone from just tackling you down reliably, but even esword still have a chance
+		final_block_chance -= 30
+
+	if(attack_type == PROJECTILE_ATTACK) //not as big or resistant as a normal shield, you can still block some bullets but you shouldn't rely on it entirely
+		final_block_chance -= 20
+
+	final_block_chance = clamp(final_block_chance, 0, 100)
+
+	return ..()
+
 /obj/item/melee/implantarmblade/shield/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/manufacturer_examine, COMPANY_MURAMASA)
 
 /obj/item/melee/implantarmblade/shield/attack_self(mob/living/user)
 	if(!user.has_status_effect(/datum/status_effect/shield_mantis_defense))
-		var/obj/item/r_hand = user.get_held_items_for_side(RIGHT_HANDS, FALSE)
-		var/obj/item/l_hand = user.get_held_items_for_side(LEFT_HANDS, FALSE)
-		if(!istype(src, r_hand) || !istype(src, l_hand))//Checks for if your hands are the same type (which they would be if you were dual wielding the shields.)
+		if(!dual_saya_check(user))//Checks for if you have two saya armblades in your hands
 			to_chat(user, span_warning("You must dual wield blades to enter the stance."))
 			return
-		if(!do_after(user, 1.5 SECONDS, user, IGNORE_USER_LOC_CHANGE, extra_checks = !CALLBACK(r_hand, PROC_REF(dropped), user) || !CALLBACK(l_hand, PROC_REF(dropped), user)))
+		if(!do_after(user, 1.5 SECONDS, user, IGNORE_USER_LOC_CHANGE, extra_checks = CALLBACK(src, PROC_REF(dual_saya_check), user)))
 			to_chat(user, span_warning("You were interrupted!"))
 			return
 		user.apply_status_effect(/datum/status_effect/shield_mantis_defense)
@@ -152,6 +164,14 @@
 		return
 	user.remove_status_effect(/datum/status_effect/shield_mantis_defense)
 	to_chat(user, span_notice("You stop blocking with your blades."))
+
+/obj/item/melee/implantarmblade/shield/proc/dual_saya_check(mob/living/user)
+	var/equipped_shields = 0
+	for(var/obj/item/melee/implantarmblade/shield/saya in user.held_items)
+		equipped_shields++
+		if(equipped_shields >= 2)
+			return TRUE
+	return FALSE
 
 /obj/item/melee/implantarmblade/shield/attack(mob/living/target, mob/living/user)
 	if(user.has_status_effect(/datum/status_effect/shield_mantis_defense) && iscarbon(target))
@@ -170,15 +190,13 @@
 	id = "mantis_defensive"
 	alert_type =  /atom/movable/screen/alert/status_effect/shield_mantis_defense
 	//storing held items for when it was applied
-	var/obj/item/melee/implantarmblade/shield/r_hand
-	var/obj/item/melee/implantarmblade/shield/l_hand
+	var/list/active_sayas = list()
 
 /datum/status_effect/shield_mantis_defense/on_apply()
 	. = ..()
-	r_hand = owner.get_held_items_for_side(RIGHT_HANDS, FALSE)
-	l_hand = owner.get_held_items_for_side(LEFT_HANDS, FALSE)
-	r_hand.block_chance += 50
-	l_hand.block_chance += 50
+	for(var/obj/item/melee/implantarmblade/shield/saya in owner.held_items)
+		saya.block_chance += 50
+		active_sayas += saya
 	owner.add_movespeed_modifier(/datum/movespeed_modifier/shield_blades)
 	owner.balloon_alert_to_viewers("starts blocking!")
 	RegisterSignal(owner, SIGNAL_ADDTRAIT(TRAIT_INCAPACITATED), PROC_REF(defense_check))
@@ -187,8 +205,8 @@
 
 /datum/status_effect/shield_mantis_defense/on_remove()
 	. = ..()
-	r_hand.block_chance = initial(r_hand.block_chance) //Resets block chance for right and left hand
-	l_hand.block_chance = initial(l_hand.block_chance)
+	for(var/obj/item/melee/implantarmblade/shield/saya in active_sayas)
+		saya.block_chance = initial(saya.block_chance) //Resets block chance for right and left hand
 	owner.remove_movespeed_modifier(/datum/movespeed_modifier/shield_blades)
 	owner.balloon_alert_to_viewers("stops blocking!")
 	UnregisterSignal(owner, SIGNAL_ADDTRAIT(TRAIT_INCAPACITATED), COMSIG_MOB_STATCHANGE, COMSIG_LIVING_STATUS_UNCONSCIOUS)
