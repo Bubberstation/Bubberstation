@@ -285,6 +285,28 @@ SUBSYSTEM_DEF(gamemode)
 			return TRUE
 	return FALSE
 
+/// Un-picks a roundstart antag that could not be given any job, so SSjob can send them back to the lobby
+/datum/controller/subsystem/gamemode/proc/drop_pending_antag(datum/mind/dropped_mind)
+	for(var/datum/round_event/antagonist/event in SSevents.running)
+		if(!(dropped_mind in event.setup_minds))
+			continue
+		event.drop_setup_mind(dropped_mind)
+		log_game("[key_name(dropped_mind)] was selected for antagonist role [event.antag_flag] but could not be given any job, skipping.")
+		message_admins(span_yellowteamradio("[key_name_admin(dropped_mind)] was selected for antagonist role [event.antag_flag] but could not be given any job, skipping."))
+
+/// Cancels roundstart events attempted during a failed setup, or it'll go into a retry loop
+/datum/controller/subsystem/gamemode/proc/cancel_roundstart_events()
+	for(var/datum/round_event/event as anything in SSevents.running)
+		if(!event.control?.roundstart || event.has_started)
+			continue
+		var/datum/round_event/antagonist/antag_event = event
+		if(istype(antag_event))
+			for(var/datum/mind/antag_mind as anything in antag_event.setup_minds)
+				antag_event.drop_setup_mind(antag_mind)
+		event.control.occurrences--
+		event.kill()
+		log_dynamic("Cancelled leftover roundstart event [event.control.name] from a failed setup.")
+
 /// Gets the correct popcount, returning READY people if roundstart, and active people if not.
 /datum/controller/subsystem/gamemode/proc/get_correct_popcount()
 	if(SSticker.HasRoundStarted())
@@ -510,6 +532,7 @@ SUBSYSTEM_DEF(gamemode)
 
 ///Attempts to select players for special roles the mode might have.
 /datum/controller/subsystem/gamemode/proc/pre_setup()
+	cancel_roundstart_events()
 	// We need to do this to prevent some niche fuckery... and make dep. orders work. Lol
 	SSjob.reset_occupations()
 	calculate_ready_players()
