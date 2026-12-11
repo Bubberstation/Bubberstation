@@ -72,19 +72,15 @@
 			sweep_atom(holder, candidate, sweep_dir)
 			swept_count++
 
-/datum/element/chonky_tail/proc/sweep_atom(mob/holder, atom/movable/target, sweep_dir)
+/datum/element/chonky_tail/proc/sweep_atom(mob/living/holder, atom/movable/target, sweep_dir)
 	var/turf/destination = get_step(get_turf(target), sweep_dir)
 	if(!destination)
 		return
 
-/* 	holder.visible_message(span_warning("[holder]'s tail sweeps [target] aside!"), \
-		span_notice("You sweep [target] aside with your tail!"), \
-		ignored_mobs = list(holder, target)) */
 
 	if(ismob(target))
 		var/mob/living/living_target = target
 		holder.apply_damage(CHONKY_TAIL_STAMINA_COST, STAMINA) // smacking your tail around is painful
-		// Shove them one tile in the sweep direction.
 		var/turf/theirs = get_step(get_turf(living_target), sweep_dir)
 		if(theirs)
 			living_target.forceMove(theirs)
