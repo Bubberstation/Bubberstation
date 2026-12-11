@@ -71,6 +71,8 @@
 	var/personality_mode = TRUE
 	/// Keeps track of our soulcatcher component
 	var/datum/component/carrier/soulcatcher/tracked_soulcatcher
+	/// Holds the var keeping track of if current mob has entered crit. This can probably be done better...
+	var/user_hascrit = FALSE
 	/// What is this gun's extended examine, we only have to do this because the carbine is a subtype
 	var/expanded_examine_text = "The Hyeseong rifle is the first line of man-portable Martian weapons platforms \
 		from Cybersun Industries. Like her younger sister weapon, the Hoshi carbine, CI used funding aid provided \
@@ -208,15 +210,19 @@
 		speak_up("worn")
 	else if(slot & ITEM_SLOT_HANDS)
 		RegisterSignal(user, COMSIG_COMBAT_MODE_TOGGLED, PROC_REF(user_ci_toggled)) //CI REMOVAL EDIT
+		RegisterSignal(user, COMSIG_MOB_STATCHANGE, PROC_REF(user_status_changed))
 		speak_up("pickup")
 		return
 	UnregisterSignal(user, COMSIG_COMBAT_MODE_TOGGLED) //CI REMOVAL EDIT
+	UnregisterSignal(user, COMSIG_MOB_STATCHANGE)
 
 /obj/item/gun/energy/modular_laser_rifle/dropped(mob/user, silent)
 	. = ..()
 	if(src in user.contents)
 		return // If they're still holding us or have us on them, dw about it
 	UnregisterSignal(user, COMSIG_COMBAT_MODE_TOGGLED) //CI REMOVAL EDIT
+	UnregisterSignal(user, COMSIG_MOB_STATCHANGE)
+	user_hascrit = FALSE
 	speak_up("putdown")
 
 /obj/item/gun/energy/modular_laser_rifle/process(seconds_per_tick)
@@ -234,6 +240,14 @@
 		speak_up("combatmode")
 	else if(!source.combat_mode) //Just for fun
 		speak_up("combatoff")
+
+/// Triggers when a mob user enters crit
+/obj/item/gun/energy/modular_laser_rifle/proc/user_status_changed(mob/living/source)
+	if(source.stat >= SOFT_CRIT && !user_hascrit)
+		speak_up("crit", TRUE)
+		user_hascrit = TRUE
+	if(source.stat < SOFT_CRIT && user_hascrit)
+		user_hascrit = FALSE
 
 /obj/item/gun/energy/modular_laser_rifle/ui_action_click(mob/user, actiontype)
 	if(!istype(actiontype, /datum/action/item_action/toggle_personality))
@@ -302,6 +316,7 @@
 /obj/item/gun/energy/modular_laser_rifle/carbine/recharging
 	selfcharge = 1
 	self_charge_amount = 500
+	speech_json_file = SHORT_MOD_LASER_SPEECH
 	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT * 6, /datum/material/uranium = SHEET_MATERIAL_AMOUNT * 1.5, /datum/material/glass = SHEET_MATERIAL_AMOUNT, /datum/material/titanium = HALF_SHEET_MATERIAL_AMOUNT)
 	expanded_examine_text = "The Hoshi carbine is the latest line of man-portable Martian weapons platforms from \
 		Cybersun Industries. Like her older sister weapon, the Hyeseong rifle, CI used funding aid provided by TerraGov \
