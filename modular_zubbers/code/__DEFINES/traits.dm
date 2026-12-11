@@ -10,3 +10,6 @@
 
 /// Makes the target unable to use martial arts.
 #define TRAIT_MARTIAL_ARTS_UNUSABLE "martial_arts_unusable"
+
+/// chonky huge tail moves things behind them.
+#define TRAIT_CHONKY_TAIL "chonky_tail"
