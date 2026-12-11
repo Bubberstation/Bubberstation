@@ -5,6 +5,7 @@
 	light_range = 2
 	desc = "A thick wall of writhing tendrils."
 	density = TRUE
+	invisibility = INVISIBILITY_MAXIMUM
 	anchored = TRUE
 	layer = BELOW_MOB_LAYER
 	pass_flags_self = PASSBLOB
