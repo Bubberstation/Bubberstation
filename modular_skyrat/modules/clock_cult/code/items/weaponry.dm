@@ -83,7 +83,7 @@
 	. = ..()
 	AddComponent(/datum/component/two_handed, \
 		force_unwielded = 15, \
-		icon_wielded = "[base_icon_state]1", \
+		update_icon_state = TRUE, \
 		force_wielded = 28, \
 	)
 

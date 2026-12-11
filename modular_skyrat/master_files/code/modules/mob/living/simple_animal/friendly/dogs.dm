@@ -91,6 +91,9 @@
 	light_power = 0.8
 	light_on = FALSE
 
+	///overlay for when our eyes are emitting light
+	var/static/mutable_appearance/borgi_light_overlay = mutable_appearance('icons/mob/simple/pets.dmi', "borgi_light_overlay")
+
 	/// Has E-N been emagged already?
 	var/emagged = FALSE
 	/// A list of the things dropped when it dies
@@ -104,10 +107,6 @@
 	. = ..()
 
 	AddElement(/datum/element/death_drops, borgi_drops)
-
-	var/datum/component/overlay_lighting/lighting_object = src.GetComponent(/datum/component/overlay_lighting)
-	var/image/cone = lighting_object.cone
-	cone.transform = cone.transform.Translate(0, -8)
 
 	// Defense protocol
 	RegisterSignal(src, COMSIG_ATOM_ATTACK_HAND, PROC_REF(on_attack_hand))
@@ -268,6 +267,11 @@
 /mob/living/basic/pet/dog/corgi/borgi/proc/explode()
 	explosion(get_turf(src), 1, 2, 4, 4, 6) // Should this be changed?
 	gib() // Yuck, robo-blood
+
+/mob/living/basic/pet/dog/corgi/borgi/update_overlays()
+	. = ..()
+	if(light_on)
+		. += borgi_light_overlay
 
 /// Dog controller but with emag attack support
 /datum/ai_controller/basic_controller/dog/borgi

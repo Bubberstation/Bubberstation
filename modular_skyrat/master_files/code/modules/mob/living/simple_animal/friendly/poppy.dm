@@ -35,6 +35,9 @@
 	light_on = TRUE
 	ai_controller = /datum/ai_controller/basic_controller/poppy
 
+	///overlay for when our lamp is emitting light
+	var/static/mutable_appearance/poppy_light_overlay = mutable_appearance('icons/mob/simple/pets.dmi', "poppy_light_overlay")
+
 /datum/ai_controller/basic_controller/poppy
 	behavior_tree_json = "modular_skyrat/master_files/code/modules/mob/living/simple_animal/friendly/poppy.bt.json"
 	blackboard = list(
@@ -60,9 +63,7 @@
 
 	qdel(GetComponent(/datum/component/butchering))
 
-	var/datum/component/overlay_lighting/lighting_object = src.GetComponent(/datum/component/overlay_lighting)
-	var/image/cone = lighting_object.cone
-	cone.transform = cone.transform.Translate(0, -16) // adjust the little headlamp
+
 
 /mob/living/basic/pet/poppy/death()
 	lose_area_sensitivity(INNATE_TRAIT)
@@ -139,3 +140,8 @@
 /mob/living/basic/pet/poppy/proc/calm_down()
 	upset = FALSE
 	icon_state = initial(icon_state)
+
+/mob/living/basic/pet/poppy/update_overlays()
+	. = ..()
+	if(light_on)
+		. += poppy_light_overlay
