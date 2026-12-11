@@ -272,12 +272,17 @@
 		worn_icon_state = temp_icon_to_use
 	return ..()
 
+//BUBBER EDIT - Define used for shaded-charge weapons that have firemode-based labels on their icons
+#define SHADED_CHARGE_MODE_LABELED 2
+//BUBBER EDIT END
+
 /obj/item/gun/energy/update_overlays()
 	. = ..()
-	// SKYRAT EDIT START
+
+	//SKYRAT EDIT
 	if(!automatic_charge_overlays || !cell)
 		return
-	// SKYRAT EDIT END
+	//SKYRAT EDIT END
 
 	var/overlay_icon_state = "[icon_state]_charge"
 	var/obj/item/ammo_casing/energy/shot = ammo_type[select]
@@ -295,15 +300,21 @@
 	if(shot_type_fluff_overlay)
 		. += "[icon_state]_[initial(shot.select_name)]_extra"
 
+	//BUBBER EDIT
+	if(shaded_charge == SHADED_CHARGE_MODE_LABELED) // support a third shaded_charge state
+		. += "[icon_state]_[initial(shot.select_name)]_charge[ratio]"
+		return
+	//BUBBER EDIT END
+
 	if(shaded_charge)
 		. += "[icon_state]_charge[ratio]"
 		return
+
 	var/mutable_appearance/charge_overlay = mutable_appearance(icon, overlay_icon_state)
 	for(var/i = ratio, i >= 1, i--)
 		charge_overlay.pixel_w = ammo_x_offset * (i - 1)
 		charge_overlay.pixel_z = ammo_y_offset * (i - 1)
 		. += new /mutable_appearance(charge_overlay)
-
 
 ///Used by update_icon_state() and update_overlays()
 /obj/item/gun/energy/proc/get_charge_ratio()
