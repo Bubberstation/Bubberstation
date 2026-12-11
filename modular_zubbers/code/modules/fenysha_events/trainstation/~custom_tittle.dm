@@ -206,8 +206,8 @@ img.bg {
 
 /datum/controller/subsystem/train_controller/proc/update_tittle_screen()
 	SStitle.title_html = TRAINSTATION_TITLE_HTML
-	SStitle.title_screens = list('modular_zubbers/icons/fenysha_events/lobby/trainstation_v3.png')
-	SStitle.change_title_screen('modular_zubbers/icons/fenysha_events/lobby/trainstation_v3.png')
+	SStitle.title_screens = list('modular_zubbers/icons/fenysha_events/lobby/trainstation_v3_festive.png')
+	SStitle.change_title_screen('modular_zubbers/icons/fenysha_events/lobby/trainstation_v3_festive.png')
 
 	SSticker.set_lobby_music('modular_zubbers/sound/fenysha_events/trainstation_lobbymusic.ogg', override = TRUE)
 	for(var/client/C in GLOB.clients)
@@ -217,19 +217,18 @@ img.bg {
 
 /datum/controller/subsystem/train_controller/proc/announce_game()
 	to_chat(world, span_boldnotice( \
-		"[span_big("Trainstation mode - active")] \n \
+		"[span_big("Trainstation")] \n \
 		\n \
-		The station will be replaced with a train, which is tasked with an important mission: to deliver a valuable cargo. \
-		To do this, the train crew will have to guide the train across the trans-atlantic railway. \
-		On the way to the goal, the train will face numerous threats and obstacles. \
+		The crew of Space Station 13 have boarded a train set to take them to a holiday ball on Adasta. \
+		To do this, the train crew will have to guide the train across the Adasta Express Line. \
 		Drive the train and reach the final station. \n \
 		\n \
-		Event author: Fenysha, \n \
-		Special thanks: Kierri, Mold, TYWONKA, V1S1Ti, Arturlang \n \
-		Inspired by: The final station, Far: Lone Sails\
+		Event author: xPokee, Fenysha (previous train events) \n \
+		Special thanks: OmegaTracing, ArrisFairburne, Kierri, Mold, TYWONKA, V1S1Ti, Arturlang \n \
+		Inspired by: Home Alone, The Polar Express, Fenysha's previous Trainstation events\
 	"))
 
 
 /datum/controller/subsystem/train_controller/proc/set_lobby_screen()
-	SStitle.change_title_screen('modular_zubbers/icons/fenysha_events/lobby/trainstation_v3.png')
+	SStitle.change_title_screen('modular_zubbers/icons/fenysha_events/lobby/trainstation_v3_festive.png')
 	return
