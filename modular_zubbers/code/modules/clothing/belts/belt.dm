@@ -28,3 +28,36 @@
 	new /obj/item/extinguisher/advanced(src)
 	new /obj/item/analyzer/ranged(src)
 	new /obj/item/radio/admin(src)
+
+/datum/storage/mothpack
+	max_slots = 3
+	max_specific_storage = WEIGHT_CLASS_SMALL
+	silent = TRUE
+
+/obj/item/storage/belt/mothpack/hyutopi_plush
+	name = "stuffable moonshine moth plush"
+	desc = "A burnt-smelling stuffed plush bearing the resemblance of a Berry Donk Pocket devouring, perpetually exhausted, twitchy Mothman.\
+	The plushie, much like the real deal, will also likely struggle to actually love you back when you give it affection.\
+	This one seems to have a clip beneath the wings, revealing a small storage pocket."
+	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
+	lefthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_lefthand.dmi'
+	righthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_righthand.dmi'
+	icon_state = "hyutopi-plush"
+	inhand_icon_state = "hyuplush"
+	worn_icon = 'modular_zubbers/icons/mob/clothing/belts/belts.dmi'
+	worn_icon_state = "hyuplushworn"
+	storage_type = /datum/storage/mothpack
+
+/obj/item/storage/belt/mothpack/astra_plush
+	name = "stuffable stardust moth plush"
+	desc = "A plush bearing the resemblance of a certain Mothwoman, always open to lend an antenna for when you need someone to listen.\
+	It appears to be covered in a glitter like substance that rubs off and gets everywhere.\
+	This one seems to have a clip beneath the wings, revealing a small storage pocket."
+	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
+	lefthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_lefthand.dmi'
+	righthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_righthand.dmi'
+	icon_state = "astra-plush"
+	inhand_icon_state = "astraplush"
+	worn_icon = 'modular_zubbers/icons/mob/clothing/belts/belts.dmi'
+	worn_icon_state = "astraplushworn"
+	storage_type = /datum/storage/mothpack
