@@ -18,10 +18,11 @@
 			continue
 
 		var/list/entry = list()
+		entry["ckey"] = C.ckey
 		entry["name"] = character.real_name || character.name
 		entry["job"] = character.mind.assigned_role?.title
 		entry["afk"] = !!C.is_afk()
-		entry["ckey"] = C.ckey
+		entry["observing"] = isobserver(character)
 
 		if(C.prefs?.read_preference(/datum/preference/toggle/chat_examine_headshot))
 			var/headshot = meta_playerlist_headshot(character)
