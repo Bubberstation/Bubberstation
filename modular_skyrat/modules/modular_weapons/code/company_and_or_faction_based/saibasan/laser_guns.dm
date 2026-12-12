@@ -2,6 +2,8 @@
 #define LONG_MOD_LASER_SPEECH "saibasan/long_modular_laser.json"
 /// File location for the short gun's speech
 #define SHORT_MOD_LASER_SPEECH "saibasan/short_modular_laser.json"
+/// File location for the NON CHARGING short gun's speech
+#define SHORT_MOD_LASER_NOCHARGE_SPEECH "saibasan/short_modular_laser_nocharge.json"
 /// How long the gun should wait between speaking to lessen spam
 #define MOD_LASER_SPEECH_COOLDOWN 2 SECONDS
 /// What color is the default kill mode for these guns, used to make sure the chat colors are right at roundstart
@@ -69,10 +71,12 @@
 	var/personality_mode = TRUE
 	/// Keeps track of our soulcatcher component
 	var/datum/component/carrier/soulcatcher/tracked_soulcatcher
+	/// Holds the var keeping track of if current mob has entered crit. This can probably be done better...
+	var/user_hascrit = FALSE
 	/// What is this gun's extended examine, we only have to do this because the carbine is a subtype
 	var/expanded_examine_text = "The Hyeseong rifle is the first line of man-portable Martian weapons platforms \
 		from Cybersun Industries. Like her younger sister weapon, the Hoshi carbine, CI used funding aid provided \
-		by TerraGov to develop a portable weapon fueled by a proprietary generator rumored to be fueled by superstable plasma. \
+		by TerraGov to develop a portable weapon fueled by a proprietary generator rumored to be fueled by superstable plasma.  \
 		A rugged and hefty weapon, the Hyeseong stars in applications anywhere from medium to long ranges, though struggling \
 		in CQB. Her onboard machine intelligence, at first devised to support the operator and manage the internal reactor, \
 		is shipped with a more professional and understated personality-- since influenced by 'negligence' from users in \
@@ -205,16 +209,20 @@
 	if(slot & (ITEM_SLOT_BELT|ITEM_SLOT_BACK|ITEM_SLOT_SUITSTORE))
 		speak_up("worn")
 	else if(slot & ITEM_SLOT_HANDS)
-		RegisterSignal(user, COMSIG_MOB_CI_TOGGLED, PROC_REF(user_ci_toggled))
+		RegisterSignal(user, COMSIG_COMBAT_MODE_TOGGLED, PROC_REF(user_ci_toggled)) //CI REMOVAL EDIT
+		RegisterSignal(user, COMSIG_MOB_STATCHANGE, PROC_REF(user_status_changed))
 		speak_up("pickup")
 		return
-	UnregisterSignal(user, COMSIG_MOB_CI_TOGGLED)
+	UnregisterSignal(user, COMSIG_COMBAT_MODE_TOGGLED) //CI REMOVAL EDIT
+	UnregisterSignal(user, COMSIG_MOB_STATCHANGE)
 
 /obj/item/gun/energy/modular_laser_rifle/dropped(mob/user, silent)
 	. = ..()
 	if(src in user.contents)
 		return // If they're still holding us or have us on them, dw about it
-	UnregisterSignal(user, COMSIG_MOB_CI_TOGGLED)
+	UnregisterSignal(user, COMSIG_COMBAT_MODE_TOGGLED) //CI REMOVAL EDIT
+	UnregisterSignal(user, COMSIG_MOB_STATCHANGE)
+	user_hascrit = FALSE
 	speak_up("putdown")
 
 /obj/item/gun/energy/modular_laser_rifle/process(seconds_per_tick)
@@ -228,15 +236,25 @@
 
 /// Triggers when a mob user toggles CI
 /obj/item/gun/energy/modular_laser_rifle/proc/user_ci_toggled(mob/living/source)
-	if(source.combat_indicator)
+	if(source.combat_mode) //CI REMOVAL EDIT
 		speak_up("combatmode")
+	else if(!source.combat_mode) //Just for fun
+		speak_up("combatoff")
+
+/// Triggers when a mob user enters crit
+/obj/item/gun/energy/modular_laser_rifle/proc/user_status_changed(mob/living/source)
+	if(source.stat >= SOFT_CRIT && !user_hascrit)
+		speak_up("crit", TRUE)
+		user_hascrit = TRUE
+	if(source.stat < SOFT_CRIT && user_hascrit)
+		user_hascrit = FALSE
 
 /obj/item/gun/energy/modular_laser_rifle/ui_action_click(mob/user, actiontype)
 	if(!istype(actiontype, /datum/action/item_action/toggle_personality))
 		return ..()
 	playsound(src, 'sound/machines/beep/beep.ogg', 30, TRUE)
 	personality_mode = !personality_mode
-	speak_up("[personality_mode ? "pickup" : "putdown"]", ignores_personality_toggle = TRUE)
+	speak_up("[personality_mode ? "pickup" : "shutdown"]", ignores_personality_toggle = TRUE)
 	return ..()
 
 // Power cell for the big rifle
@@ -275,33 +293,41 @@
 		/datum/laser_weapon_mode/shotgun_small,
 		/datum/laser_weapon_mode/trickshot_disabler,
 	)
-	selfcharge = FALSE
+	// NEEDS THIS TRUE FOR THE LOW CHARGE LINES TO PLAY (for some reason)
+	selfcharge = TRUE
+	// This prevents it from actually recharging though (hopefully)
+	self_charge_amount = 0
 	default_selected_mode = "kill"
-	speech_json_file = SHORT_MOD_LASER_SPEECH
+	speech_json_file = SHORT_MOD_LASER_NOCHARGE_SPEECH
 	expanded_examine_text = "The Hoshi carbine is the latest line of man-portable Martian weapons platforms from \
 		Cybersun Industries. Like her older sister weapon, the Hyeseong rifle, CI used funding aid provided by TerraGov \
-		to develop a portable weapon using the same modular weapon system as the Hyeseong, but unforunately lacking the plasma generator. A \
-		lithe and mobile weapon, the Hoshi stars in close-quarters battle, trickshots, and area-of-effect blasts; though \
-		ineffective at ranged combat. Her onboard machine intelligence, at first devised to support the operator and \
+		to develop a portable weapon fueled by a proprietary generator rumored to be fueled by superstable plasma. They succeeded, \
+		however, this particular model has had the generator removed for budgetary reasons, \
+		and mounting points for an Advanced Energy Gun Parts Kit added instead. A \
+		lithe and mobile weapon, the Hoshi stars in close-quarters battle, trickshots, and versatility - though \
+		slightly less effective than other counterparts. Her onboard machine intelligence, at first devised to support the operator and \
 		manage the internal reactor, was originally shipped with a more energetic personality-- since influenced by 'negligence' \
 		from users in wiping the intelligence's memory before resale or transport."
 
-/obj/item/gun/energy/modular_laser_rifle/carbine/emp_act(severity)
+/obj/item/gun/energy/modular_laser_rifle/emp_act(severity)
 	. = ..()
 	speak_up("emp", TRUE) // She gets very upset if you emp her
 
 /obj/item/gun/energy/modular_laser_rifle/carbine/recharging
 	selfcharge = 1
+	self_charge_amount = 500
+	speech_json_file = SHORT_MOD_LASER_SPEECH
 	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT * 6, /datum/material/uranium = SHEET_MATERIAL_AMOUNT * 1.5, /datum/material/glass = SHEET_MATERIAL_AMOUNT, /datum/material/titanium = HALF_SHEET_MATERIAL_AMOUNT)
 	expanded_examine_text = "The Hoshi carbine is the latest line of man-portable Martian weapons platforms from \
 		Cybersun Industries. Like her older sister weapon, the Hyeseong rifle, CI used funding aid provided by TerraGov \
-		to develop a portable weapon using the same modular weapon system as the Hyeseong, but unforunately lacking the plasma generator, but replaced with \
-		parts that make up the 'advanced' in an advanced energy gun. A lithe and mobile weapon, the Hoshi stars in close-quarters battle, trickshots, and area-of-effect blasts; though \
-		ineffective at ranged combat. Her onboard machine intelligence, at first devised to support the operator and \
+		to develop a portable weapon fueled by a proprietary generator rumored to be fueled by superstable plasma - this one upgraded with advanced parts. A \
+		lithe and mobile weapon, the Hoshi stars in close-quarters battle, trickshots, and versatility - though \
+		slightly less effective than other counterparts. Her onboard machine intelligence, at first devised to support the operator and \
 		manage the internal reactor, was originally shipped with a more energetic personality-- since influenced by 'negligence' \
 		from users in wiping the intelligence's memory before resale or transport."
 
 #undef LONG_MOD_LASER_SPEECH
 #undef SHORT_MOD_LASER_SPEECH
+#undef SHORT_MOD_LASER_NOCHARGE_SPEECH
 #undef MOD_LASER_SPEECH_COOLDOWN
 #undef DEFAULT_RUNECHAT_GUN_COLOR
