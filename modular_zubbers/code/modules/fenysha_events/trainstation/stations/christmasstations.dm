@@ -45,7 +45,11 @@
 	creator = "OmegaTracing"
 
 	region = TRAINSTATION_REGION_THUNDRA
-	map_path = "_maps/modular_events/christmas/cabinalone.dmm"
-	possible_nearstations = list(/datum/train_station/near_station/static_mountaints)
+	map_path = "_maps/modular_events/trainstation/deep_forest.dmm"
+	possible_nearstations = list(/datum/train_station/near_station/cabin_alone)
 
 	threat_level = THREAT_LEVEL_DANGEROUS
+
+/datum/train_station/near_station/cabin_alone
+	name = "Cabin Alone - Static"
+	map_path = "_maps/modular_events/christmas/cabinalone.dmm"
