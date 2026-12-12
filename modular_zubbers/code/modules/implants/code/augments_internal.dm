@@ -124,7 +124,6 @@
 	. = ..()
 	UnregisterSignal(implant_owner, COMSIG_CARBON_SELF_CHECK_FOR_INJURIES)
 
-
 /obj/item/organ/cyberimp/brain/wound_scanner/proc/usescanner(mob/living/carbon/user, rescan_timer)
 	SIGNAL_HANDLER
 	if(!COOLDOWN_FINISHED(src, rescan_timer))
