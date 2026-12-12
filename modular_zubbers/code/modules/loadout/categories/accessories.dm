@@ -32,6 +32,14 @@
 	name = "Latex Maid Apron"
 	item_path = /obj/item/clothing/accessory/lewdapron
 
+/datum/loadout_item/accessory/lone_skirt
+	name = "Attachable Recolourable Skirt"
+	item_path = /obj/item/clothing/accessory/lone_skirt
+
+/datum/loadout_item/accessory/miniskirt
+	name = "Attachable Recolourable Miniskirt"
+	item_path = /obj/item/clothing/accessory/miniskirt
+
 //No red armband for obvious reasons.
 
 /*
