@@ -1,6 +1,7 @@
 #define HACKERMAN_DECK_TEMPERATURE_INCREASE 450
 #define HACKERMAN_DECK_EMP_TEMPERATURE_INCREASE 2250
 
+#define HACKING_FORENSICS_SUCCESS_MESSAGE "Damages reported by the internal diagnostics system suggest a digital attack by a wireless hacking implant."
 //BRAIN IMPLANTS
 
 /obj/item/organ/cyberimp/hackerman_deck
@@ -82,6 +83,7 @@
 		return
 
 	owner.log_message("hacked [key_name(cast_on)] from [get_dist(owner, cast_on)] tiles away using a wireless hacking implant", LOG_ATTACK)
+	cast_on.forensics?.add_hacking_implant_trace()
 	cast_on.add_hiddenprint(owner)
 
 	playsound(cast_on, 'sound/machines/terminal/terminal_processing.ogg', 15, TRUE)
@@ -100,6 +102,9 @@
 	human_owner.adjust_fire_stacks(2)
 	human_owner.ignite_mob()
 	to_chat(owner, span_warning("You can feel the implant in your head malfunction and begin to severely overheat!"))
+
+/datum/forensics/proc/add_hacking_implant_trace()
+	LAZYSET(fibers, HACKING_FORENSICS_SUCCESS_MESSAGE, HACKING_FORENSICS_SUCCESS_MESSAGE)
 
 // CHEST IMPLANTS
 /obj/item/organ/cyberimp/brain/wound_scanner
@@ -133,3 +138,4 @@
 
 #undef HACKERMAN_DECK_TEMPERATURE_INCREASE
 #undef HACKERMAN_DECK_EMP_TEMPERATURE_INCREASE
+#undef HACKING_FORENSICS_SUCCESS_MESSAGE
