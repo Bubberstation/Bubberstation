@@ -223,6 +223,7 @@
 /obj/effect/mob_spawn/corpse/human,
 /obj/effect/decal/cleanable/blood,
 /obj/effect/turf_decal/vg_decals/numbers/five,
+/obj/effect/spawner/random/exotic/antag_gear,
 /turf/open/floor/iron/airless,
 /area/ruin/space/has_grav/shuttle8532bridge)
 "eL" = (
@@ -1229,7 +1230,6 @@
 /area/ruin/space/has_grav/shuttle8532researchbay)
 "zX" = (
 /obj/structure/table/reinforced,
-/obj/item/gun/energy/laser/retro,
 /turf/open/floor/iron/airless,
 /area/ruin/space/has_grav/shuttle8532bridge)
 "zY" = (
@@ -1586,6 +1586,7 @@
 "Gv" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mob_spawn/corpse/human/russian,
+/obj/effect/spawner/random/exotic/antag_gear,
 /turf/open/floor/iron/airless,
 /area/ruin/space/has_grav/shuttle8532bridge)
 "Gz" = (
@@ -1730,7 +1731,8 @@
 /area/ruin/space/has_grav/shuttle8532engineering)
 "JB" = (
 /obj/structure/table/reinforced,
-/obj/item/stack/sheet/glass/fifty,
+/obj/effect/spawner/random/engineering/material,
+/obj/effect/spawner/random/engineering/material,
 /turf/open/floor/iron/airless,
 /area/ruin/space/has_grav/shuttle8532engineering)
 "JK" = (
@@ -1988,6 +1990,12 @@
 /obj/structure/sign/poster/official/random/directional/north,
 /turf/open/floor/iron/airless,
 /area/ruin/space/has_grav/shuttle8532researchbay)
+"Pr" = (
+/obj/structure/table/reinforced,
+/obj/effect/spawner/random/engineering/material_cheap,
+/obj/effect/spawner/random/engineering/material_cheap,
+/turf/open/floor/iron/airless,
+/area/ruin/space/has_grav/shuttle8532engineering)
 "Ps" = (
 /obj/effect/decal/cleanable/blood,
 /obj/effect/mapping_helpers/broken_floor,
@@ -1996,6 +2004,7 @@
 "PI" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/table/reinforced,
+/obj/effect/spawner/random/engineering/material,
 /turf/open/floor/plating/airless,
 /area/ruin/space/has_grav/shuttle8532researchbay)
 "PW" = (
@@ -2014,11 +2023,7 @@
 "Qi" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/decal/cleanable/blood/tracks,
-/obj/item/switchblade{
-	icon_state = "switchblade_ext";
-	pixel_x = -7;
-	pixel_y = -8
-	},
+/obj/item/switchblade/extended,
 /turf/open/floor/iron/airless,
 /area/ruin/space/has_grav/shuttle8532engineering)
 "Qn" = (
@@ -2292,6 +2297,7 @@
 	dir = 8
 	},
 /obj/structure/table/reinforced,
+/obj/effect/spawner/random/medical/medkit_rare,
 /turf/open/floor/iron/airless,
 /area/ruin/space/has_grav/shuttle8532researchbay)
 "Wz" = (
@@ -2405,6 +2411,10 @@
 	},
 /turf/open/floor/iron/airless,
 /area/ruin/space/has_grav/shuttle8532crewquarters)
+"Yc" = (
+/obj/effect/spawner/random/medical/medkit_rare,
+/turf/open/floor/iron/airless,
+/area/ruin/space/has_grav/shuttle8532researchbay)
 "Yf" = (
 /obj/structure/railing/corner{
 	dir = 4
@@ -2418,7 +2428,8 @@
 /area/ruin/space/has_grav/shuttle8532bridge)
 "Yq" = (
 /obj/structure/table/reinforced,
-/obj/item/stack/sheet/iron/fifty,
+/obj/effect/spawner/random/engineering/material_rare,
+/obj/effect/spawner/random/engineering/material_rare,
 /turf/open/floor/iron/airless,
 /area/ruin/space/has_grav/shuttle8532engineering)
 "Yr" = (
@@ -3037,7 +3048,7 @@ xL
 VH
 ui
 ab
-Av
+Yc
 aL
 Av
 Uv
@@ -3255,7 +3266,7 @@ QR
 QR
 pq
 Eq
-Yq
+JB
 JB
 zz
 of
@@ -4264,7 +4275,7 @@ QR
 oJ
 kL
 Yq
-JB
+Pr
 QR
 HW
 Tt

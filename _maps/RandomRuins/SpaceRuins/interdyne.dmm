@@ -212,6 +212,8 @@
 /area/ruin/space/has_grav/interdyne)
 "kk" = (
 /obj/structure/table/optable,
+/obj/effect/spawner/random/medical/surgery_tool_advanced,
+/obj/effect/spawner/random/medical/surgery_tool_advanced,
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/space/has_grav/interdyne)
 "kl" = (
@@ -546,6 +548,8 @@
 /obj/item/clothing/head/beret/medical,
 /obj/item/clothing/shoes/jackboots,
 /obj/item/clothing/neck/stethoscope,
+/obj/effect/spawner/random/medical/medkit_rare,
+/obj/effect/spawner/random/medical/medkit_rare,
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/space/has_grav/interdyne)
 "xf" = (
@@ -812,6 +816,7 @@
 	amount = 25
 	},
 /obj/machinery/light/blacklight/directional/south,
+/obj/effect/spawner/random/engineering/material_rare,
 /turf/open/floor/iron/smooth,
 /area/ruin/space/has_grav/interdyne)
 "Jo" = (
@@ -985,6 +990,11 @@
 /obj/structure/sink/directional/south,
 /turf/open/floor/iron/showroomfloor,
 /area/ruin/space/has_grav/interdyne)
+"OI" = (
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/effect/spawner/random/contraband/armory,
+/turf/open/floor/mineral/plastitanium/red,
+/area/ruin/space/has_grav/interdyne)
 "OU" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
 	dir = 1
@@ -1028,6 +1038,7 @@
 /obj/item/stack/sheet/mineral/gold{
 	amount = 25
 	},
+/obj/effect/spawner/random/engineering/material_rare,
 /turf/open/floor/iron/smooth,
 /area/ruin/space/has_grav/interdyne)
 "Qw" = (
@@ -1176,7 +1187,7 @@
 /area/ruin/space/has_grav/interdyne)
 "Vp" = (
 /obj/structure/rack,
-/obj/item/clothing/shoes/chameleon,
+/obj/item/clothing/shoes/chameleon/noslip,
 /turf/open/floor/iron/smooth,
 /area/ruin/space/has_grav/interdyne)
 "VC" = (
@@ -1517,7 +1528,7 @@ Me
 Rn
 Zi
 QR
-mD
+OI
 rW
 vA
 Un

@@ -7,6 +7,7 @@
 /obj/effect/turf_decal/stripes/asteroid/corner{
 	dir = 1
 	},
+/obj/effect/spawner/random/engineering/material_rare,
 /turf/open/misc/asteroid,
 /area/ruin/space/has_grav/derelictconstruction)
 "bY" = (
@@ -34,6 +35,11 @@
 /mob/living/basic/trooper/pirate/ranged/space,
 /turf/template_noop,
 /area/space/nearstation)
+"fS" = (
+/obj/structure/cable,
+/obj/effect/spawner/random/engineering/material_rare,
+/turf/open/misc/asteroid,
+/area/ruin/space/has_grav/derelictconstruction)
 "gi" = (
 /mob/living/basic/mouse/gray,
 /obj/effect/decal/cleanable/dirt,
@@ -88,6 +94,11 @@
 /obj/effect/decal/cleanable/glass,
 /obj/item/stack/rods/two,
 /turf/open/floor/plating/airless,
+/area/ruin/space/has_grav/derelictconstruction)
+"lH" = (
+/obj/effect/turf_decal/sand/plating,
+/obj/item/claymore/cutlass,
+/turf/open/floor/plating,
 /area/ruin/space/has_grav/derelictconstruction)
 "mx" = (
 /obj/effect/turf_decal/trimline/brown/filled/line{
@@ -190,6 +201,10 @@
 /obj/structure/girder,
 /turf/open/floor/plating/airless,
 /area/ruin/space/has_grav/derelictconstruction)
+"vo" = (
+/obj/effect/mob_spawn/corpse/human/old_pirate_captain,
+/turf/open/misc/asteroid,
+/area/ruin/space/has_grav/derelictconstruction)
 "vs" = (
 /obj/structure/cable,
 /obj/effect/decal/cleanable/dirt,
@@ -238,6 +253,7 @@
 /obj/effect/turf_decal/trimline/brown/filled/line{
 	dir = 4
 	},
+/obj/effect/spawner/random/engineering/material_cheap,
 /turf/open/floor/iron/airless,
 /area/ruin/space/has_grav/derelictconstruction)
 "Bc" = (
@@ -367,7 +383,18 @@
 /area/ruin/space/has_grav/derelictconstruction)
 "Rq" = (
 /obj/structure/table_frame,
+/obj/item/construction/rcd/improved,
 /turf/open/floor/plating/airless,
+/area/ruin/space/has_grav/derelictconstruction)
+"RU" = (
+/obj/effect/turf_decal/trimline/brown/filled/line{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/thinplating_new{
+	dir = 8
+	},
+/obj/effect/spawner/random/engineering/material_cheap,
+/turf/open/floor/iron/airless,
 /area/ruin/space/has_grav/derelictconstruction)
 "Sw" = (
 /turf/open/floor/plating/airless,
@@ -695,7 +722,7 @@ ao
 ao
 vs
 sw
-Cl
+fS
 Cl
 xT
 mD
@@ -723,8 +750,8 @@ Ax
 Ax
 ao
 ao
-JV
-mD
+lH
+vo
 mD
 mD
 bY
@@ -831,7 +858,7 @@ qM
 Wj
 Wj
 eu
-sq
+RU
 Dz
 mx
 qZ

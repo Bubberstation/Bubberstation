@@ -979,6 +979,10 @@
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/cargodise_freighter/primaryhall)
+"pJ" = (
+/mob/living/basic/carp,
+/turf/template_noop,
+/area/template_noop)
 "pW" = (
 /obj/machinery/ammo_workbench/unlocked,
 /turf/open/floor/mineral/plastitanium/red,
@@ -1547,6 +1551,9 @@
 /area/ruin/space/has_grav/cargodise_freighter/kitchen)
 "zU" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden,
+/mob/living/basic/trooper/pirate/melee{
+	faction = list("hostile")
+	},
 /turf/open/floor/iron/smooth,
 /area/ruin/space/has_grav/cargodise_freighter/utility)
 "zV" = (
@@ -3305,6 +3312,7 @@
 
 (1,1,1) = {"
 Gh
+vH
 Gh
 Gh
 Gh
@@ -3318,8 +3326,7 @@ Gh
 Gh
 Gh
 Gh
-Gh
-Gh
+pJ
 Gh
 Gh
 Gh
@@ -3346,8 +3353,8 @@ Gh
 "}
 (2,1,1) = {"
 Gh
-Gh
-Gh
+vH
+vH
 Gh
 Gh
 Gh
@@ -3388,8 +3395,8 @@ Gh
 (3,1,1) = {"
 Gh
 Gh
-Gh
-Gh
+vH
+vH
 Gh
 Gh
 Gh
@@ -3428,10 +3435,10 @@ Gh
 "}
 (4,1,1) = {"
 Gh
-Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
+vH
 Gh
 Gh
 Gh
@@ -3469,9 +3476,9 @@ Gh
 "}
 (5,1,1) = {"
 Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
 Gh
 Gh
 Gh
@@ -3511,7 +3518,7 @@ Gh
 (6,1,1) = {"
 Gh
 Gh
-Gh
+vH
 Gh
 Gh
 Gh
@@ -3553,7 +3560,7 @@ Gh
 Gh
 Gh
 Gh
-Gh
+pJ
 Gh
 Gh
 KY
@@ -3580,7 +3587,7 @@ TA
 Gh
 Gh
 Gh
-Gh
+pJ
 Gh
 Gh
 vH
@@ -3593,8 +3600,8 @@ Gh
 (8,1,1) = {"
 Gh
 Gh
-Gh
-Gh
+vH
+vH
 Gh
 Gh
 ME
@@ -3633,10 +3640,10 @@ Gh
 "}
 (9,1,1) = {"
 Gh
-Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
+vH
 Gh
 Yr
 Yr
@@ -3661,9 +3668,9 @@ NE
 NE
 Gh
 Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
 Gh
 Gh
 Gh
@@ -3675,9 +3682,9 @@ Gh
 (10,1,1) = {"
 Gh
 Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
 Gh
 Yr
 Af
@@ -3701,9 +3708,9 @@ Yz
 Iy
 NE
 Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
 Gh
 Gh
 Gh
@@ -3715,9 +3722,9 @@ Gh
 "}
 (11,1,1) = {"
 Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
 Gh
 Gh
 Yr
@@ -3743,9 +3750,9 @@ gf
 NE
 Gh
 Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
 Gh
 Gh
 vH
@@ -3756,9 +3763,9 @@ Gh
 "}
 (12,1,1) = {"
 Gh
+vH
 Gh
-Gh
-Gh
+vH
 Gh
 Gh
 Yr
@@ -4284,7 +4291,7 @@ vH
 vH
 Gh
 Gh
-Gh
+pJ
 Gh
 "}
 (25,1,1) = {"
@@ -4329,7 +4336,7 @@ Gh
 Gh
 "}
 (26,1,1) = {"
-Gh
+pJ
 Gh
 vH
 vH
@@ -4371,7 +4378,7 @@ Gh
 "}
 (27,1,1) = {"
 Gh
-Gh
+vH
 vH
 vH
 Gh
@@ -4412,7 +4419,7 @@ Gh
 "}
 (28,1,1) = {"
 Gh
-Gh
+vH
 vH
 vH
 Gh
@@ -4569,7 +4576,7 @@ Gh
 Gh
 Gh
 Gh
-Gh
+vH
 Gh
 Gh
 Gh
@@ -4609,9 +4616,9 @@ Gh
 Gh
 Gh
 Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
 Gh
 Gh
 "}
@@ -4650,10 +4657,10 @@ Gh
 Gh
 Gh
 Gh
-Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
+vH
 Gh
 "}
 (34,1,1) = {"
@@ -4692,9 +4699,9 @@ Gh
 Gh
 Gh
 Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
 Gh
 "}
 (35,1,1) = {"
@@ -4932,9 +4939,9 @@ Gh
 Gh
 Gh
 Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
 Gh
 Gh
 Gh
@@ -4973,8 +4980,8 @@ Gh
 Gh
 Gh
 Gh
-Gh
-Gh
+vH
+vH
 Gh
 Gh
 Gh
@@ -5014,8 +5021,8 @@ Gh
 Gh
 Gh
 Gh
-Gh
-Gh
+vH
+vH
 Gh
 Gh
 Gh
@@ -5140,7 +5147,7 @@ JQ
 Gh
 Gh
 Gh
-Gh
+pJ
 Gh
 Gh
 Gh
@@ -5355,7 +5362,7 @@ Gh
 "}
 (51,1,1) = {"
 Gh
-Gh
+pJ
 Gh
 vH
 vH
@@ -5384,7 +5391,7 @@ Gh
 Gh
 Gh
 Gh
-Gh
+vH
 Gh
 Gh
 Gh
@@ -5424,9 +5431,9 @@ Gh
 Gh
 Gh
 Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
 Gh
 Gh
 Gh
@@ -5465,10 +5472,10 @@ vH
 vH
 Gh
 Gh
-Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
+vH
 Gh
 Gh
 Gh
@@ -5506,10 +5513,10 @@ vH
 vH
 Gh
 Gh
-Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
+vH
 Gh
 Gh
 Gh
@@ -5523,7 +5530,7 @@ Gh
 Gh
 Gh
 vH
-Gh
+vH
 Gh
 Gh
 Gh
@@ -5547,11 +5554,11 @@ vH
 vH
 Gh
 Gh
-Gh
-Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
+vH
+vH
 Gh
 Gh
 Gh
@@ -5560,13 +5567,13 @@ Gh
 "}
 (56,1,1) = {"
 Gh
+vH
 Gh
 Gh
-Gh
-Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
+vH
 Gh
 Gh
 Gh
@@ -5588,26 +5595,26 @@ vH
 vH
 Gh
 Gh
-Gh
-Gh
-Gh
-Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
+vH
+vH
+vH
+vH
 Gh
 Gh
 Gh
 "}
 (57,1,1) = {"
 Gh
+vH
+vH
 Gh
 Gh
-Gh
-Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
 Gh
 Gh
 Gh
@@ -5629,21 +5636,21 @@ vH
 vH
 Gh
 Gh
-Gh
-Gh
-Gh
-Gh
-Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
+vH
+vH
+vH
+vH
+vH
 Gh
 Gh
 "}
 (58,1,1) = {"
-Gh
-Gh
-Gh
+vH
+vH
+vH
 Gh
 Gh
 Gh
@@ -5671,21 +5678,21 @@ Gh
 Gh
 Gh
 Gh
+vH
+vH
 Gh
-Gh
-Gh
-Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
+vH
 Gh
 Gh
 "}
 (59,1,1) = {"
-Gh
-Gh
-Gh
-Gh
+vH
+vH
+vH
+vH
 Gh
 Gh
 Gh
@@ -5715,8 +5722,8 @@ Gh
 Gh
 Gh
 Gh
-Gh
-Gh
+vH
+vH
 Gh
 Gh
 Gh
@@ -5724,6 +5731,14 @@ Gh
 "}
 (60,1,1) = {"
 Gh
+vH
+vH
+vH
+Gh
+Gh
+Gh
+Gh
+pJ
 Gh
 Gh
 Gh
@@ -5743,15 +5758,7 @@ Gh
 Gh
 Gh
 Gh
-Gh
-Gh
-Gh
-Gh
-Gh
-Gh
-Gh
-Gh
-Gh
+pJ
 Gh
 Gh
 Gh
@@ -5765,7 +5772,7 @@ Gh
 "}
 (61,1,1) = {"
 Gh
-Gh
+vH
 Gh
 Gh
 Gh
