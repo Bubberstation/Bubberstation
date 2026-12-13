@@ -29,16 +29,16 @@
 	item_flags = NEEDS_PERMIT //Beepers gets angry if you get caught with this.
 	hitsound = 'modular_skyrat/master_files/sound/weapons/bloodyslice.ogg'
 
-/obj/item/melee/implantarmblade/attack(mob/living/M, mob/living/user, params, secondattack = FALSE)
+/obj/item/melee/implantarmblade/afterattack(mob/living/target, mob/living/user, params, secondattack = FALSE)
 	. = ..()
 	var/obj/item/melee/implantarmblade/secondblade = user.get_inactive_held_item()
 	if(istype(secondblade, /obj/item/melee/implantarmblade) && !secondattack)
-		addtimer(CALLBACK(src, PROC_REF(secondattack), M, user, params, secondblade), 2, TIMER_UNIQUE | TIMER_OVERRIDE)
+		addtimer(CALLBACK(src, PROC_REF(secondattack), target, user, params, secondblade), 2, TIMER_UNIQUE | TIMER_OVERRIDE)
 
-/obj/item/melee/implantarmblade/proc/secondattack(mob/living/M, mob/living/user, params, obj/item/melee/implantarmblade/secondblade)
+/obj/item/melee/implantarmblade/proc/secondattack(mob/living/target, mob/living/user, params, obj/item/melee/implantarmblade/secondblade)
 	if(QDELETED(secondblade) || QDELETED(src))
 		return
-	secondblade.attack(M, user, params, TRUE)
+	secondblade.attack(target, user, params, TRUE)
 	user.changeNext_move(CLICK_CD_MELEE)
 
 /obj/item/melee/implantarmblade/energy
