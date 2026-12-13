@@ -9,7 +9,8 @@
 	. = ..()
 
 //Override for changing night vision and other sight-based traits.
-/mob/living/carbon/get_sight_and_cutoffs()
+/mob/living/carbon/update_sight()
+	. = ..()
 	var/new_sight = NONE
 	if(HAS_TRAIT(src, TRAIT_TRUE_NIGHT_VISION))
 		lighting_cutoff = max(lighting_cutoff, LIGHTING_CUTOFF_HIGH)
@@ -33,5 +34,4 @@
 		lighting_cutoff = max(lighting_cutoff, LIGHTING_CUTOFF_FULLBRIGHT)
 
 	var/list/return_list = list(new_sight)
-	SEND_SIGNAL(src, COMSIG_CARBON_UPDATE_SIGHT_CUTOFFS, return_list)
 	return return_list[1]

@@ -41,6 +41,8 @@ jobs:
             build/behavior_trees
             code/datums/greyscale/json_configs
             icons
+            modular_skyrat
+            modular_zubbers
             sound/runtime
             strings
             tgui/public
@@ -60,16 +62,16 @@ jobs:
           minor: ${{ inputs.minor }}
 
       - parallel:
-        - name: Restore or install BYOND
-          uses: ./.github/actions/restore_or_install_byond
+          - name: Restore or install BYOND
+            uses: ./.github/actions/restore_or_install_byond
 
-        - name: Install rust-g
-          run: |
-            bash tools/ci/install_rust_g.sh
+          - name: Install rust-g
+            run: |
+              bash tools/ci/install_rust_g.sh
 
-        - name: Install dreamluau
-          run: |
-            bash tools/ci/install_dreamluau.sh
+          - name: Install dreamluau
+            run: |
+              bash tools/ci/install_dreamluau.sh
 
       # Excluded from the above parallel group because it reads event.json as it loads, and the runner empties and rewrites that file whenever another step starts (actions/runner#4641)
       - name: Download build artifact

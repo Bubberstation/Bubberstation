@@ -1152,9 +1152,6 @@
 "art" = (
 /obj/machinery/door/firedoor,
 /obj/structure/table/reinforced,
-/obj/structure/displaycase/forsale{
-	pixel_y = 8
-	},
 /turf/open/floor/wood,
 /area/station/hallway/secondary/entry)
 "ary" = (
@@ -2069,6 +2066,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible,
 /obj/machinery/power/energy_accumulator/tesla_coil/anchored,
 /obj/structure/cable,
+/obj/structure/window/reinforced/plasma/spawner/directional/east,
 /turf/open/floor/engine,
 /area/station/engineering/supermatter/engine)
 "aER" = (
@@ -7296,6 +7294,20 @@
 /obj/effect/turf_decal/stripes/line,
 /turf/open/floor/engine,
 /area/station/science/xenobiology)
+"cfi" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
+/obj/machinery/camera/directional/east{
+	c_tag = "Telecomms - Monitoring";
+	name = "telecomms camera";
+	network = list("ss13","tcomms")
+	},
+/obj/machinery/computer/telecomms/traffic{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/dark/edge{
+	dir = 8
+	},
+/area/station/tcommsat/computer)
 "cfm" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/structure/cable,
@@ -7387,7 +7399,7 @@
 /obj/machinery/atmospherics/components/unary/outlet_injector/on{
 	dir = 4
 	},
-/turf/open/floor/engine/bz,
+/turf/open/floor/engine/xenobio,
 /area/station/science/xenobiology)
 "cgx" = (
 /obj/structure/cable,
@@ -7838,7 +7850,7 @@
 	},
 /obj/structure/disposalpipe/trunk,
 /obj/effect/turf_decal/box/red,
-/turf/open/floor/engine/bz,
+/turf/open/floor/engine/xenobio,
 /area/station/science/xenobiology)
 "coN" = (
 /obj/structure/table,
@@ -8603,6 +8615,11 @@
 /obj/machinery/newscaster/directional/south,
 /turf/open/floor/carpet/green,
 /area/station/command/heads_quarters/nt_rep)
+"cAO" = (
+/obj/structure/table,
+/obj/item/brain_processor/organic,
+/turf/open/floor/iron/smooth_large,
+/area/station/engineering/circuit_workshop)
 "cAQ" = (
 /obj/machinery/computer/operating,
 /obj/effect/turf_decal/trimline/blue/filled/warning{
@@ -9299,9 +9316,6 @@
 /area/station/engineering/supermatter/room)
 "cJP" = (
 /obj/structure/table/wood,
-/obj/structure/displaycase/forsale{
-	pixel_y = 8
-	},
 /obj/structure/railing{
 	dir = 6
 	},
@@ -12446,7 +12460,7 @@
 /area/station/maintenance/department/engine/atmos)
 "dEv" = (
 /obj/effect/decal/cleanable/blood/tracks/xeno,
-/turf/open/floor/engine/bz,
+/turf/open/floor/engine/xenobio,
 /area/station/science/xenobiology)
 "dEx" = (
 /turf/closed/wall/r_wall,
@@ -12822,9 +12836,6 @@
 /area/station/service/kitchen/abandoned)
 "dJF" = (
 /obj/structure/table/wood,
-/obj/structure/displaycase/forsale{
-	pixel_y = 8
-	},
 /obj/structure/railing{
 	dir = 10
 	},
@@ -14700,9 +14711,6 @@
 /turf/open/floor/iron/dark,
 /area/station/security/range)
 "ein" = (
-/obj/structure/displaycase/forsale/kitchen{
-	pixel_y = 8
-	},
 /obj/machinery/door/firedoor,
 /obj/structure/table/reinforced,
 /obj/machinery/door/poddoor/shutters/preopen{
@@ -21384,6 +21392,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible,
 /obj/machinery/power/energy_accumulator/tesla_coil/anchored,
 /obj/structure/cable,
+/obj/structure/window/reinforced/plasma/spawner/directional/west,
 /turf/open/floor/engine,
 /area/station/engineering/supermatter/engine)
 "gil" = (
@@ -25863,7 +25872,7 @@
 /turf/open/floor/iron/dark/smooth_edge,
 /area/station/hallway/primary/fore)
 "hvF" = (
-/turf/open/floor/engine/bz,
+/turf/open/floor/engine/xenobio,
 /area/station/science/xenobiology)
 "hvK" = (
 /obj/structure/cable,
@@ -30917,11 +30926,6 @@
 /obj/effect/turf_decal/tile/red/diagonal_centre,
 /turf/open/floor/iron/dark/diagonal,
 /area/station/hallway/secondary/exit/departure_lounge)
-"iRb" = (
-/obj/structure/table,
-/obj/item/brain_processor/organic,
-/turf/open/floor/iron/smooth_large,
-/area/station/engineering/circuit_workshop)
 "iRd" = (
 /obj/machinery/atmospherics/pipe/smart/manifold/yellow/visible{
 	dir = 1
@@ -38929,7 +38933,7 @@
 /area/space/nearstation)
 "kUc" = (
 /obj/effect/decal/cleanable/blood/xeno,
-/turf/open/floor/engine/bz,
+/turf/open/floor/engine/xenobio,
 /area/station/science/xenobiology)
 "kUd" = (
 /obj/machinery/posialert/directional/north,
@@ -40132,6 +40136,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible,
 /obj/machinery/power/energy_accumulator/grounding_rod/anchored,
 /obj/structure/cable,
+/obj/structure/window/reinforced/plasma/spawner/directional/west,
 /turf/open/floor/engine,
 /area/station/engineering/supermatter/engine)
 "ljk" = (
@@ -41623,9 +41628,6 @@
 /area/station/maintenance/department/engine/atmos/lesser)
 "lEn" = (
 /obj/structure/table/wood,
-/obj/structure/displaycase/forsale{
-	pixel_y = 8
-	},
 /obj/structure/railing{
 	dir = 5
 	},
@@ -46149,9 +46151,6 @@
 	id = "kitchen_counter";
 	name = "Kitchen Counter Shutters"
 	},
-/obj/structure/displaycase/forsale/kitchen{
-	pixel_y = 8
-	},
 /turf/open/floor/iron/cafeteria,
 /area/station/service/kitchen)
 "mPl" = (
@@ -47742,7 +47741,7 @@
 "nko" = (
 /obj/effect/landmark/event_spawn,
 /obj/effect/spawner/random/engineering/tracking_beacon,
-/turf/open/floor/engine/bz,
+/turf/open/floor/engine/xenobio,
 /area/station/science/xenobiology)
 "nku" = (
 /obj/machinery/door/firedoor,
@@ -50470,9 +50469,6 @@
 /area/station/command/teleporter)
 "nWc" = (
 /obj/structure/table/wood,
-/obj/structure/displaycase/forsale{
-	pixel_y = 8
-	},
 /obj/structure/railing{
 	dir = 9
 	},
@@ -59555,17 +59551,6 @@
 /obj/effect/turf_decal/bot_white,
 /turf/open/floor/iron/smooth_large,
 /area/station/command/gateway)
-"qsl" = (
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
-/obj/machinery/camera/directional/east{
-	c_tag = "Telecomms - Monitoring";
-	name = "telecomms camera";
-	network = list("ss13","tcomms")
-	},
-/turf/open/floor/mineral/plastitanium/pod/dark/edge{
-	dir = 8
-	},
-/area/station/tcommsat/computer)
 "qso" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -71786,6 +71771,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible,
 /obj/machinery/power/energy_accumulator/grounding_rod/anchored,
 /obj/structure/cable,
+/obj/structure/window/reinforced/plasma/spawner/directional/east,
 /turf/open/floor/engine,
 /area/station/engineering/supermatter/engine)
 "tHg" = (
@@ -74328,7 +74314,7 @@
 	name = "xenobiology camera";
 	network = list("ss13","xeno","rd")
 	},
-/turf/open/floor/engine/bz,
+/turf/open/floor/engine/xenobio,
 /area/station/science/xenobiology)
 "usV" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -76762,7 +76748,7 @@
 /area/station/security/prison/garden)
 "uZA" = (
 /obj/effect/spawner/random/medical/two_percent_xeno_egg_spawner,
-/turf/open/floor/engine/bz,
+/turf/open/floor/engine/xenobio,
 /area/station/science/xenobiology)
 "uZB" = (
 /obj/effect/turf_decal/trimline/purple/filled/line{
@@ -85527,7 +85513,7 @@
 /area/station/command/heads_quarters/qm)
 "xvM" = (
 /obj/machinery/light/cold/directional/east,
-/turf/open/floor/engine/bz,
+/turf/open/floor/engine/xenobio,
 /area/station/science/xenobiology)
 "xvN" = (
 /obj/structure/cable,
@@ -86610,9 +86596,6 @@
 "xNd" = (
 /obj/machinery/door/firedoor,
 /obj/structure/table/reinforced,
-/obj/structure/displaycase/forsale{
-	pixel_y = 8
-	},
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
 	},
@@ -117319,7 +117302,7 @@ dPb
 qDk
 lMj
 wPR
-qsl
+cfi
 mIB
 bNv
 sHv
@@ -123247,7 +123230,7 @@ enY
 hcw
 nFx
 qDb
-iRb
+cAO
 pQO
 oTb
 xMx

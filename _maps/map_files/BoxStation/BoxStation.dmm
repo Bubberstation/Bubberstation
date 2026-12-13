@@ -12352,16 +12352,6 @@
 	},
 /turf/open/floor/iron/cafeteria,
 /area/station/service/kitchen)
-"bnh" = (
-/obj/structure/table/reinforced,
-/obj/machinery/door/firedoor,
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "kitchen";
-	name = "Kitchen Shutters"
-	},
-/obj/structure/displaycase/forsale/kitchen,
-/turf/open/floor/iron/cafeteria,
-/area/station/service/kitchen)
 "bni" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 4
@@ -17670,6 +17660,7 @@
 /obj/effect/turf_decal/trimline/yellow/filled/shrink_cw{
 	dir = 1
 	},
+/obj/machinery/computer/telecomms/traffic,
 /turf/open/floor/iron,
 /area/station/tcommsat/computer)
 "bOq" = (
@@ -19218,8 +19209,8 @@
 /area/station/tcommsat/server)
 "bYD" = (
 /obj/machinery/computer/telecomms/server{
-	dir = 4;
-	network = "tcommsat"
+	network = "tcommsat";
+	dir = 4
 	},
 /obj/effect/turf_decal/trimline/yellow/filled/line{
 	dir = 10
@@ -65544,10 +65535,6 @@
 	volume = 600
 	},
 /obj/item/storage/box/ingredients/american,
-/obj/item/storage/box/ingredients/fruity,
-/obj/item/storage/box/ingredients/italian,
-/obj/item/storage/box/ingredients/vegetarian,
-/obj/item/storage/box/ingredients/fiesta,
 /turf/open/floor/iron/kitchen_coldroom/freezerfloor,
 /area/station/security/prison)
 "rxw" = (
@@ -69233,7 +69220,6 @@
 /turf/open/floor/iron/dark/smooth_large,
 /area/station/service/library)
 "sNb" = (
-/obj/structure/displaycase/forsale/kitchen,
 /obj/structure/table/wood,
 /turf/open/floor/wood/large,
 /area/station/service/bar)
@@ -123507,7 +123493,7 @@ kvZ
 oyU
 gyT
 aYM
-bnh
+bak
 koc
 sNI
 ugI

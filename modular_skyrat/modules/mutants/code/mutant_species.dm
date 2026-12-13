@@ -56,7 +56,6 @@
 /datum/species/mutant/infectious
 	name = "Mutated Abomination"
 	id = SPECIES_MUTANT_INFECTIOUS
-	//damage_modifier = 10 the original damage_modifier var was functionless, uncomment this if fixed, or replace with functional code
 	mutanteyes = /obj/item/organ/eyes/zombie
 	changesource_flags = MIRROR_BADMIN | WABBAJACK | ERT_SPAWN
 	bodypart_overrides = list(
@@ -79,6 +78,7 @@
 	. = ..()
 	mutant_hands_component = human_who_gained_species.AddComponent(__IMPLIED_TYPE__, mutant_hand_path = hands_to_give)
 	RegisterSignal(human_who_gained_species, COMSIG_MOB_AFTER_APPLY_DAMAGE, PROC_REF(queue_regeneration))
+	RegisterSignal(human_who_gained_species, COMSIG_LIVING_LIFE, PROC_REF(on_life))
 
 /datum/species/mutant/infectious/on_species_loss(mob/living/carbon/human/human_who_lost_species, datum/species/new_species, pref_load)
 	. = ..()
@@ -95,7 +95,6 @@
 	name = "Fast Mutated Abomination"
 	id = SPECIES_MUTANT_FAST
 	hands_to_give = /obj/item/mutant_hand/hnz_mutant_hand/fast
-	//damage_modifier = 0  the original damage_modifier var was functionless, uncomment this if fixed, or replace with functional code
 	/// The rate the mutants regenerate at
 	heal_rate = 0.5
 	bodypart_overrides = list(
@@ -116,7 +115,6 @@
 /datum/species/mutant/infectious/slow
 	name = "Slow Mutated Abomination"
 	id = SPECIES_MUTANT_SLOW
-	//damage_modifier = 15  the original damage_modifier var was functionless, uncomment this if fixed, or replace with functional code
 	/// The rate the mutants regenerate at
 	heal_rate = 1.5
 	bodypart_overrides = list(

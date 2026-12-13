@@ -396,7 +396,6 @@ ADMIN_VERB(toggle_lobby_transparency, R_ADMIN, "Toggle Lobby Transparency", "Tog
 				"stationTraits" = get_station_traits(),
 				"traitFeedback" = feedback,
 			))
-
 	return TRUE
 
 #undef LOBBY_TITLE_ASSET_NAME
