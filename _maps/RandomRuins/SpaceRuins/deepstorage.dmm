@@ -116,6 +116,7 @@
 /obj/effect/mapping_helpers/apc/away_general_access,
 /obj/structure/cable,
 /obj/effect/mapping_helpers/apc/cell_5k,
+/obj/effect/spawner/random/engineering/material_rare,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/deepstorage/crusher)
 "aH" = (
@@ -205,10 +206,10 @@
 /obj/item/storage/box/rxglasses,
 /obj/item/extinguisher,
 /obj/item/extinguisher,
-/obj/item/clothing/glasses/night,
-/obj/item/clothing/glasses/night,
 /obj/effect/turf_decal/delivery,
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/spawner/random/exotic/antag_gear_weak,
+/obj/effect/spawner/random/exotic/antag_gear_weak,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/deepstorage/storage)
 "aT" = (
@@ -388,6 +389,8 @@
 /obj/item/storage/box/ingredients/wildcard,
 /obj/item/storage/box/ingredients/wildcard,
 /obj/item/storage/box/ingredients/wildcard,
+/obj/effect/spawner/random/food_or_drink/any_snack_or_beverage,
+/obj/effect/spawner/random/food_or_drink/any_snack_or_beverage,
 /turf/open/floor/iron/cafeteria,
 /area/ruin/space/has_grav/deepstorage/kitchen)
 "bK" = (
@@ -776,6 +779,7 @@
 /obj/structure/table,
 /obj/structure/reagent_dispensers/wall/peppertank/directional/east,
 /obj/effect/spawner/random/exotic/tool,
+/obj/effect/spawner/random/exotic/tool,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/deepstorage/armory)
 "ey" = (
@@ -842,6 +846,8 @@
 	req_access = list("away_general")
 	},
 /obj/machinery/computer/security/telescreen/deep_storage/bunker/directional/north,
+/obj/effect/spawner/random/throwturretkit,
+/obj/effect/spawner/random/throwturretkit,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/deepstorage/airlock)
 "eL" = (
@@ -1624,6 +1630,8 @@
 /obj/item/clothing/shoes/combat,
 /obj/effect/turf_decal/delivery,
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/spawner/random/exotic/antag_gear_weak,
+/obj/effect/spawner/random/exotic/antag_gear_weak,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/deepstorage/storage)
 "rl" = (
@@ -1635,6 +1643,7 @@
 	dir = 6;
 	id = "bunkerrecycle"
 	},
+/obj/effect/spawner/random/engineering/material_cheap,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/deepstorage/crusher)
 "sw" = (
@@ -1669,6 +1678,8 @@
 	dir = 4
 	},
 /obj/item/storage/box/drinkingglasses,
+/obj/effect/spawner/random/food_or_drink/any_snack_or_beverage,
+/obj/effect/spawner/random/food_or_drink/any_snack_or_beverage,
 /turf/open/floor/iron/cafeteria,
 /area/ruin/space/has_grav/deepstorage/kitchen)
 "tG" = (
@@ -1745,6 +1756,9 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/deepstorage/hydroponics)
+"va" = (
+/turf/closed/mineral/random/high_chance,
+/area/ruin/space)
 "vm" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
 	dir = 4
@@ -1783,11 +1797,8 @@
 /area/ruin/space/has_grav/deepstorage/pharmacy)
 "wK" = (
 /obj/structure/table,
-/obj/item/storage/medkit/regular{
-	pixel_x = 4;
-	pixel_y = 4
-	},
-/obj/item/storage/medkit/regular,
+/obj/effect/spawner/random/medical/medkit,
+/obj/effect/spawner/random/medical/medkit,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/deepstorage/armory)
 "wZ" = (
@@ -2571,11 +2582,8 @@
 /area/ruin/space/has_grav/deepstorage)
 "Vo" = (
 /obj/structure/table,
-/obj/item/storage/medkit/brute{
-	pixel_x = 4;
-	pixel_y = 4
-	},
-/obj/item/storage/medkit/brute,
+/obj/effect/spawner/random/medical/medkit_rare,
+/obj/effect/spawner/random/medical/medkit_rare,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/deepstorage/armory)
 "Vs" = (
@@ -2821,7 +2829,7 @@ ab
 ab
 ab
 Kz
-ab
+va
 Kz
 Kz
 ab
@@ -2868,7 +2876,7 @@ Kz
 ab
 ab
 ab
-ab
+va
 Iy
 Iy
 ab
@@ -2905,10 +2913,10 @@ Kz
 (4,1,1) = {"
 Kz
 Kz
-ab
-ab
-ab
-ab
+va
+va
+va
+va
 Kz
 Kz
 Kz
@@ -2920,7 +2928,7 @@ Kz
 Kz
 Kz
 Kz
-ab
+va
 Iy
 Iy
 Iy
@@ -2969,7 +2977,7 @@ ab
 Kz
 Kz
 Kz
-ab
+va
 Kz
 Kz
 ab
@@ -2979,8 +2987,8 @@ Iy
 Kz
 ab
 ab
-ab
-ab
+va
+va
 ab
 ab
 Kz
@@ -2989,7 +2997,7 @@ Kz
 ab
 Kz
 ab
-ab
+va
 ab
 Kz
 Kz
@@ -3053,7 +3061,7 @@ Kz
 ab
 Kz
 Kz
-ab
+va
 Kz
 Kz
 Kz
@@ -3135,11 +3143,11 @@ Iy
 Iy
 Iy
 ab
+va
 ab
 ab
 ab
-ab
-ab
+va
 ab
 ab
 ab
@@ -3174,7 +3182,7 @@ ab
 ab
 ab
 ab
-ab
+va
 ab
 ab
 ab
@@ -3187,11 +3195,11 @@ Iy
 Iy
 ab
 ab
+va
 ab
-ab
-ab
-ab
-ab
+va
+va
+va
 ab
 ab
 ab
@@ -3222,6 +3230,13 @@ Kz
 Kz
 Kz
 ab
+va
+ab
+ab
+ab
+va
+va
+va
 ab
 ab
 ab
@@ -3234,6 +3249,7 @@ ab
 ab
 ab
 ab
+va
 ab
 ab
 ab
@@ -3242,23 +3258,15 @@ ab
 ab
 ab
 ab
-ab
-ab
-ab
-ab
-ab
-ab
-ab
-ab
-ab
+va
 ab
 ab
 ab
 Kz
 Kz
 ab
-ab
-ab
+va
+va
 Kz
 Kz
 Kz
@@ -3270,18 +3278,18 @@ Kz
 Kz
 Kz
 Kz
+va
+ab
+ab
+va
+va
 ab
 ab
 ab
 ab
 ab
-ab
-ab
-ab
-ab
-ab
-ab
-ab
+va
+va
 ab
 ab
 hU
@@ -3301,15 +3309,15 @@ dB
 dB
 dB
 dB
+va
+va
 ab
 ab
 ab
 ab
 ab
-ab
-ab
-ab
-ab
+va
+va
 ab
 Kz
 Kz
@@ -3325,7 +3333,7 @@ Kz
 Kz
 ab
 ab
-ab
+va
 ab
 ab
 ab
@@ -3354,13 +3362,13 @@ ei
 ey
 dB
 ab
-ab
+va
 MV
 gF
 gF
 gF
 gF
-ab
+va
 ab
 ab
 Kz
@@ -3380,8 +3388,8 @@ Kz
 ab
 Iy
 ab
-ab
-ab
+va
+va
 ab
 ab
 PG
@@ -3405,8 +3413,8 @@ dB
 Xt
 GI
 dB
-ab
-ab
+va
+va
 gF
 wu
 RT
@@ -3433,8 +3441,8 @@ ab
 Iy
 ab
 ab
-ab
-ab
+va
+va
 ab
 hU
 xg
@@ -3569,7 +3577,7 @@ Il
 jE
 gF
 ab
-ab
+va
 Kz
 Kz
 Iy
@@ -3621,13 +3629,13 @@ Az
 JV
 gF
 ab
-ab
+va
 Kz
 Kz
 Iy
 Iy
 Iy
-ab
+va
 ab
 "}
 (18,1,1) = {"
@@ -3641,7 +3649,7 @@ Kz
 Iy
 Iy
 ab
-ab
+va
 ab
 ab
 hU
@@ -3679,8 +3687,8 @@ Kz
 Iy
 Iy
 Iy
-ab
-ab
+va
+va
 "}
 (19,1,1) = {"
 Kz
@@ -3693,7 +3701,7 @@ Kz
 Iy
 Iy
 ab
-ab
+va
 ab
 ab
 hU
@@ -3730,9 +3738,9 @@ ab
 Kz
 Kz
 ab
-ab
-ab
-ab
+va
+va
+va
 "}
 (20,1,1) = {"
 Kz
@@ -3776,8 +3784,8 @@ ab
 Iy
 Iy
 Iy
-ab
-ab
+va
+va
 ab
 Kz
 Kz
@@ -3788,7 +3796,7 @@ Kz
 "}
 (21,1,1) = {"
 Kz
-ab
+va
 ab
 Kz
 Kz
@@ -3829,7 +3837,7 @@ Iy
 Iy
 Iy
 ab
-ab
+va
 ab
 ab
 Kz
@@ -3899,7 +3907,7 @@ Kz
 Kz
 Kz
 ab
-ab
+va
 ab
 af
 ah
@@ -3950,8 +3958,8 @@ Kz
 Kz
 Kz
 ab
-ab
-ab
+va
+va
 ab
 af
 ai
@@ -4002,7 +4010,7 @@ Kz
 Kz
 Kz
 ab
-ab
+va
 ab
 ab
 af
@@ -4210,8 +4218,8 @@ ab
 Kz
 Kz
 ab
-ab
-ab
+va
+va
 ab
 ag
 ak
@@ -4263,7 +4271,7 @@ Iy
 Kz
 Kz
 ab
-ab
+va
 ab
 ag
 al
@@ -4348,7 +4356,7 @@ fp
 hd
 fp
 ab
-ab
+va
 ab
 Iy
 ab
@@ -4400,7 +4408,7 @@ fp
 fp
 fp
 ab
-ab
+va
 ab
 Iy
 Iy
@@ -4452,7 +4460,7 @@ fp
 ab
 ab
 ab
-ab
+va
 ab
 Iy
 Iy
@@ -4465,14 +4473,14 @@ Kz
 (34,1,1) = {"
 Kz
 Kz
-ab
+va
 ab
 Kz
 Kz
 Kz
 Kz
 ab
-ab
+va
 ab
 ab
 ab
@@ -4523,7 +4531,7 @@ Kz
 Kz
 ab
 ab
-ab
+va
 ab
 ab
 ab
@@ -4554,7 +4562,7 @@ fD
 fp
 ab
 ab
-ab
+va
 ab
 ab
 ab
@@ -4575,7 +4583,7 @@ Kz
 Kz
 ab
 ab
-ab
+va
 ab
 ab
 ab
@@ -4605,8 +4613,8 @@ fp
 fp
 fp
 ab
-ab
-ab
+va
+va
 Kz
 ab
 ab
@@ -4630,8 +4638,8 @@ ab
 ab
 ab
 ab
-ab
-ab
+va
+va
 ab
 aQ
 bS
@@ -4642,7 +4650,7 @@ bS
 aQ
 ab
 ab
-ab
+va
 ab
 Iy
 Iy
@@ -4655,7 +4663,7 @@ ab
 ab
 ab
 ab
-ab
+va
 ab
 ab
 ab
@@ -4693,7 +4701,7 @@ aQ
 aQ
 aQ
 ab
-ab
+va
 ab
 ab
 Iy
@@ -4703,7 +4711,7 @@ ab
 ab
 ab
 ab
-ab
+va
 ab
 ab
 ab
@@ -4744,7 +4752,7 @@ ab
 ab
 ab
 ab
-ab
+va
 Iy
 Iy
 Iy
@@ -4755,11 +4763,11 @@ ab
 ab
 ab
 ab
+va
+va
 ab
 ab
-ab
-ab
-ab
+va
 ab
 Kz
 Kz
@@ -4790,26 +4798,26 @@ Kz
 ab
 ab
 ab
+va
+va
 ab
 ab
 ab
 ab
-ab
-ab
-ab
+va
 Iy
 ab
 ab
 ab
 ab
 ab
+va
+va
 ab
 ab
 ab
 ab
-ab
-ab
-ab
+va
 ab
 ab
 ab
@@ -4842,24 +4850,24 @@ Kz
 Kz
 Kz
 ab
+va
+va
+va
 ab
-ab
-ab
-ab
-Iy
-ab
-Iy
 Iy
 ab
 Iy
 Iy
+ab
 Iy
 Iy
+Iy
+Iy
+va
+va
 ab
 ab
-ab
-ab
-ab
+va
 ab
 ab
 ab
@@ -4989,7 +4997,7 @@ ab
 ab
 Iy
 Iy
-ab
+va
 ab
 Kz
 Kz
@@ -5041,7 +5049,7 @@ ab
 ab
 Iy
 Iy
-ab
+va
 Kz
 Kz
 ab
@@ -5079,7 +5087,7 @@ Kz
 Kz
 Kz
 ab
-ab
+va
 ab
 ab
 ab
@@ -5107,7 +5115,7 @@ Kz
 Kz
 Kz
 Kz
-ab
+va
 ab
 ab
 ab
@@ -5150,8 +5158,8 @@ Kz
 Kz
 Kz
 ab
-ab
-ab
+va
+va
 ab
 Kz
 Kz
@@ -5159,8 +5167,8 @@ Kz
 Kz
 Kz
 ab
-ab
-ab
+va
+va
 ab
 Kz
 Kz
@@ -5220,7 +5228,7 @@ Kz
 ab
 ab
 ab
-ab
+va
 Kz
 Kz
 Kz

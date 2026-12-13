@@ -572,7 +572,7 @@
 	faction = list("syndicate","xenomorph")
 	},
 /turf/closed/wall,
-/area/ruin/space)
+/area/ruin/space/has_grav/listeningstation)
 "vt" = (
 /obj/structure/marker_beacon/cerulean,
 /obj/structure/sign/nanotrasen/directional/south,
@@ -622,7 +622,7 @@
 	faction = list("syndicate","xenomorph")
 	},
 /turf/closed/wall,
-/area/ruin/space)
+/area/ruin/space/has_grav/listeningstation)
 "xh" = (
 /obj/effect/turf_decal/tile/red/opposingcorners,
 /obj/machinery/photocopier/gratis,
@@ -1189,6 +1189,11 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/sign/poster/contraband/random/directional/west,
+/obj/machinery/turretid{
+	pixel_y = 25;
+	ailock = 1;
+	control_area = "/area/ruin/space/has_grav/listeningstation"
+	},
 /turf/open/floor/carpet/red,
 /area/ruin/space/has_grav/listeningstation)
 "Oo" = (
