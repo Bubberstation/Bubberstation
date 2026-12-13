@@ -963,6 +963,7 @@
 "eq" = (
 /obj/structure/closet/crate/preopen,
 /obj/effect/spawner/random/exotic/tool,
+/obj/effect/spawner/random/exotic/tool,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/derelictoutpost/cargostorage)
 "es" = (
@@ -1011,9 +1012,8 @@
 /area/ruin/space/has_grav/derelictoutpost/cargostorage)
 "eA" = (
 /obj/structure/closet/crate,
-/obj/item/stack/sheet/iron/fifty,
-/obj/item/stack/sheet/iron/fifty,
 /obj/effect/turf_decal/delivery,
+/obj/item/stack/sheet/mineral/uranium/half,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/derelictoutpost/cargostorage)
 "eC" = (
@@ -1029,6 +1029,8 @@
 "eF" = (
 /obj/structure/closet/crate,
 /obj/effect/turf_decal/delivery,
+/obj/effect/spawner/random/engineering/material_rare,
+/obj/effect/spawner/random/engineering/material_rare,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/derelictoutpost/cargostorage)
 "eG" = (
@@ -1096,6 +1098,11 @@
 /obj/machinery/light/directional/north,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/derelictoutpost/cargostorage)
+"hA" = (
+/obj/structure/alien/weeds/creature,
+/obj/item/ammo_box/magazine/m45,
+/turf/open/floor/iron,
+/area/ruin/space/has_grav/derelictoutpost)
 "hF" = (
 /obj/structure/alien/weeds/creature,
 /obj/structure/alien/gelpod,
@@ -1223,7 +1230,6 @@
 /obj/item/gun/ballistic/automatic/pistol/m1911{
 	spawnwithmagazine = 0
 	},
-/obj/item/ammo_box/magazine/m45,
 /turf/open/misc/asteroid,
 /area/ruin/space/has_grav/derelictoutpost)
 "xT" = (
@@ -1237,6 +1243,12 @@
 /obj/machinery/light/small/directional/south,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/derelictoutpost)
+"yk" = (
+/obj/structure/closet/crate,
+/obj/item/stack/sheet/iron/fifty,
+/obj/item/stack/sheet/iron/fifty,
+/turf/open/floor/mineral/titanium/yellow,
+/area/ruin/space/has_grav/derelictoutpost/dockedship)
 "yl" = (
 /obj/effect/decal/cleanable/blood/old{
 	dir = 8;
@@ -1280,6 +1292,7 @@
 "Cr" = (
 /obj/structure/alien/weeds/creature,
 /obj/structure/alien/weeds/creature,
+/obj/item/ammo_box/magazine/m45,
 /turf/open/misc/asteroid,
 /area/ruin/space/has_grav/derelictoutpost)
 "Dd" = (
@@ -1903,7 +1916,7 @@ ar
 ax
 rS
 aO
-aO
+yk
 be
 bu
 be
@@ -2597,7 +2610,7 @@ bF
 bl
 dl
 bF
-bl
+hA
 ci
 bl
 vr
@@ -2634,7 +2647,7 @@ bF
 bF
 bF
 cC
-bl
+hA
 cC
 lM
 au

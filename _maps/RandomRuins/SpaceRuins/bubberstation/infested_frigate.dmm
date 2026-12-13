@@ -317,6 +317,10 @@
 	},
 /obj/effect/decal/cleanable/food/egg_smudge,
 /obj/machinery/light/small/broken/directional/south,
+/mob/living/basic/alien/sentinel{
+	loot = list(/obj/effect/gibspawner/xeno);
+	faction = list("syndicate","xenomorph")
+	},
 /turf/open/floor/iron/freezer,
 /area/ruin/space/has_grav/infested_frigate)
 "gz" = (
@@ -376,6 +380,10 @@
 /obj/item/ammo_casing/spent,
 /obj/item/ammo_casing/spent,
 /obj/item/ammo_casing/spent,
+/mob/living/basic/alien/sentinel{
+	loot = list(/obj/effect/gibspawner/xeno);
+	faction = list("syndicate","xenomorph")
+	},
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/space/has_grav/infested_frigate)
 "hd" = (
@@ -981,7 +989,8 @@
 "qE" = (
 /obj/structure/cable,
 /obj/effect/decal/cleanable/dirt,
-/obj/item/gun/energy/laser/scatter/shotty,
+/obj/effect/mob_spawn/corpse/human/syndicatepilot,
+/obj/item/clothing/mask/facehugger/impregnated,
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/space/has_grav/infested_frigate)
 "qY" = (
@@ -1544,10 +1553,9 @@
 	welded = 1;
 	dir = 4
 	},
-/mob/living/basic/trooper/syndicate/ranged/space{
-	name = "Lone Survivor";
-	desc = "The last surviving member of the frigate. Shaking heavily as they hold their SMG.";
-	health = 200
+/mob/living/basic/alien/sentinel{
+	loot = list(/obj/effect/gibspawner/xeno);
+	faction = list("syndicate","xenomorph")
 	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/space/has_grav/infested_frigate)
@@ -1741,6 +1749,7 @@
 	dir = 1
 	},
 /obj/effect/spawner/random/exotic/antag_gear,
+/obj/item/gun/ballistic/automatic/smartgun,
 /turf/open/floor/mineral/plastitanium/pod/dark,
 /area/ruin/space/has_grav/infested_frigate)
 "ES" = (
@@ -2331,6 +2340,14 @@
 	},
 /turf/open/floor/mineral/titanium/tiled/white,
 /area/ruin/space/has_grav/infested_frigate)
+"MC" = (
+/obj/effect/turf_decal{
+	icon_state = "warningline_white"
+	},
+/obj/structure/cable,
+/obj/machinery/suit_storage_unit/syndicate/softsuit,
+/turf/open/floor/mineral/plastitanium/pod/dark,
+/area/ruin/space/has_grav/infested_frigate)
 "MM" = (
 /obj/effect/turf_decal/tile/bar{
 	dir = 1
@@ -2726,6 +2743,10 @@
 /obj/effect/decal/cleanable/glass,
 /obj/item/ammo_casing/spent,
 /obj/structure/alien/weeds,
+/mob/living/basic/alien/sentinel{
+	loot = list(/obj/effect/gibspawner/xeno);
+	faction = list("syndicate","xenomorph")
+	},
 /turf/open/floor/mineral/plastitanium/pod/dark,
 /area/ruin/space/has_grav/infested_frigate)
 "Uc" = (
@@ -2984,7 +3005,11 @@
 	icon_state = "floor5-old"
 	},
 /obj/item/ammo_casing/spent,
-/obj/effect/mob_spawn/corpse/human/syndicatepilot,
+/obj/machinery/porta_turret/syndicate/pod{
+	dir = 4;
+	max_integrity = 60;
+	faction = list("syndicate","xenomorph")
+	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/space/has_grav/infested_frigate)
 "WW" = (
@@ -3101,6 +3126,9 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden,
 /obj/item/weldingtool/mini/empty,
+/mob/living/basic/alien{
+	faction = list("syndicate","xenomorph")
+	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/space/has_grav/infested_frigate)
 "YN" = (
@@ -3892,7 +3920,7 @@ pB
 ek
 fU
 ek
-hR
+MC
 yh
 yW
 ek
