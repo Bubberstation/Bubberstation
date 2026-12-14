@@ -12,7 +12,7 @@
 
 // For Skrell
 /datum/blood_type/copper
-	name = BLOOD_TYPE_COPPER
+	name = "CU"
 	dna_string = "Skrell DNA"
 	reagent_type = /datum/reagent/copper
 	color = BLOOD_COLOR_COPPER
@@ -30,7 +30,7 @@
 
 // For Proteans
 /datum/blood_type/nanite_slurry
-	name = BLOOD_TYPE_NANITE_SLURRY
+	name = "NS"
 	dna_string = "Nanite Slurry"
 	reagent_type = /datum/reagent/medicine/nanite_slurry
 	color = BLOOD_COLOR_NANITE_SLURRY
