@@ -74,7 +74,6 @@
 	head = /obj/item/clothing/head/beret/blueshield
 	box = /obj/item/storage/box/survival/security
 	belt = /obj/item/modular_computer/pda/crew/blueshield
-	suit_store = null //Originally blueshield gun, replaced it with choice for SAYA armblades or revolver
 	backpack_contents = list(/obj/item/choice_beacon/blueshield)
 	accessory = /obj/item/clothing/accessory/bubber/acc_medal/neckpin/centcom
 
@@ -119,7 +118,7 @@
 	var/static/list/selectable_gun_types = list(
 		"X-02 energy Revolver" = /obj/item/gun/energy/e_gun/blueshield,
 		"S.A.Y.A. shield armblades" = /obj/item/storage/box/shield_blades
-		)
+	)
 
 	return selectable_gun_types
 

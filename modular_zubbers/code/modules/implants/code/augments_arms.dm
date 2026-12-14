@@ -180,7 +180,7 @@
 /obj/item/melee/implantarmblade/shield/attack(mob/living/target, mob/living/user, list/modifiers, list/attack_modifiers)
 	if(user.has_status_effect(/datum/status_effect/shield_mantis_defense))
 		user.disarm(target, src)
-		user.changeNext_move(attack_speed)
+		return TRUE
 	else
 		return ..()
 
