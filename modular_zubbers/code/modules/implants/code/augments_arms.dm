@@ -119,8 +119,8 @@
 /obj/item/organ/cyberimp/arm/toolkit/armblade/shield/right_arm
 	valid_zones = list(BODY_ZONE_R_ARM = ORGAN_SLOT_RIGHT_ARM_AUG)
 
-/obj/item/organ/cyberimp/arm/toolkit/armblade/shield/emag_act()
-	to_chat(usr, span_notice("[src] shudders as it rejects your tampering! Nothing has changed."))
+/obj/item/organ/cyberimp/arm/toolkit/armblade/shield/emag_act(mob/user, obj/item/card/emag/emag_card)
+	to_chat(user, span_notice("[src] shudders as it rejects your tampering! Nothing has changed."))
 	return FALSE
 
 /obj/item/melee/implantarmblade/shield
@@ -182,7 +182,7 @@
 		user.disarm(target, src)
 		user.changeNext_move(attack_speed)
 	else
-		return . = ..()
+		return ..()
 
 /obj/item/melee/implantarmblade/shield/dropped(mob/user, silent = FALSE)
 	. = ..()
@@ -195,7 +195,8 @@
 
 /datum/status_effect/shield_mantis_defense
 	id = "mantis_defensive"
-	alert_type =  /atom/movable/screen/alert/status_effect/shield_mantis_defense
+	alert_type = /atom/movable/screen/alert/status_effect/shield_mantis_defense
+	tick_interval = STATUS_EFFECT_NO_TICK
 	//storing held items for when it was applied
 	var/list/active_sayas = list()
 

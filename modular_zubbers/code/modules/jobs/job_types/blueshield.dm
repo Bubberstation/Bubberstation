@@ -75,7 +75,7 @@
 	box = /obj/item/storage/box/survival/security
 	belt = /obj/item/modular_computer/pda/crew/blueshield
 	suit_store = null //Originally blueshield gun, replaced it with choice for SAYA armblades or revolver
-	backpack_contents = list(/obj/item/choice_beacon/blueshield/saya)
+	backpack_contents = list(/obj/item/choice_beacon/blueshield)
 	accessory = /obj/item/clothing/accessory/bubber/acc_medal/neckpin/centcom
 
 	id_trim = /datum/id_trim/job/blueshield
@@ -109,13 +109,13 @@
 	new /obj/item/autosurgeon/saya_armblade/r(src)
 	new /obj/item/autosurgeon/saya_armblade/l(src)
 
-/obj/item/choice_beacon/blueshield/saya
+/obj/item/choice_beacon/blueshield
 	name = "blueshield equipment beacon"
 	desc = "A single use beacon to deliver equipment of your choice. Please only call this in your office."
 	company_source = "Sol Security Solution"
 	company_message = span_bold("Supply pod incoming, please stand by.")
 
-/obj/item/choice_beacon/blueshield/saya/generate_display_names()
+/obj/item/choice_beacon/blueshield/generate_display_names()
 	var/static/list/selectable_gun_types = list(
 		"X-02 energy Revolver" = /obj/item/gun/energy/e_gun/blueshield,
 		"S.A.Y.A. shield armblades" = /obj/item/storage/box/shield_blades
