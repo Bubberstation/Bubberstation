@@ -184,11 +184,14 @@
 	else
 		return . = ..()
 
-/obj/item/melee/implantarmblade/shield/dropped(mob/living/user, silent = FALSE)
+/obj/item/melee/implantarmblade/shield/dropped(mob/user, silent = FALSE)
 	. = ..()
-	if(!user.has_status_effect(/datum/status_effect/shield_mantis_defense))
+	if(!isliving(user))
 		return
-	user.remove_status_effect(/datum/status_effect/shield_mantis_defense)
+	var/mob/living/living_user = user
+	if(!living_user.has_status_effect(/datum/status_effect/shield_mantis_defense))
+		return
+	living_user.remove_status_effect(/datum/status_effect/shield_mantis_defense)
 
 /datum/status_effect/shield_mantis_defense
 	id = "mantis_defensive"
@@ -213,7 +216,7 @@
 		saya.block_chance = initial(saya.block_chance) //Resets block chance for right and left hand
 	owner.remove_movespeed_modifier(/datum/movespeed_modifier/shield_blades)
 	owner.balloon_alert_to_viewers("stops blocking!")
-	UnregisterSignal(owner, SIGNAL_ADDTRAIT(TRAIT_INCAPACITATED), COMSIG_MOB_STATCHANGE, COMSIG_LIVING_STATUS_UNCONSCIOUS)
+	UnregisterSignal(owner, list(SIGNAL_ADDTRAIT(TRAIT_INCAPACITATED), COMSIG_MOB_STATCHANGE, COMSIG_LIVING_STATUS_UNCONSCIOUS))
 
 /datum/status_effect/shield_mantis_defense/proc/defense_check()
 	SIGNAL_HANDLER
