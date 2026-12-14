@@ -220,6 +220,7 @@
 	pixel_x = 2;
 	pixel_y = 9
 	},
+/obj/item/toy/plush/astra_plush,
 /turf/open/floor/wood,
 /area/misc/condo)
 "aI" = (
@@ -479,11 +480,11 @@
 	},
 /area/misc/condo)
 "bA" = (
-/obj/effect/spawner/structure/window/survival_pod,
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "silverfishbarshutters"
 	},
-/obj/machinery/door/poddoor{
+/obj/effect/spawner/structure/window/survival_pod,
+/obj/machinery/door/poddoor/preopen{
 	id = "silverfishblast"
 	},
 /turf/open/floor/plating/reinforced/airless,
@@ -535,11 +536,11 @@
 /turf/open/floor/iron/colony/white/texture,
 /area/misc/condo)
 "bH" = (
-/obj/effect/spawner/structure/window/survival_pod,
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "silverfishbathroomshutters"
 	},
-/obj/machinery/door/poddoor{
+/obj/effect/spawner/structure/window/survival_pod,
+/obj/machinery/door/poddoor/preopen{
 	id = "silverfishblast"
 	},
 /turf/open/floor/plating/reinforced/airless,
@@ -661,14 +662,11 @@
 /turf/open/floor/plating/airless,
 /area/misc/condo)
 "bY" = (
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "silverfishbridge"
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
 	},
-/obj/effect/spawner/structure/window/survival_pod,
-/obj/machinery/door/poddoor{
-	id = "silverfishblast"
-	},
-/turf/open/floor/plating/reinforced/airless,
+/obj/effect/light_emitter/interlink,
+/turf/open/floor/iron,
 /area/misc/condo)
 "bZ" = (
 /turf/open/floor/iron/shuttle/exploration/invertcorner{
@@ -937,11 +935,11 @@
 	},
 /area/misc/condo)
 "cQ" = (
-/obj/effect/spawner/structure/window/survival_pod,
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "silverfishkitchenshutters"
 	},
-/obj/machinery/door/poddoor{
+/obj/effect/spawner/structure/window/survival_pod,
+/obj/machinery/door/poddoor/preopen{
 	id = "silverfishblast"
 	},
 /turf/open/floor/plating/reinforced/airless,
@@ -1032,9 +1030,12 @@
 	},
 /area/misc/condo)
 "di" = (
-/obj/effect/spawner/structure/window/survival_pod,
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "silverfishquartersshutters"
+	},
+/obj/effect/spawner/structure/window/survival_pod,
+/obj/machinery/door/poddoor/preopen{
+	id = "silverfishblast"
 	},
 /turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
@@ -1054,11 +1055,11 @@
 	},
 /area/misc/condo)
 "dl" = (
-/obj/effect/spawner/structure/window/survival_pod,
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "silverfishbridge"
 	},
-/obj/machinery/door/poddoor{
+/obj/effect/spawner/structure/window/survival_pod,
+/obj/machinery/door/poddoor/preopen{
 	id = "silverfishblast"
 	},
 /turf/open/floor/plating/reinforced/airless,
@@ -1115,12 +1116,11 @@
 /turf/open/floor/mineral/plastitanium/pod/light,
 /area/misc/condo)
 "dr" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced/shuttle/survival_pod,
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "silverfishrearshutters"
 	},
-/obj/machinery/door/poddoor{
+/obj/effect/spawner/structure/window/survival_pod,
+/obj/machinery/door/poddoor/preopen{
 	id = "silverfishblast"
 	},
 /turf/open/floor/plating/reinforced/airless,
@@ -1204,7 +1204,10 @@
 /obj/structure/sign/flag/mothic/directional/south,
 /obj/structure/bed/double,
 /obj/item/bedsheet/cosmos/double,
+/obj/item/storage/box/donkpockets/donkpocketberry,
+/obj/structure/bed/double,
 /obj/item/toy/plush/myrthel_plush,
+/obj/item/toy/plush/hyutopi_plush,
 /turf/open/floor/wood,
 /area/misc/condo)
 "kf" = (
@@ -1241,6 +1244,13 @@
 /area/misc/condo)
 "oJ" = (
 /turf/closed/indestructible/reinforced,
+/area/misc/condo)
+"oS" = (
+/obj/effect/turf_decal/trimline/yellow/warning{
+	dir = 4
+	},
+/obj/effect/light_emitter/interlink,
+/turf/open/floor/mineral/plastitanium/pod/dark,
 /area/misc/condo)
 "pc" = (
 /obj/structure/chair/plastic{
@@ -1300,17 +1310,6 @@
 	id = "silverfishbathroomshutters"
 	},
 /turf/open/floor/mineral/plastitanium/pod/light,
-/area/misc/condo)
-"tH" = (
-/obj/effect/light_emitter/interlink,
-/turf/open/floor/plating,
-/area/misc/condo)
-"tM" = (
-/obj/effect/turf_decal/trimline/yellow/warning{
-	dir = 4
-	},
-/obj/effect/light_emitter/interlink,
-/turf/open/floor/mineral/plastitanium/pod/dark,
 /area/misc/condo)
 "tW" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
@@ -1403,6 +1402,10 @@
 	dir = 8
 	},
 /turf/open/floor/iron/grimy,
+/area/misc/condo)
+"Cq" = (
+/obj/effect/light_emitter/interlink,
+/turf/open/floor/plating,
 /area/misc/condo)
 "Du" = (
 /obj/effect/turf_decal/trimline/yellow/warning,
@@ -1540,6 +1543,10 @@
 	},
 /turf/open/floor/iron,
 /area/misc/condo)
+"PC" = (
+/obj/effect/light_emitter/interlink,
+/turf/open/floor/iron,
+/area/misc/condo)
 "Qb" = (
 /obj/structure/table/reinforced/plastitaniumglass,
 /obj/machinery/button/door{
@@ -1572,10 +1579,6 @@
 /area/misc/condo)
 "Rc" = (
 /turf/open/floor/catwalk_floor,
-/area/misc/condo)
-"Re" = (
-/obj/effect/light_emitter/interlink,
-/turf/open/floor/iron,
 /area/misc/condo)
 "RN" = (
 /obj/machinery/conveyor/auto,
@@ -1612,13 +1615,6 @@
 "VF" = (
 /obj/structure/marker_beacon/bronze,
 /turf/open/floor/mineral/plastitanium/pod/dark,
-/area/misc/condo)
-"Wg" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/obj/effect/light_emitter/interlink,
-/turf/open/floor/iron,
 /area/misc/condo)
 "XI" = (
 /obj/effect/turf_decal/trimline/yellow/warning{
@@ -1711,7 +1707,7 @@ oJ
 cB
 cB
 oJ
-Wg
+bY
 sq
 Zj
 Kb
@@ -1735,7 +1731,7 @@ Kb
 Kb
 in
 sq
-Wg
+bY
 oJ
 "}
 (3,1,1) = {"
@@ -1776,7 +1772,7 @@ oJ
 ZX
 Nn
 Ax
-tM
+oS
 pO
 pO
 cZ
@@ -1794,7 +1790,7 @@ YO
 cZ
 pO
 pO
-tM
+oS
 Pj
 Nn
 ZX
@@ -2086,7 +2082,7 @@ Rc
 HZ
 ZG
 Ax
-tH
+Cq
 cZ
 bc
 cM
@@ -2104,7 +2100,7 @@ cr
 dv
 ct
 cZ
-tH
+Cq
 Pj
 Nn
 ZX
@@ -2221,7 +2217,7 @@ dl
 dl
 dl
 dl
-bY
+dl
 cU
 cZ
 cD
@@ -2374,7 +2370,7 @@ cZ
 JA
 JA
 JA
-tH
+Cq
 JA
 JA
 JA
@@ -2445,7 +2441,7 @@ cZ
 az
 JA
 JA
-tH
+Cq
 Pj
 Nn
 ZX
@@ -2459,7 +2455,7 @@ ZX
 wh
 Ax
 JA
-tH
+Cq
 JA
 JA
 cZ
@@ -2634,7 +2630,7 @@ IM
 ZX
 ZX
 ZX
-Re
+PC
 oJ
 "}
 (32,1,1) = {"
