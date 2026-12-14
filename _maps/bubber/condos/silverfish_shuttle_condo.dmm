@@ -222,6 +222,12 @@
 	},
 /turf/open/floor/wood,
 /area/misc/condo)
+"aI" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 10
+	},
+/turf/open/floor/iron/grimy,
+/area/misc/condo)
 "aJ" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
 	dir = 1
@@ -365,6 +371,13 @@
 	},
 /turf/open/floor/plating/airless,
 /area/misc/condo)
+"bi" = (
+/obj/structure/marker_beacon/bronze,
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/turf/open/floor/iron,
+/area/misc/condo)
 "bj" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 1
@@ -470,6 +483,9 @@
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "silverfishbarshutters"
 	},
+/obj/machinery/door/poddoor{
+	id = "silverfishblast"
+	},
 /turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
 "bB" = (
@@ -522,6 +538,9 @@
 /obj/effect/spawner/structure/window/survival_pod,
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "silverfishbathroomshutters"
+	},
+/obj/machinery/door/poddoor{
+	id = "silverfishblast"
 	},
 /turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
@@ -646,6 +665,9 @@
 	id = "silverfishbridge"
 	},
 /obj/effect/spawner/structure/window/survival_pod,
+/obj/machinery/door/poddoor{
+	id = "silverfishblast"
+	},
 /turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
 "bZ" = (
@@ -919,6 +941,9 @@
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "silverfishkitchenshutters"
 	},
+/obj/machinery/door/poddoor{
+	id = "silverfishblast"
+	},
 /turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
 "cR" = (
@@ -1033,6 +1058,9 @@
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "silverfishbridge"
 	},
+/obj/machinery/door/poddoor{
+	id = "silverfishblast"
+	},
 /turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
 "dm" = (
@@ -1092,6 +1120,9 @@
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "silverfishrearshutters"
 	},
+/obj/machinery/door/poddoor{
+	id = "silverfishblast"
+	},
 /turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
 "du" = (
@@ -1131,11 +1162,27 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/mineral/plastitanium/pod/light,
 /area/misc/condo)
+"gb" = (
+/obj/effect/turf_decal/stripes/corner{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/misc/condo)
 "hD" = (
 /obj/machinery/computer/operating{
 	dir = 4
 	},
 /turf/open/floor/mineral/plastitanium/pod/dark,
+/area/misc/condo)
+"if" = (
+/obj/machinery/conveyor/auto,
+/turf/open/floor/iron,
+/area/misc/condo)
+"in" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 9
+	},
+/turf/open/floor/iron,
 /area/misc/condo)
 "iX" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
@@ -1186,6 +1233,12 @@
 	initial_gas_mix = "o2=22.01;n2=82.12;co2=0.11;TEMP=292.73"
 	},
 /area/misc/condo)
+"nc" = (
+/obj/effect/turf_decal/arrows{
+	dir = 1
+	},
+/turf/open/floor/mineral/plastitanium/pod/dark,
+/area/misc/condo)
 "oJ" = (
 /turf/closed/indestructible/reinforced,
 /area/misc/condo)
@@ -1198,6 +1251,33 @@
 "pu" = (
 /obj/structure/table,
 /turf/open/floor/iron/grimy,
+/area/misc/condo)
+"pO" = (
+/obj/effect/turf_decal/trimline/yellow/warning{
+	dir = 4
+	},
+/turf/open/floor/mineral/plastitanium/pod/dark,
+/area/misc/condo)
+"qA" = (
+/obj/structure/marker_beacon/bronze,
+/obj/effect/turf_decal/stripes/line,
+/turf/open/floor/iron,
+/area/misc/condo)
+"qL" = (
+/obj/machinery/conveyor/auto{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/misc/condo)
+"sq" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/misc/condo)
+"tb" = (
+/obj/effect/turf_decal/loading_area,
+/turf/open/floor/iron,
 /area/misc/condo)
 "tg" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
@@ -1240,6 +1320,12 @@
 	},
 /turf/open/floor/wood,
 /area/misc/condo)
+"wh" = (
+/obj/effect/turf_decal/arrows{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/misc/condo)
 "wR" = (
 /turf/open/floor/mineral/plastitanium/pod/dark,
 /area/misc/condo)
@@ -1258,6 +1344,15 @@
 	id = "silverfishrearshutters"
 	},
 /turf/open/floor/mineral/plastitanium/pod/dark,
+/area/misc/condo)
+"Ax" = (
+/obj/effect/turf_decal/stripes/line,
+/turf/open/floor/iron,
+/area/misc/condo)
+"AM" = (
+/obj/effect/turf_decal/delivery,
+/obj/structure/closet/crate,
+/turf/open/floor/iron,
 /area/misc/condo)
 "Bk" = (
 /obj/structure/toilet{
@@ -1278,6 +1373,12 @@
 	normaldoorcontrol = 1;
 	specialfunctions = 4
 	},
+/obj/structure/reagent_dispensers/keg{
+	name = "55 gallon drum of lube";
+	desc = "God is dead, and you killed them.";
+	reagent_id = /datum/reagent/lube;
+	icon_state = "water_fools"
+	},
 /turf/open/floor/mineral/plastitanium/pod/light,
 /area/misc/condo)
 "Ck" = (
@@ -1285,6 +1386,12 @@
 	dir = 1
 	},
 /turf/open/floor/iron/shuttle/exploration/invertcorner,
+/area/misc/condo)
+"Cp" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/turf/open/floor/iron/grimy,
 /area/misc/condo)
 "Du" = (
 /obj/effect/turf_decal/trimline/yellow/warning,
@@ -1337,15 +1444,23 @@
 	},
 /turf/open/floor/iron/colony/white/texture,
 /area/misc/condo)
+"Hp" = (
+/obj/effect/turf_decal/siding/wood,
+/turf/open/floor/iron/grimy,
+/area/misc/condo)
 "HZ" = (
 /obj/machinery/door/airlock/service{
 	name = "Cargo Elevator"
 	},
 /turf/open/floor/plating,
 /area/misc/condo)
+"IM" = (
+/obj/structure/marker_beacon/bronze,
+/turf/open/floor/iron,
+/area/misc/condo)
 "JA" = (
-/turf/open/floor/catwalk_floor,
-/area/space)
+/turf/open/floor/plating,
+/area/misc/condo)
 "JH" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
 	dir = 1
@@ -1356,6 +1471,12 @@
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/mineral/plastitanium/pod/light,
+/area/misc/condo)
+"Kb" = (
+/obj/effect/turf_decal/trimline/yellow/warning{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/dark,
 /area/misc/condo)
 "KW" = (
 /obj/machinery/light/small/directional/west,
@@ -1389,12 +1510,37 @@
 /obj/effect/spawner/structure/window/survival_pod,
 /turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
+"Ph" = (
+/obj/effect/turf_decal/arrows{
+	dir = 4
+	},
+/turf/open/floor/iron,
+/area/misc/condo)
+"Pj" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/turf/open/floor/iron,
+/area/misc/condo)
+"Po" = (
+/obj/effect/turf_decal/stripes/corner{
+	dir = 1
+	},
+/turf/open/floor/iron,
+/area/misc/condo)
 "Qb" = (
 /obj/structure/table/reinforced/plastitaniumglass,
 /obj/machinery/button/door{
 	id = "silverfishbridge";
-	name = "Window Shutters Control";
-	pixel_y = -5
+	name = "Bridge Shutters Control";
+	pixel_y = -5;
+	pixel_x = -5
+	},
+/obj/machinery/button/door{
+	id = "silverfishblast";
+	name = "Blast Shields Control";
+	pixel_y = -5;
+	pixel_x = 5
 	},
 /obj/machinery{
 	icon = 'modular_skyrat/modules/aesthetics/intercom/icons/intercom.dmi';
@@ -1416,8 +1562,10 @@
 /turf/open/floor/catwalk_floor,
 /area/misc/condo)
 "RN" = (
-/turf/open/space/basic,
-/area/space)
+/obj/machinery/conveyor/auto,
+/obj/structure/plasticflaps,
+/turf/open/floor/plating,
+/area/misc/condo)
 "RX" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
 	dir = 1
@@ -1429,6 +1577,7 @@
 /area/misc/condo)
 "Ti" = (
 /obj/structure/chair/plastic,
+/obj/structure/sign/departments/cargo/directional/north,
 /turf/open/floor/iron,
 /area/misc/condo)
 "UI" = (
@@ -1437,6 +1586,16 @@
 	},
 /obj/item/reagent_containers/cup/soup_pot,
 /turf/open/floor/iron/colony/white/texture,
+/area/misc/condo)
+"UT" = (
+/obj/effect/turf_decal/arrows{
+	dir = 1
+	},
+/turf/open/floor/iron,
+/area/misc/condo)
+"VF" = (
+/obj/structure/marker_beacon/bronze,
+/turf/open/floor/mineral/plastitanium/pod/dark,
 /area/misc/condo)
 "XI" = (
 /obj/effect/turf_decal/trimline/yellow/warning{
@@ -1457,8 +1616,9 @@
 /turf/open/floor/iron/shuttle/exploration/blanktile,
 /area/misc/condo)
 "Ym" = (
-/turf/closed/indestructible/reinforced,
-/area/space)
+/obj/structure/marker_beacon/teal,
+/turf/open/floor/plating,
+/area/misc/condo)
 "YG" = (
 /obj/machinery/computer{
 	dir = 8;
@@ -1474,6 +1634,12 @@
 	icon_state = "fake_door"
 	},
 /area/misc/condo)
+"Zj" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 10
+	},
+/turf/open/floor/iron,
+/area/misc/condo)
 "ZG" = (
 /obj/effect/turf_decal/vg_decals/numbers/two{
 	pixel_x = 7
@@ -1488,8 +1654,8 @@
 /area/misc/condo)
 
 (1,1,1) = {"
-RN
-RN
+cB
+cB
 oJ
 oJ
 oJ
@@ -1513,113 +1679,113 @@ zC
 zC
 zC
 zC
-zC
+oJ
 oJ
 oJ
 oJ
 "}
 (2,1,1) = {"
-RN
-RN
+cB
+cB
 oJ
-ZX
-ZX
-ZX
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-ZX
-ZX
+sq
+sq
+Zj
+Kb
+Kb
+Kb
+Kb
+Kb
+Kb
+Kb
+Kb
+Kb
+Kb
+Kb
+Kb
+Kb
+Kb
+Kb
+Kb
+Kb
+Kb
+Kb
+in
+sq
+sq
 oJ
 "}
 (3,1,1) = {"
-RN
-RN
+cB
+cB
 oJ
 ZX
 Nn
-ZX
+Ax
 wR
 wR
+nc
+wR
+VF
+wR
+nc
 wR
 wR
+VF
 wR
 wR
+nc
+wR
+VF
+wR
+nc
 wR
 wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-wR
-ZX
+Pj
 Nn
+ZX
 oJ
 "}
 (4,1,1) = {"
-RN
-RN
+cB
+cB
 oJ
 ZX
 Nn
-ZX
-wR
-wR
-wR
+Ax
+pO
+pO
+pO
 cZ
 bp
 cZ
 aj
 br
 ai
-wR
+pO
 dj
 br
 aj
 cZ
 YO
 cZ
-wR
-wR
-wR
-wR
-ZX
+pO
+pO
+pO
+Pj
 Nn
+ZX
 oJ
 "}
 (5,1,1) = {"
-RN
-RN
+cB
+cB
 oJ
 ZX
 Nn
-ZX
-cB
-cB
+Ax
+JA
+JA
 ap
 cZ
 ao
@@ -1635,22 +1801,22 @@ cZ
 ao
 cZ
 an
-cB
-cB
-cB
-ZX
+JA
+JA
+Pj
 Nn
+ZX
 oJ
 "}
 (6,1,1) = {"
-RN
-RN
+cB
+cB
 oJ
 ZX
 Nn
-ZX
-cB
-cB
+Ax
+Ym
+JA
 ad
 cZ
 iX
@@ -1666,21 +1832,21 @@ cZ
 au
 cZ
 ad
-cB
-cB
-cB
-ZX
+JA
+Ym
+Pj
 Nn
+ZX
 oJ
 "}
 (7,1,1) = {"
-RN
-RN
+cB
+cB
 oJ
 ZX
-ZX
-ZX
-cB
+Ph
+Ax
+JA
 XI
 cZ
 cZ
@@ -1698,20 +1864,20 @@ aQ
 cZ
 cZ
 aM
-cB
-cB
-ZX
+JA
+Pj
+Ph
 ZX
 oJ
 "}
 (8,1,1) = {"
-RN
-RN
+cB
+cB
 oJ
 ZX
 Nn
-cB
-cB
+Ax
+JA
 cZ
 cZ
 cb
@@ -1729,20 +1895,20 @@ aS
 da
 cZ
 cZ
-cB
-cB
-ZX
+JA
+Pj
 Nn
+ZX
 oJ
 "}
 (9,1,1) = {"
-RN
-RN
+cB
+cB
 oJ
 ZX
 Nn
-cB
-cB
+qA
+JA
 cZ
 at
 bR
@@ -1760,20 +1926,20 @@ cR
 aW
 ce
 cZ
-cB
-cB
-ZX
+JA
+bi
 Nn
+ZX
 oJ
 "}
 (10,1,1) = {"
-RN
-RN
+cB
+cB
 oJ
 ZX
 Nn
-cB
-cB
+Ax
+JA
 cZ
 ck
 cR
@@ -1791,20 +1957,20 @@ bU
 cR
 bm
 cZ
-cB
-cB
-ZX
+JA
+Pj
 Nn
+ZX
 oJ
 "}
 (11,1,1) = {"
-Ym
-Ym
+oJ
+oJ
 oJ
 oJ
 Nn
-cB
-cB
+Ax
+JA
 cZ
 cZ
 tW
@@ -1822,20 +1988,20 @@ cZ
 tW
 cZ
 cZ
-cB
-cB
+JA
+Pj
+Nn
 ZX
-Nn
 oJ
 "}
 (12,1,1) = {"
-JA
-JA
+Rc
+Rc
 Rc
 oJ
 ZX
-cB
-cB
+Ax
+JA
 bA
 tZ
 bv
@@ -1853,20 +2019,20 @@ bG
 dv
 bP
 cQ
-cB
-cB
+Ym
+Pj
 ZX
 ZX
 oJ
 "}
 (13,1,1) = {"
-JA
-JA
+Rc
+Rc
 Rc
 HZ
 ZX
-cB
-cB
+Ax
+JA
 bA
 aw
 bv
@@ -1884,20 +2050,20 @@ UI
 dv
 cf
 cQ
-cB
-cB
-ZX
+JA
+Pj
+Ph
 ZX
 oJ
 "}
 (14,1,1) = {"
-JA
-JA
+Rc
+Rc
 Rc
 HZ
 ZG
-cB
-cB
+Ax
+JA
 cZ
 bc
 cM
@@ -1915,20 +2081,20 @@ cr
 dv
 ct
 cZ
-cB
-cB
-ZX
+JA
+Pj
 Nn
+ZX
 oJ
 "}
 (15,1,1) = {"
-JA
-JA
+Rc
+Rc
 Rc
 HZ
 ZX
-cB
-cB
+Ax
+JA
 bA
 aD
 cM
@@ -1946,20 +2112,20 @@ dz
 dv
 db
 cQ
-cB
-cB
-ZX
+JA
+Pj
 Nn
+ZX
 oJ
 "}
 (16,1,1) = {"
-JA
-JA
+Rc
+Rc
 Rc
 oJ
 ZX
-cB
-cB
+Ax
+JA
 bA
 cV
 cM
@@ -1977,20 +2143,20 @@ am
 dv
 Fx
 cQ
-cB
-cB
-ZX
+JA
+Pj
 Nn
+ZX
 oJ
 "}
 (17,1,1) = {"
-Ym
-Ym
+oJ
+oJ
 oJ
 oJ
 Nn
-cB
-cB
+Ax
+Ym
 cZ
 cZ
 ah
@@ -2008,20 +2174,20 @@ cZ
 JH
 cZ
 cZ
-cB
-cB
-ZX
+Ym
+Pj
 Nn
+ZX
 oJ
 "}
 (18,1,1) = {"
-RN
-Ym
-ZX
-ZX
+cB
+oJ
+AM
+tb
 Nn
-cB
-cB
+Ax
+JA
 cZ
 cv
 aa
@@ -2039,70 +2205,70 @@ cD
 cM
 cT
 cZ
-cB
-cB
-ZX
+JA
+Pj
 Nn
+ZX
 oJ
 "}
 (19,1,1) = {"
-RN
-Ym
-ZX
+cB
+oJ
+qL
 ZX
 Nn
-cB
-cB
+Ax
+JA
 cZ
 cv
 dq
 aa
 bH
 bJ
-cB
-cB
-cB
-cB
-cB
+JA
+JA
+JA
+JA
+JA
 ca
 di
 cI
 du
 dn
 cZ
-cB
-cB
-ZX
+JA
+Pj
 Nn
+ZX
 oJ
 "}
 (20,1,1) = {"
-Ym
-Ym
-ZX
+oJ
+oJ
+qL
 ZX
 Nn
-cB
-cB
+Ax
+JA
 cZ
 cZ
 Ew
 aa
 bH
-cB
-cB
-cB
-cB
-cB
-cB
-cB
+JA
+JA
+JA
+JA
+JA
+JA
+JA
 di
 ab
 ar
 cZ
 cZ
-cB
-cB
+JA
+Pj
 ZX
 ZX
 oJ
@@ -2110,403 +2276,372 @@ oJ
 (21,1,1) = {"
 RN
 RN
+if
 ZX
-ZX
-ZX
-cB
-cB
+Nn
+Ax
+JA
 cA
 cZ
 Ex
 bf
 cZ
-cB
-cB
-cB
-cB
-cB
-cB
-cB
+JA
+JA
+JA
+JA
+JA
+JA
+JA
 cZ
 RX
 jv
 cZ
 az
-cB
-cB
-ZX
+JA
+Pj
+Ph
 ZX
 oJ
 "}
 (22,1,1) = {"
-Ym
-Ym
+oJ
+oJ
 Ti
 ZX
-Nn
-cB
-cB
-cB
+wh
+Ax
+Ym
+JA
 cZ
 cZ
 dA
 cZ
-cB
-cB
-cB
-cB
-cB
-cB
-cB
+JA
+JA
+JA
+JA
+JA
+JA
+JA
 cZ
 aK
 cZ
 cZ
-cB
-cB
-cB
-ZX
+JA
+Ym
+Pj
 Nn
+ZX
 oJ
 "}
 (23,1,1) = {"
-RN
-Ym
+cB
+oJ
 ZX
 ZX
 Nn
-cB
-cB
-cB
+qA
+JA
+JA
 NH
 cZ
 bB
 cZ
-cB
-cB
-cB
-cB
-cB
-cB
-cB
+JA
+JA
+JA
+JA
+JA
+JA
+JA
 cZ
 Bk
 cZ
 NH
-cB
-cB
-cB
-ZX
+JA
+JA
+bi
 Nn
+ZX
 oJ
 "}
 (24,1,1) = {"
-RN
-Ym
+cB
+oJ
 ZX
 ZX
 Nn
-cB
-cB
-cB
+Ax
+JA
+JA
 bX
 cZ
 cZ
 cZ
-cB
-cB
-cB
-cB
-cB
-cB
-cB
+JA
+JA
+JA
+JA
+JA
+JA
+JA
 cZ
 cZ
 cZ
 bh
-cB
-cB
-cB
-ZX
+JA
+JA
+Pj
 Nn
+ZX
 oJ
 "}
 (25,1,1) = {"
-RN
-Ym
+cB
+oJ
 ZX
 ZX
 Nn
-cB
-cB
-cB
-cB
+Ax
+JA
+JA
+JA
 cA
 cZ
 cZ
-cB
-cB
-cB
-cB
-cB
-cB
-cB
+JA
+JA
+JA
+JA
+JA
+JA
+JA
 cZ
 cZ
 az
-cB
-cB
-cB
-cB
-ZX
+JA
+JA
+JA
+Pj
 Nn
+ZX
 oJ
 "}
 (26,1,1) = {"
-RN
-Ym
+cB
+oJ
 ZX
 ZX
-ZX
-cB
-cB
-cB
-cB
-cB
+wh
+Ax
+JA
+JA
+JA
+JA
 cZ
 cZ
-cB
-cB
-cB
-cB
-cB
-cB
-cB
+JA
+JA
+JA
+JA
+JA
+JA
+JA
 cZ
 cZ
-cB
-cB
-cB
-cB
-cB
-ZX
+JA
+JA
+JA
+JA
+Pj
+Ph
 ZX
 oJ
 "}
 (27,1,1) = {"
-RN
+cB
+oJ
+Cp
+aI
+Nn
+Ax
 Ym
-ZX
-ZX
+JA
+JA
+JA
+cZ
+cZ
+JA
+JA
+JA
+JA
+JA
+JA
+JA
+cZ
+cZ
+JA
+JA
+JA
+Ym
+Pj
 Nn
-cB
-cB
-cB
-cB
-cB
-cZ
-cZ
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cZ
-cZ
-cB
-cB
-cB
-cB
-cB
 ZX
-Nn
 oJ
 "}
 (28,1,1) = {"
-RN
-Ym
-LT
-LT
+cB
+oJ
+pc
+Hp
 Nn
-cB
-cB
-cB
-cB
-cB
-cB
+Ax
+JA
+JA
+JA
+JA
+JA
 cZ
-cB
-cB
-cB
-cB
-cB
-cB
-cB
+JA
+JA
+JA
+JA
+JA
+JA
+JA
 cZ
-cB
-cB
-cB
-cB
-cB
-cB
+JA
+JA
+JA
+JA
+JA
+Pj
+Nn
 ZX
-Nn
 oJ
 "}
 (29,1,1) = {"
-RN
-Ym
-pc
-LT
+cB
+oJ
+pu
+Hp
 Nn
-cB
-cB
-cB
-cB
-cB
-cB
+gb
+sq
+sq
+sq
+sq
+sq
 cZ
-cB
-cB
-cB
-cB
-cB
-cB
-cB
+sq
+sq
+sq
+sq
+sq
+sq
+sq
 cZ
-cB
-cB
-cB
-cB
-cB
-cB
+sq
+sq
+sq
+sq
+sq
+Po
+Nn
 ZX
-Nn
 oJ
 "}
 (30,1,1) = {"
-RN
-Ym
-pu
-LT
-Nn
-Nn
-Nn
-Nn
 cB
+oJ
+dy
+Hp
+Nn
+Nn
+Nn
+Nn
+UT
 Nn
 Nn
 av
 Nn
-cB
+UT
 Nn
 Nn
 Nn
-cB
+UT
 Nn
 av
 Nn
 Nn
-cB
-cB
+UT
 Nn
 Nn
 Nn
 Nn
+ZX
 oJ
 "}
 (31,1,1) = {"
-RN
-Ym
-dy
+cB
+oJ
 LT
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
+Hp
+ZX
+ZX
+ZX
+IM
+ZX
+ZX
+ZX
+ZX
+ZX
+ZX
+ZX
+ZX
+ZX
+ZX
+ZX
+ZX
+ZX
+ZX
+ZX
+IM
+ZX
+ZX
 ZX
 ZX
 oJ
 "}
 (32,1,1) = {"
-RN
-Ym
-LT
-LT
 cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-cB
-ZX
-ZX
 oJ
-"}
-(33,1,1) = {"
-RN
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
-Ym
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
+oJ
 "}
