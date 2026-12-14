@@ -119,6 +119,10 @@
 /obj/item/organ/cyberimp/arm/toolkit/armblade/shield/right_arm
 	valid_zones = list(BODY_ZONE_R_ARM = ORGAN_SLOT_RIGHT_ARM_AUG)
 
+/obj/item/organ/cyberimp/arm/toolkit/armblade/shield/emag_act()
+	to_chat(usr, span_notice("[src] shudders as it rejects your tampering! Nothing has changed."))
+	return FALSE
+
 /obj/item/melee/implantarmblade/shield
 	name = "S.A.Y.A. arm defense system"
 	desc = "Durable retractable blade made from hard materials, featuring a wide shield design. Purposefully sacrificing offensive capabilities and user mobility in favor of enhanced protection. Primarily issued to personnel safeguarding valuable targets. One of the many combat augmentations created by Muramasa Munitions."
@@ -173,14 +177,14 @@
 			return TRUE
 	return FALSE
 
-/obj/item/melee/implantarmblade/shield/attack(mob/living/target, mob/living/user)
-	if(user.has_status_effect(/datum/status_effect/shield_mantis_defense) && iscarbon(target))
+/obj/item/melee/implantarmblade/shield/attack(mob/living/target, mob/living/user, list/modifiers, list/attack_modifiers)
+	if(user.has_status_effect(/datum/status_effect/shield_mantis_defense))
 		user.disarm(target)
 		user.changeNext_move(attack_speed)
 	else
 		return . = ..()
 
-/obj/item/melee/implantarmblade/shield/dropped(mob/living/user)
+/obj/item/melee/implantarmblade/shield/dropped(mob/living/user, silent = FALSE)
 	. = ..()
 	if(!user.has_status_effect(/datum/status_effect/shield_mantis_defense))
 		return
@@ -212,6 +216,7 @@
 	UnregisterSignal(owner, SIGNAL_ADDTRAIT(TRAIT_INCAPACITATED), COMSIG_MOB_STATCHANGE, COMSIG_LIVING_STATUS_UNCONSCIOUS)
 
 /datum/status_effect/shield_mantis_defense/proc/defense_check()
+	SIGNAL_HANDLER
 	if(owner.stat >= HARD_CRIT || owner.IsUnconscious() || HAS_TRAIT_FROM(owner, TRAIT_INCAPACITATED, STAMINA))
 		owner.remove_status_effect(/datum/status_effect/shield_mantis_defense)
 
@@ -228,13 +233,13 @@
 /obj/item/autosurgeon/saya_armblade
 	desc = "An autosurgeon that contains a S.A.Y.A armblade implant."
 	starting_organ = /obj/item/organ/cyberimp/arm/toolkit/armblade/shield
+	uses = 1
 
 /obj/item/autosurgeon/saya_armblade/r //left and right version to prevent the blueshield accidentally installing both on the same arm and needing surgery
 	name = "RIGHT S.A.Y.A. autosurgeon"
 	desc = "A single use autosurgeon that contains a S.A.Y.A. armblade augment. A screwdriver can be used to remove it, but implants can't be placed back in. \
 		A label to the side explains how the shielding functionalities only work when two identical implants are installed on different arms, and that after a number \
 		of complaints, the autosurgeons have been configured to only work with one arm specifically. This one has 'RIGHT' written on big red letters."
-	uses = 1
 	starting_organ = /obj/item/organ/cyberimp/arm/toolkit/armblade/shield/right_arm
 
 /obj/item/autosurgeon/saya_armblade/l
@@ -242,7 +247,6 @@
 	desc = "A single use autosurgeon that contains a S.A.Y.A. armblade augment. A screwdriver can be used to remove it, but implants can't be placed back in. \
 		A label to the side explains how the shielding functionalities only work when two identical implants are installed on different arms, and that after a number \
 		of complaints, the autosurgeons have been configured to only work with one arm specifically. This one has 'LEFT' written on big red letters."
-	uses = 1
 	starting_organ = /obj/item/organ/cyberimp/arm/toolkit/armblade/shield/left_arm
 
 #undef COMPANY_MURAMASA
