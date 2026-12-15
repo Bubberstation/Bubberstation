@@ -81,7 +81,7 @@
 /datum/round_event_control/stray_cargo/syndie_bombsquad/clown
 	name = "Clown Bomb Squad"
 	typepath = /datum/round_event/stray_cargo/syndie_bombsquad/clown
-	weight = 2
+	weight = 1
 	min_players = 0
 	description = "A team of Clown troublemakers will try to clown up an important location."
 	tags = list(TAG_COMMUNAL, TAG_COMBAT, TAG_NPC_ANTAG, TAG_DESTRUCTIVE, TAG_CLOWN)
@@ -93,6 +93,11 @@
 /datum/round_event/stray_cargo/syndie_bombsquad/clown/insert_bomb(obj/to_fill)
 	var/obj/machinery/syndicatebomb/mybomb = new /obj/machinery/syndicatebomb/badmin/clown(to_fill)
 	mybomb.activate()
+
+/datum/round_event/stray_cargo/syndie_bombsquad/clown/announce(fake)
+	if(fake)
+		impact_area = find_event_area()
+	priority_announce("Did someone order... A BOMB???? Everyone come check out [impact_area.name], a-hyuck!", "Clown Planet", 'sound/items/bikehorn.ogg', color_override = "pink")
 
 /////////////////////////////////////////
 ////// BOMBS ////////////////////////////
