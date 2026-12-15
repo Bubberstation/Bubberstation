@@ -1,7 +1,7 @@
 /datum/round_event_control/stray_cargo/syndie_bombsquad
 	name = "Syndicate Bomb Squad"
 	typepath = /datum/round_event/stray_cargo/syndie_bombsquad
-	weight = 8
+	weight = 4
 	min_players = 30
 	max_occurrences = 1
 	earliest_start = 45 MINUTES
@@ -81,7 +81,7 @@
 /datum/round_event_control/stray_cargo/syndie_bombsquad/clown
 	name = "Clown Bomb Squad"
 	typepath = /datum/round_event/stray_cargo/syndie_bombsquad/clown
-	weight = 4
+	weight = 2
 	min_players = 0
 	description = "A team of Clown troublemakers will try to clown up an important location."
 	tags = list(TAG_COMMUNAL, TAG_COMBAT, TAG_NPC_ANTAG, TAG_DESTRUCTIVE, TAG_CLOWN)

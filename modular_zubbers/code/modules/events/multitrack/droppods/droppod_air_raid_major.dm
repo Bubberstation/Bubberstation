@@ -6,7 +6,7 @@
 	name = "Drop Troopers: Syndicate"
 	description = "The Syndicate sends large numbers of drop pod soldiers to fight the station."
 	typepath = /datum/round_event/droppod_airraid/syndicate
-	weight = 4
+	weight = 2
 	max_occurrences = 2
 	min_players = 30
 	admin_setup = list()
@@ -47,7 +47,7 @@
 	name = "Drop Troopers: Syndicate (Lesser)"
 	description = "The Syndicate sends small numbers of drop pod soldiers to fight the station."
 	typepath = /datum/round_event/droppod_airraid/syndicate/lesser
-	weight = 10
+	weight = 7
 	max_occurrences = 1
 	min_players = 12
 	var/max_players = 29
@@ -85,7 +85,7 @@
 	name = "Drop Troopers: Pirates"
 	description = "Pirates send large numbers of drop pod soldiers to fight the station."
 	typepath = /datum/round_event/droppod_airraid/pirate
-	weight = 4
+	weight = 2
 	max_occurrences = 2
 	min_players = 30
 	admin_setup = list()
@@ -123,7 +123,7 @@
 	name = "Drop Troopers: Hivebots"
 	description = "A fleet of autonomous robot invaders attacks the station."
 	typepath = /datum/round_event/droppod_airraid/hivebots
-	weight = 4
+	weight = 2
 	max_occurrences = 1
 	min_players = 30
 	admin_setup = list()

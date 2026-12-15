@@ -1,7 +1,7 @@
 /datum/round_event_control/syndicate_assassination_attempt
 	name = "Syndicate Assasination Attempt"
 	typepath = /datum/round_event/syndicate_assassination_attempt
-	weight = 8
+	weight = 4
 	min_players = 30
 	max_occurrences = 4
 	earliest_start = 40 MINUTES
@@ -114,7 +114,7 @@
 	var/obj/structure/closet/supplypod/pod = new
 	pod.set_style(/datum/pod_style/syndicate)
 	pod.explosionSize = list(0,0,0,1)
-	pod.delays[POD_TRANSIT] = 3
+	pod.delays[POD_TRANSIT] = 3 SECONDS
 	return pod
 
 ///Puts entities in the pod
