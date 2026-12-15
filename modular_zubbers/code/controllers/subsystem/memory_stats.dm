@@ -128,6 +128,12 @@ SUBSYSTEM_DEF(memory_stats)
 	if(CONFIG_GET(flag/enable_memory_stats))
 		. += "Memory: [SSmemory_stats.get_status_line()]"
 
+/datum/world_topic/status/Run(list/input)
+	. = ..()
+	if(CONFIG_GET(flag/enable_memory_stats) && SSmemory_stats.last_rss_mb)
+		.["memory_rss_mb"] = SSmemory_stats.last_rss_mb
+		.["memory_budget_mb"] = MEMORY_STATS_BUDGET_MB
+
 ADMIN_VERB(dump_memory_stats, R_DEBUG, "Dump Memory Stats", "Writes a memory stats sample to memory_stats.log right now.", ADMIN_CATEGORY_DEBUG)
 	SSmemory_stats.log_memory_stats()
 	to_chat(user, span_notice("Memory stats dumped to memory_stats.log (rss: [SSmemory_stats.last_rss_mb]MB / [num2text(SSmemory_stats.last_rss_bytes, 12)] bytes)."))

@@ -1,20 +1,3 @@
-//Choice Beacon for blueshield, old.
-
-/obj/item/choice_beacon/blueshield
-	name = "blueshield weapon beacon"
-	desc = "A single use beacon to deliver a weapon of your choice. Please only call this in your office"
-	company_source = "Sol Security Solution"
-	company_message = span_bold("Supply pod incoming, please stand by.")
-
-/obj/item/choice_beacon/blueshield/generate_display_names()
-	var/static/list/selectable_gun_types = list(
-		"Energy Revolver" = /obj/item/gun/energy/e_gun/blueshield,
-		"Energy Carbine" = /obj/item/gun/energy/e_gun/stun/blueshield
-	)
-
-	return selectable_gun_types
-
-
 //Both of these are defunk but still exist for archival purpose incase someone want to re-visit them later, or as references
 
 
