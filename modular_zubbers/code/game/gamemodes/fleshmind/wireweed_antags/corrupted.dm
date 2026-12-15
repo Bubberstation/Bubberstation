@@ -18,7 +18,7 @@
 
 /datum/antagonist/wire_corrupted/remove_innate_effects(mob/living/mob_override)
 	. = ..()
-	if(initial_pass_flags)
+	if(!isnull(initial_pass_flags))
 		owner?.current.pass_flags = initial_pass_flags
 
 /datum/antagonist/wire_corrupted/proc/on_gain_physical_state()
