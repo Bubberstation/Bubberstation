@@ -218,11 +218,11 @@
 
 /obj/item/gun/energy/modular_laser_rifle/dropped(mob/user, silent)
 	. = ..()
-	if(src in user.contents)
-		return // If they're still holding us or have us on them, dw about it
 	UnregisterSignal(user, COMSIG_COMBAT_MODE_TOGGLED) //CI REMOVAL EDIT
 	UnregisterSignal(user, COMSIG_MOB_STATCHANGE)
 	user_hascrit = FALSE
+	if(src in user.contents)
+		return // If they're still holding us or have us on them, dw about it
 	speak_up("putdown")
 
 /obj/item/gun/energy/modular_laser_rifle/process(seconds_per_tick)
