@@ -204,6 +204,7 @@
 		spans -= blacklisted_spans
 		if (hearer.Hear(virt, language, message, frequency, data["frequency_name"], data["frequency_color"], spans, message_mods, message_range = INFINITY)) // BUBBER EDIT CHANGE - was not in the if()
 			on_heard(hearer) // BUBBER EDIT ADDITION - heretic corruption
+	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_RADIO_BROADCAST, radios, receive, virt, language, message, frequency, data["frequency_name"], data["frequency_color"], spans, message_mods) // BUBBER EDIT ADDITION - VAMPIRES
 	// This following recording is intended for research and feedback in the use of department radio channels
 	if(length(receive))
 		SSblackbox.LogBroadcast(frequency)

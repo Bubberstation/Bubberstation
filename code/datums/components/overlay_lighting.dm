@@ -430,9 +430,14 @@
 	hide_from_holder()
 	visible_mask.alpha = set_alpha
 	visible_mask.blend_mode = new_power > 0 ? BLEND_ADD : BLEND_SUBTRACT
+	// BUBBER EDIT ADDITION START - VAMPIRES
+	// subtracting only eats light that's already been drawn, and SIDE_MAP draws whatever's further south last, so darkness has to jump the queue
+	visible_mask.layer = new_power > 0 ? FLOAT_LAYER : EFFECTS_LAYER
+	// BUBBER EDIT ADDITION END
 	if(directional)
 		cone.alpha = min(120, (abs(new_power) * 60) + 15)
 		cone.blend_mode = new_power > 0 ? BLEND_ADD : BLEND_SUBTRACT
+	cone.layer = new_power > 0 ? FLOAT_LAYER : EFFECTS_LAYER // BUBBER EDIT ADDITION - VAMPIRES
 	show_to_holder()
 
 /// Changes the light's color, pretty straightforward.
