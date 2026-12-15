@@ -16,6 +16,7 @@
 /area/misc/condo)
 "ac" = (
 /obj/machinery/light/directional/east,
+/obj/item/kirbyplants/synthetic/plant26,
 /turf/open/floor/iron/shuttle/exploration/side{
 	dir = 8
 	},
@@ -25,14 +26,14 @@
 	dir = 8
 	},
 /obj/effect/spawner/structure/window/survival_pod,
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "ae" = (
 /obj/machinery/power/shuttle_engine/heater{
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "ah" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
@@ -49,7 +50,7 @@
 /obj/effect/turf_decal/trimline/yellow/warning{
 	dir = 10
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "aj" = (
 /obj/effect/turf_decal/trimline/yellow/warning{
@@ -58,7 +59,7 @@
 /obj/machinery/atmospherics/components/unary/passive_vent{
 	dir = 4
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "al" = (
 /obj/structure/table/reinforced/plastitaniumglass,
@@ -77,7 +78,7 @@
 /obj/machinery/power/shuttle_engine/propulsion{
 	dir = 8
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "ao" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
@@ -92,7 +93,7 @@
 /obj/effect/turf_decal/trimline/yellow/warning{
 	dir = 9
 	},
-/turf/open/floor/plating/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "ar" = (
 /obj/item/storage/backpack/industrial/frontier_colonist/satchel,
@@ -122,8 +123,9 @@
 /obj/machinery{
 	icon = 'icons/obj/machines/engine/other.dmi';
 	icon_state = "port_smes";
-	name = "super capacity power storage unit";
-	density = 1
+	name = "portable power storage unit";
+	density = 1;
+	desc = "A portable, high-capacity superconducting magnetic energy storage (SMES) unit. Requires a separate power connector port to actually interface with power networks."
 	},
 /turf/open/floor/mineral/plastitanium/pod/dark,
 /area/misc/condo)
@@ -147,7 +149,8 @@
 /obj/machinery{
 	icon = 'icons/obj/weapons/turrets.dmi';
 	icon_state = "turretCover";
-	density = 1
+	density = 1;
+	name = "turret"
 	},
 /turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
@@ -272,7 +275,8 @@
 /obj/machinery{
 	icon = 'icons/obj/weapons/turrets.dmi';
 	icon_state = "turretCover";
-	density = 1
+	density = 1;
+	name = "turret"
 	},
 /turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
@@ -307,7 +311,8 @@
 /obj/item/tank/internals/emergency_oxygen/double,
 /obj/machinery/suit_storage_unit,
 /obj/item/mod/control/pre_equipped/frontier_colonist{
-	applied_cell = /obj/item/stock_parts/power_store/cell/super
+	applied_cell = /obj/item/stock_parts/power_store/cell/super;
+	applied_modules = list(/obj/item/mod/module/welding,/obj/item/mod/module/magboot,/obj/item/mod/module/flashlight,/obj/item/mod/module/thermal_regulator,/obj/item/mod/module/rad_protection,/obj/item/mod/module/storage)
 	},
 /turf/open/floor/mineral/plastitanium/pod/dark,
 /area/misc/condo)
@@ -370,7 +375,7 @@
 /obj/effect/turf_decal/trimline/yellow/warning{
 	dir = 6
 	},
-/turf/open/floor/plating/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "bi" = (
 /obj/structure/marker_beacon/bronze,
@@ -444,7 +449,7 @@
 /obj/effect/turf_decal/trimline/yellow/warning{
 	dir = 8
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "bv" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
@@ -487,7 +492,7 @@
 /obj/machinery/door/poddoor/preopen{
 	id = "silverfishblast"
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "bB" = (
 /obj/structure/toilet{
@@ -512,7 +517,7 @@
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "bE" = (
 /obj/structure/chair/sofa/corp/left{
@@ -543,7 +548,7 @@
 /obj/machinery/door/poddoor/preopen{
 	id = "silverfishblast"
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "bI" = (
 /obj/structure/chair/comfy/shuttle{
@@ -659,13 +664,13 @@
 /obj/effect/turf_decal/trimline/yellow/warning{
 	dir = 5
 	},
-/turf/open/floor/plating/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "bY" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/effect/light_emitter/interlink,
+/obj/effect/light_emitter/fake_outdoors,
 /turf/open/floor/iron,
 /area/misc/condo)
 "bZ" = (
@@ -677,7 +682,7 @@
 /obj/effect/turf_decal/trimline/yellow/warning{
 	dir = 5
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "cb" = (
 /obj/structure/cable,
@@ -853,9 +858,10 @@
 /obj/machinery{
 	icon = 'icons/obj/weapons/turrets.dmi';
 	icon_state = "turretCover";
-	density = 1
+	density = 1;
+	name = "turret"
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "cB" = (
 /turf/open/space/basic,
@@ -942,7 +948,7 @@
 /obj/machinery/door/poddoor/preopen{
 	id = "silverfishblast"
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "cR" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
@@ -988,9 +994,10 @@
 /obj/machinery{
 	icon = 'icons/obj/weapons/turrets.dmi';
 	icon_state = "turretCover";
-	density = 1
+	density = 1;
+	name = "turret"
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "cV" = (
 /obj/structure/table/reinforced/plastitaniumglass,
@@ -1037,13 +1044,13 @@
 /obj/machinery/door/poddoor/preopen{
 	id = "silverfishblast"
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "dj" = (
 /obj/effect/turf_decal/trimline/yellow/warning{
 	dir = 9
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "dk" = (
 /obj/structure/chair/comfy/shuttle{
@@ -1062,7 +1069,7 @@
 /obj/machinery/door/poddoor/preopen{
 	id = "silverfishblast"
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "dm" = (
 /obj/structure/table/reinforced/plastitaniumglass,
@@ -1123,7 +1130,7 @@
 /obj/machinery/door/poddoor/preopen{
 	id = "silverfishblast"
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "du" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
@@ -1161,6 +1168,15 @@
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/mineral/plastitanium/pod/light,
+/area/misc/condo)
+"eq" = (
+/obj/structure/girder/displaced,
+/turf/open/floor/plating,
+/area/misc/condo)
+"fK" = (
+/obj/structure/platform,
+/obj/item/stack/wall_filling/plastitanium/survivalpod,
+/turf/open/floor/plating,
 /area/misc/condo)
 "gb" = (
 /obj/effect/turf_decal/stripes/corner{
@@ -1208,6 +1224,7 @@
 /obj/structure/bed/double,
 /obj/item/toy/plush/myrthel_plush,
 /obj/item/toy/plush/hyutopi_plush,
+/obj/structure/safe/floor,
 /turf/open/floor/wood,
 /area/misc/condo)
 "kf" = (
@@ -1226,6 +1243,10 @@
 /turf/open/floor/iron/shuttle/exploration/corner{
 	dir = 1
 	},
+/area/misc/condo)
+"kw" = (
+/obj/structure/girder,
+/turf/open/floor/plating,
 /area/misc/condo)
 "lE" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
@@ -1246,11 +1267,10 @@
 /turf/closed/indestructible/reinforced,
 /area/misc/condo)
 "oS" = (
-/obj/effect/turf_decal/trimline/yellow/warning{
-	dir = 4
+/obj/structure/fake_stairs/directional/west{
+	name = "cargo bay ramp"
 	},
-/obj/effect/light_emitter/interlink,
-/turf/open/floor/mineral/plastitanium/pod/dark,
+/turf/open/floor/plating,
 /area/misc/condo)
 "pc" = (
 /obj/structure/chair/plastic{
@@ -1267,6 +1287,18 @@
 	dir = 4
 	},
 /turf/open/floor/mineral/plastitanium/pod/dark,
+/area/misc/condo)
+"pP" = (
+/obj/effect/turf_decal/trimline/yellow/end{
+	dir = 4
+	},
+/obj/machinery{
+	icon = 'icons/obj/weapons/turrets.dmi';
+	icon_state = "turretCover";
+	density = 1;
+	name = "turret"
+	},
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "qA" = (
 /obj/structure/marker_beacon/bronze,
@@ -1330,6 +1362,13 @@
 	},
 /turf/open/floor/wood,
 /area/misc/condo)
+"uy" = (
+/obj/effect/turf_decal/arrows{
+	dir = 1
+	},
+/obj/effect/light_emitter/fake_outdoors,
+/turf/open/floor/mineral/plastitanium/pod/dark,
+/area/misc/condo)
 "wh" = (
 /obj/effect/turf_decal/arrows{
 	dir = 8
@@ -1339,8 +1378,29 @@
 "wR" = (
 /turf/open/floor/mineral/plastitanium/pod/dark,
 /area/misc/condo)
+"xZ" = (
+/obj/structure/fake_stairs/directional/west{
+	name = "cargo bay ramp"
+	},
+/obj/structure/railing,
+/turf/open/floor/plating,
+/area/misc/condo)
+"zj" = (
+/obj/effect/turf_decal/stripes/line,
+/obj/effect/light_emitter/fake_outdoors,
+/turf/open/floor/iron,
+/area/misc/condo)
 "zC" = (
 /turf/closed/indestructible/fakedoor/blast_door,
+/area/misc/condo)
+"zJ" = (
+/obj/structure/fake_stairs/directional/west{
+	name = "cargo bay ramp"
+	},
+/obj/structure/railing{
+	dir = 1
+	},
+/turf/open/floor/plating,
 /area/misc/condo)
 "zN" = (
 /obj/effect/turf_decal/bot_red,
@@ -1348,7 +1408,8 @@
 /obj/item/tank/internals/emergency_oxygen/double,
 /obj/machinery/suit_storage_unit,
 /obj/item/mod/control/pre_equipped/frontier_colonist{
-	applied_cell = /obj/item/stock_parts/power_store/cell/super
+	applied_cell = /obj/item/stock_parts/power_store/cell/super;
+	applied_modules = list(/obj/item/mod/module/welding,/obj/item/mod/module/magboot,/obj/item/mod/module/flashlight,/obj/item/mod/module/thermal_regulator,/obj/item/mod/module/rad_protection,/obj/item/mod/module/storage)
 	},
 /obj/machinery/button/door/directional/south{
 	id = "silverfishrearshutters"
@@ -1404,15 +1465,28 @@
 /turf/open/floor/iron/grimy,
 /area/misc/condo)
 "Cq" = (
-/obj/effect/light_emitter/interlink,
+/obj/effect/light_emitter/fake_outdoors,
 /turf/open/floor/plating,
+/area/misc/condo)
+"CV" = (
+/obj/effect/turf_decal/trimline/yellow/warning{
+	dir = 6
+	},
+/obj/machinery{
+	icon = 'icons/obj/weapons/turrets.dmi';
+	icon_state = "turretCover";
+	density = 1;
+	name = "turret"
+	},
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "Du" = (
 /obj/effect/turf_decal/trimline/yellow/warning,
 /obj/machinery{
 	icon = 'icons/obj/weapons/turrets.dmi';
 	icon_state = "turretCover";
-	density = 1
+	density = 1;
+	name = "turret"
 	},
 /turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
@@ -1440,6 +1514,10 @@
 /obj/machinery/washing_machine,
 /turf/open/floor/mineral/plastitanium/pod/light,
 /area/misc/condo)
+"Ff" = (
+/obj/effect/light_emitter/fake_outdoors,
+/turf/open/floor/catwalk_floor,
+/area/misc/condo)
 "Fx" = (
 /obj/item/knife/kitchen{
 	dir = 1;
@@ -1458,6 +1536,11 @@
 	},
 /turf/open/floor/iron/colony/white/texture,
 /area/misc/condo)
+"FV" = (
+/obj/structure/marker_beacon/bronze,
+/obj/effect/light_emitter/fake_outdoors,
+/turf/open/floor/mineral/plastitanium/pod/dark,
+/area/misc/condo)
 "Hp" = (
 /obj/effect/turf_decal/siding/wood,
 /turf/open/floor/iron/grimy,
@@ -1471,6 +1554,14 @@
 "IM" = (
 /obj/structure/marker_beacon/bronze,
 /turf/open/floor/iron,
+/area/misc/condo)
+"Jb" = (
+/obj/structure/platform,
+/turf/open/floor/plating,
+/area/misc/condo)
+"Jh" = (
+/obj/structure/flatpack_cart,
+/turf/open/floor/plating,
 /area/misc/condo)
 "JA" = (
 /turf/open/floor/plating,
@@ -1500,7 +1591,7 @@
 	},
 /area/misc/condo)
 "LT" = (
-/obj/effect/light_emitter/interlink,
+/obj/effect/light_emitter/fake_outdoors,
 /turf/open/floor/iron/grimy,
 /area/misc/condo)
 "MS" = (
@@ -1515,15 +1606,33 @@
 	dir = 1
 	},
 /area/misc/condo)
+"Ng" = (
+/obj/effect/turf_decal/arrows{
+	dir = 8
+	},
+/obj/effect/light_emitter/fake_outdoors,
+/turf/open/floor/iron,
+/area/misc/condo)
 "Nn" = (
 /turf/open/floor/catwalk_floor/iron,
+/area/misc/condo)
+"Nv" = (
+/obj/machinery{
+	icon = 'icons/obj/machines/engine/other.dmi';
+	icon_state = "port_smes";
+	name = "portable power storage unit";
+	density = 1;
+	anchored = 0;
+	desc = "A portable, high-capacity superconducting magnetic energy storage (SMES) unit. Requires a separate power connector port to actually interface with power networks."
+	},
+/turf/open/floor/plating,
 /area/misc/condo)
 "NH" = (
 /obj/machinery/power/shuttle_engine/heater{
 	dir = 4
 	},
 /obj/effect/spawner/structure/window/survival_pod,
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "Ph" = (
 /obj/effect/turf_decal/arrows{
@@ -1544,8 +1653,15 @@
 /turf/open/floor/iron,
 /area/misc/condo)
 "PC" = (
-/obj/effect/light_emitter/interlink,
+/obj/effect/light_emitter/fake_outdoors,
 /turf/open/floor/iron,
+/area/misc/condo)
+"PS" = (
+/obj/structure/platform,
+/obj/item/storage/toolbox/mechanical{
+	pixel_y = 4
+	},
+/turf/open/floor/plating,
 /area/misc/condo)
 "Qb" = (
 /obj/structure/table/reinforced/plastitaniumglass,
@@ -1599,6 +1715,10 @@
 /obj/structure/sign/departments/cargo/directional/north,
 /turf/open/floor/iron,
 /area/misc/condo)
+"TE" = (
+/obj/effect/light_emitter/fake_outdoors,
+/turf/open/floor/catwalk_floor/iron,
+/area/misc/condo)
 "UI" = (
 /obj/machinery/oven/range_frontier{
 	dir = 1
@@ -1612,6 +1732,14 @@
 	},
 /turf/open/floor/iron,
 /area/misc/condo)
+"Vk" = (
+/obj/item/gun/energy/plasmacutter/adv,
+/turf/open/floor/plating,
+/area/misc/condo)
+"Vo" = (
+/obj/structure/ore_box,
+/turf/open/floor/plating,
+/area/misc/condo)
 "VF" = (
 /obj/structure/marker_beacon/bronze,
 /turf/open/floor/mineral/plastitanium/pod/dark,
@@ -1623,9 +1751,10 @@
 /obj/machinery{
 	icon = 'icons/obj/weapons/turrets.dmi';
 	icon_state = "turretCover";
-	density = 1
+	density = 1;
+	name = "turret"
 	},
-/turf/open/floor/plating/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "Ye" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
@@ -1743,21 +1872,21 @@ Nn
 Ax
 wR
 wR
-nc
+uy
 wR
 VF
 wR
 nc
 wR
 wR
-VF
+FV
 wR
 wR
 nc
 wR
 VF
 wR
-nc
+uy
 wR
 wR
 Pj
@@ -1772,7 +1901,7 @@ oJ
 ZX
 Nn
 Ax
-oS
+pO
 pO
 pO
 cZ
@@ -1790,7 +1919,7 @@ YO
 cZ
 pO
 pO
-oS
+pO
 Pj
 Nn
 ZX
@@ -1820,7 +1949,7 @@ cZ
 ao
 cZ
 an
-JA
+Jb
 JA
 Pj
 Nn
@@ -1864,7 +1993,7 @@ cB
 oJ
 ZX
 Ph
-Ax
+zj
 JA
 XI
 cZ
@@ -2077,12 +2206,12 @@ oJ
 "}
 (14,1,1) = {"
 Rc
-Rc
+Ff
 Rc
 HZ
 ZG
-Ax
-Cq
+zj
+JA
 cZ
 bc
 cM
@@ -2100,7 +2229,7 @@ cr
 dv
 ct
 cZ
-Cq
+JA
 Pj
 Nn
 ZX
@@ -2245,9 +2374,9 @@ aa
 bH
 bJ
 JA
-JA
-JA
-JA
+zJ
+oS
+xZ
 JA
 ca
 di
@@ -2276,10 +2405,10 @@ aa
 bH
 JA
 JA
-JA
-JA
-JA
-JA
+zJ
+oS
+xZ
+Vo
 JA
 di
 ab
@@ -2307,16 +2436,16 @@ bf
 cZ
 JA
 JA
-JA
-JA
-JA
-JA
+zJ
+oS
+xZ
+Vk
 JA
 cZ
 RX
 jv
 cZ
-az
+CV
 JA
 Pj
 Ph
@@ -2328,7 +2457,7 @@ oJ
 oJ
 Ti
 ZX
-wh
+Ng
 Ax
 Ym
 JA
@@ -2368,11 +2497,11 @@ cZ
 bB
 cZ
 JA
-JA
+Nv
 JA
 Cq
 JA
-JA
+Jh
 JA
 cZ
 Bk
@@ -2399,7 +2528,7 @@ cZ
 cZ
 cZ
 JA
-JA
+Nv
 JA
 JA
 JA
@@ -2441,7 +2570,7 @@ cZ
 az
 JA
 JA
-Cq
+JA
 Pj
 Nn
 ZX
@@ -2455,21 +2584,21 @@ ZX
 wh
 Ax
 JA
-Cq
-JA
-JA
-cZ
-cZ
-JA
-JA
-JA
 JA
 JA
 JA
 JA
 cZ
+JA
+JA
+JA
+JA
+JA
+JA
+JA
 cZ
 JA
+fK
 JA
 JA
 JA
@@ -2489,18 +2618,18 @@ Ym
 JA
 JA
 JA
-cZ
-cZ
-JA
-JA
-JA
-JA
-JA
-JA
 JA
 cZ
-cZ
 JA
+JA
+JA
+JA
+JA
+JA
+JA
+cZ
+kw
+PS
 JA
 JA
 Ym
@@ -2516,15 +2645,7 @@ pc
 Hp
 Nn
 Ax
-JA
-JA
-JA
-JA
-JA
-cZ
-JA
-JA
-JA
+Cq
 JA
 JA
 JA
@@ -2533,6 +2654,14 @@ cZ
 JA
 JA
 JA
+JA
+JA
+JA
+JA
+cZ
+JA
+JA
+eq
 JA
 JA
 Pj
@@ -2583,11 +2712,11 @@ Nn
 UT
 Nn
 Nn
-av
+pP
 Nn
 UT
 Nn
-Nn
+TE
 Nn
 UT
 Nn
