@@ -1,6 +1,6 @@
 /obj/item/choice_beacon/bmd
 	name = "Black market weapon beacon"
-	desc = "Express orders for a limited time only! ."
+	desc = "Express orders for a limited time only!"
 	icon_state = "sb_delivery"
 	inhand_icon_state = "sb_delivery"
 	w_class = WEIGHT_CLASS_TINY
