@@ -396,7 +396,7 @@
 	var/has_attacked
 	if(istype(thing, /mob/living))
 		var/mob/living/living_thing = thing
-		if(faction_check_atom(living_thing))
+		if(!faction_check_atom(living_thing))
 			switch(attack_damage_type)
 				if(BRUTE)
 					living_thing.take_bodypart_damage(brute = attack_damage, check_armor = TRUE)
