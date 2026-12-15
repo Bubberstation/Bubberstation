@@ -113,3 +113,13 @@
 /datum/loadout_item/belts/webbing_pilot_low
 	name = "Webbing - Rigging, Low Slung"
 	item_path = /obj/item/storage/belt/webbing_pilot/low
+
+//belt equippable plushies that work as a fanny pack
+
+/datum/loadout_item/belts/stuffable_hyu_plush
+	name = "Stuffable Moonshine Moth Plush (Fannypack)"
+	item_path = /obj/item/storage/belt/mothpack/hyutopi_plush
+
+/datum/loadout_item/belts/stuffable_astra_plush
+	name = "Stuffable Stardust Moth Plush (Fannypack)"
+	item_path = /obj/item/storage/belt/mothpack/astra_plush
