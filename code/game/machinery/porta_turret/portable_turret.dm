@@ -975,7 +975,9 @@ DEFINE_BITFIELD(turret_flags, list(
 	.["stun_projectile_sound"] = initial(primary_ammo.fire_sound)
 
 	if(ammo_type.len > 1)
-		return
+		var/obj/item/ammo_casing/secondary_ammo = ammo_type[2]
+		.["lethal_projectile"] = initial(secondary_ammo.projectile_type)
+		.["lethal_projectile_sound"] = initial(secondary_ammo.fire_sound)
 	else
 		.["lethal_projectile"] = .["stun_projectile"]
 		.["lethal_projectile_sound"] = .["stun_projectile_sound"]
