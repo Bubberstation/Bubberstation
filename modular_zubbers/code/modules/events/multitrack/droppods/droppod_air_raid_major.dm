@@ -70,9 +70,10 @@
 	max_boss_pods = 0
 	time_between_waves = 110 SECONDS
 	time_until_first_wave = 200 SECONDS
-	min_announcement_delay = -45 SECONDS
-	max_announcement_delay = -30 SECONDS
-
+	min_announcement_delay = -5 SECONDS
+	max_announcement_delay = -1 SECONDS
+	max_droppod_dropdelay = 50 SECONDS
+	min_droppod_dropdelay = 40 SECONDS
 
 /datum/round_event/droppod_airraid/syndicate/lesser/announce(fake)
 	priority_announce("Alert! The Syndicate is sending a skirmishing party to [GLOB.station_name], ETA: [round(time_until_first_wave * 0.1)]. Please brace for impact.", "Incoming Enemy Scouts", sound = 'sound/announcer/notice/notice1.ogg', color_override = "orange")
