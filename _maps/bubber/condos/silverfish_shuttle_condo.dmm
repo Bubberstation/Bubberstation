@@ -569,7 +569,7 @@
 /obj/effect/turf_decal/trimline/yellow/warning{
 	dir = 6
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "bK" = (
 /obj/structure/chair/comfy/shuttle{
@@ -667,11 +667,14 @@
 /turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "bY" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
+/obj/item/storage/bag/sheetsnatcher{
+	pixel_x = 8
 	},
-/obj/effect/light_emitter/fake_outdoors,
-/turf/open/floor/iron,
+/obj/item/storage/bag/sheetsnatcher{
+	pixel_y = 4;
+	pixel_x = -4
+	},
+/turf/open/floor/plating,
 /area/misc/condo)
 "bZ" = (
 /turf/open/floor/iron/shuttle/exploration/invertcorner{
@@ -1170,7 +1173,7 @@
 /turf/open/floor/mineral/plastitanium/pod/light,
 /area/misc/condo)
 "eq" = (
-/obj/structure/girder/displaced,
+/obj/structure/steps/directional/north,
 /turf/open/floor/plating,
 /area/misc/condo)
 "fK" = (
@@ -1245,8 +1248,12 @@
 	},
 /area/misc/condo)
 "kw" = (
+/obj/structure/girder/displaced,
+/turf/open/floor/plating/reinforced,
+/area/misc/condo)
+"kZ" = (
 /obj/structure/girder,
-/turf/open/floor/plating,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "lE" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
@@ -1309,6 +1316,7 @@
 /obj/machinery/conveyor/auto{
 	dir = 8
 	},
+/obj/structure/closet/crate/mail,
 /turf/open/floor/iron,
 /area/misc/condo)
 "sq" = (
@@ -1386,9 +1394,20 @@
 /turf/open/floor/plating,
 /area/misc/condo)
 "zj" = (
-/obj/effect/turf_decal/stripes/line,
-/obj/effect/light_emitter/fake_outdoors,
+/obj/machinery/mech_bay_recharge_port,
+/turf/open/floor/plating,
+/area/misc/condo)
+"zn" = (
+/obj/machinery/computer/mech_bay_power_console,
 /turf/open/floor/iron,
+/area/misc/condo)
+"zs" = (
+/obj/item/storage/bag/ore,
+/obj/item/storage/bag/ore{
+	pixel_y = 5;
+	pixel_x = 4
+	},
+/turf/open/floor/plating,
 /area/misc/condo)
 "zC" = (
 /turf/closed/indestructible/fakedoor/blast_door,
@@ -1488,7 +1507,7 @@
 	density = 1;
 	name = "turret"
 	},
-/turf/open/floor/plating/reinforced/airless,
+/turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "Es" = (
 /obj/structure/window/reinforced/survival_pod/spawner/directional/west,
@@ -1549,7 +1568,7 @@
 /obj/machinery/door/airlock/service{
 	name = "Cargo Elevator"
 	},
-/turf/open/floor/plating,
+/turf/open/floor/iron,
 /area/misc/condo)
 "IM" = (
 /obj/structure/marker_beacon/bronze,
@@ -1591,7 +1610,6 @@
 	},
 /area/misc/condo)
 "LT" = (
-/obj/effect/light_emitter/fake_outdoors,
 /turf/open/floor/iron/grimy,
 /area/misc/condo)
 "MS" = (
@@ -1607,11 +1625,8 @@
 	},
 /area/misc/condo)
 "Ng" = (
-/obj/effect/turf_decal/arrows{
-	dir = 8
-	},
-/obj/effect/light_emitter/fake_outdoors,
-/turf/open/floor/iron,
+/obj/vehicle/sealed/mecha/ripley,
+/turf/open/floor/plating,
 /area/misc/condo)
 "Nn" = (
 /turf/open/floor/catwalk_floor/iron,
@@ -1693,6 +1708,13 @@
 	},
 /turf/open/floor/iron/shuttle/exploration/blanktile,
 /area/misc/condo)
+"QW" = (
+/obj/effect/turf_decal/arrows{
+	dir = 4
+	},
+/obj/effect/light_emitter/fake_outdoors,
+/turf/open/floor/iron,
+/area/misc/condo)
 "Rc" = (
 /turf/open/floor/catwalk_floor,
 /area/misc/condo)
@@ -1733,12 +1755,26 @@
 /turf/open/floor/iron,
 /area/misc/condo)
 "Vk" = (
-/obj/item/gun/energy/plasmacutter/adv,
+/obj/item/gun/energy/plasmacutter/adv{
+	pixel_x = -3;
+	pixel_y = 1
+	},
+/obj/item/gun/energy/plasmacutter/adv{
+	pixel_x = 6;
+	pixel_y = -7
+	},
 /turf/open/floor/plating,
 /area/misc/condo)
 "Vo" = (
 /obj/structure/ore_box,
 /turf/open/floor/plating,
+/area/misc/condo)
+"Vz" = (
+/obj/machinery/conveyor/auto{
+	dir = 8
+	},
+/obj/structure/closet/crate/cargo,
+/turf/open/floor/iron,
 /area/misc/condo)
 "VF" = (
 /obj/structure/marker_beacon/bronze,
@@ -1836,7 +1872,7 @@ oJ
 cB
 cB
 oJ
-bY
+sq
 sq
 Zj
 Kb
@@ -1860,7 +1896,7 @@ Kb
 Kb
 in
 sq
-bY
+sq
 oJ
 "}
 (3,1,1) = {"
@@ -1868,7 +1904,7 @@ cB
 cB
 oJ
 ZX
-Nn
+TE
 Ax
 wR
 wR
@@ -1890,7 +1926,7 @@ uy
 wR
 wR
 Pj
-Nn
+TE
 ZX
 oJ
 "}
@@ -1993,7 +2029,7 @@ cB
 oJ
 ZX
 Ph
-zj
+Ax
 JA
 XI
 cZ
@@ -2147,7 +2183,7 @@ Rc
 Rc
 Rc
 oJ
-ZX
+PC
 Ax
 JA
 bA
@@ -2169,7 +2205,7 @@ bP
 cQ
 Ym
 Pj
-ZX
+PC
 ZX
 oJ
 "}
@@ -2210,7 +2246,7 @@ Ff
 Rc
 HZ
 ZG
-zj
+Ax
 JA
 cZ
 bc
@@ -2271,7 +2307,7 @@ Rc
 Rc
 Rc
 oJ
-ZX
+PC
 Ax
 JA
 bA
@@ -2393,7 +2429,7 @@ oJ
 (20,1,1) = {"
 oJ
 oJ
-qL
+Vz
 ZX
 Nn
 Ax
@@ -2426,7 +2462,7 @@ RN
 RN
 if
 ZX
-Nn
+TE
 Ax
 JA
 cA
@@ -2440,7 +2476,7 @@ zJ
 oS
 xZ
 Vk
-JA
+zs
 cZ
 RX
 jv
@@ -2448,7 +2484,7 @@ cZ
 CV
 JA
 Pj
-Ph
+QW
 ZX
 oJ
 "}
@@ -2457,7 +2493,7 @@ oJ
 oJ
 Ti
 ZX
-Ng
+wh
 Ax
 Ym
 JA
@@ -2465,13 +2501,13 @@ cZ
 cZ
 dA
 cZ
+Cq
 JA
 JA
 JA
 JA
-JA
-JA
-JA
+bY
+Cq
 cZ
 aK
 cZ
@@ -2486,7 +2522,7 @@ oJ
 (23,1,1) = {"
 cB
 oJ
-ZX
+zn
 ZX
 Nn
 qA
@@ -2499,7 +2535,7 @@ cZ
 JA
 Nv
 JA
-Cq
+JA
 JA
 Jh
 JA
@@ -2517,7 +2553,7 @@ oJ
 (24,1,1) = {"
 cB
 oJ
-ZX
+zj
 ZX
 Nn
 Ax
@@ -2530,7 +2566,7 @@ cZ
 JA
 Nv
 JA
-JA
+Cq
 JA
 JA
 JA
@@ -2590,16 +2626,16 @@ JA
 JA
 cZ
 JA
-JA
+Ng
 JA
 JA
 JA
 JA
 JA
 cZ
-JA
+kZ
 fK
-JA
+eq
 JA
 JA
 Pj
@@ -2615,7 +2651,7 @@ aI
 Nn
 Ax
 Ym
-JA
+Cq
 JA
 JA
 JA
@@ -2630,7 +2666,7 @@ JA
 cZ
 kw
 PS
-JA
+eq
 JA
 Ym
 Pj
@@ -2645,14 +2681,6 @@ pc
 Hp
 Nn
 Ax
-Cq
-JA
-JA
-JA
-JA
-cZ
-JA
-JA
 JA
 JA
 JA
@@ -2661,7 +2689,15 @@ JA
 cZ
 JA
 JA
-eq
+JA
+JA
+JA
+JA
+JA
+cZ
+JA
+JA
+JA
 JA
 JA
 Pj
@@ -2705,7 +2741,7 @@ cB
 oJ
 dy
 Hp
-Nn
+TE
 Nn
 Nn
 Nn
@@ -2727,7 +2763,7 @@ UT
 Nn
 Nn
 Nn
-Nn
+TE
 ZX
 oJ
 "}
@@ -2759,7 +2795,7 @@ IM
 ZX
 ZX
 ZX
-PC
+ZX
 oJ
 "}
 (32,1,1) = {"
