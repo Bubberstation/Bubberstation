@@ -82,7 +82,7 @@
 /// Turn the targeted mob into one of us
 /mob/living/basic/mining/legion_brood/proc/infest(mob/living/carbon/human/target)
 	// BUBBER EDIT START - makes it so proteans cannot be turned into legions because that interaction is fucked
-	if (is_species(target, /datum/species/protean))
+	if (isprotean(target))
 		return
 	// BUBBER EDIT END
 	visible_message(span_warning("[name] burrows into the flesh of [target]!"))
