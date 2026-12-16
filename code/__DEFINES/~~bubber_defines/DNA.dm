@@ -140,7 +140,6 @@
 #define SPECIES_FELINE_PRIMITIVE "primitive_felinid"
 #define SPECIES_PROTEAN "protean"
 #define SPECIES_GAS "serpentid"
-#define SPECIES_CURSEKIN "cursekin"
 #define SPECIES_LYCAN "lycan"
 
 #define SPECIES_MUTANT "mutant"
