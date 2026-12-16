@@ -1,11 +1,11 @@
-/datum/mod_theme/entombed
+/datum/mod_theme/standard/entombed
 	name = "fused"
 	desc = "Circumstances have rendered this protective suit into someone's second skin. Literally."
 	extended_desc = "Some great aspect of someone's past has permanently bound them to this device, for better or worse."
 
 	default_skin = "standard"
-	armor_type = /datum/armor/mod_theme_civilian
-	resistance_flags = FIRE_PROOF | ACID_PROOF // It is better to die for the Emperor than live for yourself.
+	armor_type = /datum/armor/mod_theme_entombed
+	resistance_flags = LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF | INDESTRUCTIBLE // It is better to die for the Emperor than live for yourself.
 	max_heat_protection_temperature = FIRE_SUIT_MAX_TEMP_PROTECT
 	complexity_max = DEFAULT_MAX_COMPLEXITY - 2 // Sets the modsuit complexity to a total of 13 (functionally 10 as the default storage module consumes 3. ) to keep it in line with the civilian modsuit.
 	charge_drain = DEFAULT_CHARGE_DRAIN
@@ -33,11 +33,22 @@
 	removable = FALSE
 
 /obj/item/mod/control/pre_equipped/entombed
-	theme = /datum/mod_theme/entombed
-	applied_cell = /obj/item/stock_parts/power_store/cell/high
+	theme = /datum/mod_theme/standard/entombed
+	applied_cell = /obj/item/stock_parts/power_store/cell/super
 	applied_modules = list(
-		/obj/item/mod/module/storage/large_capacity
+		/obj/item/mod/module/storage/large_capacity,
+		/obj/item/mod/module/hat_stabilizer
 	)
+
+/datum/armor/mod_theme_entombed
+	melee = 5
+	bullet = 5
+	laser = 5
+	energy = 5
+	bio = 100
+	fire = 25
+	acid = 25
+	wound = 5
 
 // CUSTOM BEHAVIOR
 

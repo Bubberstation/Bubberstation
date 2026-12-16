@@ -64,9 +64,8 @@
 /datum/mod_theme/protean
 	hardlight_color = "#B8C4D6"
 
-/datum/mod_theme/entombed
+/datum/mod_theme/standard/entombed
 	hardlight_color = STANDARD_BLUE
-
 
 //	Traitor
 /datum/mod_theme/contractor
@@ -110,13 +109,13 @@
 	hardlight_color = "#7FE3FF"
 
 /datum/mod_theme/frontier_colonist
-	hardlight_color = "#C9A66B"
+	hardlight_color = SURVIVAL_ORANGE
 
 /datum/mod_theme/tarkon
 	hardlight_color = "#F2B134"
 
 /datum/mod_theme/voskhod
-	hardlight_color = "#4FBF63"
+	hardlight_color = PSC_GREEN
 
 
 // ERT

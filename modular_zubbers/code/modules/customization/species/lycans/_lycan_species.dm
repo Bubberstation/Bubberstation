@@ -139,7 +139,7 @@
 
 /datum/species/lycan/proc/handle_gaian_physique(mob/living/carbon/human/gainer)
 	stunmod = 0.5
-	gainer.physiology.stamina_mod *= 0.25
+	MODIFY_PHYSIOLOGY(gainer, STAMINA, 0.25)
 
 	var/obj/item/bodypart/arm/l_arm = gainer.get_bodypart(BODY_ZONE_L_ARM)
 	var/obj/item/bodypart/arm/r_arm = gainer.get_bodypart(BODY_ZONE_R_ARM)
@@ -153,12 +153,14 @@
 	r_arm?.unarmed_effectiveness = 75
 
 	ADD_TRAIT(gainer, TRAIT_BATON_RESISTANCE, SPECIES_TRAIT)
-	ADD_TRAIT(gainer, TRAIT_HARDLY_WOUNDED, SPECIES_TRAIT)
+	ADD_TRAIT(gainer, TRAIT_NEVER_WOUNDED, SPECIES_TRAIT)
 	ADD_TRAIT(gainer, TRAIT_FEARLESS, SPECIES_TRAIT)
 	ADD_TRAIT(gainer, TRAIT_BRAWLING_KNOCKDOWN_BLOCKED, SPECIES_TRAIT)
 	ADD_TRAIT(gainer, TRAIT_NO_STAGGER, SPECIES_TRAIT)
 	ADD_TRAIT(gainer, TRAIT_NO_THROW_HITPUSH, SPECIES_TRAIT)
 	ADD_TRAIT(gainer, TRAIT_MARTIAL_ARTS_UNUSABLE, SPECIES_TRAIT)
+	ADD_TRAIT(gainer, TRAIT_NOFLASH, SPECIES_TRAIT)
+	ADD_TRAIT(gainer, TRAIT_NODISMEMBER, SPECIES_TRAIT)
 
 	gainer.add_movespeed_mod_immunities(type, /datum/movespeed_modifier/damage_slowdown)
 	gainer.AddComponent( \
@@ -176,12 +178,14 @@
 
 /datum/species/lycan/proc/handle_gaian_physique_loss(mob/living/carbon/human/loser)
 	REMOVE_TRAIT(loser, TRAIT_BATON_RESISTANCE, SPECIES_TRAIT)
-	REMOVE_TRAIT(loser, TRAIT_HARDLY_WOUNDED, SPECIES_TRAIT)
+	REMOVE_TRAIT(loser, TRAIT_NEVER_WOUNDED, SPECIES_TRAIT)
 	REMOVE_TRAIT(loser, TRAIT_FEARLESS, SPECIES_TRAIT)
 	REMOVE_TRAIT(loser, TRAIT_BRAWLING_KNOCKDOWN_BLOCKED, SPECIES_TRAIT)
 	REMOVE_TRAIT(loser, TRAIT_NO_STAGGER, SPECIES_TRAIT)
 	REMOVE_TRAIT(loser, TRAIT_NO_THROW_HITPUSH, SPECIES_TRAIT)
 	REMOVE_TRAIT(loser, TRAIT_MARTIAL_ARTS_UNUSABLE, SPECIES_TRAIT)
+	REMOVE_TRAIT(loser, TRAIT_NOFLASH, SPECIES_TRAIT)
+	REMOVE_TRAIT(loser, TRAIT_NODISMEMBER, SPECIES_TRAIT)
 
 	loser.remove_movespeed_mod_immunities(type, /datum/movespeed_modifier/damage_slowdown)
 	qdel(loser.GetComponent(/datum/component/regenerator))
@@ -190,7 +194,7 @@
 	if (claws_action)
 		qdel(claws_action)
 
-	loser.physiology.stamina_mod *= 4
+	MODIFY_PHYSIOLOGY(loser, STAMINA, 4)
 
 	// already lost the limb shit
 

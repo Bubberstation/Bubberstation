@@ -51,7 +51,7 @@
 	var/obj/effect/abstract/eyelid_effect/eyelid_left
 	var/obj/effect/abstract/eyelid_effect/eyelid_right
 
-	/// Glasses cannot be worn over these eyes. Currently unused
+	/// Glasses cannot be worn over these eyes.
 	var/no_glasses = FALSE
 	/// Native FOV that will be applied if a config is enabled
 	var/native_fov = NONE //BUBBER EDIT CHANGE - ORIGINAL: var/native_fov = FOV_90_DEGREES
@@ -139,8 +139,8 @@
 	// BUBBER EDIT - ADDITION - START
 	if(affected_human.emissive_eyes)
 		is_emissive = TRUE
-	if(affected_human.client && affected_human.client.prefs)
-		eyes_opacity = affected_human.client.prefs.read_preference(/datum/preference/numeric/eyes_opacity)
+	var/feature_opacity = affected_human.dna?.features[FEATURE_EYES_OPACITY]
+	eyes_opacity = isnull(feature_opacity) ? initial(eyes_opacity) : feature_opacity
 	// BUBBER EDIT - ADDITION - END
 
 	if(call_update)
@@ -148,6 +148,9 @@
 
 /obj/item/organ/eyes/on_mob_remove(mob/living/carbon/organ_owner, special, movement_flags)
 	. = ..()
+	// Don't forget about the eyelids
+	organ_owner.vis_contents -= eyelid_left
+	organ_owner.vis_contents -= eyelid_right
 
 	if(ishuman(organ_owner))
 		var/mob/living/carbon/human/human_owner = organ_owner
@@ -323,6 +326,10 @@
 	var/mutable_appearance/eye_right = mutable_appearance(eye_icon, "[eye_icon_state]_r", -EYES_LAYER)
 	eye_left.dir = eye_dir
 	eye_right.dir = eye_dir
+	// BUBBER EDIT ADDITION START - Eyes opacity
+	eye_left.alpha = eyes_opacity
+	eye_right.alpha = eyes_opacity
+	// BUBBER EDIT ADDITION END
 
 	var/list/overlays = list(eye_left, eye_right)
 
@@ -356,8 +363,8 @@
 		eye_right.alpha = 0
 
 	if (is_emissive) // Because it was done all weird up there.
-		var/mutable_appearance/emissive_left = emissive_appearance(eye_left.icon, eye_left.icon_state, offset_spokesman = owner, layer = eye_left.layer)
-		var/mutable_appearance/emissive_right = emissive_appearance(eye_right.icon, eye_right.icon_state, offset_spokesman = owner, layer = eye_right.layer)
+		var/mutable_appearance/emissive_left = emissive_appearance(eye_left.icon, eye_left.icon_state, offset_spokesman = owner, layer = eye_left.layer, alpha = eye_left.alpha)
+		var/mutable_appearance/emissive_right = emissive_appearance(eye_right.icon, eye_right.icon_state, offset_spokesman = owner, layer = eye_right.layer, alpha = eye_right.alpha)
 		emissive_left.appearance_flags &= ~RESET_TRANSFORM
 		emissive_right.appearance_flags &= ~RESET_TRANSFORM
 
@@ -555,7 +562,9 @@
 		. += wait_time
 		if (anim_times && !sync_blinking)
 			// Make sure that we're somewhat in sync with the other eye
-			animate(time = anim_times[i + 1] - wait_time)
+			var/offset_time = anim_times[i + 1] - wait_time
+			if(offset_time) // For some reason having time == 0 in this case breaks animate
+				animate(time = offset_time)
 		animate(alpha = 255, time = 0)
 		animate(time = BLINK_DURATION)
 		if (i != cycles)
