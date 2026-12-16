@@ -139,8 +139,8 @@
 	// BUBBER EDIT - ADDITION - START
 	if(affected_human.emissive_eyes)
 		is_emissive = TRUE
-	if(affected_human.client && affected_human.client.prefs)
-		eyes_opacity = affected_human.client.prefs.read_preference(/datum/preference/numeric/eyes_opacity)
+	var/feature_opacity = affected_human.dna?.features[FEATURE_EYES_OPACITY]
+	eyes_opacity = isnull(feature_opacity) ? initial(eyes_opacity) : feature_opacity
 	// BUBBER EDIT - ADDITION - END
 
 	if(call_update)

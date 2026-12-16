@@ -169,6 +169,7 @@
 #define FEATURE_XENODORSAL "xenodorsal"
 #define FEATURE_XENOHEAD "xenohead"
 #define FEATURE_TAUR "taur"
+#define FEATURE_EYES_OPACITY "eyes_opacity"
 
 #define MUTATION_SOURCE_SPECIES "species"
 #define MUTATION_SOURCE_QUIRK "quirk"
