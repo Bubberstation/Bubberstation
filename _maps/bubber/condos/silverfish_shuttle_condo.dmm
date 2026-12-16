@@ -867,7 +867,8 @@
 /turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "cB" = (
-/turf/open/space/basic,
+/obj/structure/window/spawner/directional/east,
+/turf/open/floor/wood,
 /area/misc/condo)
 "cD" = (
 /obj/structure/dresser,
@@ -1176,6 +1177,10 @@
 /obj/structure/steps/directional/north,
 /turf/open/floor/plating,
 /area/misc/condo)
+"fz" = (
+/obj/item/toy/plush/bubbleplush,
+/turf/open/lava/fake,
+/area/misc/condo)
 "fK" = (
 /obj/structure/platform,
 /obj/item/stack/wall_filling/plastitanium/survivalpod,
@@ -1187,6 +1192,10 @@
 	},
 /turf/open/floor/iron,
 /area/misc/condo)
+"hg" = (
+/obj/structure/window/spawner/directional/west,
+/turf/open/floor/wood,
+/area/misc/condo)
 "hD" = (
 /obj/machinery/computer/operating{
 	dir = 4
@@ -1194,7 +1203,9 @@
 /turf/open/floor/mineral/plastitanium/pod/dark,
 /area/misc/condo)
 "if" = (
-/obj/machinery/conveyor/auto,
+/obj/machinery/conveyor{
+	dir = 10
+	},
 /turf/open/floor/iron,
 /area/misc/condo)
 "in" = (
@@ -1313,17 +1324,28 @@
 /turf/open/floor/iron,
 /area/misc/condo)
 "qL" = (
-/obj/machinery/conveyor/auto{
+/obj/structure/closet/crate/mail,
+/obj/machinery/conveyor{
 	dir = 8
 	},
-/obj/structure/closet/crate/mail,
 /turf/open/floor/iron,
+/area/misc/condo)
+"qM" = (
+/obj/item/toy/plush/mothroach_plush,
+/turf/open/floor/plating,
 /area/misc/condo)
 "sq" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
 /turf/open/floor/iron,
+/area/misc/condo)
+"sT" = (
+/obj/structure/table/wood/fancy,
+/obj/item/storage/box/donkpockets/donkpocketberry{
+	pixel_y = 7
+	},
+/turf/open/floor/wood,
 /area/misc/condo)
 "tb" = (
 /obj/effect/turf_decal/loading_area,
@@ -1385,6 +1407,15 @@
 /area/misc/condo)
 "wR" = (
 /turf/open/floor/mineral/plastitanium/pod/dark,
+/area/misc/condo)
+"xF" = (
+/obj/item/toy/plush/hyutopi_plush{
+	pixel_y = -2
+	},
+/obj/structure/chair/wood{
+	dir = 4
+	},
+/turf/open/floor/wood,
 /area/misc/condo)
 "xZ" = (
 /obj/structure/fake_stairs/directional/west{
@@ -1470,6 +1501,9 @@
 	icon_state = "water_fools"
 	},
 /turf/open/floor/mineral/plastitanium/pod/light,
+/area/misc/condo)
+"Ch" = (
+/turf/open/floor/wood,
 /area/misc/condo)
 "Ck" = (
 /obj/structure/chair/office/tactical{
@@ -1649,6 +1683,9 @@
 /obj/effect/spawner/structure/window/survival_pod,
 /turf/open/floor/plating/reinforced,
 /area/misc/condo)
+"Ow" = (
+/turf/open/floor/fakespace,
+/area/misc/condo)
 "Ph" = (
 /obj/effect/turf_decal/arrows{
 	dir = 4
@@ -1718,9 +1755,13 @@
 "Rc" = (
 /turf/open/floor/catwalk_floor,
 /area/misc/condo)
+"Ry" = (
+/obj/item/toy/plush/astra_plush,
+/turf/open/lava/fake,
+/area/misc/condo)
 "RN" = (
-/obj/machinery/conveyor/auto,
 /obj/structure/plasticflaps,
+/obj/machinery/conveyor,
 /turf/open/floor/plating,
 /area/misc/condo)
 "RX" = (
@@ -1741,12 +1782,24 @@
 /obj/effect/light_emitter/fake_outdoors,
 /turf/open/floor/catwalk_floor/iron,
 /area/misc/condo)
+"UF" = (
+/turf/closed/mineral/asteroid/porous,
+/area/misc/condo)
 "UI" = (
 /obj/machinery/oven/range_frontier{
 	dir = 1
 	},
 /obj/item/reagent_containers/cup/soup_pot,
 /turf/open/floor/iron/colony/white/texture,
+/area/misc/condo)
+"UP" = (
+/obj/item/toy/plush/myrthel_plush{
+	pixel_y = -2
+	},
+/obj/structure/chair/wood{
+	dir = 8
+	},
+/turf/open/floor/wood,
 /area/misc/condo)
 "UT" = (
 /obj/effect/turf_decal/arrows{
@@ -1770,10 +1823,10 @@
 /turf/open/floor/plating,
 /area/misc/condo)
 "Vz" = (
-/obj/machinery/conveyor/auto{
+/obj/structure/closet/crate/cargo,
+/obj/machinery/conveyor{
 	dir = 8
 	},
-/obj/structure/closet/crate/cargo,
 /turf/open/floor/iron,
 /area/misc/condo)
 "VF" = (
@@ -1824,6 +1877,10 @@
 	},
 /turf/open/floor/iron,
 /area/misc/condo)
+"Zu" = (
+/obj/item/storage/fancy/heart_box,
+/turf/open/floor/wood,
+/area/misc/condo)
 "ZG" = (
 /obj/effect/turf_decal/vg_decals/numbers/two{
 	pixel_x = 7
@@ -1838,8 +1895,8 @@
 /area/misc/condo)
 
 (1,1,1) = {"
-cB
-cB
+UF
+UF
 oJ
 oJ
 oJ
@@ -1869,8 +1926,8 @@ oJ
 oJ
 "}
 (2,1,1) = {"
-cB
-cB
+Ow
+Ow
 oJ
 sq
 sq
@@ -1900,8 +1957,8 @@ sq
 oJ
 "}
 (3,1,1) = {"
-cB
-cB
+Ow
+Ow
 oJ
 ZX
 TE
@@ -1931,8 +1988,8 @@ ZX
 oJ
 "}
 (4,1,1) = {"
-cB
-cB
+hg
+hg
 oJ
 ZX
 Nn
@@ -1962,8 +2019,8 @@ ZX
 oJ
 "}
 (5,1,1) = {"
-cB
-cB
+Ch
+xF
 oJ
 ZX
 Nn
@@ -1993,8 +2050,8 @@ ZX
 oJ
 "}
 (6,1,1) = {"
-cB
-cB
+Zu
+sT
 oJ
 ZX
 Nn
@@ -2024,8 +2081,8 @@ ZX
 oJ
 "}
 (7,1,1) = {"
-cB
-cB
+Ch
+UP
 oJ
 ZX
 Ph
@@ -2086,8 +2143,8 @@ ZX
 oJ
 "}
 (9,1,1) = {"
-cB
-cB
+Ow
+Ow
 oJ
 ZX
 Nn
@@ -2117,8 +2174,8 @@ ZX
 oJ
 "}
 (10,1,1) = {"
-cB
-cB
+Ow
+Ow
 oJ
 ZX
 Nn
@@ -2365,7 +2422,7 @@ ZX
 oJ
 "}
 (18,1,1) = {"
-cB
+fz
 oJ
 AM
 tb
@@ -2396,7 +2453,7 @@ ZX
 oJ
 "}
 (19,1,1) = {"
-cB
+Ry
 oJ
 qL
 ZX
@@ -2520,7 +2577,7 @@ ZX
 oJ
 "}
 (23,1,1) = {"
-cB
+qM
 oJ
 zn
 ZX
@@ -2551,7 +2608,7 @@ ZX
 oJ
 "}
 (24,1,1) = {"
-cB
+qM
 oJ
 zj
 ZX
@@ -2582,7 +2639,7 @@ ZX
 oJ
 "}
 (25,1,1) = {"
-cB
+qM
 oJ
 ZX
 ZX
@@ -2613,7 +2670,7 @@ ZX
 oJ
 "}
 (26,1,1) = {"
-cB
+qM
 oJ
 ZX
 ZX
@@ -2644,7 +2701,7 @@ ZX
 oJ
 "}
 (27,1,1) = {"
-cB
+qM
 oJ
 Cp
 aI
@@ -2675,7 +2732,7 @@ ZX
 oJ
 "}
 (28,1,1) = {"
-cB
+qM
 oJ
 pc
 Hp
@@ -2706,7 +2763,7 @@ ZX
 oJ
 "}
 (29,1,1) = {"
-cB
+qM
 oJ
 pu
 Hp
@@ -2737,7 +2794,7 @@ ZX
 oJ
 "}
 (30,1,1) = {"
-cB
+qM
 oJ
 dy
 Hp
@@ -2768,7 +2825,7 @@ ZX
 oJ
 "}
 (31,1,1) = {"
-cB
+qM
 oJ
 LT
 Hp
@@ -2799,7 +2856,7 @@ ZX
 oJ
 "}
 (32,1,1) = {"
-cB
+qM
 oJ
 oJ
 oJ
