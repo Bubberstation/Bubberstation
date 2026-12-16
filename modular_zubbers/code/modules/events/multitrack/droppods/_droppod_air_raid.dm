@@ -33,7 +33,7 @@
 	/// Delay until first round hits
 	var/time_until_first_wave = 120 SECONDS
 	/// Randomized time in how soon/late the next wave announcement is
-	var/min_announcement_delay = -45 SECOONDS
+	var/min_announcement_delay = -45 SECONDS
 	var/max_announcement_delay = -1 SECONDS
 	/// Time after last wave lands to announce that event is done
 	var/delay_until_announce_ending = 20 SECONDS
