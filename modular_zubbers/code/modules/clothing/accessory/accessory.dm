@@ -810,3 +810,31 @@ Potential future ideas:
 	name = "\improper GalFed Official neckpin"
 	desc = "A special golden neckpin to show true loyalty to the Federation."
 	greyscale_colors = "#ffff66#0099ff"
+
+/obj/item/clothing/accessory/lone_skirt
+	name = "attachable recolourable skirt"
+	desc = "Just a skirt! Fits as a suit."
+	icon = 'icons/map_icons/clothing/under/dress.dmi'
+	icon_state = "/obj/item/clothing/under/dress/skirt/skyrat/lone_skirt"
+	post_init_icon_state = "lone_skirt"
+	body_parts_covered = GROIN
+	greyscale_config = /datum/greyscale_config/lone_skirt
+	greyscale_config_worn = /datum/greyscale_config/lone_skirt/worn
+	greyscale_colors = "#5f534a"
+	flags_1 = IS_PLAYER_COLORABLE_1
+	minimize_when_attached = TRUE
+	attachment_slot = NONE
+
+/obj/item/clothing/accessory/miniskirt
+	name = "attachable recolourable miniskirt"
+	desc = "This skirt is quite small, even by skirt standards. Fits as a suit."
+	icon = 'icons/map_icons/clothing/under/dress.dmi'
+	icon_state = "/obj/item/clothing/under/dress/miniskirt"
+	post_init_icon_state = "miniskirt"
+	greyscale_colors = "#39393f#ffffff#ffffff"
+	greyscale_config = /datum/greyscale_config/miniskirt
+	greyscale_config_worn = /datum/greyscale_config/miniskirt_worn
+	greyscale_config_worn_teshari = /datum/greyscale_config/miniskirt_worn/teshari
+	flags_1 = IS_PLAYER_COLORABLE_1
+	minimize_when_attached = FALSE
+	attachment_slot = NONE
