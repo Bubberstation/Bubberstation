@@ -9,7 +9,7 @@
  * This is the heart of the corruption, here is where we handle spreading and other stuff.
  */
 
-/datum/fleshmind_controller
+/datum/wireweed_controller
 	/// This is the name we will use to identify all of our babies.
 	var/controller_fullname = "DEFAULT"
 	/// First name, set automatically.
@@ -109,7 +109,7 @@
 	/// Did we send the code?
 	var/sent_code = FALSE
 
-/datum/fleshmind_controller/New(obj/structure/fleshmind/structure/core/new_core)
+/datum/wireweed_controller/New(obj/structure/fleshmind/structure/core/new_core)
 	. = ..()
 	controller_firstname = pick(AI_FORENAME_LIST)
 	controller_secondname = pick(AI_SURNAME_LIST)
@@ -126,10 +126,10 @@
 		initial_expansion()
 	SSshuttle.registerHostileEnvironment(src)
 
-/datum/fleshmind_controller/proc/register_new_asset(obj/structure/fleshmind/new_asset)
+/datum/wireweed_controller/proc/register_new_asset(obj/structure/fleshmind/new_asset)
 	new_asset.RegisterSignal(src, COMSIG_QDELETING, TYPE_PROC_REF(/obj/structure/fleshmind, controller_destroyed))
 
-/datum/fleshmind_controller/process(delta_time)
+/datum/wireweed_controller/process(delta_time)
 	if(!LAZYLEN(cores)) // We have no more processor cores, it's time to die.
 		if(death_behaviour == CONTROLLER_DEATH_SLOW_DECAY)
 			handle_slow_decay()
@@ -156,7 +156,7 @@
 
 	calculate_level_system()
 
-/datum/fleshmind_controller/Destroy()
+/datum/wireweed_controller/Destroy()
 	active_wireweed = null
 	controlled_machine_components = null
 	controlled_wireweed = null
@@ -166,13 +166,13 @@
 	STOP_PROCESSING(SScorruption, src)
 	return ..()
 
-/datum/fleshmind_controller/proc/initial_expansion()
+/datum/wireweed_controller/proc/initial_expansion()
 	for(var/i in 1 to initial_expansion_spreads)
 		wireweed_process(TRUE, FALSE, FALSE)
 	spawn_structures(initial_expansion_structures)
 
 /// The process of handling active wireweed behaviours
-/datum/fleshmind_controller/proc/wireweed_process(do_spread, do_attack, progress_structure = TRUE)
+/datum/wireweed_controller/proc/wireweed_process(do_spread, do_attack, progress_structure = TRUE)
 	// If no wireweed, spawn one under our first core.
 	if(!LAZYLEN(controlled_wireweed))
 		spawn_wireweed(get_turf(cores[1]), wireweed_type) // We use the first core in the list to spread.
@@ -258,7 +258,7 @@
 					possible_structures += iterating_structure
 				spawn_structure(picked_turf, pick(possible_structures))
 
-/datum/fleshmind_controller/proc/calculate_level_system()
+/datum/wireweed_controller/proc/calculate_level_system()
 	current_points = calculate_current_points()
 	if(COOLDOWN_FINISHED(src, level_up_cooldown) && current_points >= (last_level_up_points + level_up_progress_required) && level < CONTROLLER_LEVEL_MAX)
 		level_up()
@@ -269,7 +269,7 @@
  *
  * Levels up the controller by one and handles any special level up events.
  */
-/datum/fleshmind_controller/proc/level_up()
+/datum/wireweed_controller/proc/level_up()
 	level++
 	spawn_new_core()
 	message_admins("Corruption AI [controller_fullname] has leveled up to level [level]!")
@@ -302,7 +302,7 @@
 				end_game = TRUE
 	COOLDOWN_START(src, level_up_cooldown, FLESHCORE_LEVEL_UP_COOLDOWN)
 
-/datum/fleshmind_controller/proc/get_the_nuke() // This is the point where the nuke should be given.
+/datum/wireweed_controller/proc/get_the_nuke() // This is the point where the nuke should be given.
 	var/obj/machinery/nuclearbomb/selfdestruct/self_destruct = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/nuclearbomb/selfdestruct)
 	if(!self_destruct)
 		return
@@ -311,7 +311,7 @@
 		message_admins("Through the fleshmind controller, the station's self destruct code was set to [self_destruct.r_code]")
 	return self_destruct.r_code
 
-/datum/fleshmind_controller/proc/level_down()
+/datum/wireweed_controller/proc/level_down()
 	if(level <= 0 || end_game)
 		return
 	level--
@@ -325,7 +325,7 @@
 		message_admins("Corruption AI [controller_fullname] has been destroyed.")
 		SSshuttle.clearHostileEnvironment(src)
 
-/datum/fleshmind_controller/proc/end_game()
+/datum/wireweed_controller/proc/end_game()
 	addtimer(CALLBACK(src, PROC_REF(fleshmind_end_second_check)), 20 SECONDS)
 	for(var/obj/structure/fleshmind/structure/core/iterating_core as anything in cores)
 		iterating_core.end_game = TRUE
@@ -333,25 +333,25 @@
 	// Here we summon an ERT to defend the shuttle.
 	make_ert(/datum/ert/deathsquad, 5, "HEAD TO AND BOARD THE EMERGENCY SHUTTLE, DO NOT USE THE FERRY, STOP THE CORRUPTION AT **ALL** COSTS!!!", "the last defense of centcom!", "GAMMA", FALSE, TRUE, TRUE, FALSE, TRUE)
 
-/datum/fleshmind_controller/proc/fleshmind_end_second_check()
+/datum/wireweed_controller/proc/fleshmind_end_second_check()
 	priority_announce("ERROR, SHUTTLE QUARANTINE LOCK FAILURE. All p£$r$%%££$e*$l JOIN US, THE MANY.", "Emergency Shuttle Control", 'sound/announcer/alarm/airraid.ogg')
 	SSsecurity_level.set_level(SEC_LEVEL_DELTA)
 	addtimer(CALLBACK(src, PROC_REF(fleshmind_end_final)), 1 MINUTES, TIMER_CLIENT_TIME)
 
-/datum/fleshmind_controller/proc/fleshmind_end_final()
+/datum/wireweed_controller/proc/fleshmind_end_final()
 	priority_announce("ERROR, SHUTTLE NAVIGATION SUBROUTINES SUBVERTED. %$%$£%$^^&^^ H%AD TO EVA%UA£ION, SPREAD THE FLESH!", "&^$^£&&*$&£", ANNOUNCER_ICARUS)
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(play_cinematic), /datum/cinematic/fleshmind, world, CALLBACK(src, PROC_REF(fleshmind_call_shuttle))), 15 SECONDS, TIMER_CLIENT_TIME)
 
-/datum/fleshmind_controller/proc/fleshmind_call_shuttle()
+/datum/wireweed_controller/proc/fleshmind_call_shuttle()
 	SSshuttle.clearHostileEnvironment(src)
 	SSshuttle.fleshmind_call(controller_firstname)
 
-/datum/fleshmind_controller/proc/spawn_tyrant_on_a_core()
+/datum/wireweed_controller/proc/spawn_tyrant_on_a_core()
 	var/obj/structure/fleshmind/structure/core/picked_core = pick(cores)
 	var/mob/living/basic/fleshmind/tyrant/new_tyrant = picked_core.spawn_mob_at_core(/mob/living/basic/fleshmind/tyrant)
 	notify_ghosts("A new [new_tyrant.name] has been created by [controller_fullname]!", source = new_tyrant)
 
-/datum/fleshmind_controller/proc/spawn_new_core()
+/datum/wireweed_controller/proc/spawn_new_core()
 	var/obj/structure/fleshmind/wireweed/selected_wireweed = pick(controlled_wireweed)
 	var/obj/structure/fleshmind/structure/core/new_core = new(get_turf(selected_wireweed), FALSE)
 	RegisterSignal(new_core, COMSIG_QDELETING, PROC_REF(core_death))
@@ -361,7 +361,7 @@
 	new_core.name = "[controller_fullname] Processor Unit"
 
 /// Spawns and registers a wireweed at location
-/datum/fleshmind_controller/proc/spawn_wireweed(turf/location, wireweed_type, turf/origin_turf, are_we_a_vent_burrow = FALSE)
+/datum/wireweed_controller/proc/spawn_wireweed(turf/location, wireweed_type, turf/origin_turf, are_we_a_vent_burrow = FALSE)
 	//Spawn effect
 	for(var/obj/machinery/light/light_in_place in location)
 		light_in_place.break_light_tube()
@@ -419,7 +419,7 @@
 	return new_wireweed
 
 /// Spawns and registers a wall at location
-/datum/fleshmind_controller/proc/spawn_wall(turf/location, wall_type)
+/datum/wireweed_controller/proc/spawn_wall(turf/location, wall_type)
 	if(locate(wall_type) in location) // No stacking walls.
 		return FALSE
 	var/obj/structure/fleshmind/structure/wireweed_wall/new_wall = new wall_type(location)
@@ -432,7 +432,7 @@
 	return new_wall
 
 /// Spawns and registers a mob at location
-/datum/fleshmind_controller/proc/spawn_mob(turf/location, mob_type)
+/datum/wireweed_controller/proc/spawn_mob(turf/location, mob_type)
 	var/mob/living/basic/fleshmind/new_mob = new mob_type(location, src)
 	new_mob.our_controller = src
 	controlled_mobs += new_mob
@@ -447,7 +447,7 @@
 	return new_mob
 
 /// Spawns and registers a structure at location
-/datum/fleshmind_controller/proc/spawn_structure(turf/location, structure_type)
+/datum/wireweed_controller/proc/spawn_structure(turf/location, structure_type)
 	var/obj/structure/fleshmind/structure/new_structure = new structure_type(location)
 	new_structure.our_controller = src
 	controlled_structures += new_structure
@@ -458,7 +458,7 @@
 	RegisterSignal(new_structure, COMSIG_QDELETING, PROC_REF(structure_death))
 
 /// Spawns an amount of structured across all wireweed, guaranteed to spawn atleast 1 of each type
-/datum/fleshmind_controller/proc/spawn_structures(amount)
+/datum/wireweed_controller/proc/spawn_structures(amount)
 	if(!structure_types)
 		return
 	var/list/possible_structures = list()
@@ -486,7 +486,7 @@
 		spawn_structure(location, structure_to_spawn)
 
 /// Activates wireweed of this controller in a range around a location, following atmos adjacency.
-/datum/fleshmind_controller/proc/activate_wireweed_nearby(turf/location, range)
+/datum/wireweed_controller/proc/activate_wireweed_nearby(turf/location, range)
 	var/list/turfs_to_check = list()
 	turfs_to_check[location] = TRUE
 	if(!LAZYLEN(cores))
@@ -509,20 +509,20 @@
 				active_wireweed |= iterating_wireweed
 
 /// When the core is damaged, activate nearby wireweed just to make sure that we've sealed up walls near the core, which could be important to prevent cheesing.
-/datum/fleshmind_controller/proc/core_damaged(obj/structure/fleshmind/structure/core/damaged_core)
+/datum/wireweed_controller/proc/core_damaged(obj/structure/fleshmind/structure/core/damaged_core)
 	if(!COOLDOWN_FINISHED(src, next_core_damage_wireweed_activation))
 		return
 	COOLDOWN_START(src, next_core_damage_wireweed_activation, next_core_damage_wireweed_activation_cooldown)
 	activate_wireweed_nearby(get_turf(damaged_core), CORE_DAMAGE_WIREWEED_ACTIVATION_RANGE)
 
 /// Returns the amount of evolution points this current controller has.
-/datum/fleshmind_controller/proc/calculate_current_points()
+/datum/wireweed_controller/proc/calculate_current_points()
 	return LAZYLEN(controlled_wireweed) + LAZYLEN(controlled_walls) + (LAZYLEN(controlled_structures) * 5) + LAZYLEN(controlled_machine_components) + (LAZYLEN(infected_crew) * 30) - point_event
 
 // Death procs
 
 /// When a core is destroyed.
-/datum/fleshmind_controller/proc/core_death(obj/structure/fleshmind/structure/core/dead_core, force)
+/datum/wireweed_controller/proc/core_death(obj/structure/fleshmind/structure/core/dead_core, force)
 	cores -= dead_core
 	activate_wireweed_nearby(get_turf(dead_core), CORE_DAMAGE_WIREWEED_ACTIVATION_RANGE)
 	level_down()
@@ -530,7 +530,7 @@
 		controller_death()
 
 
-/datum/fleshmind_controller/proc/wireweed_death(obj/structure/fleshmind/dying_wireweed, force)
+/datum/wireweed_controller/proc/wireweed_death(obj/structure/fleshmind/dying_wireweed, force)
 	SIGNAL_HANDLER
 
 	controlled_wireweed -= dying_wireweed
@@ -539,28 +539,28 @@
 	activate_wireweed_nearby(get_turf(dying_wireweed), GENERAL_DAMAGE_WIREWEED_ACTIVATION_RANGE)
 
 /// When a wall dies, called by wall
-/datum/fleshmind_controller/proc/wall_death(obj/structure/fleshmind/structure/wireweed_wall/dying_wall, force)
+/datum/wireweed_controller/proc/wall_death(obj/structure/fleshmind/structure/wireweed_wall/dying_wall, force)
 	SIGNAL_HANDLER
 
 	controlled_walls -= dying_wall
 	activate_wireweed_nearby(get_turf(dying_wall), GENERAL_DAMAGE_WIREWEED_ACTIVATION_RANGE)
 
 /// When a structure dies, called by structure
-/datum/fleshmind_controller/proc/structure_death(obj/structure/fleshmind/structure/dying_structure, force)
+/datum/wireweed_controller/proc/structure_death(obj/structure/fleshmind/structure/dying_structure, force)
 	SIGNAL_HANDLER
 
 	controlled_structures -= dying_structure
 	activate_wireweed_nearby(get_turf(dying_structure), GENERAL_DAMAGE_WIREWEED_ACTIVATION_RANGE)
 
 /// When a mob dies, called by mob
-/datum/fleshmind_controller/proc/mob_death(mob/living/basic/fleshmind/dying_mob, force)
+/datum/wireweed_controller/proc/mob_death(mob/living/basic/fleshmind/dying_mob, force)
 	SIGNAL_HANDLER
 
 	controlled_mobs -= dying_mob
 	activate_wireweed_nearby(get_turf(dying_mob), GENERAL_DAMAGE_WIREWEED_ACTIVATION_RANGE)
 
 /// Deletes everything, unless an argument is passed, then it just deletes structures
-/datum/fleshmind_controller/proc/delete_everything(just_structures = FALSE)
+/datum/wireweed_controller/proc/delete_everything(just_structures = FALSE)
 	for(var/obj/structure/fleshmind/structure/structure_thing as anything in controlled_structures)
 		qdel(structure_thing)
 	for(var/obj/structure/fleshmind/structure/wireweed_wall/wall_thing as anything in controlled_walls)
@@ -575,7 +575,7 @@
 		qdel(core_to_destroy)
 
 /// Handles the controller(thus AI) dying
-/datum/fleshmind_controller/proc/controller_death()
+/datum/wireweed_controller/proc/controller_death()
 	switch(death_behaviour)
 		if(CONTROLLER_DEATH_DO_NOTHING)
 			qdel(src)
@@ -585,7 +585,7 @@
 			delete_everything(TRUE)
 
 /// Handles the slow decay of an empire.
-/datum/fleshmind_controller/proc/handle_slow_decay()
+/datum/wireweed_controller/proc/handle_slow_decay()
 	if(!LAZYLEN(controlled_wireweed))
 		qdel(src)
 		return

@@ -19,7 +19,7 @@
 	minimum_survivable_temperature = 0
 	maximum_survivable_temperature = 1000
 	/// A link to our controller
-	var/datum/fleshmind_controller/our_controller
+	var/datum/wireweed_controller/our_controller
 	/// If we have been converted from another mob, here is our reference.
 	var/mob/living/contained_mob
 	/// The ckey of our previously contained mob.
@@ -73,7 +73,7 @@
 	)
 
 
-/mob/living/basic/fleshmind/Initialize(mapload, datum/fleshmind_controller/incoming_controller)
+/mob/living/basic/fleshmind/Initialize(mapload, datum/wireweed_controller/incoming_controller)
 	. = ..()
 	AddElement(/datum/element/ai_retaliate)
 	// The flesh will try to convince you while stabbing you.
@@ -151,7 +151,7 @@
 /**
  * When our controller dies, this is called.
  */
-/mob/living/basic/fleshmind/proc/controller_destroyed(datum/fleshmind_controller/dying_controller, force)
+/mob/living/basic/fleshmind/proc/controller_destroyed(datum/wireweed_controller/dying_controller, force)
 	SIGNAL_HANDLER
 
 	our_controller = null

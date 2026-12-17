@@ -1,6 +1,6 @@
 /datum/component/human_corruption
 	/// A hard ref to our controller.
-	var/datum/fleshmind_controller/our_controller
+	var/datum/wireweed_controller/our_controller
 	var/static/list/actions_to_give = list(
 		/datum/action/cooldown/fleshmind_create_structure,
 		/datum/action/cooldown/fleshmind_create_structure/basic,
@@ -29,7 +29,7 @@
 		TRAIT_NOHUNGER,
 	)
 
-/datum/component/human_corruption/Initialize(datum/fleshmind_controller/incoming_controller)
+/datum/component/human_corruption/Initialize(datum/wireweed_controller/incoming_controller)
 
 	if(!ishuman(parent))
 		return COMPONENT_INCOMPATIBLE

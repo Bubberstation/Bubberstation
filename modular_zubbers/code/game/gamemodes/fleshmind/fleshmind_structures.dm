@@ -283,7 +283,7 @@
 	converted_desc = "This is a Processor Unit of your kernel. Protect it at all costs, it is what provides you life. It can send attackers flying in a pinch, but you shouldn't \
 	let it come to that."
 	/// The controller we create when we are created.
-	var/controller_type = /datum/fleshmind_controller
+	var/controller_type = /datum/wireweed_controller
 	/// Whether the core can attack nearby hostiles as its processing.
 	var/can_attack = TRUE
 	/// How much damage do we do on attacking

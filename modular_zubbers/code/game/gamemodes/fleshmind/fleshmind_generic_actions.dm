@@ -18,7 +18,7 @@
 	if(!our_component?.our_controller)
 		to_chat(owner, span_warning("There is no hive link to tunnel this power through!"))
 		return
-	var/datum/fleshmind_controller/owner_controller = our_component.our_controller
+	var/datum/wireweed_controller/owner_controller = our_component.our_controller
 
 	var/list/built_radial_menu = list()
 	for(var/obj/structure/fleshmind/structure/iterating_type as anything in possible_structures)
@@ -99,7 +99,7 @@
 	if(!our_component?.our_controller)
 		to_chat(owner, span_warning("There is no hive link to tunnel this power through!"))
 		return
-	var/datum/fleshmind_controller/owner_controller = our_component.our_controller
+	var/datum/wireweed_controller/owner_controller = our_component.our_controller
 	var/obj/structure/fleshmind/wireweed/under_wireweed = locate() in get_turf(owner)
 	if(under_wireweed)
 		to_chat(owner, span_warning("There is already wireweed beneath you!"))

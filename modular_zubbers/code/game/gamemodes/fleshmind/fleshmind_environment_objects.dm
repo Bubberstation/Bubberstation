@@ -9,7 +9,7 @@
 	/// Our faction
 	var/faction_types = list(FACTION_FLESHMIND)
 	/// A reference to our controller.
-	var/datum/fleshmind_controller/our_controller
+	var/datum/wireweed_controller/our_controller
 	/// The minimum core level for us to spawn at
 	var/required_controller_level = CONTROLLER_LEVEL_1
 	/// A list of possible rewards for destroying this thing.
@@ -26,7 +26,7 @@
  * Deletion cleanup
  *
  */
-/obj/structure/fleshmind/proc/controller_destroyed(datum/fleshmind_controller/dying_controller, force)
+/obj/structure/fleshmind/proc/controller_destroyed(datum/wireweed_controller/dying_controller, force)
 	SIGNAL_HANDLER
 
 	our_controller = null
@@ -64,7 +64,7 @@
 		BODY_ZONE_R_LEG = /obj/item/bodypart/leg/right/robot,
 	)
 
-/obj/structure/fleshmind/wireweed/Initialize(mapload, starting_alpha = 255, datum/fleshmind_controller/incoming_controller)
+/obj/structure/fleshmind/wireweed/Initialize(mapload, starting_alpha = 255, datum/wireweed_controller/incoming_controller)
 	. = ..()
 	alpha = starting_alpha
 	var/static/list/loc_connections = list(

@@ -14,7 +14,7 @@
 	ui_name = "AntagInfoWirePriest"
 	suicide_cry = "FOR THE FLESHMIND!!"
 	var/datum/outfit/outfit = /datum/outfit/wire_priest
-	var/datum/fleshmind_controller/brain_jack
+	var/datum/wireweed_controller/brain_jack
 	var/initial_pass_flags
 
 /datum/antagonist/wire_priest/apply_innate_effects(mob/living/mob_override)
@@ -77,7 +77,7 @@
 
 	var/spawn_location
 	var/obj/structure/fleshmind/structure/core/core = pick(GLOB.fleshmind_cores)
-	var/datum/fleshmind_controller/controller = core.our_controller
+	var/datum/wireweed_controller/controller = core.our_controller
 	if(core)
 		spawn_location = core.loc
 	if(isnull(spawn_location))

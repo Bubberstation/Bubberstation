@@ -77,10 +77,10 @@
 	var/list/original_faction = list()
 	COOLDOWN_DECLARE(damage_response)
 
-/datum/component/machine_corruption/Initialize(datum/fleshmind_controller/incoming_controller)
+/datum/component/machine_corruption/Initialize(datum/wireweed_controller/incoming_controller)
 	. = ..()
 	weak_controller = WEAKREF(incoming_controller)
-	var/datum/fleshmind_controller/our_controller = weak_controller.resolve()
+	var/datum/wireweed_controller/our_controller = weak_controller.resolve()
 	if(!isobj(parent))
 		return COMPONENT_INCOMPATIBLE
 
@@ -101,7 +101,7 @@
 
 	addtimer(CALLBACK(src, PROC_REF(finish_setup), our_controller), COMPONENT_SETUP_TIME)
 
-/datum/component/machine_corruption/proc/finish_setup(datum/fleshmind_controller/incoming_controller)
+/datum/component/machine_corruption/proc/finish_setup(datum/wireweed_controller/incoming_controller)
 	var/obj/machinery/parent_machinery = parent
 	if(QDELETED(src))
 		weak_controller = null
@@ -135,7 +135,7 @@
 	parent_machinery.idle_power_usage = BASE_MACHINE_ACTIVE_CONSUMPTION * 2 // These machines are now power sinks!
 
 /datum/component/machine_corruption/Destroy()
-	var/datum/fleshmind_controller/our_controller = weak_controller.resolve()
+	var/datum/wireweed_controller/our_controller = weak_controller.resolve()
 	if(weak_controller)
 		LAZYREMOVE(our_controller.controlled_machine_components, src)
 		weak_controller = null
@@ -201,7 +201,7 @@
 
 /datum/component/machine_corruption/proc/handle_destruction(obj/item/target, damage_flag)
 	SIGNAL_HANDLER
-	var/datum/fleshmind_controller/our_controller = weak_controller.resolve()
+	var/datum/wireweed_controller/our_controller = weak_controller.resolve()
 	if(our_controller)
 		our_controller.activate_wireweed_nearby(get_turf(parent), GENERAL_DAMAGE_WIREWEED_ACTIVATION_RANGE)
 	playsound(target, 'modular_zubbers/sound/fleshmind/sparks_2.ogg', 70, TRUE)
@@ -269,7 +269,7 @@
 /**
  * Converts our parent into a factory
  */
-/datum/component/machine_corruption/proc/convert_to_factory(datum/fleshmind_controller/incoming_controller)
+/datum/component/machine_corruption/proc/convert_to_factory(datum/wireweed_controller/incoming_controller)
 	if(!incoming_controller)
 		return
 	var/turf/our_turf = get_turf(parent)
