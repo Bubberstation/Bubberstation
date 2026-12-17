@@ -104,11 +104,16 @@
 	var/laying_down = FALSE
 	/// The offset we get from laying down. Negative values move us down
 	var/laydown_offset = 0
+	/// The owner's pixel_y from before they laid down, so stand-up can restore it exactly
+	/// instead of inverting the offset (which drifts if anything else touched pixel_y).
+	var/saved_laydown_pixel_y
+	/// The owner's layer from before they laid down, so stand-up can restore it exactly.
+	var/saved_laydown_layer
 
 /datum/bodypart_overlay/mutant/taur_body/on_mob_insert(obj/item/organ/parent, mob/living/carbon/receiver)
 	. = ..()
 	var/datum/sprite_accessory/taur/accessory = sprite_datum
-	if(accessory.can_lay_down)
+	if(accessory?.can_lay_down)
 		can_lay_down = TRUE
 		laydown_offset = accessory.laydown_offset
 
@@ -132,34 +137,38 @@
 	if (prefs)
 		use_synthetic_taur = prefs.read_preference(/datum/preference/toggle/synthetic_taur)
 
-	if(organ_flags & ORGAN_ORGANIC)
-		new_left_leg = new /obj/item/bodypart/leg/left/taur()
-		new_right_leg = new /obj/item/bodypart/leg/right/taur()
-
+	// Synthetic takes priority over organic so we don't allocate legs twice
+	// (the organic instances would leak, un-qdel'd) when both are requested.
 	if((organ_flags & ORGAN_ROBOTIC) || use_synthetic_taur)
 		new_left_leg = new /obj/item/bodypart/leg/left/synth/taur()
 		new_right_leg = new /obj/item/bodypart/leg/right/synth/taur()
+	else if(organ_flags & ORGAN_ORGANIC)
+		new_left_leg = new /obj/item/bodypart/leg/left/taur()
+		new_right_leg = new /obj/item/bodypart/leg/right/taur()
+	else
+		stack_trace("Taur body organ [type] has neither ORGAN_ORGANIC nor ORGAN_ROBOTIC flags and no synthetic preference; leg replacement skipped.")
 
-	if (left_leg_name)
-		new_left_leg.name = left_leg_name + " (Left leg)"
-		new_left_leg.plaintext_zone = LOWER_TEXT(new_left_leg.name) // weird otherwise
-	if (right_leg_name)
-		new_right_leg.name = right_leg_name + " (Right leg)"
-		new_right_leg.plaintext_zone = LOWER_TEXT(new_right_leg.name)
+	if(new_left_leg && new_right_leg)
+		if (left_leg_name)
+			new_left_leg.name = left_leg_name + " (Left leg)"
+			new_left_leg.plaintext_zone = LOWER_TEXT(new_left_leg.name) // weird otherwise
+		if (right_leg_name)
+			new_right_leg.name = right_leg_name + " (Right leg)"
+			new_right_leg.plaintext_zone = LOWER_TEXT(new_right_leg.name)
 
-	new_left_leg.bodyshape |= external_bodyshapes
-	new_left_leg.replace_limb(receiver, TRUE)
-	if(current_left_leg)
-		old_left_leg = current_left_leg.type
-		qdel(current_left_leg)
-	new_left_leg.bodytype |= BODYTYPE_TAUR
+		new_left_leg.bodyshape |= external_bodyshapes
+		new_left_leg.replace_limb(receiver, TRUE)
+		if(current_left_leg)
+			old_left_leg = current_left_leg.type
+			qdel(current_left_leg)
+		new_left_leg.bodytype |= BODYTYPE_TAUR
 
-	new_right_leg.bodyshape |= external_bodyshapes
-	new_right_leg.replace_limb(receiver, TRUE)
-	if(current_right_leg)
-		old_right_leg = current_right_leg.type
-		qdel(current_right_leg)
-	new_right_leg.bodytype |= BODYTYPE_TAUR
+		new_right_leg.bodyshape |= external_bodyshapes
+		new_right_leg.replace_limb(receiver, TRUE)
+		if(current_right_leg)
+			old_right_leg = current_right_leg.type
+			qdel(current_right_leg)
+		new_right_leg.bodytype |= BODYTYPE_TAUR
 
 	. = ..()
 
@@ -169,6 +178,16 @@
 	add_verb(receiver, /obj/item/organ/taur_body/proc/toggle_cropping)
 
 /obj/item/organ/taur_body/on_mob_remove(mob/living/carbon/organ_owner, special, movement_flags)
+	// If we're removed while the owner is laying down (surgery, organ/accessory swap),
+	// restore their layer/pixel_y from what we saved. Otherwise the human stays stranded
+	// on LYING_MOB_LAYER with a stale pixel offset (sunken/floating sprite, wrong draw order).
+	var/datum/bodypart_overlay/mutant/taur_body/laydown_overlay = bodypart_overlay
+	if(laydown_overlay?.laying_down)
+		organ_owner.layer = laydown_overlay.saved_laydown_layer || initial(organ_owner.layer)
+		if(!isnull(laydown_overlay.saved_laydown_pixel_y))
+			organ_owner.pixel_y = laydown_overlay.saved_laydown_pixel_y
+		laydown_overlay.laying_down = FALSE
+
 	var/obj/item/bodypart/leg/left/left_leg = organ_owner.get_bodypart(BODY_ZONE_L_LEG)
 	var/obj/item/bodypart/leg/right/right_leg = organ_owner.get_bodypart(BODY_ZONE_R_LEG)
 
@@ -217,8 +236,9 @@ GAME_VERB_PROC(/obj/item/organ/taur_body, toggle_laying, "Toggle Laying Down", "
 	var/datum/bodypart_overlay/mutant/taur_body/overlay = organ.bodypart_overlay
 	if(!overlay.can_lay_down)
 		return
-	if(owner.resting)
+	if(owner.resting && !overlay.laying_down)
 		to_chat(owner, span_notice("You have to be standing up in order to lay down properly!"))
+		return
 	if(overlay.laying_down)
 		// Rising up
 		to_chat(owner, span_notice("You start lifting your body up."))
@@ -227,8 +247,16 @@ GAME_VERB_PROC(/obj/item/organ/taur_body, toggle_laying, "Toggle Laying Down", "
 		if(!overlay.laying_down) // Prevent multiple standups at once
 			return
 		overlay.laying_down = FALSE
-		owner.layer = initial(owner.layer)
-		owner.pixel_y -= overlay.laydown_offset
+		// Restore the exact layer/pixel_y we had before laying down instead of
+		// inverting the offsets: other systems may have touched pixel_y while we
+		// were down, and an inverted += / -= drifts permanently.
+		owner.layer = overlay.saved_laydown_layer || initial(owner.layer)
+		if(!isnull(overlay.saved_laydown_pixel_y))
+			owner.pixel_y = overlay.saved_laydown_pixel_y
+		else
+			owner.pixel_y -= overlay.laydown_offset // Legacy fallback
+		overlay.saved_laydown_layer = null
+		overlay.saved_laydown_pixel_y = null
 		owner.update_body_parts()
 
 		owner.SetImmobilized(0, TRUE)
@@ -237,6 +265,8 @@ GAME_VERB_PROC(/obj/item/organ/taur_body, toggle_laying, "Toggle Laying Down", "
 	else
 		// And laying back down
 		overlay.laying_down = TRUE
+		overlay.saved_laydown_layer = owner.layer
+		overlay.saved_laydown_pixel_y = owner.pixel_y
 		owner.layer = LYING_MOB_LAYER
 		owner.pixel_y += overlay.laydown_offset
 		owner.update_body_parts()
@@ -259,13 +289,12 @@ GAME_VERB_PROC(/obj/item/organ/taur_body, toggle_cropping, "Override Taur Croppi
 		stack_trace("Taur cropping override down triggered without Taur organ")
 		return
 
-	if (!isnull(owner))
-		if (HAS_TRAIT(owner, TRAIT_TAUR_IGNORING_CROPPING))
-			REMOVE_TRAIT(owner, TRAIT_TAUR_IGNORING_CROPPING, TRAIT_SOURCE_TAURCROP)
-		else
-			ADD_TRAIT(owner, TRAIT_TAUR_IGNORING_CROPPING, TRAIT_SOURCE_TAURCROP)
+	if (HAS_TRAIT(owner, TRAIT_TAUR_IGNORING_CROPPING))
+		REMOVE_TRAIT(owner, TRAIT_TAUR_IGNORING_CROPPING, TRAIT_SOURCE_TAURCROP)
+	else
+		ADD_TRAIT(owner, TRAIT_TAUR_IGNORING_CROPPING, TRAIT_SOURCE_TAURCROP)
 
-		var/setting_string = (HAS_TRAIT(owner, TRAIT_TAUR_IGNORING_CROPPING) ? "now ignoring cropping" : "no longer ignoring cropping")
-		balloon_alert(owner, setting_string)
+	var/setting_string = (HAS_TRAIT(owner, TRAIT_TAUR_IGNORING_CROPPING) ? "now ignoring cropping" : "no longer ignoring cropping")
+	balloon_alert(owner, setting_string)
 
-		owner.update_clothing(ITEM_SLOT_OCLOTHING|ITEM_SLOT_ICLOTHING) // the only items with taur cropping
+	owner.update_clothing(ITEM_SLOT_OCLOTHING|ITEM_SLOT_ICLOTHING) // the only items with taur cropping
