@@ -6,11 +6,11 @@
 	button_icon_state = "blueprints"
 	cooldown_time = 2 MINUTES
 	var/list/possible_structures = list(
-		/obj/structure/fleshmind/structure/babbler,
-		/obj/structure/fleshmind/structure/whisperer,
-		/obj/structure/fleshmind/structure/modulator,
-		/obj/structure/fleshmind/structure/screamer,
-		/obj/structure/fleshmind/structure/turret,
+		/obj/structure/wireweed/structure/babbler,
+		/obj/structure/wireweed/structure/whisperer,
+		/obj/structure/wireweed/structure/modulator,
+		/obj/structure/wireweed/structure/screamer,
+		/obj/structure/wireweed/structure/turret,
 	)
 
 /datum/action/cooldown/fleshmind_create_structure/Activate(atom/target)
@@ -21,16 +21,16 @@
 	var/datum/wireweed_controller/owner_controller = our_component.our_controller
 
 	var/list/built_radial_menu = list()
-	for(var/obj/structure/fleshmind/structure/iterating_type as anything in possible_structures)
+	for(var/obj/structure/wireweed/structure/iterating_type as anything in possible_structures)
 		var/info_text = span_boldnotice("[initial(iterating_type.converted_desc)]")
 		var/datum/radial_menu_choice/choice = new
 		choice.image = image(icon = initial(iterating_type.icon), icon_state = initial(iterating_type.icon_state))
 		choice.info = info_text
 		built_radial_menu[iterating_type] = choice
-	var/obj/structure/fleshmind/structure/picked_stucture_type = show_radial_menu(owner, owner, built_radial_menu, radius = 40, tooltips = TRUE)
+	var/obj/structure/wireweed/structure/picked_stucture_type = show_radial_menu(owner, owner, built_radial_menu, radius = 40, tooltips = TRUE)
 	if(!picked_stucture_type)
 		return
-	var/obj/structure/fleshmind/wireweed/under_wireweed = locate() in get_turf(owner)
+	var/obj/structure/wireweed/wireweed/under_wireweed = locate() in get_turf(owner)
 	if(!under_wireweed)
 		to_chat(owner, span_warning("There needs to be wireweed underneath you!"))
 		return
@@ -48,8 +48,8 @@
 	button_icon_state = "mjollnir1"
 	button_icon = 'icons/obj/weapons/hammer.dmi'
 	possible_structures = list(
-		/obj/structure/fleshmind/structure/wireweed_door,
-		/obj/structure/fleshmind/structure/wireweed_wall,
+		/obj/structure/wireweed/structure/wireweed_door,
+		/obj/structure/wireweed/structure/wireweed_wall,
 	)
 	cooldown_time = 5 SECONDS
 
@@ -100,10 +100,10 @@
 		to_chat(owner, span_warning("There is no hive link to tunnel this power through!"))
 		return
 	var/datum/wireweed_controller/owner_controller = our_component.our_controller
-	var/obj/structure/fleshmind/wireweed/under_wireweed = locate() in get_turf(owner)
+	var/obj/structure/wireweed/wireweed/under_wireweed = locate() in get_turf(owner)
 	if(under_wireweed)
 		to_chat(owner, span_warning("There is already wireweed beneath you!"))
 		return
-	owner_controller.spawn_wireweed(get_turf(owner), /obj/structure/fleshmind/wireweed)
+	owner_controller.spawn_wireweed(get_turf(owner), /obj/structure/wireweed/wireweed)
 	to_chat(owner, span_green("Wireweed planted!"))
 	StartCooldownSelf()

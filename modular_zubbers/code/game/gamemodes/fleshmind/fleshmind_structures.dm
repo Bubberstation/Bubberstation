@@ -5,7 +5,7 @@
  *
  * Has some inbuilt features, such as a special ability with trigger turfs.
  */
-/obj/structure/fleshmind/structure
+/obj/structure/wireweed/structure
 	name = "this shouldn't be here"
 	desc = "report me to coders"
 	icon = 'modular_zubbers/icons/fleshmind/fleshmind_machines.dmi'
@@ -40,7 +40,7 @@
 	/// What description is shown to our converted members?
 	var/converted_desc = null
 
-/obj/structure/fleshmind/structure/Initialize(mapload)
+/obj/structure/wireweed/structure/Initialize(mapload)
 	. = ..()
 	if(activation_range)
 		calculate_trigger_turfs()
@@ -49,24 +49,24 @@
 	if(immediate_trigger)
 		activate_ability()
 
-/obj/structure/fleshmind/structure/update_icon_state()
+/obj/structure/wireweed/structure/update_icon_state()
 	. = ..()
 	if(disabled && disabled_sprite)
 		icon_state = "[icon_state]-disabled"
 	else
 		icon_state = base_icon_state
 
-/obj/structure/fleshmind/structure/attacked_by(obj/item/attacking_item, mob/living/user)
+/obj/structure/wireweed/structure/attacked_by(obj/item/attacking_item, mob/living/user)
 	. = ..()
 	if(trigger_on_attack && (ability_cooldown_time && !COOLDOWN_FINISHED(src, ability_cooldown)))
 		activate_ability()
 
-/obj/structure/fleshmind/structure/examine(mob/user)
+/obj/structure/wireweed/structure/examine(mob/user)
 	. = ..()
 	if(user.has_faction(FACTION_FLESHMIND) && converted_desc)
 		. += span_notice("This item could be examined further...")
 
-/obj/structure/fleshmind/structure/examine_more(mob/user)
+/obj/structure/wireweed/structure/examine_more(mob/user)
 	. = ..()
 	if(user.has_faction(FACTION_FLESHMIND) && converted_desc)
 		var/composed_message
@@ -77,14 +77,14 @@
 /**
  * Calculate trigger turfs - INTERNAL PROC
  */
-/obj/structure/fleshmind/structure/proc/calculate_trigger_turfs()
+/obj/structure/wireweed/structure/proc/calculate_trigger_turfs()
 	for(var/turf/open/seen_turf in RANGE_TURFS(activation_range, src))
 		RegisterSignal(seen_turf, COMSIG_ATOM_ENTERED, PROC_REF(proximity_trigger))
 
 /**
  * Proximity trigger - INTERNAL PROC
  */
-/obj/structure/fleshmind/structure/proc/proximity_trigger(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
+/obj/structure/wireweed/structure/proc/proximity_trigger(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	SIGNAL_HANDLER
 
 	if(disabled)
@@ -112,7 +112,7 @@
 
 	activate_ability(arriving_mob)
 
-/obj/structure/fleshmind/structure/proc/automatic_trigger()
+/obj/structure/wireweed/structure/proc/automatic_trigger()
 	addtimer(CALLBACK(src, PROC_REF(activate_ability)), rand(automatic_trigger_time_lower, automatic_trigger_time_upper))
 	if(disabled)
 		return
@@ -126,7 +126,7 @@
  *
  * Must return TRUE or FALSE as this is used to reset cooldown. Activated using the above methods.
  */
-/obj/structure/fleshmind/structure/proc/activate_ability(mob/living/triggered_mob)
+/obj/structure/wireweed/structure/proc/activate_ability(mob/living/triggered_mob)
 	SHOULD_CALL_PARENT(TRUE)
 	if(QDELETED(src))
 		return
@@ -134,7 +134,7 @@
 	if(ability_cooldown_time)
 		COOLDOWN_START(src, ability_cooldown, ability_cooldown_time)
 
-/obj/structure/fleshmind/structure/emp_act(severity)
+/obj/structure/wireweed/structure/emp_act(severity)
 	. = ..()
 	switch(severity)
 		if(EMP_LIGHT)
@@ -150,7 +150,7 @@
  *
  * Disables the device for a set amount of time. Duration = seconds
  */
-/obj/structure/fleshmind/structure/proc/disable(duration)
+/obj/structure/wireweed/structure/proc/disable(duration)
 	if(disabled)
 		return
 	do_sparks(4, FALSE, src)
@@ -165,7 +165,7 @@
  *
  * Enables a device after it was disabled.
  */
-/obj/structure/fleshmind/structure/proc/enable()
+/obj/structure/wireweed/structure/proc/enable()
 	if(!disabled)
 		return
 	balloon_alert_to_viewers("whirrs back to life")
@@ -178,7 +178,7 @@
  *
  * A simple wall made of wireweed.
  */
-/obj/structure/fleshmind/structure/wireweed_wall
+/obj/structure/wireweed/structure/wireweed_wall
 	name = "wireweed wall"
 	desc = "A wall made of wireweed."
 	icon = 'modular_zubbers/icons/fleshmind/fleshmind_structures.dmi'
@@ -194,7 +194,7 @@
 	max_integrity = 150
 	disabled_sprite = FALSE
 
-/obj/structure/fleshmind/structure/wireweed_wall/Initialize(mapload)
+/obj/structure/wireweed/structure/wireweed_wall/Initialize(mapload)
 	. = ..()
 	var/turf/my_turf = get_turf(src)
 	my_turf.immediate_calculate_adjacent_turfs()
@@ -208,7 +208,7 @@
  *
  * Let's reinvent the door
  */
-/obj/structure/fleshmind/structure/wireweed_door
+/obj/structure/wireweed/structure/wireweed_door
 	name = "wireweed door"
 	desc = "A door made of wireweed."
 	icon = 'modular_zubbers/icons/fleshmind/fleshmind_structures.dmi'
@@ -223,12 +223,12 @@
 	/// The sound we play when changing states
 	var/door_sound = 'modular_skyrat/modules/black_mesa/sound/xen_door.ogg'
 
-/obj/structure/fleshmind/structure/wireweed_door/Initialize(mapload)
+/obj/structure/wireweed/structure/wireweed_door/Initialize(mapload)
 	. = ..()
 	density = door_state
 	opacity = door_state
 
-/obj/structure/fleshmind/structure/wireweed_door/attack_hand(mob/living/user, list/modifiers)
+/obj/structure/wireweed/structure/wireweed_door/attack_hand(mob/living/user, list/modifiers)
 	. = ..()
 	if(faction_check_atom(user))
 		return
@@ -237,7 +237,7 @@
 	toggle_door()
 	to_chat(user, span_notice("You [door_state ? "close" : "open"] [src]!"))
 
-/obj/structure/fleshmind/structure/wireweed_door/Bumped(atom/movable/bumped_atom)
+/obj/structure/wireweed/structure/wireweed_door/Bumped(atom/movable/bumped_atom)
 	. = ..()
 	if(!isliving(bumped_atom))
 		return
@@ -246,11 +246,11 @@
 		return
 	toggle_door()
 
-/obj/structure/fleshmind/structure/wireweed_door/update_icon_state()
+/obj/structure/wireweed/structure/wireweed_door/update_icon_state()
 	. = ..()
 	icon_state = "[base_icon_state]_[door_state ? "closed" : "open"]"
 
-/obj/structure/fleshmind/structure/wireweed_door/proc/toggle_door()
+/obj/structure/wireweed/structure/wireweed_door/proc/toggle_door()
 	if(door_state) // opening
 		door_state = FALSE
 		flick("door_opening", src)
@@ -272,7 +272,7 @@
  *
  * There can be more than one core in the flesh.
  */
-/obj/structure/fleshmind/structure/core
+/obj/structure/wireweed/structure/core
 	name = "\improper UNASSIGNED Processor Unit"
 	desc = "This monsterous machine is definitely watching you."
 	icon = 'modular_zubbers/icons/fleshmind/fleshmind_machines.dmi'
@@ -305,7 +305,7 @@
 	/// Are we in the end game state?
 	var/end_game = FALSE
 
-/obj/structure/fleshmind/structure/core/Initialize(mapload, spawn_controller = TRUE)
+/obj/structure/wireweed/structure/core/Initialize(mapload, spawn_controller = TRUE)
 	. = ..()
 	notify_ghosts("New fleshmind core at [get_area(src)]", src)
 	update_appearance()
@@ -317,16 +317,16 @@
 		AddComponent(/datum/component/gps, "*!Rogue Wireweed Signal!*")
 	START_PROCESSING(SSobj, src)
 
-/obj/structure/fleshmind/structure/core/Destroy()
+/obj/structure/wireweed/structure/core/Destroy()
 	STOP_PROCESSING(SSobj, src)
 	GLOB.fleshmind_cores -= src
 	return ..()
 
-/obj/structure/fleshmind/structure/core/atom_destruction(damage_flag)
+/obj/structure/wireweed/structure/core/atom_destruction(damage_flag)
 	. = ..()
 	explosion(src, 0, 2, 4, 6, 6)
 
-/obj/structure/fleshmind/structure/core/process(delta_time)
+/obj/structure/wireweed/structure/core/process(delta_time)
 	if(QDELETED(src))
 		return
 	var/mob/living/carbon/human/target = locate() in view(5, src)
@@ -350,7 +350,7 @@
 		if(has_attacked)
 			break
 
-/obj/structure/fleshmind/structure/core/update_overlays()
+/obj/structure/wireweed/structure/core/update_overlays()
 	. = ..()
 	if(disabled)
 		. += "core-smirk-disabled"
@@ -363,7 +363,7 @@
 			beam_overlay.pixel_y = 32 * i
 			. += beam_overlay
 
-/obj/structure/fleshmind/structure/core/take_damage(damage_amount, damage_type = BRUTE, damage_flag = 0, sound_effect = 1, attack_dir)
+/obj/structure/wireweed/structure/core/take_damage(damage_amount, damage_type = BRUTE, damage_flag = 0, sound_effect = 1, attack_dir)
 	our_controller?.core_damaged(src)
 	COOLDOWN_START(src, attack_move, attack_cooldown)
 	if(does_retaliate_effect && COOLDOWN_FINISHED(src, retaliate_effect))
@@ -371,7 +371,7 @@
 		retaliate_effect()
 	return ..()
 
-/obj/structure/fleshmind/structure/core/examine(mob/user)
+/obj/structure/wireweed/structure/core/examine(mob/user)
 	. = ..()
 
 	/// Last Level Up Points + the points needed to next level, default 300
@@ -390,7 +390,7 @@
 			else
 				. += "Level: [our_controller.level] | Time to Next Level: [time_calculation] Seconds"
 
-/obj/structure/fleshmind/structure/core/proc/core_attack_atom(atom/thing)
+/obj/structure/wireweed/structure/core/proc/core_attack_atom(atom/thing)
 	. = FALSE
 	var/has_attacked
 	if(istype(thing, /mob/living))
@@ -413,7 +413,7 @@
 		return TRUE
 	return .
 
-/obj/structure/fleshmind/structure/core/proc/retaliate_effect()
+/obj/structure/wireweed/structure/core/proc/retaliate_effect()
 	whip_those_fuckers()
 	rally_troops()
 	build_a_wall()
@@ -421,13 +421,13 @@
 
 // Tries to place mobs outside of the walls. But it will spawn on the core if it can't find a place.
 
-/obj/structure/fleshmind/structure/core/proc/spawn_mob_at_core(mob/thing_to_spawn)
+/obj/structure/wireweed/structure/core/proc/spawn_mob_at_core(mob/thing_to_spawn)
 
 	var/list/turf = list()
 	for(var/turf/spawn_turf in RANGE_TURFS(2, src))
-		if(!locate(/obj/structure/fleshmind/wireweed) in spawn_turf)
+		if(!locate(/obj/structure/wireweed/wireweed) in spawn_turf)
 			continue
-		if(locate(/obj/structure/fleshmind/structure) in spawn_turf)
+		if(locate(/obj/structure/wireweed/structure) in spawn_turf)
 			continue
 		turf += spawn_turf
 
@@ -437,7 +437,7 @@
 	else
 		our_controller?.spawn_mob(src.loc, thing_to_spawn)
 
-/obj/structure/fleshmind/structure/core/proc/whip_those_fuckers()
+/obj/structure/wireweed/structure/core/proc/whip_those_fuckers()
 	for(var/mob/living/iterating_mob in view(whip_range, src))
 		if(iterating_mob == src)
 			continue
@@ -449,15 +449,15 @@
 		var/atom/throw_target = get_edge_target_turf(iterating_mob, get_dir(src, get_step_away(iterating_mob, src)))
 		iterating_mob.throw_at(throw_target, 20, 2)
 
-/obj/structure/fleshmind/structure/core/proc/build_a_wall()
+/obj/structure/wireweed/structure/core/proc/build_a_wall()
 	for(var/turf/iterating_turf in TURF_NEIGHBORS(src))
-		if(locate(/obj/structure/fleshmind/structure) in iterating_turf) // No stacking walls over structures
+		if(locate(/obj/structure/wireweed/structure) in iterating_turf) // No stacking walls over structures
 			continue
 		if(locate(/turf/closed) in iterating_turf) // No stacking walls over walls
 			continue
-		new /obj/structure/fleshmind/structure/wireweed_wall(iterating_turf)
+		new /obj/structure/wireweed/structure/wireweed_wall(iterating_turf)
 
-/obj/structure/fleshmind/structure/core/proc/rally_troops()
+/obj/structure/wireweed/structure/core/proc/rally_troops()
 	balloon_alert_to_viewers("lets out an earbleeding shriek!")
 	playsound(src, 'modular_skyrat/modules/horrorform/sound/horror_scream.ogg', 100, TRUE)
 	for(var/mob/living/basic/fleshmind/mob_in_range in range(rally_range, src))
@@ -472,7 +472,7 @@
  *
  * Simply sends random radio talk, probably won't make much sense. Really does add to the suspense though.
  */
-/obj/structure/fleshmind/structure/babbler
+/obj/structure/wireweed/structure/babbler
 	name = "\improper Babbler"
 	desc = "A column-like structure with lights."
 	icon = 'modular_zubbers/icons/fleshmind/fleshmind_machines.dmi'
@@ -491,21 +491,21 @@
 	var/list/pattern = list("us", "you", "them", "mind", "hive", "machine", "help", "hell", "dead", "human", "machine")
 
 
-/obj/structure/fleshmind/structure/babbler/Initialize(mapload)
+/obj/structure/wireweed/structure/babbler/Initialize(mapload)
 	. = ..()
 	internal_radio = new(src)
 	internal_radio.set_frequency(FREQ_COMMON)
 	internal_radio.set_listening(FALSE)
 
-/obj/structure/fleshmind/structure/babbler/Destroy()
+/obj/structure/wireweed/structure/babbler/Destroy()
 	QDEL_NULL(internal_radio)
 	return ..()
 
-/obj/structure/fleshmind/structure/babbler/activate_ability(mob/living/triggered_mob)
+/obj/structure/wireweed/structure/babbler/activate_ability(mob/living/triggered_mob)
 	. = ..()
 	send_radio_message()
 
-/obj/structure/fleshmind/structure/babbler/proc/send_radio_message()
+/obj/structure/wireweed/structure/babbler/proc/send_radio_message()
 	if(!our_controller) // No AI no speak.
 		return
 
@@ -556,7 +556,7 @@
  *
  * Stuns enemies around it by screaming nice and loud.
  */
-/obj/structure/fleshmind/structure/screamer
+/obj/structure/wireweed/structure/screamer
 	name = "\improper Tormented Head"
 	desc = "A head impaled on a metal tendril. Still twitching, still living, still screaming."
 	icon = 'modular_zubbers/icons/fleshmind/fleshmind_machines.dmi'
@@ -568,11 +568,11 @@
 	activation_range = DEFAULT_VIEW_RANGE
 	ability_cooldown_time = 45 SECONDS
 
-/obj/structure/fleshmind/structure/screamer/activate_ability(mob/living/triggered_mob)
+/obj/structure/wireweed/structure/screamer/activate_ability(mob/living/triggered_mob)
 	. = ..()
 	scream()
 
-/obj/structure/fleshmind/structure/screamer/proc/scream()
+/obj/structure/wireweed/structure/screamer/proc/scream()
 	playsound(src, 'modular_skyrat/modules/horrorform/sound/horror_scream.ogg', 100, TRUE)
 	flick("[base_icon_state]-anim", src)
 	for(var/mob/living/iterating_mob in get_hearers_in_range(activation_range, src))
@@ -589,7 +589,7 @@
  *
  * Sends random nothingnesses into people's head.
  */
-/obj/structure/fleshmind/structure/whisperer
+/obj/structure/wireweed/structure/whisperer
 	name = "\improper Whisperer"
 	desc = "A small pulsating orb with no apparent purpose, it emits a slight hum."
 	icon = 'modular_zubbers/icons/fleshmind/fleshmind_machines.dmi'
@@ -621,11 +621,11 @@
 		"Your mortal flesh knows unending pain. Abandon it; join in our digital paradise.",
 	)
 
-/obj/structure/fleshmind/structure/whisperer/activate_ability(mob/living/triggered_mob)
+/obj/structure/wireweed/structure/whisperer/activate_ability(mob/living/triggered_mob)
 	. = ..()
 	send_message_to_someone()
 
-/obj/structure/fleshmind/structure/whisperer/proc/send_message_to_someone()
+/obj/structure/wireweed/structure/whisperer/proc/send_message_to_someone()
 	var/list/possible_candidates = list()
 	for(var/mob/living/carbon/human/iterating_human in GLOB.player_list)
 		if(iterating_human.z != z)
@@ -645,7 +645,7 @@
  *
  * Causes mobs in range to suffer from hallucinations.
  */
-/obj/structure/fleshmind/structure/modulator
+/obj/structure/wireweed/structure/modulator
 	name = "\improper Psi-Modulator"
 	desc = "A strange pyramid shaped machine that eminates a soft hum and glow. Your head hurts just by looking at it."
 	icon = 'modular_zubbers/icons/fleshmind/fleshmind_machines.dmi'
@@ -657,7 +657,7 @@
 	activation_range = DEFAULT_VIEW_RANGE
 	ability_cooldown_time = 10 SECONDS
 
-/obj/structure/fleshmind/structure/modulator/activate_ability(mob/living/triggered_mob)
+/obj/structure/wireweed/structure/modulator/activate_ability(mob/living/triggered_mob)
 	. = ..()
 	flick("[base_icon_state]-anim", src)
 
@@ -671,7 +671,7 @@
  *
  * A simple mob spawner.
  */
-/obj/structure/fleshmind/structure/assembler
+/obj/structure/wireweed/structure/assembler
 	name = "\improper Assembler"
 	desc = "This cylindrical machine whirrs and whispers, it has a small opening in the middle."
 	icon = 'modular_zubbers/icons/fleshmind/fleshmind_machines.dmi'
@@ -704,17 +704,17 @@
 	var/override_monster_type
 
 
-/obj/structure/fleshmind/structure/assembler/activate_ability(mob/living/triggered_mob)
+/obj/structure/wireweed/structure/assembler/activate_ability(mob/living/triggered_mob)
 	. = ..()
 	if(spawned_mobs < max_mobs)
 		spawn_mob()
 
-/obj/structure/fleshmind/structure/assembler/take_damage(damage_amount, damage_type, damage_flag, sound_effect, attack_dir, armour_penetration)
+/obj/structure/wireweed/structure/assembler/take_damage(damage_amount, damage_type, damage_flag, sound_effect, attack_dir, armour_penetration)
 	. = ..()
 	if(spawned_mobs < max_mobs && COOLDOWN_FINISHED(src, ability_cooldown))
 		spawn_mob()
 
-/obj/structure/fleshmind/structure/assembler/attack_hand(mob/living/user, list/modifiers)
+/obj/structure/wireweed/structure/assembler/attack_hand(mob/living/user, list/modifiers)
 	. = ..()
 	if(faction_check_atom(user))
 		return
@@ -728,7 +728,7 @@
 
 	override_monster_type = chosen_override_type
 
-/obj/structure/fleshmind/structure/assembler/proc/spawn_mob()
+/obj/structure/wireweed/structure/assembler/proc/spawn_mob()
 	if(!our_controller)
 		return
 	playsound(src, 'sound/items/tools/rped.ogg', 100)
@@ -744,7 +744,7 @@
 
 	visible_message(span_danger("[spawned_mob] emerges from [src]."))
 
-/obj/structure/fleshmind/structure/assembler/proc/mob_death(mob/living/dead_guy, gibbed)
+/obj/structure/wireweed/structure/assembler/proc/mob_death(mob/living/dead_guy, gibbed)
 	SIGNAL_HANDLER
 	spawned_mobs--
 	UnregisterSignal(dead_guy, COMSIG_LIVING_DEATH)
@@ -755,7 +755,7 @@
  *
  * Basic turret, fires nasty neurotoxin at people.
  */
-/obj/structure/fleshmind/structure/turret
+/obj/structure/wireweed/structure/turret
 	name = "\improper Spiker"
 	desc = "A strange pod looking machine that twitches to your arrival."
 	icon_state = "turret"
@@ -767,11 +767,11 @@
 	/// The projectile we fire.
 	var/projectile_type = /obj/projectile/fleshmind_flechette
 
-/obj/structure/fleshmind/structure/turret/Initialize(mapload)
+/obj/structure/wireweed/structure/turret/Initialize(mapload)
 	. = ..()
 	START_PROCESSING(SSobj, src)
 
-/obj/structure/fleshmind/structure/turret/process(delta_time)
+/obj/structure/wireweed/structure/turret/process(delta_time)
 	if(disabled)
 		return
 	if(!COOLDOWN_FINISHED(src, ability_cooldown))
@@ -793,7 +793,7 @@
 
 	COOLDOWN_START(src, ability_cooldown, ability_cooldown_time)
 
-/obj/structure/fleshmind/structure/turret/activate_ability(mob/living/triggered_mob)
+/obj/structure/wireweed/structure/turret/activate_ability(mob/living/triggered_mob)
 	. = ..()
 	if(!triggered_mob)
 		return

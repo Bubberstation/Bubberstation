@@ -35,7 +35,7 @@
 		if(!wireweed_is_valid_turf(spawn_turf)) // If we got one passed in, we force
 			src.balloon_alert(src, "can't spawn here")
 			return
-	var/obj/structure/fleshmind/structure/core/new_core = new(spawn_turf)
+	var/obj/structure/wireweed/structure/core/new_core = new(spawn_turf)
 	if(isnull(mind))
 		return
 	var/mob/living/carbon/human/priest = new(spawn_turf)

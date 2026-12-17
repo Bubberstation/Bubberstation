@@ -273,7 +273,7 @@
 	if(!incoming_controller)
 		return
 	var/turf/our_turf = get_turf(parent)
-	incoming_controller.spawn_structure(our_turf, /obj/structure/fleshmind/structure/assembler)
+	incoming_controller.spawn_structure(our_turf, /obj/structure/wireweed/structure/assembler)
 	var/obj/machinery/parent_machienry = parent
 	if(parent_machienry.circuit)
 		parent_machienry.circuit.forceMove(our_turf)

@@ -69,14 +69,14 @@
 	track = EVENT_TRACK_GHOSTSET
 
 /datum/round_event/ghost_role/wire_priest/spawn_role()
-	var/mob/chosen_one = SSpolling.poll_ghost_candidates(check_jobban = ROLE_WIRE_PRIEST, role = ROLE_WIRE_PRIEST, role_name_text = role_name, amount_to_pick = 1, alert_pic = /obj/structure/fleshmind/structure/core)
+	var/mob/chosen_one = SSpolling.poll_ghost_candidates(check_jobban = ROLE_WIRE_PRIEST, role = ROLE_WIRE_PRIEST, role_name_text = role_name, amount_to_pick = 1, alert_pic = /obj/structure/wireweed/structure/core)
 	if(isnull(chosen_one))
 		return NOT_ENOUGH_PLAYERS
 	var/datum/mind/player_mind = new /datum/mind(chosen_one.key)
 	player_mind.active = TRUE
 
 	var/spawn_location
-	var/obj/structure/fleshmind/structure/core/core = pick(GLOB.fleshmind_cores)
+	var/obj/structure/wireweed/structure/core/core = pick(GLOB.fleshmind_cores)
 	var/datum/wireweed_controller/controller = core.our_controller
 	if(core)
 		spawn_location = core.loc

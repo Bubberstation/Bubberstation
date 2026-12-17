@@ -251,7 +251,7 @@
  *
  * When a processor core is killed, this proc is called.
  */
-/mob/living/basic/fleshmind/proc/core_death(obj/structure/fleshmind/structure/core/deleting_core, force)
+/mob/living/basic/fleshmind/proc/core_death(obj/structure/wireweed/structure/core/deleting_core, force)
 	SIGNAL_HANDLER
 
 	INVOKE_ASYNC(src, PROC_REF(core_death_speech))

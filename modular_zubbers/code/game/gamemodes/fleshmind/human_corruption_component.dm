@@ -49,7 +49,7 @@
 	if(our_controller)
 		if(infected_human.client)
 			LAZYADD(our_controller.infected_crew, infected_human)
-		for(var/obj/structure/fleshmind/structure/core/iterating_core in our_controller.cores)
+		for(var/obj/structure/wireweed/structure/core/iterating_core in our_controller.cores)
 			RegisterSignal(iterating_core, COMSIG_QDELETING, PROC_REF(core_death))
 		RegisterSignal(our_controller, COMSIG_QDELETING, PROC_REF(component_death))
 
@@ -119,12 +119,12 @@
 
 	examine_list += "<b>[p_They()] have strange wires wrappped around [p_them()]!</b>"
 
-/datum/component/human_corruption/proc/core_death(obj/structure/fleshmind/structure/core/deleting_core, force)
+/datum/component/human_corruption/proc/core_death(obj/structure/wireweed/structure/core/deleting_core, force)
 	SIGNAL_HANDLER
 
 	to_chat(parent, span_userdanger("Your mind screams as you feel a processor core dying!"))
 
-/datum/component/human_corruption/proc/component_death(obj/structure/fleshmind/structure/core/deleting_core, force)
+/datum/component/human_corruption/proc/component_death(obj/structure/wireweed/structure/core/deleting_core, force)
 	SIGNAL_HANDLER
 
 	to_chat(parent, span_userdanger("Your mechanical implants fail catastrophically as your link to the hive is cut off!"))

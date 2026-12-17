@@ -18,7 +18,7 @@
 	priority_announce("Confirmed outbreak of level CLASSIFIED biohazard aboard [station_name()]. Station quarantine subroutines activated.", "Critical Biohazard Alert", ANNOUNCER_MUTANTS)
 
 /datum/round_event/fleshmind/start()
-	var/mob/chosen_one = SSpolling.poll_ghost_candidates(check_jobban = ROLE_WIRE_PRIEST, role = ROLE_WIRE_PRIEST, role_name_text = "Wirepriest eye", amount_to_pick = 1, alert_pic = /obj/structure/fleshmind/structure/core)
+	var/mob/chosen_one = SSpolling.poll_ghost_candidates(check_jobban = ROLE_WIRE_PRIEST, role = ROLE_WIRE_PRIEST, role_name_text = "Wirepriest eye", amount_to_pick = 1, alert_pic = /obj/structure/wireweed/structure/core)
 	if(isnull(chosen_one))
 		return fallback_spawn() // Fallback raw spawning
 	var/mob/eye/wire_priest/new_priest = new(get_random_station_turf())
@@ -36,7 +36,7 @@
 	if(!spawn_turf)
 		CRASH("Fleshmind failed to pick a valid turf!")
 
-	new /obj/structure/fleshmind/structure/core(spawn_turf)
+	new /obj/structure/wireweed/structure/core(spawn_turf)
 
 /proc/wireweed_get_valid_loc()
 	var/list/priority_areas = list(

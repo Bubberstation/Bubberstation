@@ -1,7 +1,7 @@
 /**
  * fleshmind basetype(abstract)
  */
-/obj/structure/fleshmind
+/obj/structure/wireweed
 	icon = 'modular_zubbers/icons/fleshmind/fleshmind_structures.dmi'
 	icon_state = "wires"
 	anchored = TRUE
@@ -15,7 +15,7 @@
 	/// A list of possible rewards for destroying this thing.
 	var/list/possible_rewards
 
-/obj/structure/fleshmind/Destroy()
+/obj/structure/wireweed/Destroy()
 	our_controller = null
 	if(possible_rewards)
 		var/thing_to_spawn = pick(possible_rewards)
@@ -26,7 +26,7 @@
  * Deletion cleanup
  *
  */
-/obj/structure/fleshmind/proc/controller_destroyed(datum/wireweed_controller/dying_controller, force)
+/obj/structure/wireweed/proc/controller_destroyed(datum/wireweed_controller/dying_controller, force)
 	SIGNAL_HANDLER
 
 	our_controller = null
@@ -36,7 +36,7 @@
  *
  * These are the arteries of the fleshmind, they are required for spreading and support machine life.
  */
-/obj/structure/fleshmind/wireweed
+/obj/structure/wireweed/wireweed
 	name = "wireweed"
 	desc = "A strange pulsating mass of organic wires."
 	icon = 'modular_zubbers/icons/fleshmind/wireweed_floor.dmi'
@@ -64,7 +64,7 @@
 		BODY_ZONE_R_LEG = /obj/item/bodypart/leg/right/robot,
 	)
 
-/obj/structure/fleshmind/wireweed/Initialize(mapload, starting_alpha = 255, datum/wireweed_controller/incoming_controller)
+/obj/structure/wireweed/wireweed/Initialize(mapload, starting_alpha = 255, datum/wireweed_controller/incoming_controller)
 	. = ..()
 	alpha = starting_alpha
 	var/static/list/loc_connections = list(
@@ -73,30 +73,30 @@
 	AddElement(/datum/element/connect_loc, loc_connections)
 	our_controller = incoming_controller
 
-/obj/structure/fleshmind/wireweed/wirecutter_act(mob/living/user, obj/item/tool)
+/obj/structure/wireweed/wireweed/wirecutter_act(mob/living/user, obj/item/tool)
 	. = ..()
 	if(tool.use_tool(src, user, WIREWEED_WIRECUTTER_KILL_TIME, volume = 50))
 		if(QDELETED(src))
 			return
 		qdel(src)
 
-/obj/structure/fleshmind/wireweed/update_icon(updates)
+/obj/structure/wireweed/wireweed/update_icon(updates)
 	. = ..()
 	if((updates & UPDATE_SMOOTHING) && (smoothing_flags & (SMOOTH_BITMASK)))
 		if(!vent_burrow)
 			QUEUE_SMOOTH(src)
 		QUEUE_SMOOTH_NEIGHBORS(src)
 
-/obj/structure/fleshmind/wireweed/update_icon_state()
+/obj/structure/wireweed/wireweed/update_icon_state()
 	. = ..()
 	if(vent_burrow)
 		icon_state = "vent_burrow"
 
-/obj/structure/fleshmind/wireweed/emp_act(severity)
+/obj/structure/wireweed/wireweed/emp_act(severity)
 	. = ..()
 	take_damage(10) // Reduced EMP by default.
 
-/obj/structure/fleshmind/wireweed/update_overlays()
+/obj/structure/wireweed/wireweed/update_overlays()
 	. = ..()
 	if(active)
 		. += "active"
@@ -115,11 +115,11 @@
 					new_wall_overlay.pixel_x = -32
 			. += new_wall_overlay
 
-/obj/structure/fleshmind/wireweed/proc/visual_finished()
+/obj/structure/wireweed/wireweed/proc/visual_finished()
 	SIGNAL_HANDLER
 	alpha = 255
 
-/obj/structure/fleshmind/wireweed/proc/on_entered(datum/source, atom/movable/moving_atom)
+/obj/structure/wireweed/wireweed/proc/on_entered(datum/source, atom/movable/moving_atom)
 	SIGNAL_HANDLER
 	if(!isliving(moving_atom))
 		return
