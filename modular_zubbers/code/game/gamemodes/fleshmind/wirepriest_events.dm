@@ -1,52 +1,8 @@
-
-/datum/job/wire_priest
-	title = ROLE_WIRE_PRIEST
-
-/datum/antagonist/wire_priest
-	name = "\improper Wire Priest"
-	antagpanel_category = ANTAG_GROUP_CREW
-	pref_flag = ROLE_WIRE_PRIEST
-
-	show_in_antagpanel = TRUE
-	antagpanel_category = "Wire Priest"
-	show_name_in_check_antagonists = TRUE
-	show_to_ghosts = TRUE
-	ui_name = "AntagInfoWirePriest"
-	suicide_cry = "FOR THE FLESHMIND!!"
-	var/datum/outfit/outfit = /datum/outfit/wire_priest
-	var/datum/fleshmind_controller/brain_jack
-	var/initial_pass_flags
-
-/datum/antagonist/wire_priest/apply_innate_effects(mob/living/mob_override)
-	. = ..()
-	if(isliving(owner))
-		on_gain_physical_state()
-
-/datum/antagonist/wire_priest/remove_innate_effects(mob/living/mob_override)
-	if(initial_pass_flags)
-		owner?.current.pass_flags = initial_pass_flags
-	. = ..()
-
-/datum/antagonist/wire_priest/proc/on_gain_physical_state()
-	owner.current.AddComponent(/datum/component/human_corruption, brain_jack)
-	equip_wire_priest()
-	initial_pass_flags = owner.current.pass_flags
-	owner.current.pass_flags = owner.current.pass_flags | PASSBLOB
-
-/datum/antagonist/wire_priest/on_removal()
-	. = ..()
-	brain_jack = null
-
-/datum/antagonist/wire_priest/get_preview_icon()
-	var/datum/universal_icon/icon = uni_icon('modular_zubbers/icons/fleshmind/fleshmind_machines.dmi', "core")
-	icon.scale(ANTAGONIST_PREVIEW_ICON_SIZE, ANTAGONIST_PREVIEW_ICON_SIZE)
-	return icon
-
 // DYNAMIC (If we ever use it)
 /datum/dynamic_ruleset/midround/from_ghosts/wire_priest
 	name = "Wire Priest"
 	config_tag = "wire_priest"
-	preview_antag_datum = /datum/antagonist/wire_priest
+	preview_antag_datum = /datum/antagonist/wire_corrupted/wire_priest
 
 	midround_type = LIGHT_MIDROUND
 	pref_flag = ROLE_WIRE_PRIEST
@@ -90,7 +46,7 @@
 	var/mob/living/carbon/human/priest = new(spawn_location)
 	priest.PossessByPlayer(chosen_one.key)
 	priest.client?.prefs?.safe_transfer_prefs_to(priest)
-	var/datum/antagonist/wire_priest/priest_datum = new()
+	var/datum/antagonist/wire_corrupted/wire_priest/priest_datum = new()
 	priest_datum.brain_jack = controller
 	priest.mind.add_antag_datum(priest_datum)
 	spawned_mobs += priest
@@ -104,22 +60,3 @@
 	minimum_required = 1
 	fakeable = FALSE
 	role_name = "Wire Priest"
-
-/datum/antagonist/wire_priest/proc/equip_wire_priest()
-	var/mob/living/carbon/human/priest = owner.current
-	if(!istype(priest))
-		return
-
-	priest.dna.species.give_important_for_life(priest)
-	priest.equipOutfit(outfit)
-
-// OUTFIT
-/datum/outfit/wire_priest
-	name = "Wire Priest"
-
-	uniform = /obj/item/clothing/under/rank/rnd/roboticist
-	belt = /obj/item/storage/belt/utility/full
-	suit = /obj/item/clothing/suit/hooded/techpriest/fleshmind
-	gloves = /obj/item/clothing/gloves/color/black
-	shoes = /obj/item/clothing/shoes/laceup
-	l_hand = /obj/item/wire_priest_staff
