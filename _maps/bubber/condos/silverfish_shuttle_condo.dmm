@@ -293,6 +293,7 @@
 	},
 /obj/machinery/portable_atmospherics/canister/oxygen,
 /obj/machinery/firealarm/directional/west,
+/obj/structure/window/reinforced/spawner/directional/north,
 /turf/open/floor/mineral/plastitanium/pod/dark,
 /area/misc/condo)
 "aQ" = (
@@ -825,6 +826,7 @@
 	name = "armoury locker"
 	},
 /obj/effect/turf_decal/bot,
+/obj/structure/window/reinforced/spawner/directional/north,
 /turf/open/floor/mineral/plastitanium/pod/dark,
 /area/misc/condo)
 "cv" = (
@@ -1345,6 +1347,7 @@
 /obj/item/storage/box/donkpockets/donkpocketberry{
 	pixel_y = 7
 	},
+/obj/effect/light_emitter/fake_outdoors,
 /turf/open/floor/wood,
 /area/misc/condo)
 "tb" = (
@@ -1442,6 +1445,11 @@
 /area/misc/condo)
 "zC" = (
 /turf/closed/indestructible/fakedoor/blast_door,
+/area/misc/condo)
+"zH" = (
+/obj/item/toy/plush/mothroach_plush,
+/obj/effect/light_emitter/fake_outdoors,
+/turf/open/floor/plating,
 /area/misc/condo)
 "zJ" = (
 /obj/structure/fake_stairs/directional/west{
@@ -1882,6 +1890,14 @@
 /obj/item/storage/fancy/heart_box,
 /turf/open/floor/wood,
 /area/misc/condo)
+"ZF" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/door/window/right/directional/north,
+/turf/open/floor/catwalk_floor,
+/area/misc/condo)
 "ZG" = (
 /obj/effect/turf_decal/vg_decals/numbers/two{
 	pixel_x = 7
@@ -2159,7 +2175,7 @@ cj
 cR
 cR
 cR
-cR
+ZF
 cR
 cR
 cR
@@ -2702,7 +2718,7 @@ ZX
 oJ
 "}
 (27,1,1) = {"
-qM
+zH
 oJ
 Cp
 aI
@@ -2725,7 +2741,7 @@ cZ
 kw
 PS
 eq
-JA
+Cq
 Ym
 Pj
 Nn
