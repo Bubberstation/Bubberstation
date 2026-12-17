@@ -465,7 +465,7 @@
 			mob_in_range.ai_controller.set_blackboard_key(BB_BASIC_MOB_REINFORCEMENT_TARGET, src)
 			mob_in_range.emote("scream")
 			mob_in_range.alert_sound()
-	SEND_GLOBAL_SIGNAL(COMSIG_FLESHMIND_CORE_RALLY, src)
+	SEND_GLOBAL_SIGNAL(COMSIG_WIREWEED_CORE_RALLY, src)
 
 /**
  * The babbler
