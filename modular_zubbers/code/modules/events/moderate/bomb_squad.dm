@@ -1,7 +1,7 @@
 /datum/round_event_control/stray_cargo/syndie_bombsquad
 	name = "Syndicate Bomb Squad"
 	typepath = /datum/round_event/stray_cargo/syndie_bombsquad
-	weight = 10
+	weight = 4
 	min_players = 30
 	max_occurrences = 1
 	earliest_start = 45 MINUTES
@@ -76,12 +76,39 @@
 	potential_areas = make_associative(GLOB.the_station_areas) & typecacheof(potential_areas_whitelist)
 	return pick(potential_areas)
 
+//////////// CLOWN VERSION //////////////
+
+/datum/round_event_control/stray_cargo/syndie_bombsquad/clown
+	name = "Clown Bomb Squad"
+	typepath = /datum/round_event/stray_cargo/syndie_bombsquad/clown
+	weight = 1
+	min_players = 0
+	description = "A team of Clown troublemakers will try to clown up an important location."
+	tags = list(TAG_COMMUNAL, TAG_COMBAT, TAG_NPC_ANTAG, TAG_DESTRUCTIVE, TAG_CLOWN)
+	pod_entities = 9
+	possible_entities = list(
+		/mob/living/basic/clown,\
+	)
+
+/datum/round_event/stray_cargo/syndie_bombsquad/clown/insert_bomb(obj/to_fill)
+	var/obj/machinery/syndicatebomb/mybomb = new /obj/machinery/syndicatebomb/badmin/clown(to_fill)
+	mybomb.activate()
+
+/datum/round_event/stray_cargo/syndie_bombsquad/clown/announce(fake)
+	if(fake)
+		impact_area = find_event_area()
+	priority_announce("Did someone order... A BOMB???? Everyone come check out [impact_area.name], a-hyuck!", "Clown Planet", 'sound/items/bikehorn.ogg', color_override = "pink")
+
+/////////////////////////////////////////
+////// BOMBS ////////////////////////////
+/////////////////////////////////////////
+
 /obj/machinery/syndicatebomb/ezbomb
 	name = "Syndicate EZ-Bomb"
 	desc = "An off-the-shelf bomb stolen from Nanotrasen. An entry-level engineer can defuse this by snipping the 'Activate' wire."
 	color = "#33bb33"
-	minimum_timer = 500
-	timer_set = 500
+	minimum_timer = 400
+	timer_set = 400
 	anchored = TRUE
 
 /obj/machinery/syndicatebomb/ezbomb/Initialize(mapload)
@@ -100,3 +127,16 @@
 	if(HAS_TRAIT(user, TRAIT_DIAGNOSTIC_HUD))
 		return TRUE
 	return ..()
+
+/obj/machinery/syndicatebomb/badmin/clown/ezbomb
+	name = "Clown EZ-Bomb"
+	desc = "A clown-themed bomb stolen from Nanotrasen. An entry-level engineer can defuse this by snipping the 'Activate' wire."
+	color = "#33bb33"
+	minimum_timer = 400
+	timer_set = 400
+	anchored = TRUE
+
+/obj/machinery/syndicatebomb/badmin/clown/ezbomb/Initialize(mapload)
+	. = ..()
+	qdel(wires)
+	set_wires(new /datum/wires/syndicatebomb/ezbomb(src))
