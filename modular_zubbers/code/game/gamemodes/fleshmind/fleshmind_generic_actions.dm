@@ -62,7 +62,7 @@
 	cooldown_time = 2 MINUTES
 
 /datum/action/cooldown/fleshmind_flesh_call/Activate(atom/target)
-	for(var/mob/living/basic/fleshmind/iterating_mob in view(DEFAULT_VIEW_RANGE, owner))
+	for(var/mob/living/basic/wireweed/iterating_mob in view(DEFAULT_VIEW_RANGE, owner))
 		if(iterating_mob.faction_check_atom(owner.get_faction(), iterating_mob))
 			continue
 		iterating_mob.ai_controller.set_blackboard_key(BB_BASIC_MOB_REINFORCEMENT_TARGET, owner.loc)

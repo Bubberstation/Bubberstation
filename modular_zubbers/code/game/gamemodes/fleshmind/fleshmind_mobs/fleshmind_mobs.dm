@@ -3,7 +3,7 @@
  *
  * These mobs are more robust than your average simple mob and can quite easily evade capture.
  */
-/mob/living/basic/fleshmind
+/mob/living/basic/wireweed
 	name = "broken"
 	icon = 'modular_zubbers/icons/fleshmind/fleshmind_mobs.dmi'
 	icon_state = "error"
@@ -73,7 +73,7 @@
 	)
 
 
-/mob/living/basic/fleshmind/Initialize(mapload, datum/wireweed_controller/incoming_controller)
+/mob/living/basic/wireweed/Initialize(mapload, datum/wireweed_controller/incoming_controller)
 	. = ..()
 	AddElement(/datum/element/ai_retaliate)
 	// The flesh will try to convince you while stabbing you.
@@ -87,7 +87,7 @@
 		new_action.Grant(src)
 	update_appearance()
 
-/mob/living/basic/fleshmind/death()
+/mob/living/basic/wireweed/death()
 	if(contained_mob)
 		contained_mob.forceMove(get_turf(src))
 		if(previous_ckey)
@@ -95,7 +95,7 @@
 		contained_mob = null
 	return ..()
 
-/mob/living/basic/fleshmind/Destroy()
+/mob/living/basic/wireweed/Destroy()
 	UnregisterSignal(src, COSMIG_CONTROLLER_SET_TARGET)
 	if(contained_mob)
 		contained_mob.forceMove(get_turf(src))
@@ -108,7 +108,7 @@
  * While this mob lives, it can malfunction.
  */
 
-/mob/living/basic/fleshmind/Life(delta_time, times_fired)
+/mob/living/basic/wireweed/Life(delta_time, times_fired)
 	. = ..()
 	if(!.) //dead
 		return
@@ -128,7 +128,7 @@
 /**
  * Naturally these beasts are sensitive to EMP's. We have custom systems for dealing with this.
  */
-/mob/living/basic/fleshmind/emp_act(severity)
+/mob/living/basic/wireweed/emp_act(severity)
 	switch(severity)
 		if(EMP_LIGHT)
 			say("Electronic disturbance detected.")
@@ -143,7 +143,7 @@
  * We are robotic, so we spark when we're hit by something that does damage.
  */
 
-/mob/living/basic/fleshmind/attackby(obj/item/attacking_item, mob/living/user, params)
+/mob/living/basic/wireweed/attackby(obj/item/attacking_item, mob/living/user, params)
 	if(attacking_item.force && prob(40))
 		do_sparks(3, FALSE, src)
 	return ..()
@@ -151,7 +151,7 @@
 /**
  * When our controller dies, this is called.
  */
-/mob/living/basic/fleshmind/proc/controller_destroyed(datum/wireweed_controller/dying_controller, force)
+/mob/living/basic/wireweed/proc/controller_destroyed(datum/wireweed_controller/dying_controller, force)
 	SIGNAL_HANDLER
 
 	our_controller = null
@@ -159,7 +159,7 @@
 	balloon_alert_to_viewers("its systems are overloading!")
 	addtimer(CALLBACK(src, PROC_REF(kill_mob)), pick(rand(3 SECONDS,10 SECONDS)))
 
-/mob/living/basic/fleshmind/proc/kill_mob() // Used to make all fleshmind mobs lightly explode
+/mob/living/basic/wireweed/proc/kill_mob() // Used to make all fleshmind mobs lightly explode
 
 	explosion(src, 0, 0, 1, 1, 0, FALSE)
 	gib()
@@ -169,7 +169,7 @@
  *
  * These mobs are able to escape from closets if they are trapped inside using this system.
  */
-/mob/living/basic/fleshmind/proc/closet_interaction()
+/mob/living/basic/wireweed/proc/closet_interaction()
 	if(!(mob_size > MOB_SIZE_SMALL))
 		return FALSE
 	if(!istype(loc, /obj/structure/closet))
@@ -182,7 +182,7 @@
  *
  * Similar to the closet interaction, these mobs can also escape disposals.
  */
-/mob/living/basic/fleshmind/proc/disposal_interaction()
+/mob/living/basic/wireweed/proc/disposal_interaction()
 	if(!istype(loc, /obj/machinery/disposal/bin))
 		return FALSE
 	var/obj/machinery/disposal/bin/disposals_that_contains_us = loc
@@ -195,7 +195,7 @@
  *
  * This simply stops the mob from moving for a set amount of time and displays some nice effects, and a little damage.
  */
-/mob/living/basic/fleshmind/proc/malfunction(reset_time = MALFUNCTION_RESET_TIME)
+/mob/living/basic/wireweed/proc/malfunction(reset_time = MALFUNCTION_RESET_TIME)
 	if(suffering_malfunction || key)
 		return
 	do_sparks(3, FALSE, src)
@@ -212,7 +212,7 @@
  *
  * Resets the mob after a malfunction has occured.
  */
-/mob/living/basic/fleshmind/proc/malfunction_reset()
+/mob/living/basic/wireweed/proc/malfunction_reset()
 	say("System restored.")
 	src.ai_controller?.set_ai_status(AI_STATUS_ON)
 	suffering_malfunction = FALSE
@@ -222,12 +222,12 @@
  *
  * Sends an alert sound if we can.
  */
-/mob/living/basic/fleshmind/proc/alert_sound()
+/mob/living/basic/wireweed/proc/alert_sound()
 	if(alert_sounds && COOLDOWN_FINISHED(src, alert_cooldown))
 		playsound(src, pick(alert_sounds), 50)
 		COOLDOWN_START(src, alert_cooldown, alert_cooldown_time)
 
-/mob/living/basic/fleshmind/proc/core_death_speech()
+/mob/living/basic/wireweed/proc/core_death_speech()
 	alert_sound()
 	var/static/list/death_cry_emotes = list(
 		"Why, why, why! Why must you kill us! We only want to share the glory!",
@@ -251,7 +251,7 @@
  *
  * When a processor core is killed, this proc is called.
  */
-/mob/living/basic/fleshmind/proc/core_death(obj/structure/wireweed/structure/core/deleting_core, force)
+/mob/living/basic/wireweed/proc/core_death(obj/structure/wireweed/structure/core/deleting_core, force)
 	SIGNAL_HANDLER
 
 	INVOKE_ASYNC(src, PROC_REF(core_death_speech))
@@ -272,7 +272,7 @@
  *
  * It's created by factories or any poor medical bots that get snared in the flesh.
  */
-/mob/living/basic/fleshmind/slicer
+/mob/living/basic/wireweed/slicer
 	name = "Slicer"
 	desc = "A small organic robot, it somewhat resembles a medibot, but it has a blade slashing around."
 	icon_state = "slicer"
@@ -312,7 +312,7 @@
 			)
 	)
 
-/mob/living/basic/fleshmind/slicer/Initialize(mapload)
+/mob/living/basic/wireweed/slicer/Initialize(mapload)
 	. = ..()
 	var/list/loot = string_list(list(/obj/item/bot_assembly/medbot, /obj/effect/gibspawner/robot))
 	AddElement(/datum/element/death_drops, loot)
@@ -328,7 +328,7 @@
  * Created by factories.
  */
 
-/mob/living/basic/fleshmind/floater
+/mob/living/basic/wireweed/floater
 	name = "Floater"
 	desc = "A small organ robot. It has a fucking bomb on it."
 	ai_controller = /datum/ai_controller/basic_controller/fleshmind/fleshmind_melee
@@ -372,31 +372,31 @@
 	/// Have we exploded?
 	var/exploded = FALSE
 
-/mob/living/basic/fleshmind/floater/Initialize(mapload)
+/mob/living/basic/wireweed/floater/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/simple_flying)
 	var/datum/action/cooldown/mob_cooldown/floater_explode/explode = new explode_attack(src)
 	explode.Grant(src)
 	AddComponent(/datum/component/revenge_ability, explode, targeting = GET_TARGETING_STRATEGY(ai_controller.blackboard[BB_TARGETING_STRATEGY]), min_range = 1)
 
-/mob/living/basic/fleshmind/floater/melee_attack(atom/target, list/modifiers, ignore_cooldown)
+/mob/living/basic/wireweed/floater/melee_attack(atom/target, list/modifiers, ignore_cooldown)
 	. = ..()
 	var/mob/living/target_mob = target
 	if(ishuman(target_mob) && !IS_UNCONSCIOUS(target_mob))
 		pre_detonate()
 
-/mob/living/basic/fleshmind/floater/death()
+/mob/living/basic/wireweed/floater/death()
 	if(!exploded)
 		pre_detonate()
 	return ..()
 
-/mob/living/basic/fleshmind/floater/proc/pre_detonate()
+/mob/living/basic/wireweed/floater/proc/pre_detonate()
 	if(!QDELETED(src))
 		add_filter("detonating_glow", 2, list("type" = "outline", "color" = "#ff0000ff", "size" = 2))
 		balloon_alert_to_viewers("DETONATING", "DETONATING", world.view)
 		addtimer(CALLBACK(src, PROC_REF(detonate), 3 SECONDS))
 
-/mob/living/basic/fleshmind/floater/proc/detonate()
+/mob/living/basic/wireweed/floater/proc/detonate()
 	if(exploded)
 		return
 	exploded = TRUE
@@ -410,9 +410,9 @@
 	button_icon_state = "frag"
 
 /datum/action/cooldown/mob_cooldown/floater_explode/Activate(atom/target)
-	if(!istype(owner, /mob/living/basic/fleshmind/floater))
+	if(!istype(owner, /mob/living/basic/wireweed/floater))
 		return
-	var/mob/living/basic/fleshmind/floater/akbar_floater = owner
+	var/mob/living/basic/wireweed/floater/akbar_floater = owner
 	if(akbar_floater.exploded)
 		return
 	akbar_floater.detonate()
@@ -428,7 +428,7 @@
  *
  * Created by factories or converted cleanbots.
  */
-/mob/living/basic/fleshmind/globber
+/mob/living/basic/wireweed/globber
 	name = "Globber"
 	desc = "A small robot that resembles a cleanbot, this one is dripping with acid."
 	icon_state = "lobber"
@@ -470,7 +470,7 @@
 			)
 		)
 
-/mob/living/basic/fleshmind/globber/Initialize(mapload)
+/mob/living/basic/wireweed/globber/Initialize(mapload)
 	. = ..()
 	var/list/loot = string_list(list(/obj/item/bot_assembly/cleanbot, /obj/effect/gibspawner/robot))
 	AddElement(/datum/element/death_drops, loot)
@@ -496,7 +496,7 @@
  *
  * Created by factories or converted secbots.
  */
-/mob/living/basic/fleshmind/stunner
+/mob/living/basic/wireweed/stunner
 	name = "Stunner"
 	desc = "A small robot that resembles a secbot, it rumbles with hatred."
 	icon_state = "stunner"
@@ -536,12 +536,12 @@
 	var/stun_cooldown_time = 2 SECONDS
 	COOLDOWN_DECLARE(stun_cooldown)
 
-/mob/living/basic/fleshmind/stunner/Initialize(mapload)
+/mob/living/basic/wireweed/stunner/Initialize(mapload)
 	. = ..()
 	var/static/list/loot = list(/obj/item/bot_assembly/secbot, /obj/effect/gibspawner/robot)
 	AddElement(/datum/element/death_drops, loot)
 
-/mob/living/basic/fleshmind/stunner/melee_attack(atom/target, list/modifiers, ignore_cooldown = FALSE)
+/mob/living/basic/wireweed/stunner/melee_attack(atom/target, list/modifiers, ignore_cooldown = FALSE)
 	if(!COOLDOWN_FINISHED(src, stun_cooldown))
 		return
 	. = ..()
@@ -563,7 +563,7 @@
  *
  * Created by factories or converted cyborgs.
  */
-/mob/living/basic/fleshmind/hiborg
+/mob/living/basic/wireweed/hiborg
 	name = "Flesh Borg"
 	desc = "A robot that resembles a cyborg, it is covered in something alive."
 	icon_state = "hiborg"
@@ -625,21 +625,21 @@
 	var/stun_attack_cooldown = 15 SECONDS
 	COOLDOWN_DECLARE(stun_attack)
 
-/mob/living/basic/fleshmind/hiborg/Initialize(mapload)
+/mob/living/basic/wireweed/hiborg/Initialize(mapload)
 	. = ..()
 	var/datum/action/cooldown/hiborg_slash/new_action = new
 	new_action.Grant(src)
 	var/list/loot = string_list(list(/obj/effect/gibspawner/robot))
 	AddElement(/datum/element/death_drops, loot)
 
-/mob/living/basic/fleshmind/hiborg/melee_attack(atom/target, list/modifiers, ignore_cooldown = FALSE)
+/mob/living/basic/wireweed/hiborg/melee_attack(atom/target, list/modifiers, ignore_cooldown = FALSE)
 	. = ..()
 	if(prob(stun_attack_prob) && !key)
 		stun_attack(target)
 	if(prob(aoe_attack_prob) && !key)
 		aoe_attack()
 
-/mob/living/basic/fleshmind/hiborg/proc/stun_attack(mob/living/target_mob)
+/mob/living/basic/wireweed/hiborg/proc/stun_attack(mob/living/target_mob)
 	if(!COOLDOWN_FINISHED(src, stun_attack))
 		return
 	if(!ishuman(target_mob))
@@ -650,7 +650,7 @@
 
 	COOLDOWN_START(src, stun_attack, stun_attack_cooldown)
 
-/mob/living/basic/fleshmind/hiborg/proc/aoe_attack()
+/mob/living/basic/wireweed/hiborg/proc/aoe_attack()
 	visible_message("[src] spins around violently!")
 	spin(20, 1)
 	for(var/mob/living/iterating_mob in view(aoe_attack_range, src))
@@ -672,9 +672,9 @@
 	cooldown_time = 20 SECONDS
 
 /datum/action/cooldown/hiborg_slash/Activate(atom/target)
-	if(!istype(owner, /mob/living/basic/fleshmind/hiborg))
+	if(!istype(owner, /mob/living/basic/wireweed/hiborg))
 		return
-	var/mob/living/basic/fleshmind/hiborg/hiborg_owner = owner
+	var/mob/living/basic/wireweed/hiborg/hiborg_owner = owner
 	hiborg_owner.aoe_attack()
 	StartCooldownSelf()
 
@@ -698,7 +698,7 @@
  * Created by converted humans.
  */
 
-/mob/living/basic/fleshmind/himan
+/mob/living/basic/wireweed/himan
 	name = "Human"
 	desc = "Once a man, now metal plates and tubes weave in and out of their oozing sores."
 	icon_state = "himan"
@@ -764,12 +764,12 @@
 	COOLDOWN_DECLARE(scream_ability)
 	var/scream_effect_range = 3
 
-/mob/living/basic/fleshmind/himan/Initialize(mapload)
+/mob/living/basic/wireweed/himan/Initialize(mapload)
 	. = ..()
 	var/datum/action/cooldown/himan_fake_death/new_action = new
 	new_action.Grant(src)
 
-/mob/living/basic/fleshmind/himan/Life(delta_time, times_fired) // TODO: Move into basic AI
+/mob/living/basic/wireweed/himan/Life(delta_time, times_fired) // TODO: Move into basic AI
 	. = ..()
 	if(health < (maxHealth * 0.5) && !faking_death && COOLDOWN_FINISHED(src, fake_death) && !key)
 		fake_our_death()
@@ -778,32 +778,32 @@
 		if(health >= maxHealth * 0.75)
 			awake()
 
-/mob/living/basic/fleshmind/himan/melee_attack(atom/target, list/modifiers, ignore_cooldown)
+/mob/living/basic/wireweed/himan/melee_attack(atom/target, list/modifiers, ignore_cooldown)
 	if(COOLDOWN_FINISHED(src, scream_ability))
 		scream()
 	return ..()
 
-/mob/living/basic/fleshmind/himan/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change = TRUE)
+/mob/living/basic/wireweed/himan/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change = TRUE)
 	. = ..()
 	if(faking_death)
 		awake()
 
-/mob/living/basic/fleshmind/himan/malfunction(reset_time)
+/mob/living/basic/wireweed/himan/malfunction(reset_time)
 	if(faking_death)
 		return
 	return ..()
 
-/mob/living/basic/fleshmind/himan/say(message, bubble_type, list/spans = list(), sanitize = TRUE, datum/language/language = null, ignore_spam = FALSE, forced = null, filterproof = FALSE, message_range = 7, datum/saymode/saymode = null, message_mods)
+/mob/living/basic/wireweed/himan/say(message, bubble_type, list/spans = list(), sanitize = TRUE, datum/language/language = null, ignore_spam = FALSE, forced = null, filterproof = FALSE, message_range = 7, datum/saymode/saymode = null, message_mods)
 	if(faking_death)
 		return
 	return ..()
 
-/mob/living/basic/fleshmind/himan/examine(mob/user)
+/mob/living/basic/wireweed/himan/examine(mob/user)
 	. = ..()
 	if(faking_death)
 		. += span_deadsay("Upon closer examination, [p_they()] appear[p_s()] to be dead.")
 
-/mob/living/basic/fleshmind/himan/proc/scream()
+/mob/living/basic/wireweed/himan/proc/scream()
 	COOLDOWN_START(src, scream_ability, scream_cooldown)
 	playsound(src, 'modular_skyrat/modules/horrorform/sound/horror_scream.ogg', 100, TRUE)
 	manual_emote("screams violently!")
@@ -816,14 +816,14 @@
 		iterating_mob.apply_status_effect(/datum/status_effect/jitter, 20 SECONDS)
 		to_chat(iterating_mob, span_userdanger("A terrible howl tears through your mind, the voice senseless, soulless."))
 
-/mob/living/basic/fleshmind/himan/proc/fake_our_death()
+/mob/living/basic/wireweed/himan/proc/fake_our_death()
 	ai_controller?.set_ai_status(AI_STATUS_OFF)
 	manual_emote("stops moving...")
 	faking_death = TRUE
 	look_dead()
 	COOLDOWN_START(src, fake_death, fake_death_cooldown)
 
-/mob/living/basic/fleshmind/himan/proc/awake()
+/mob/living/basic/wireweed/himan/proc/awake()
 	if(COOLDOWN_FINISHED(src, scream_ability))
 		scream()
 	faking_death = FALSE
@@ -839,9 +839,9 @@
 	cooldown_time = 20 SECONDS
 
 /datum/action/cooldown/himan_fake_death/Activate(atom/target)
-	if(!istype(owner, /mob/living/basic/fleshmind/himan))
+	if(!istype(owner, /mob/living/basic/wireweed/himan))
 		return
-	var/mob/living/basic/fleshmind/himan/himan_owner = owner
+	var/mob/living/basic/wireweed/himan/himan_owner = owner
 	himan_owner.fake_our_death()
 	StartCooldownSelf()
 
@@ -854,7 +854,7 @@
  *
  * Created via assemblers.
  */
-/mob/living/basic/fleshmind/treader
+/mob/living/basic/wireweed/treader
 	name = "Treader"
 	desc = "A strange tracked robot with an appendage, on the end of which is a human head, it is shrieking in pain."
 	icon_state = "treader"
@@ -900,7 +900,7 @@
 			'modular_zubbers/sound/fleshmind/robot_talk_light5.ogg',)
 	)
 
-/mob/living/basic/fleshmind/treader/Initialize(mapload)
+/mob/living/basic/wireweed/treader/Initialize(mapload)
 	. = ..()
 	AddComponent(\
 		/datum/component/ranged_attacks,\
@@ -914,11 +914,11 @@
 	nanites.Grant(src)
 	ai_controller.set_blackboard_key(BB_TREADER_DISPENSE_NANITES, nanites)
 
-/mob/living/basic/fleshmind/treader/proc/dispense_nanites()
+/mob/living/basic/wireweed/treader/proc/dispense_nanites()
 	for(var/mob/living/iterating_mob in view(DEFAULT_VIEW_RANGE, src))
 		if(faction_check(iterating_mob.faction, faction))
 			if(iterating_mob.health < iterating_mob.maxHealth)
-				if(istype(iterating_mob, /mob/living/basic/fleshmind/tyrant)) // Don't heal this.
+				if(istype(iterating_mob, /mob/living/basic/wireweed/tyrant)) // Don't heal this.
 					continue
 				manual_emote("vomits out a burst of nanites!")
 				do_smoke(3, 4, get_turf(src))
@@ -933,9 +933,9 @@
 	click_to_activate = FALSE
 
 /datum/action/cooldown/mob_cooldown/treader_dispense_nanites/Activate(atom/target)
-	if(!istype(owner, /mob/living/basic/fleshmind/treader))
+	if(!istype(owner, /mob/living/basic/wireweed/treader))
 		return
-	var/mob/living/basic/fleshmind/treader/treader_owner = owner
+	var/mob/living/basic/wireweed/treader/treader_owner = owner
 	treader_owner.dispense_nanites()
 	StartCooldownSelf()
 
@@ -961,7 +961,7 @@
  *
  * Special abilities: Phases about next to it's target, can split itself into 4, only one is actually the mob. Can also enter closets if not being attacked.
  */
-/mob/living/basic/fleshmind/phaser
+/mob/living/basic/wireweed/phaser
 	name = "Phaser"
 	icon_state = "phaser-1"
 	base_icon_state = "phaser"
@@ -991,7 +991,7 @@
 	var/manual_phase_cooldown = 1 SECONDS
 	COOLDOWN_DECLARE(manual_phase)
 
-/mob/living/basic/fleshmind/phaser/Initialize(mapload)
+/mob/living/basic/wireweed/phaser/Initialize(mapload)
 	. = ..()
 	var/list/loot = string_list(list(/obj/effect/gibspawner/human))
 	AddElement(/datum/element/death_drops, loot)
@@ -1000,13 +1000,13 @@
 	var/datum/action/cooldown/phaser_phase_ability/new_action = new
 	new_action.Grant(src)
 
-/mob/living/basic/fleshmind/phaser/Life(delta_time, times_fired)
+/mob/living/basic/wireweed/phaser/Life(delta_time, times_fired)
 	. = ..()
 
 // What was here should've been moved to the mob AI
 
 
-/mob/living/basic/fleshmind/phaser/ShiftClickOn(atom/clicked_atom)
+/mob/living/basic/wireweed/phaser/ShiftClickOn(atom/clicked_atom)
 	. = ..()
 	if(!COOLDOWN_FINISHED(src, manual_phase))
 		return
@@ -1017,7 +1017,7 @@
 	phase_move_to(clicked_atom)
 	COOLDOWN_START(src, manual_phase, manual_phase_cooldown)
 
-/mob/living/basic/fleshmind/phaser/proc/enter_nearby_closet()
+/mob/living/basic/wireweed/phaser/proc/enter_nearby_closet()
 	var/list/possible_closets = list()
 	for(var/obj/structure/closet/closet in oview(DEFAULT_VIEW_RANGE, src))
 		if(closet.locked)
@@ -1040,7 +1040,7 @@
 
 	SEND_SIGNAL(src, COMSIG_PHASER_ENTER_CLOSET)
 
-/mob/living/basic/fleshmind/phaser/proc/phase_move_to(atom/target_atom, nearby = FALSE)
+/mob/living/basic/wireweed/phaser/proc/phase_move_to(atom/target_atom, nearby = FALSE)
 	var/turf/new_place
 	var/distance_to_target = get_dist(src, target_atom)
 	var/turf/target_turf = get_turf(target_atom)
@@ -1076,7 +1076,7 @@
 	addtimer(CALLBACK(src, PROC_REF(phase_jump), new_place), 0.5 SECONDS)
 	SEND_SIGNAL(src, COMSIG_PHASER_PHASE_MOVE, target_atom, nearby)
 
-/mob/living/basic/fleshmind/phaser/proc/phase_jump(turf/place)
+/mob/living/basic/wireweed/phaser/proc/phase_jump(turf/place)
 	if(!place)
 		return
 	playsound(place, 'sound/effects/phasein.ogg', 60, 1)
@@ -1090,7 +1090,7 @@
 			playsound(place, 'sound/effects/ghost2.ogg', 70, 1)
 			living_mob.Knockdown(10)
 
-/mob/living/basic/fleshmind/phaser/proc/can_jump_on(turf/target_turf, turf/previous_turf)
+/mob/living/basic/wireweed/phaser/proc/can_jump_on(turf/target_turf, turf/previous_turf)
 	if(!target_turf || target_turf.density || isopenspaceturf(target_turf))
 		return FALSE
 
@@ -1110,7 +1110,7 @@
 
 	return TRUE
 
-/mob/living/basic/fleshmind/phaser/proc/phase_ability(mob/living/target_override)
+/mob/living/basic/wireweed/phaser/proc/phase_ability(mob/living/target_override)
 
 	var/intermediate_target = target_override
 	if(!intermediate_target)
@@ -1137,9 +1137,9 @@
 	cooldown_time = 40 SECONDS
 
 /datum/action/cooldown/phaser_phase_ability/Activate(atom/target)
-	if(!istype(owner, /mob/living/basic/fleshmind/phaser))
+	if(!istype(owner, /mob/living/basic/wireweed/phaser))
 		return
-	var/mob/living/basic/fleshmind/phaser/phaser_owner = owner
+	var/mob/living/basic/wireweed/phaser/phaser_owner = owner
 
 	var/list/possible_targets = list()
 	for(var/mob/living/possible_target in view(DEFAULT_VIEW_RANGE, phaser_owner))
@@ -1251,7 +1251,7 @@
  *
  *
  */
-/mob/living/basic/fleshmind/mechiver
+/mob/living/basic/wireweed/mechiver
 	name = "Mechiver"
 	icon_state = "mechiver"
 	base_icon_state = "mechiver"
@@ -1329,22 +1329,22 @@
 		"A dozen needles slide effortless into your muscles, injecting you with an unknown vigor!",
 		"You feel a cold worm-like thing trying to wriggle into your solar plexus, burrowing underneath your skin!",
 	)
-/mob/living/basic/fleshmind/mechiver/Initialize(mapload)
+/mob/living/basic/wireweed/mechiver/Initialize(mapload)
 	. = ..()
 	var/list/loot = string_list(list(/obj/effect/gibspawner/robot))
 	AddElement(/datum/element/death_drops, loot)
 	RegisterSignal(src, COMSIG_LIVING_EARLY_UNARMED_ATTACK, PROC_REF(try_consume_mob))
 
-/mob/living/basic/fleshmind/mechiver/Destroy()
+/mob/living/basic/wireweed/mechiver/Destroy()
 	UnregisterSignal(src, COMSIG_MECHIVER_CONVERT)
 	return ..()
 
-/mob/living/basic/fleshmind/mechiver/Life(delta_time, times_fired)
+/mob/living/basic/wireweed/mechiver/Life(delta_time, times_fired)
 	. = ..()
 	if(contained_mob && contained_mob.stat != DEAD && prob(25) && !suffering_malfunction)
 		INVOKE_ASYNC(src, PROC_REF(torment_passenger))
 
-/mob/living/basic/fleshmind/mechiver/proc/try_consume_mob(mob/living/source, mob/living/target, proximity, modifiers)
+/mob/living/basic/wireweed/mechiver/proc/try_consume_mob(mob/living/source, mob/living/target, proximity, modifiers)
 	SIGNAL_HANDLER
 	if(!proximity || LAZYACCESS(modifiers, RIGHT_CLICK))
 		return NONE
@@ -1361,7 +1361,7 @@
 		return COMPONENT_SKIP_ATTACK
 	return NONE
 
-/mob/living/basic/fleshmind/mechiver/proc/torment_passenger()
+/mob/living/basic/wireweed/mechiver/proc/torment_passenger()
 	if(!contained_mob)
 		return
 	if(faction_check(contained_mob.faction, faction))
@@ -1374,11 +1374,11 @@
 	to_chat(contained_mob, span_userdanger(pick(torment_lines)))
 	playsound(src, 'sound/items/weapons/drill.ogg', 70, 1)
 
-/mob/living/basic/fleshmind/mechiver/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change = TRUE)
+/mob/living/basic/wireweed/mechiver/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change = TRUE)
 	. = ..()
 	update_appearance()
 
-/mob/living/basic/fleshmind/mechiver/update_overlays()
+/mob/living/basic/wireweed/mechiver/update_overlays()
 	. = ..()
 	if(isnull(ai_controller))
 		. += "[base_icon_state]-closed"
@@ -1395,7 +1395,7 @@
 		if(contained_mob)
 			. += "[base_icon_state]-process"
 
-/mob/living/basic/fleshmind/mechiver/proc/consume_mob(mob/living/target_mob)
+/mob/living/basic/wireweed/mechiver/proc/consume_mob(mob/living/target_mob)
 	if(contained_mob)
 		return FALSE
 	if(!our_controller)
@@ -1418,12 +1418,12 @@
 
 	addtimer(CALLBACK(src, PROC_REF(release_mob)), conversion_time)
 
-/mob/living/basic/fleshmind/mechiver/proc/close_hatch()
+/mob/living/basic/wireweed/mechiver/proc/close_hatch()
 	hatch_open = FALSE
 	update_appearance()
 
 /// This is where we either release the user, if they're alive, or convert them, if they're dead.
-/mob/living/basic/fleshmind/mechiver/proc/release_mob()
+/mob/living/basic/wireweed/mechiver/proc/release_mob()
 	if(!contained_mob)
 		return
 
@@ -1436,7 +1436,7 @@
 	contained_mob = null
 	playsound(src, 'sound/effects/blob/blobattack.ogg', 70, 1)
 
-/mob/living/basic/fleshmind/mechiver/proc/convert_mob(mob/living/mob_to_convert)
+/mob/living/basic/wireweed/mechiver/proc/convert_mob(mob/living/mob_to_convert)
 	ai_controller.clear_blackboard_key(BB_MECHIVER_CONTAINED_MOB)
 	log_combat(mob_to_convert, src, "converted", "Merchiver Convert", "[mob_to_convert] has been converted to the fleshmind.")
 	if(ishuman(mob_to_convert))
@@ -1450,23 +1450,23 @@
 		var/mob/living/silicon/robot/mob = mob_to_convert
 		if(mob.shell) // Kick the AI out.
 			mob.undeploy()
-		create_mob(/mob/living/basic/fleshmind/hiborg, mob)
+		create_mob(/mob/living/basic/wireweed/hiborg, mob)
 		return
 
 	// Other mobs get converted into whatever else
 	var/static/list/possible_mobs = list(
-		/mob/living/basic/fleshmind/floater,
-		/mob/living/basic/fleshmind/globber,
-		/mob/living/basic/fleshmind/slicer,
-		/mob/living/basic/fleshmind/stunner,
-		/mob/living/basic/fleshmind/treader,
+		/mob/living/basic/wireweed/floater,
+		/mob/living/basic/wireweed/globber,
+		/mob/living/basic/wireweed/slicer,
+		/mob/living/basic/wireweed/stunner,
+		/mob/living/basic/wireweed/treader,
 	)
 	var/picked_mob_type = pick(possible_mobs)
 	create_mob(picked_mob_type, mob_to_convert)
 
 /// Creates and transfers a new mob.
-/mob/living/basic/fleshmind/mechiver/proc/create_mob(new_mob_type, mob/living/old_mob)
-	var/mob/living/basic/fleshmind/new_mob = our_controller.spawn_mob(get_turf(src), new_mob_type)
+/mob/living/basic/wireweed/mechiver/proc/create_mob(new_mob_type, mob/living/old_mob)
+	var/mob/living/basic/wireweed/new_mob = our_controller.spawn_mob(get_turf(src), new_mob_type)
 
 	if(old_mob)
 		new_mob.contained_mob = old_mob
@@ -1482,7 +1482,7 @@
  *
  * A nasty looking converted monkey and it's extremely pissed off. Basic mobs allow us to give the monkey AI controller. Yay!
  */
-/mob/living/basic/fleshmind/mauler_monkey
+/mob/living/basic/wireweed/mauler_monkey
 	name = "Mauler"
 	desc = "A mutated abomination, it resembles a monkey."
 	icon_state = "mauler_monkey"
@@ -1496,7 +1496,7 @@
 		"OOOOOOOOOOK!!!",
 	)
 
-/mob/living/basic/fleshmind/mauler_monkey/Initialize(mapload)
+/mob/living/basic/wireweed/mauler_monkey/Initialize(mapload)
 	. = ..()
 	ai_controller.set_blackboard_key(BB_MONKEY_AGGRESSIVE, TRUE) // Little angry cunt.
 */

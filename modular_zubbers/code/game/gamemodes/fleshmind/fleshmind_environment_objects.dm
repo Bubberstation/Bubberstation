@@ -123,7 +123,7 @@
 	SIGNAL_HANDLER
 	if(!isliving(moving_atom))
 		return
-	if(istype(moving_atom, /mob/living/basic/fleshmind/tyrant)) // Don't heal this thing
+	if(istype(moving_atom, /mob/living/basic/wireweed/tyrant)) // Don't heal this thing
 		return
 	var/mob/living/entered_mob = moving_atom
 	if(!faction_check_atom(entered_mob, faction_types))

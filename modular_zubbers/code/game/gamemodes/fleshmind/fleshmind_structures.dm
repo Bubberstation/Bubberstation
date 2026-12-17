@@ -417,7 +417,7 @@
 	whip_those_fuckers()
 	rally_troops()
 	build_a_wall()
-	spawn_mob_at_core(/mob/living/basic/fleshmind/mechiver) // TODO: make an assault variant that actually fights
+	spawn_mob_at_core(/mob/living/basic/wireweed/mechiver) // TODO: make an assault variant that actually fights
 
 // Tries to place mobs outside of the walls. But it will spawn on the core if it can't find a place.
 
@@ -460,7 +460,7 @@
 /obj/structure/wireweed/structure/core/proc/rally_troops()
 	balloon_alert_to_viewers("lets out an earbleeding shriek!")
 	playsound(src, 'modular_skyrat/modules/horrorform/sound/horror_scream.ogg', 100, TRUE)
-	for(var/mob/living/basic/fleshmind/mob_in_range in range(rally_range, src))
+	for(var/mob/living/basic/wireweed/mob_in_range in range(rally_range, src))
 		if(faction_check_atom(mob_in_range))
 			mob_in_range.ai_controller.set_blackboard_key(BB_BASIC_MOB_REINFORCEMENT_TARGET, src)
 			mob_in_range.emote("scream")
@@ -690,15 +690,15 @@
 	var/spawned_mobs = 0
 	/// The allowed monster types
 	var/static/list/monster_types = list(
-		/mob/living/basic/fleshmind/floater = 2,
-		/mob/living/basic/fleshmind/globber = 4,
-		/mob/living/basic/fleshmind/hiborg = 2,
-		/mob/living/basic/fleshmind/slicer = 4,
-		/mob/living/basic/fleshmind/stunner = 4,
-		/mob/living/basic/fleshmind/treader = 3,
-		/mob/living/basic/fleshmind/himan = 3,
-		/mob/living/basic/fleshmind/phaser = 2,
-		/mob/living/basic/fleshmind/mechiver = 3,
+		/mob/living/basic/wireweed/floater = 2,
+		/mob/living/basic/wireweed/globber = 4,
+		/mob/living/basic/wireweed/hiborg = 2,
+		/mob/living/basic/wireweed/slicer = 4,
+		/mob/living/basic/wireweed/stunner = 4,
+		/mob/living/basic/wireweed/treader = 3,
+		/mob/living/basic/wireweed/himan = 3,
+		/mob/living/basic/wireweed/phaser = 2,
+		/mob/living/basic/wireweed/mechiver = 3,
 	)
 	/// Our override type, if manually set.
 	var/override_monster_type
@@ -738,7 +738,7 @@
 	spawned_mobs++
 	var/chosen_mob_type = override_monster_type ? override_monster_type : pick_weight(monster_types)
 
-	var/mob/living/basic/fleshmind/spawned_mob = our_controller.spawn_mob(get_turf(src), chosen_mob_type)
+	var/mob/living/basic/wireweed/spawned_mob = our_controller.spawn_mob(get_turf(src), chosen_mob_type)
 
 	RegisterSignal(spawned_mob, COMSIG_LIVING_DEATH, PROC_REF(mob_death))
 

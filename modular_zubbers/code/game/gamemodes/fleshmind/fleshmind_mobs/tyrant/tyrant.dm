@@ -1,4 +1,4 @@
-/mob/living/basic/fleshmind/tyrant
+/mob/living/basic/wireweed/tyrant
 	name = "Type 34-C Fleshdrive"
 	desc = "The will of the many, manifested in flesh and metal. It has fucking rockets."
 	icon = 'modular_zubbers/icons/fleshmind/tyrant.dmi'
@@ -114,7 +114,7 @@
 		"I WILL NOT LET VICTORY FALL THROUGH OUR HANDS.",
 	)
 
-/mob/living/basic/fleshmind/tyrant/Initialize(mapload)
+/mob/living/basic/wireweed/tyrant/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/ranged_attacks,\
 		cooldown_time = ranged_cooldown,\
@@ -132,42 +132,42 @@
 
 	grant_actions_by_list(innate_actions)
 
-/mob/living/basic/fleshmind/tyrant/Life(delta_time, times_fired)
+/mob/living/basic/wireweed/tyrant/Life(delta_time, times_fired)
 	. = ..()
 	if(health <= (maxHealth * 0.5) && prob(20))
 		do_sparks(3, FALSE, src)
 	if(!.) //dead
 		return
 
-/mob/living/basic/fleshmind/tyrant/Destroy()
+/mob/living/basic/wireweed/tyrant/Destroy()
 	QDEL_NULL(particles)
 	return ..()
 
-/mob/living/basic/fleshmind/tyrant/death()
+/mob/living/basic/wireweed/tyrant/death()
 	if(our_controller)
 		our_controller.point_event -= 150 // Very hefty debuf if the boss dies.
 		our_controller.spread_progress_per_second = FLESHCORE_SPREAD_PROGRESS_PER_SUBSYSTEM_FIRE * 0.75 // Take the L
 	return ..()
 
-/mob/living/basic/fleshmind/tyrant/emp_act(severity)
+/mob/living/basic/wireweed/tyrant/emp_act(severity)
 	return FALSE
 
-/mob/living/basic/fleshmind/tyrant/updatehealth()
+/mob/living/basic/wireweed/tyrant/updatehealth()
 	. = ..()
 	if(health <= (maxHealth * 0.5))
 		particles = new /particles/smoke()
 	update_appearance()
 
-/mob/living/basic/fleshmind/tyrant/update_overlays()
+/mob/living/basic/wireweed/tyrant/update_overlays()
 	. = ..()
 	if(health <= (maxHealth * 0.5) && stat != DEAD)
 		. += "tyrant_damage"
 
-/mob/living/basic/fleshmind/tyrant/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change = TRUE)
+/mob/living/basic/wireweed/tyrant/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change = TRUE)
 	. = ..()
 	playsound(src, pick(footstep_sounds), 100, TRUE)
 
-/mob/living/basic/fleshmind/tyrant/setDir(newdir)
+/mob/living/basic/wireweed/tyrant/setDir(newdir)
 	. = ..()
 	if(COOLDOWN_FINISHED(src, rotate_sound_cooldown))
 		playsound(src, 'modular_zubbers/sound/fleshmind/tyrant/mech_rotation.ogg', 35, TRUE)

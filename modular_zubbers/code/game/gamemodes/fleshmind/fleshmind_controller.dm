@@ -348,7 +348,7 @@
 
 /datum/wireweed_controller/proc/spawn_tyrant_on_a_core()
 	var/obj/structure/wireweed/structure/core/picked_core = pick(cores)
-	var/mob/living/basic/fleshmind/tyrant/new_tyrant = picked_core.spawn_mob_at_core(/mob/living/basic/fleshmind/tyrant)
+	var/mob/living/basic/wireweed/tyrant/new_tyrant = picked_core.spawn_mob_at_core(/mob/living/basic/wireweed/tyrant)
 	notify_ghosts("A new [new_tyrant.name] has been created by [controller_fullname]!", source = new_tyrant)
 
 /datum/wireweed_controller/proc/spawn_new_core()
@@ -433,16 +433,16 @@
 
 /// Spawns and registers a mob at location
 /datum/wireweed_controller/proc/spawn_mob(turf/location, mob_type)
-	var/mob/living/basic/fleshmind/new_mob = new mob_type(location, src)
+	var/mob/living/basic/wireweed/new_mob = new mob_type(location, src)
 	new_mob.our_controller = src
 	controlled_mobs += new_mob
 
 	for(var/obj/structure/wireweed/structure/core/iterating_core as anything in cores)
-		new_mob.RegisterSignal(iterating_core, COMSIG_QDELETING, TYPE_PROC_REF(/mob/living/basic/fleshmind, core_death))
+		new_mob.RegisterSignal(iterating_core, COMSIG_QDELETING, TYPE_PROC_REF(/mob/living/basic/wireweed, core_death))
 
 	RegisterSignal(new_mob, COMSIG_QDELETING, PROC_REF(mob_death))
 
-	new_mob.RegisterSignal(src, COMSIG_QDELETING, TYPE_PROC_REF(/mob/living/basic/fleshmind, controller_destroyed))
+	new_mob.RegisterSignal(src, COMSIG_QDELETING, TYPE_PROC_REF(/mob/living/basic/wireweed, controller_destroyed))
 
 	return new_mob
 
@@ -553,7 +553,7 @@
 	activate_wireweed_nearby(get_turf(dying_structure), GENERAL_DAMAGE_WIREWEED_ACTIVATION_RANGE)
 
 /// When a mob dies, called by mob
-/datum/wireweed_controller/proc/mob_death(mob/living/basic/fleshmind/dying_mob, force)
+/datum/wireweed_controller/proc/mob_death(mob/living/basic/wireweed/dying_mob, force)
 	SIGNAL_HANDLER
 
 	controlled_mobs -= dying_mob
