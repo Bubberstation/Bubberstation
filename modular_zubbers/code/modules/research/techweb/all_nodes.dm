@@ -125,7 +125,6 @@
 		/datum/design/nitrogen_tank,
 		///datum/design/nitrogen_tank_belt, | Uncomment in case nitrogen internal tanks get refactored to no longer be 25L
 		/datum/design/anesthetic_tank,
-		/datum/design/wall_mounted_space_heater,
 	)
 
 /datum/techweb_node/construction/New()
@@ -137,6 +136,7 @@
 /datum/techweb_node/exp_tools/New()
 	unlocked_designs += list(
 		/datum/design/wall_mounted_multi_charger,
+		/datum/design/wall_mounted_space_heater,
 		/datum/design/frontier_tools_disk
 	)
 	return ..()
