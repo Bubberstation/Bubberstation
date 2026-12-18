@@ -1,7 +1,7 @@
 /mob/living/basic/wireweed/tyrant
 	name = "Type 34-C Fleshdrive"
 	desc = "The will of the many, manifested in flesh and metal. It has fucking rockets."
-	icon = 'modular_zubbers/icons/fleshmind/tyrant.dmi'
+	icon = 'modular_zubbers/icons/wireweed/tyrant.dmi'
 	icon_state = "tyrant"
 	icon_dead = "tyrant_dead"
 	ai_controller = /datum/ai_controller/basic_controller/fleshmind/tyrant

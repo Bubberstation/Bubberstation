@@ -2,7 +2,7 @@
  * fleshmind basetype(abstract)
  */
 /obj/structure/wireweed
-	icon = 'modular_zubbers/icons/fleshmind/fleshmind_structures.dmi'
+	icon = 'modular_zubbers/icons/wireweed/fleshmind_structures.dmi'
 	icon_state = "wires"
 	anchored = TRUE
 	pass_flags_self = parent_type::pass_flags_self | PASSBLOB
@@ -39,7 +39,7 @@
 /obj/structure/wireweed/wireweed
 	name = "wireweed"
 	desc = "A strange pulsating mass of organic wires."
-	icon = 'modular_zubbers/icons/fleshmind/wireweed_floor.dmi'
+	icon = 'modular_zubbers/icons/wireweed/wireweed_floor.dmi'
 	icon_state = "wires-0"
 	base_icon_state = "wires"
 	anchored = TRUE
@@ -143,6 +143,6 @@
 			to_chat(human_mob, span_green("[src] shoots a mechanical limb right into your missing limb!"))
 
 /obj/effect/temp_visual/wireweed_spread
-	icon = 'modular_zubbers/icons/fleshmind/wireweed_floor.dmi'
+	icon = 'modular_zubbers/icons/wireweed/wireweed_floor.dmi'
 	icon_state = "spread_anim"
 	duration = 1.7 SECONDS

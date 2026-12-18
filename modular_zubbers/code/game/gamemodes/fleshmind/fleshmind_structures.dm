@@ -8,7 +8,7 @@
 /obj/structure/wireweed/structure
 	name = "this shouldn't be here"
 	desc = "report me to coders"
-	icon = 'modular_zubbers/icons/fleshmind/fleshmind_machines.dmi'
+	icon = 'modular_zubbers/icons/wireweed/fleshmind_machines.dmi'
 	icon_state = "infected_machine"
 	base_icon_state = "infected_machine"
 	faction = list(FACTION_FLESHMIND)
@@ -181,7 +181,7 @@
 /obj/structure/wireweed/structure/wireweed_wall
 	name = "wireweed wall"
 	desc = "A wall made of wireweed."
-	icon = 'modular_zubbers/icons/fleshmind/fleshmind_structures.dmi'
+	icon = 'modular_zubbers/icons/wireweed/fleshmind_structures.dmi'
 	icon_state = "wireweed_wall"
 	base_icon_state = "wireweed_wall"
 	density = TRUE
@@ -211,7 +211,7 @@
 /obj/structure/wireweed/structure/wireweed_door
 	name = "wireweed door"
 	desc = "A door made of wireweed."
-	icon = 'modular_zubbers/icons/fleshmind/fleshmind_structures.dmi'
+	icon = 'modular_zubbers/icons/wireweed/fleshmind_structures.dmi'
 	icon_state = "door"
 	base_icon_state = "door"
 	can_atmos_pass = ATMOS_PASS_DENSITY
@@ -275,7 +275,7 @@
 /obj/structure/wireweed/structure/core
 	name = "\improper UNASSIGNED Processor Unit"
 	desc = "This monsterous machine is definitely watching you."
-	icon = 'modular_zubbers/icons/fleshmind/fleshmind_machines.dmi'
+	icon = 'modular_zubbers/icons/wireweed/fleshmind_machines.dmi'
 	icon_state = "core"
 	base_icon_state = "core"
 	density = TRUE
@@ -475,7 +475,7 @@
 /obj/structure/wireweed/structure/babbler
 	name = "\improper Babbler"
 	desc = "A column-like structure with lights."
-	icon = 'modular_zubbers/icons/fleshmind/fleshmind_machines.dmi'
+	icon = 'modular_zubbers/icons/wireweed/fleshmind_machines.dmi'
 	icon_state = "antenna"
 	base_icon_state = "antenna"
 	max_integrity = 100
@@ -559,7 +559,7 @@
 /obj/structure/wireweed/structure/screamer
 	name = "\improper Tormented Head"
 	desc = "A head impaled on a metal tendril. Still twitching, still living, still screaming."
-	icon = 'modular_zubbers/icons/fleshmind/fleshmind_machines.dmi'
+	icon = 'modular_zubbers/icons/wireweed/fleshmind_machines.dmi'
 	icon_state = "head"
 	base_icon_state = "head"
 	max_integrity = 120
@@ -592,7 +592,7 @@
 /obj/structure/wireweed/structure/whisperer
 	name = "\improper Whisperer"
 	desc = "A small pulsating orb with no apparent purpose, it emits a slight hum."
-	icon = 'modular_zubbers/icons/fleshmind/fleshmind_machines.dmi'
+	icon = 'modular_zubbers/icons/wireweed/fleshmind_machines.dmi'
 	icon_state = "orb"
 	base_icon_state = "orb"
 	max_integrity = 100
@@ -648,7 +648,7 @@
 /obj/structure/wireweed/structure/modulator
 	name = "\improper Psi-Modulator"
 	desc = "A strange pyramid shaped machine that eminates a soft hum and glow. Your head hurts just by looking at it."
-	icon = 'modular_zubbers/icons/fleshmind/fleshmind_machines.dmi'
+	icon = 'modular_zubbers/icons/wireweed/fleshmind_machines.dmi'
 	icon_state = "psy"
 	max_integrity = 100
 	converted_desc = "A Psi-Modulator causes nearby crewmembers to suffer from hallucinations. You cannot build one unless your kernel has three cores."
@@ -674,7 +674,7 @@
 /obj/structure/wireweed/structure/assembler
 	name = "\improper Assembler"
 	desc = "This cylindrical machine whirrs and whispers, it has a small opening in the middle."
-	icon = 'modular_zubbers/icons/fleshmind/fleshmind_machines.dmi'
+	icon = 'modular_zubbers/icons/wireweed/fleshmind_machines.dmi'
 	icon_state = "spawner"
 	base_icon_state = "spawner"
 	density = FALSE
@@ -808,7 +808,7 @@
 
 /obj/projectile/fleshmind_flechette
 	name = "organic flechette"
-	icon = 'modular_zubbers/icons/fleshmind/fleshmind_structures.dmi'
+	icon = 'modular_zubbers/icons/wireweed/fleshmind_structures.dmi'
 	icon_state = "goo_proj"
 	damage = 30
 	damage_type = BURN

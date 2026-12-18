@@ -38,7 +38,7 @@
 	brain_jack = null
 
 /datum/antagonist/wire_priest/get_preview_icon()
-	var/datum/universal_icon/icon = uni_icon('modular_zubbers/icons/fleshmind/fleshmind_machines.dmi', "core")
+	var/datum/universal_icon/icon = uni_icon('modular_zubbers/icons/wireweed/fleshmind_machines.dmi', "core")
 	icon.scale(ANTAGONIST_PREVIEW_ICON_SIZE, ANTAGONIST_PREVIEW_ICON_SIZE)
 	return icon
 

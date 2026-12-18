@@ -5,7 +5,7 @@
  */
 /mob/living/basic/wireweed
 	name = "broken"
-	icon = 'modular_zubbers/icons/fleshmind/fleshmind_mobs.dmi'
+	icon = 'modular_zubbers/icons/wireweed/fleshmind_mobs.dmi'
 	icon_state = "error"
 	faction = list(FACTION_FLESHMIND)
 	speak_emote = list("mechanically states")
@@ -1161,7 +1161,7 @@
 
 
 /obj/effect/temp_visual/phaser
-	icon = 'modular_zubbers/icons/fleshmind/fleshmind_mobs.dmi'
+	icon = 'modular_zubbers/icons/wireweed/fleshmind_mobs.dmi'
 	icon_state = "phaser-1"
 	base_icon_state = "phaser"
 	duration = 30 SECONDS
