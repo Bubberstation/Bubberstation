@@ -27,7 +27,7 @@
 	base_pixel_y = -16
 	melee_damage_lower = 40
 	melee_damage_upper = 80
-	attack_sound = 'modular_zubbers/sound/fleshmind/tyrant/mech_punch_slow.ogg'
+	attack_sound = 'modular_zubbers/sound/wireweed/tyrant/mech_punch_slow.ogg'
 	attack_verb_continuous = "obliterates"
 	attack_verb_simple = "obliterate"
 	emotes = list(
@@ -39,20 +39,20 @@
 		"THEY WILL HAVE TO GET THROUGH ME.",
 		"STAY NEAR ME, THEY COULD STILL BE AROUND.",
 		),
-		BB_EMOTE_SOUND = list('modular_zubbers/sound/fleshmind/tyrant/passive.ogg')
+		BB_EMOTE_SOUND = list('modular_zubbers/sound/wireweed/tyrant/passive.ogg')
 	)
 	alert_sounds = list(
-		'modular_zubbers/sound/fleshmind/tyrant/aggro_01.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/aggro_02.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/aggro_03.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/aggro_04.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/aggro_05.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/aggro_06.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/aggro_07.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/aggro_08.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/aggro_09.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/aggro_10.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/aggro_11.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/aggro_01.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/aggro_02.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/aggro_03.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/aggro_04.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/aggro_05.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/aggro_06.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/aggro_07.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/aggro_08.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/aggro_09.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/aggro_10.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/aggro_11.ogg',
 
 	)
 	environment_smash = ENVIRONMENT_SMASH_RWALLS
@@ -64,14 +64,14 @@
 	COOLDOWN_DECLARE(rotate_sound_cooldown)
 	/// A list of footstep sounds we make
 	var/static/list/footstep_sounds = list(
-		'modular_zubbers/sound/fleshmind/tyrant/footstep_1.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/footstep_2.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/footstep_3.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/footstep_4.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/footstep_5.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/footstep_6.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/footstep_1.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/footstep_2.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/footstep_3.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/footstep_4.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/footstep_5.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/footstep_6.ogg',
 	)
-	death_sound = 'modular_zubbers/sound/fleshmind/tyrant/tyrant_death.ogg'
+	death_sound = 'modular_zubbers/sound/wireweed/tyrant/tyrant_death.ogg'
 	attack_speak = list(
 		"TARGET ACQUIRED, LOCKING.",
 		"ENGAGING TARGET. STAND CLEAR.",
@@ -170,7 +170,7 @@
 /mob/living/basic/wireweed/tyrant/setDir(newdir)
 	. = ..()
 	if(COOLDOWN_FINISHED(src, rotate_sound_cooldown))
-		playsound(src, 'modular_zubbers/sound/fleshmind/tyrant/mech_rotation.ogg', 35, TRUE)
+		playsound(src, 'modular_zubbers/sound/wireweed/tyrant/mech_rotation.ogg', 35, TRUE)
 		COOLDOWN_START(src, rotate_sound_cooldown, rotate_sound_cooldown_time)
 
 /obj/projectile/bullet/c50cal/tyrant // BANG BANG BANG

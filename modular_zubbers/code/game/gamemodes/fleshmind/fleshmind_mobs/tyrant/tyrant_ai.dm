@@ -17,12 +17,12 @@
 	cooldown_time = 3 SECONDS
 	projectile_type = /obj/projectile/beam/emitter/hitscan
 	var/list/laser_projectile_sounds = list(
-		'modular_zubbers/sound/fleshmind/tyrant/laser_1.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/laser_2.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/laser_3.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/laser_4.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/laser_5.ogg',
-		'modular_zubbers/sound/fleshmind/tyrant/laser_6.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/laser_1.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/laser_2.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/laser_3.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/laser_4.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/laser_5.ogg',
+		'modular_zubbers/sound/wireweed/tyrant/laser_6.ogg',
 	)
 
 /datum/action/cooldown/mob_cooldown/projectile_attack/tyrant_laser/attack_sequence(mob/living/firer, atom/target)
@@ -41,7 +41,7 @@
 
 /datum/action/cooldown/mob_cooldown/projectile_attack/tyrant_rocket/attack_sequence(mob/living/firer, atom/target)
 	firer.balloon_alert_to_viewers("begins whirring violently!")
-	playsound(src, 'modular_zubbers/sound/fleshmind/tyrant/charge_up.ogg', 100, TRUE)
+	playsound(src, 'modular_zubbers/sound/wireweed/tyrant/charge_up.ogg', 100, TRUE)
 	if(!do_after(firer, 2 SECONDS))
 		return
 	return ..()

@@ -51,10 +51,10 @@
 	"shakes with an awful metallic noise.",)
 
 
-#define PAIN_RESPONSE_SOUNDS list('modular_zubbers/sound/fleshmind/robot_talk_heavy1.ogg', \
-	'modular_zubbers/sound/fleshmind/robot_talk_heavy2.ogg', \
-	'modular_zubbers/sound/fleshmind/robot_talk_heavy3.ogg', \
-	'modular_zubbers/sound/fleshmind/robot_talk_heavy4.ogg',)
+#define PAIN_RESPONSE_SOUNDS list('modular_zubbers/sound/wireweed/robot_talk_heavy1.ogg', \
+	'modular_zubbers/sound/wireweed/robot_talk_heavy2.ogg', \
+	'modular_zubbers/sound/wireweed/robot_talk_heavy3.ogg', \
+	'modular_zubbers/sound/wireweed/robot_talk_heavy4.ogg',)
 
 #define MACHINE_TO_SPAWNER_PATHS list(/obj/machinery/rnd/production/techfab, /obj/machinery/autolathe, /obj/machinery/mecha_part_fabricator, /obj/machinery/rnd/production/circuit_imprinter, /obj/machinery/rnd/production/protolathe)
 
@@ -204,7 +204,7 @@
 	var/datum/wireweed_controller/our_controller = weak_controller.resolve()
 	if(our_controller)
 		our_controller.activate_wireweed_nearby(get_turf(parent), GENERAL_DAMAGE_WIREWEED_ACTIVATION_RANGE)
-	playsound(target, 'modular_zubbers/sound/fleshmind/sparks_2.ogg', 70, TRUE)
+	playsound(target, 'modular_zubbers/sound/wireweed/sparks_2.ogg', 70, TRUE)
 	if(prob(DAMAGE_RESPONSE_PROB))
 		target.say("ARRRRRRRGHHHHHHH!")
 	new /obj/effect/gibspawner/robot(get_turf(target))

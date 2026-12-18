@@ -26,10 +26,10 @@
 	var/previous_ckey
 	/// A list of sounds we can play when our mob is alerted to an enemy.
 	var/list/alert_sounds = list(
-		'modular_zubbers/sound/fleshmind/robot_talk_heavy1.ogg',
-		'modular_zubbers/sound/fleshmind/robot_talk_heavy2.ogg',
-		'modular_zubbers/sound/fleshmind/robot_talk_heavy3.ogg',
-		'modular_zubbers/sound/fleshmind/robot_talk_heavy4.ogg'
+		'modular_zubbers/sound/wireweed/robot_talk_heavy1.ogg',
+		'modular_zubbers/sound/wireweed/robot_talk_heavy2.ogg',
+		'modular_zubbers/sound/wireweed/robot_talk_heavy3.ogg',
+		'modular_zubbers/sound/wireweed/robot_talk_heavy4.ogg'
 	)
 	/// What it will say while attacking
 	var/list/attack_speak
@@ -41,11 +41,11 @@
 		BB_EMOTE_SAY = list("The flesh yearns for your soul.", "The flesh is broken without you.", "The flesh does not discriminate.", "Join the flesh."),
 		BB_EMOTE_HEAR = list(),
 		BB_EMOTE_SOUND = list(
-			'modular_zubbers/sound/fleshmind/robot_talk_light1.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light2.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light3.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light4.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light5.ogg'
+			'modular_zubbers/sound/wireweed/robot_talk_light1.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light2.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light3.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light4.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light5.ogg'
 		),
 	)
 	/// How long of a cooldown between alert sounds?
@@ -305,10 +305,10 @@
 		BB_EMOTE_SAY = list("A stitch in time saves nine!", "Dopamine is happiness!", "Seratonin, oxycodone, we can make them finally happy.", "Turn that frown upside down!", "Happiness through chemistry!", "Beauty through surgery!"),
 		BB_EMOTE_HEAR = list("shows an inconspicuous smiley face", "whirrs its drill"),
 		BB_EMOTE_SOUND = list(
-			"modular_zubbers/sound/fleshmind/slicer/fleshmind_medibot1.ogg",
-			"modular_zubbers/sound/fleshmind/slicer/fleshmind_medibot2.ogg",
-			"modular_zubbers/sound/fleshmind/slicer/fleshmind_medibot3.ogg",
-			"modular_zubbers/sound/fleshmind/slicer/fleshmind_medibot4.ogg",
+			"modular_zubbers/sound/wireweed/slicer/fleshmind_medibot1.ogg",
+			"modular_zubbers/sound/wireweed/slicer/fleshmind_medibot2.ogg",
+			"modular_zubbers/sound/wireweed/slicer/fleshmind_medibot3.ogg",
+			"modular_zubbers/sound/wireweed/slicer/fleshmind_medibot4.ogg",
 			)
 	)
 
@@ -353,11 +353,11 @@
 		),
 		BB_EMOTE_HEAR = list("floats ominously", "glows a deep red"),
 		BB_EMOTE_SOUND = list(
-			'modular_zubbers/sound/fleshmind/robot_talk_light1.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light2.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light3.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light4.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light5.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light1.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light2.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light3.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light4.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light5.ogg',
 		)
 	)
 	health = 5
@@ -462,11 +462,11 @@
 		BB_EMOTE_HEAR = list("cleans some wireweed dutifully", "patrols for pesky human shaped verman"),
 		/// Base robot emote sounds. These should have someone adding to them if you want something to do.
 		BB_EMOTE_SOUND = list(
-			'modular_zubbers/sound/fleshmind/robot_talk_light1.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light2.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light3.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light4.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light5.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light1.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light2.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light3.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light4.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light5.ogg',
 			)
 		)
 
@@ -525,11 +525,11 @@
 			"The only authority is that of the flesh, join the flesh.",
 		),
 		BB_EMOTE_SOUND = list(
-			'modular_zubbers/sound/fleshmind/robot_talk_light1.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light2.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light3.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light4.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light5.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light1.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light2.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light3.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light4.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light5.ogg',
 			)
 	)
 	/// How often we can stun someone
@@ -579,12 +579,12 @@
 	mob_size = MOB_SIZE_HUMAN
 	attack_sound = 'sound/items/weapons/circsawhit.ogg'
 	alert_sounds = list(
-		'modular_zubbers/sound/fleshmind/hiborg/aggro_01.ogg',
-		'modular_zubbers/sound/fleshmind/hiborg/aggro_02.ogg',
-		'modular_zubbers/sound/fleshmind/hiborg/aggro_03.ogg',
-		'modular_zubbers/sound/fleshmind/hiborg/aggro_04.ogg',
-		'modular_zubbers/sound/fleshmind/hiborg/aggro_05.ogg',
-		'modular_zubbers/sound/fleshmind/hiborg/aggro_06.ogg',
+		'modular_zubbers/sound/wireweed/hiborg/aggro_01.ogg',
+		'modular_zubbers/sound/wireweed/hiborg/aggro_02.ogg',
+		'modular_zubbers/sound/wireweed/hiborg/aggro_03.ogg',
+		'modular_zubbers/sound/wireweed/hiborg/aggro_04.ogg',
+		'modular_zubbers/sound/wireweed/hiborg/aggro_05.ogg',
+		'modular_zubbers/sound/wireweed/hiborg/aggro_06.ogg',
 	)
 	attack_speak = list(
 		"You made my body into metal, why can't I do it to you?",
@@ -608,11 +608,11 @@
 			"The flesh does not hate, it just wants you to experience the glory of the flesh.",
 			"Glory to the flesh."),
 		BB_EMOTE_SOUND = list(
-			'modular_zubbers/sound/fleshmind/hiborg/passive_01.ogg',
-			'modular_zubbers/sound/fleshmind/hiborg/passive_02.ogg',
-			'modular_zubbers/sound/fleshmind/hiborg/passive_03.ogg',
-			'modular_zubbers/sound/fleshmind/hiborg/passive_04.ogg',
-			'modular_zubbers/sound/fleshmind/hiborg/passive_05.ogg',
+			'modular_zubbers/sound/wireweed/hiborg/passive_01.ogg',
+			'modular_zubbers/sound/wireweed/hiborg/passive_02.ogg',
+			'modular_zubbers/sound/wireweed/hiborg/passive_03.ogg',
+			'modular_zubbers/sound/wireweed/hiborg/passive_04.ogg',
+			'modular_zubbers/sound/wireweed/hiborg/passive_05.ogg',
 		)
 	)
 	/// The chance of performing a stun attack.
@@ -738,21 +738,21 @@
 			"The flesh provides. I-it's giving me what the Company never could.",
 		),
 		BB_EMOTE_SOUND = list(
-			'modular_zubbers/sound/fleshmind/himan/passive_01.ogg',
-			'modular_zubbers/sound/fleshmind/himan/passive_02.ogg',
-			'modular_zubbers/sound/fleshmind/himan/passive_03.ogg',
-			'modular_zubbers/sound/fleshmind/himan/passive_04.ogg',
+			'modular_zubbers/sound/wireweed/himan/passive_01.ogg',
+			'modular_zubbers/sound/wireweed/himan/passive_02.ogg',
+			'modular_zubbers/sound/wireweed/himan/passive_03.ogg',
+			'modular_zubbers/sound/wireweed/himan/passive_04.ogg',
 		)
 	)
 	alert_sounds = list(
-		'modular_zubbers/sound/fleshmind/himan/aggro_01.ogg',
-		'modular_zubbers/sound/fleshmind/himan/aggro_02.ogg',
-		'modular_zubbers/sound/fleshmind/himan/aggro_03.ogg',
-		'modular_zubbers/sound/fleshmind/himan/aggro_04.ogg',
-		'modular_zubbers/sound/fleshmind/himan/aggro_05.ogg',
-		'modular_zubbers/sound/fleshmind/himan/aggro_06.ogg',
-		'modular_zubbers/sound/fleshmind/himan/aggro_07.ogg',
-		'modular_zubbers/sound/fleshmind/himan/aggro_08.ogg',
+		'modular_zubbers/sound/wireweed/himan/aggro_01.ogg',
+		'modular_zubbers/sound/wireweed/himan/aggro_02.ogg',
+		'modular_zubbers/sound/wireweed/himan/aggro_03.ogg',
+		'modular_zubbers/sound/wireweed/himan/aggro_04.ogg',
+		'modular_zubbers/sound/wireweed/himan/aggro_05.ogg',
+		'modular_zubbers/sound/wireweed/himan/aggro_06.ogg',
+		'modular_zubbers/sound/wireweed/himan/aggro_07.ogg',
+		'modular_zubbers/sound/wireweed/himan/aggro_08.ogg',
 	)
 	/// Are we currently faking our death? ready to pounce?
 	var/faking_death = FALSE
@@ -893,11 +893,11 @@
 			"Am I stuck like this forever?",),
 		BB_EMOTE_HEAR = list("wanders aimlessly", "hysteriacally screams!", "head thrashes around."),
 		BB_EMOTE_SOUND = list(
-			'modular_zubbers/sound/fleshmind/robot_talk_light1.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light2.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light3.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light4.ogg',
-			'modular_zubbers/sound/fleshmind/robot_talk_light5.ogg',)
+			'modular_zubbers/sound/wireweed/robot_talk_light1.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light2.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light3.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light4.ogg',
+			'modular_zubbers/sound/wireweed/robot_talk_light5.ogg',)
 	)
 
 /mob/living/basic/wireweed/treader/Initialize(mapload)
@@ -1282,11 +1282,11 @@
 	COOLDOWN_DECLARE(consume_ability_cooldown)
 	/// A list of lines we will send to torment the passenger.
 	alert_sounds = list(
-		'modular_zubbers/sound/fleshmind/mechiver/aggro_01.ogg',
-		'modular_zubbers/sound/fleshmind/mechiver/aggro_02.ogg',
-		'modular_zubbers/sound/fleshmind/mechiver/aggro_03.ogg',
-		'modular_zubbers/sound/fleshmind/mechiver/aggro_04.ogg',
-		'modular_zubbers/sound/fleshmind/mechiver/aggro_05.ogg',
+		'modular_zubbers/sound/wireweed/mechiver/aggro_01.ogg',
+		'modular_zubbers/sound/wireweed/mechiver/aggro_02.ogg',
+		'modular_zubbers/sound/wireweed/mechiver/aggro_03.ogg',
+		'modular_zubbers/sound/wireweed/mechiver/aggro_04.ogg',
+		'modular_zubbers/sound/wireweed/mechiver/aggro_05.ogg',
 		)
 	attack_speak = list(
 		"What a lovely body. Lay it down intact.",
@@ -1308,14 +1308,14 @@
 		"Beauty is within.",
 		),
 		BB_EMOTE_SOUND = list(
-		'modular_zubbers/sound/fleshmind/mechiver/passive_01.ogg',
-		'modular_zubbers/sound/fleshmind/mechiver/passive_02.ogg',
-		'modular_zubbers/sound/fleshmind/mechiver/passive_03.ogg',
-		'modular_zubbers/sound/fleshmind/mechiver/passive_04.ogg',
-		'modular_zubbers/sound/fleshmind/mechiver/passive_05.ogg',
-		'modular_zubbers/sound/fleshmind/mechiver/passive_06.ogg',
-		'modular_zubbers/sound/fleshmind/mechiver/passive_07.ogg',
-		'modular_zubbers/sound/fleshmind/mechiver/passive_08.ogg',
+		'modular_zubbers/sound/wireweed/mechiver/passive_01.ogg',
+		'modular_zubbers/sound/wireweed/mechiver/passive_02.ogg',
+		'modular_zubbers/sound/wireweed/mechiver/passive_03.ogg',
+		'modular_zubbers/sound/wireweed/mechiver/passive_04.ogg',
+		'modular_zubbers/sound/wireweed/mechiver/passive_05.ogg',
+		'modular_zubbers/sound/wireweed/mechiver/passive_06.ogg',
+		'modular_zubbers/sound/wireweed/mechiver/passive_07.ogg',
+		'modular_zubbers/sound/wireweed/mechiver/passive_08.ogg',
 		)
 	)
 	var/static/list/torment_lines = list(

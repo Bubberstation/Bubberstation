@@ -798,7 +798,7 @@
 	if(!triggered_mob)
 		return
 	flick("[base_icon_state]-anim", src)
-	playsound(loc, 'modular_zubbers/sound/fleshmind/laser.ogg', 75, TRUE)
+	playsound(loc, 'modular_zubbers/sound/wireweed/laser.ogg', 75, TRUE)
 	var/obj/projectile/new_projectile = new projectile_type
 	APPLY_FACTION_AND_ALLIES_FROM(new_projectile, src)
 	new_projectile.aim_projectile(triggered_mob, src)
