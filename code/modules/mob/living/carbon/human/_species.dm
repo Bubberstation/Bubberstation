@@ -320,7 +320,7 @@ GLOBAL_LIST_EMPTY(features_by_species)
 
 		// Check for an existing organ, and if there is one check to see if we should remove it
 		var/health_pct = 1
-		var/remove_existing = !isnull(existing_organ) && !(existing_organ.zone in excluded_zones) && !(existing_organ.organ_flags & ORGAN_UNREMOVABLE)
+		var/remove_existing = !isnull(existing_organ) && !(existing_organ.zone in excluded_zones) && !(existing_organ.organ_flags & (ORGAN_UNREMOVABLE|ORGAN_GENITAL)) // BUBBER EDIT - Adds ORGAN_GENITAL
 		if(remove_existing)
 			health_pct = (existing_organ.maxHealth - existing_organ.damage) / existing_organ.maxHealth
 			if(slot == ORGAN_SLOT_BRAIN)
