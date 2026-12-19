@@ -21,25 +21,25 @@ export const AntagInfoWirePriest = (props) => {
                 <Stack.Item fontSize="25px">You are the Wire Priest</Stack.Item>
                 <Stack.Item>
                   <BlockQuote>
-                    You are part of the fleshmind, this means any fleshmind
+                    You are part of the wireweed, this means any wireweed
                     entities, structures, mobs are your ally. You must not
                     attack them. You must roleplay that you are part of the
-                    fleshmind. Your number one goal is converting other hosts
-                    and spreading the flesh.
+                    wireweed. Your number one goal is converting other hosts and
+                    spreading the flesh.
                   </BlockQuote>
                 </Stack.Item>
                 <Stack.Divider />
                 <Stack.Item textColor="label">
                   <span style={tipstyle}>Create:&ensp;</span>
                   Create tech structures, basic structures, and wireweed itself
-                  to help defend and spread the fleshmind. These structures
+                  to help defend and spread the wireweed. These structures
                   depend on the current level of the core.
                   <br />
                   <br />
                   <span style={tipstyle}>Defend:&ensp;</span>
                   Call flesh reinforcements and use your knife to defend the
                   your core. Remember, if you die, you will no longer be loyal
-                  to your precious fleshmind, protecct it with your life.
+                  to your precious wireweed, protecct it with your life.
                   <br />
                   <br />
                   <span style={tipstyle}>Convert:&ensp;</span>
