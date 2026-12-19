@@ -9,20 +9,6 @@
 	// You can add a description if you want to enhance the atmosphere
 	desc = "You can hear gunshots in the distance. Santa's Factory is in trouble!"
 
-	threat_level = THREAT_LEVEL_DANGEROUS
-
-/datum/train_station/icefishing
-	name = "Ice Fishing Hotspot"
-	creator = "ArrisFairburne"
-
-	region = TRAINSTATION_REGION_THUNDRA
-	map_path = "_maps/modular_events/christmas/icefishing.dmm"
-	possible_nearstations = list(/datum/train_station/near_station/static_mountaints)
-
-	// You can add a description if you want to enhance the atmosphere
-	desc = "If you look on your right side, you can see a popular tourist destination for ice lake fishing. \
-			It's not a front for offshore contraband invasive species breeding operations. It's all perfectly legal."
-
 	threat_level = THREAT_LEVEL_RISKY
 
 /datum/train_station/hotel
@@ -45,11 +31,7 @@
 	creator = "OmegaTracing"
 
 	region = TRAINSTATION_REGION_THUNDRA
-	map_path = "_maps/modular_events/trainstation/deep_forest.dmm"
-	possible_nearstations = list(/datum/train_station/near_station/cabin_alone)
+	map_path = "_maps/modular_events/christmas/cabinalone.dmm"
+	possible_nearstations = list(/datum/train_station/near_station/static_mountaints)
 
 	threat_level = THREAT_LEVEL_DANGEROUS
-
-/datum/train_station/near_station/cabin_alone
-	name = "Cabin Alone - Static"
-	map_path = "_maps/modular_events/christmas/cabinalone.dmm"

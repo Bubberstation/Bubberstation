@@ -31,3 +31,5 @@ GLOBAL_LIST_INIT(chat_colors_by_mob_name, list(
 #define ROYAL_PURPLE "#C39BEF"
 #define HAZARD_ORANGE "#E6A956"
 #define COSMIC_BLUE "#2DDAF7"
+#define SURVIVAL_ORANGE "#C9A66B"
+#define PSC_GREEN "#4FBF63"

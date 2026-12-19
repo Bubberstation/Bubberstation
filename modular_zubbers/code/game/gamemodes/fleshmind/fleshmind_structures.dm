@@ -217,6 +217,7 @@
 	can_atmos_pass = ATMOS_PASS_DENSITY
 	max_integrity = 150
 	disabled_sprite = FALSE
+	pass_flags_self = parent_type::pass_flags_self & ~PASSBLOB
 	color = "#CCFFFF"
 	/// Are we open(FALSE), or are we closed(TRUE)?
 	var/door_state = TRUE
@@ -230,7 +231,7 @@
 
 /obj/structure/fleshmind/structure/wireweed_door/attack_hand(mob/living/user, list/modifiers)
 	. = ..()
-	if(faction_check_atom(user))
+	if(!faction_check_atom(user))
 		return
 	if(!user.can_interact_with(src))
 		return
@@ -242,7 +243,7 @@
 	if(!isliving(bumped_atom))
 		return
 	var/mob/living/bumped_mob = bumped_atom
-	if(faction_check_atom(bumped_mob))
+	if(!faction_check_atom(bumped_mob))
 		return
 	toggle_door()
 
@@ -395,7 +396,7 @@
 	var/has_attacked
 	if(istype(thing, /mob/living))
 		var/mob/living/living_thing = thing
-		if(faction_check_atom(living_thing))
+		if(!faction_check_atom(living_thing))
 			switch(attack_damage_type)
 				if(BRUTE)
 					living_thing.take_bodypart_damage(brute = attack_damage, check_armor = TRUE)

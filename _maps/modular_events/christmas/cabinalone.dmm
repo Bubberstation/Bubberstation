@@ -1,6 +1,23 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "ad" = (
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
+/area/trainstation/outdoor/station)
+"ah" = (
+/obj/effect/decal/cleanable/blood/footprints,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
+/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"aj" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/up,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "am" = (
 /obj/item/chair/wood,
@@ -17,9 +34,12 @@
 /obj/structure/rack/wooden,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"aG" = (
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/torso,
+"aY" = (
+/obj/item/plate{
+	icon_state = "plate_shard5"
+	},
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/gibs/core,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -27,12 +47,34 @@
 /obj/effect/spawner/random/trash/box,
 /turf/open/indestructible/train_platform/bottom,
 /area/trainstation/outdoor/powered_light)
+"bg" = (
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"bl" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "bn" = (
 /obj/item/clothing/head/hooded/cult_hoodie,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
-"bx" = (
+"bv" = (
 /obj/structure/table/wood,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"by" = (
+/obj/structure/trap/stun,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/gibs/core,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -44,8 +86,9 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"cb" = (
-/mob/living/basic/zombie/rotten,
+"bY" = (
+/obj/structure/trap/stun,
+/obj/effect/decal/cleanable/blood/gibs/torso,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -59,49 +102,16 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/stone,
 /area/trainstation/outdoor/station)
-"cn" = (
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/up,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"co" = (
-/obj/effect/decal/cleanable/blood/footprints{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"cq" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"cx" = (
-/obj/item/book/manual/random,
-/obj/item/paperwork/medical{
-	pixel_y = -10;
-	pixel_x = -3
-	},
-/obj/structure/fluff/paper/stack,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"cy" = (
-/obj/effect/spawner/random/medical/organs,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/gibspawner/human,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "cD" = (
 /obj/structure/prop/general/zenithplatform3,
 /obj/structure/railing,
 /turf/closed/wall/mineral/stone,
 /area/trainstation/outdoor/powered_light)
+"cE" = (
+/obj/item/food/pizzaslice/moldy,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "cK" = (
 /obj/effect/grand_rune/finale/cheesy,
 /obj/effect/mapping_helpers/burnt_floor,
@@ -118,15 +128,6 @@
 /obj/structure/trap/stun,
 /turf/open/water/hot_spring,
 /area/trainstation/outdoor/station)
-"dc" = (
-/obj/effect/spawner/random/medical/organs,
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "dd" = (
 /obj/item/chair/wood,
 /obj/structure/trap/damage,
@@ -137,18 +138,21 @@
 /obj/structure/falsewall/stone,
 /turf/open/indestructible/train_platform,
 /area/trainstation/outdoor/powered_light)
-"dg" = (
-/obj/item/plate{
-	icon_state = "plate_shard3"
-	},
-/obj/effect/decal/cleanable/blood/gibs/down,
+"df" = (
+/obj/structure/trap/stun,
+/obj/effect/decal/cleanable/blood/innards,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"dp" = (
-/obj/item/food/grown/apple/gold,
-/obj/structure/table/wood,
+"do" = (
+/obj/structure/trap/damage,
+/obj/effect/decal/cleanable/blood/gibs/core,
 /obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"dt" = (
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/innards,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "dv" = (
@@ -163,22 +167,31 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"dI" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "dJ" = (
 /obj/effect/decal/cleanable/ants/fire,
 /obj/effect/decal/cleanable/ants/fire,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"dM" = (
-/obj/structure/deployable_barricade/wooden{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/torso,
+"dK" = (
+/obj/structure/table_frame/wood,
+/obj/effect/gibspawner/human,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"dL" = (
+/obj/item/toy/plush/secoff,
+/obj/item/paper/crumpled/fluff{
+	default_raw_text = "Fuck you NT resources for removing the carwo-carwil arsenal, oooo theyre too dangerous oooo theres no situation where you would need such a high powered automatic rifle to stop a crewmate GUESS WHAT MFER IF WE GET THEM LEGALLY, THEY GET THEM ILLEGALY. So shut the hell up and gimme my fuckin guns back Im so god damn mand auhgurghurghughgruhgrugr"
+	},
+/turf/open/misc/asteroid/snow/standard_air,
+/area/trainstation/outdoor/powered_light)
 "dN" = (
 /obj/effect/decal/cleanable/blood/gibs/down,
 /obj/effect/decal/cleanable/blood/tracks{
@@ -186,29 +199,20 @@
 	},
 /obj/effect/gibspawner/human,
 /obj/structure/trap/fire,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
-"dP" = (
-/obj/structure/prop/general/zenithplatform3,
-/obj/structure/deployable_barricade/metal,
-/mob/living/basic/npc/trader,
-/turf/open/indestructible/train_platform,
-/area/trainstation/outdoor/powered_light)
-"dR" = (
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/innards,
+"dU" = (
+/obj/effect/decal/cleanable/blood/footprints{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/blood/gibs/limb,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"dV" = (
-/obj/structure/mineral_door/wood,
-/obj/effect/decal/cleanable/blood/splatter/over_window,
-/obj/effect/decal/cleanable/blood/splatter/over_window,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"ej" = (
+"ee" = (
+/obj/effect/decal/cleanable/blood/gibs/down,
 /obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/innards,
 /obj/effect/mob_spawn/corpse/human/skeleton/cultist,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
@@ -217,28 +221,23 @@
 /obj/effect/decal/cleanable/blood/footprints,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"ex" = (
-/obj/effect/decal/cleanable/ash,
-/obj/effect/gibspawner/human,
-/obj/effect/decal/cleanable/dirt/dust,
+"en" = (
+/obj/structure/mineral_door/wood,
+/obj/item/toy/plush/human,
+/obj/item/toy/plush/human,
+/obj/item/toy/plush/human,
+/obj/item/toy/plush/human,
+/obj/item/toy/plush/human,
+/obj/item/toy/plush/human,
 /turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"eq" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/stone,
 /area/trainstation/outdoor/station)
 "eH" = (
 /obj/structure/trap/cult,
 /turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"eJ" = (
-/obj/structure/trap/stun,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/gibspawner/human,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"eL" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/closed/wall/mineral/wood,
 /area/trainstation/outdoor/station)
 "eM" = (
 /obj/structure/destructible/cult/pylon,
@@ -264,6 +263,16 @@
 /obj/structure/mineral_door/paperframe,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"eX" = (
+/obj/effect/decal/cleanable/ash,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/item/book/manual/random,
+/obj/item/paperwork/medical{
+	pixel_x = 10
+	},
+/obj/structure/fluff/paper/stack,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "eZ" = (
 /obj/effect/decal/cleanable/crayon/i{
 	icon_state = "h"
@@ -272,40 +281,21 @@
 	icon_state = "e";
 	pixel_x = 10
 	},
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
-"fg" = (
-/obj/structure/trap/cult,
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"fh" = (
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/splatter/over_window,
-/turf/closed/wall/mineral/wood,
-/area/trainstation/outdoor/station)
-"fm" = (
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/dirt/dust,
+"fk" = (
+/obj/effect/decal/cleanable/ash,
+/obj/effect/mob_spawn/corpse/human/charredskeleton,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/gibs/old,
+/obj/effect/decal/cleanable/ash/large,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "fn" = (
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
-"fu" = (
-/obj/structure/trap/stun,
-/obj/effect/decal/cleanable/blood/splatter/over_window,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"fE" = (
-/obj/effect/decal/cleanable/fuel_pool/hivis,
-/obj/item/flashlight/flare/torch,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "fH" = (
 /obj/item/melee/cleric_mace,
 /turf/open/floor/wood,
@@ -321,19 +311,32 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"fP" = (
+/obj/structure/destructible/cult/item_dispenser/archives/library,
+/obj/item/toy/eldritch_book,
+/obj/item/photo/old{
+	desc = "An ancient polaroid that has been crumpled and rubbed enough for the image to become difficult to see. Three figures, two tall, one small. Wrinkly dots surrounding them... Water?"
+	},
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "fR" = (
 /obj/effect/spawner/random/trash/box,
 /turf/open/indestructible/train_platform,
 /area/trainstation/outdoor/powered_light)
-"fS" = (
-/obj/effect/decal/cleanable/blood/footprints,
-/obj/effect/mob_spawn/corpse/human/charredskeleton,
-/obj/effect/decal/cleanable/dirt/dust,
+"fU" = (
+/obj/item/book/manual/wiki/surgery,
+/obj/item/book/manual/random,
+/obj/item/paperwork/research{
+	pixel_x = 2;
+	pixel_y = 10
+	},
+/obj/structure/fluff/paper/stack,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"fT" = (
-/obj/effect/decal/cleanable/ash,
-/mob/living/basic/zombie/rotten,
+"fX" = (
+/obj/effect/decal/cleanable/blood/footprints,
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/gibspawner/human,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -346,23 +349,44 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"gc" = (
+/obj/effect/decal/cleanable/ash,
+/obj/effect/spawner/random/medical/organs,
+/obj/effect/decal/cleanable/blood/gibs/body,
+/obj/effect/decal/cleanable/blood/gibs/body,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"gd" = (
+/obj/effect/spawner/random/trash/moisture_trap,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "gi" = (
 /obj/structure/loom,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"gk" = (
-/obj/item/paper/crumpled/fluff{
-	default_raw_text = "Did that scare you? Yeah I bet it did. You coward."
+"gj" = (
+/obj/item/plate{
+	icon_state = "plate_shard1"
 	},
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/gibs/core,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"gp" = (
-/obj/effect/decal/cleanable/ash,
-/obj/effect/decal/cleanable/blood/gibs/down,
+"gn" = (
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/gibspawner/human,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"go" = (
+/obj/effect/decal/cleanable/blood/splatter/over_window,
+/turf/closed/wall/mineral/wood,
 /area/trainstation/outdoor/station)
 "gy" = (
 /obj/structure/table/wood,
@@ -373,37 +397,17 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"gD" = (
+/obj/effect/mob_spawn/corpse/human/charredskeleton,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/carpet/red,
+/area/trainstation/outdoor/station)
 "gI" = (
 /obj/structure/chair/comfy/brown{
 	dir = 4
 	},
 /obj/structure/trap/chill,
 /obj/effect/decal/cleanable/dirt,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"gO" = (
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"gS" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"hg" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/footprints{
-	dir = 8
-	},
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"hh" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/gibs/old,
-/obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "hn" = (
@@ -414,23 +418,66 @@
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "hq" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/old,
+/obj/effect/decal/cleanable/blood/gibs/up,
+/turf/closed/wall/mineral/wood,
+/area/trainstation/outdoor/station)
+"hr" = (
+/obj/effect/decal/cleanable/ash,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"hB" = (
-/obj/structure/trap/damage,
+"hu" = (
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"hv" = (
+/obj/structure/barricade/wooden/crude/snow,
+/obj/effect/decal/cleanable/blood/splatter/over_window,
+/turf/closed/wall/mineral/wood,
+/area/trainstation/outdoor/station)
+"hw" = (
+/obj/effect/spawner/random/medical/organs,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"hH" = (
+/obj/structure/deployable_barricade/wooden{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/blood/gibs/down,
 /obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/gibs/core,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"hD" = (
-/obj/structure/trap/stun,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/innards,
+"hI" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/carpet/red,
+/area/trainstation/outdoor/station)
+"hM" = (
+/obj/structure/mineral_door/wood,
+/obj/effect/decal/cleanable/blood/splatter/over_window,
+/obj/effect/decal/cleanable/blood/splatter/over_window,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"hU" = (
+/obj/structure/trap/cult,
+/obj/effect/decal/cleanable/blood/gibs/down,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"hZ" = (
+/obj/structure/chalkboard,
+/turf/closed/wall/mineral/wood,
 /area/trainstation/outdoor/station)
 "id" = (
 /obj/effect/decal/cleanable/blood/gibs/down,
@@ -438,11 +485,6 @@
 /obj/effect/mine/stun,
 /obj/effect/spawner/random/trash/soap,
 /turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"ik" = (
-/obj/effect/decal/cleanable/ash,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/carpet/red,
 /area/trainstation/outdoor/station)
 "iy" = (
 /obj/structure/chair/pew/left,
@@ -458,26 +500,41 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"iR" = (
-/obj/effect/decal/cleanable/blood/gibs/body,
-/obj/effect/gibspawner/human,
-/obj/effect/decal/cleanable/dirt/dust,
+"iE" = (
+/obj/structure/closet/crate/wooden,
+/obj/item/slimecross/regenerative/grey,
+/obj/item/slimecross/regenerative/grey,
+/obj/item/slimecross/regenerative/grey,
+/obj/item/disk/nanite_program/regenerative_advanced,
+/obj/item/organ/monster_core/regenerative_core/legion{
+	time_to_decay = 9999
+	},
+/obj/item/organ/monster_core/regenerative_core/legion{
+	time_to_decay = 9999
+	},
+/obj/item/organ/monster_core/regenerative_core{
+	time_to_decay = 9999
+	},
+/obj/item/organ/monster_core/regenerative_core{
+	time_to_decay = 9999
+	},
+/obj/item/organ/cyberimp/chest/reviver,
+/obj/item/paper/crumpled/fluff{
+	default_raw_text = "Failed attempts, none of these worked, why didn't they? Why does everything want them to stay dead? It was not their time. It should not have been. Fuck you. I will stop trying the so called good methods. Time to call an old enemy."
+	},
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"iS" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"iT" = (
-/obj/structure/trap/damage,
+"iX" = (
 /obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/innards,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"jf" = (
-/obj/effect/decal/cleanable/blood/splatter/over_window,
-/turf/closed/wall/mineral/wood,
+"jc" = (
+/obj/item/food/deadmouse/moldy,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "jh" = (
 /obj/structure/railing/corner{
@@ -491,20 +548,28 @@
 "ji" = (
 /obj/effect/decal/cleanable/blood/splatter,
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
-"jH" = (
-/obj/structure/bonfire/prelit,
-/turf/open/misc/dirt/dark,
-/area/trainstation/outdoor/powered_light)
-"jY" = (
-/obj/effect/decal/cleanable/blood/splatter/over_window,
-/obj/effect/decal/cleanable/blood/splatter/over_window,
+"jl" = (
+/obj/item/slimecrossbeaker/autoinjector/regenpack,
 /turf/closed/wall/mineral/wood,
 /area/trainstation/outdoor/station)
-"kg" = (
-/obj/effect/decal/cleanable/blood/gibs/up,
-/turf/closed/wall/mineral/wood,
+"jm" = (
+/obj/effect/decal/cleanable/blood/footprints{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"jC" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/gibs/old,
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/gibspawner/human,
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "km" = (
 /obj/item/trash/flare,
@@ -512,15 +577,9 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"kp" = (
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "kq" = (
 /obj/item/clothing/suit/hooded/cultrobes,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
 "kt" = (
 /obj/effect/decal/cleanable/blood/footprints,
@@ -531,29 +590,32 @@
 /obj/structure/bouncy_castle,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"kG" = (
-/obj/structure/trap/stun,
-/obj/effect/decal/cleanable/blood/gibs/core,
+"kD" = (
+/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
+/obj/effect/gibspawner/human,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"kH" = (
-/obj/effect/decal/cleanable/blood/footprints{
-	dir = 8
-	},
-/turf/open/misc/asteroid/snow/indestructible,
-/area/trainstation/outdoor/powered_light)
+"kF" = (
+/mob/living/basic/zombie/rotten,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "kJ" = (
 /obj/effect/decal/cleanable/ash,
 /turf/closed/wall/mineral/wood,
+/area/trainstation/outdoor/station)
+"kK" = (
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "kR" = (
 /turf/open/indestructible/train_platform,
 /area/trainstation/outdoor/powered_light)
 "kS" = (
-/obj/structure/trap/damage,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/item/flashlight/flare/torch,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -564,13 +626,6 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"kV" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/old,
-/obj/effect/decal/cleanable/blood/old,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "le" = (
 /obj/structure/cannon,
 /obj/item/stack/cannonball,
@@ -578,9 +633,21 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"lx" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "lC" = (
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/dirt,
 /turf/open/floor/carpet/red,
+/area/trainstation/outdoor/station)
+"lD" = (
+/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "lH" = (
 /obj/effect/turf_decal/siding/thinplating/dark{
@@ -599,13 +666,6 @@
 	dir = 1
 	},
 /area/trainstation/outdoor/powered_light)
-"lL" = (
-/obj/effect/decal/cleanable/ash,
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "lO" = (
 /obj/effect/decal/cleanable/blood/footprints{
 	dir = 8
@@ -613,21 +673,8 @@
 /obj/structure/trap/stun,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"lP" = (
-/obj/structure/table/wood,
-/obj/item/ceramic/cup,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "lV" = (
 /obj/structure/reagent_dispensers/reagent_smithing_basin/prefilled,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"ma" = (
-/obj/effect/decal/cleanable/blood/footprints{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "mc" = (
@@ -635,12 +682,27 @@
 	icon_state = "d";
 	pixel_x = -12
 	},
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
+"md" = (
+/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "mg" = (
 /obj/structure/railing,
 /obj/structure/trap/chill,
 /turf/open/water/hot_spring,
+/area/trainstation/outdoor/station)
+"mp" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/gibs/old,
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/decal/cleanable/ash/large,
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "mq" = (
 /obj/effect/decal/cleanable/crayon/i{
@@ -650,11 +712,14 @@
 	icon_state = "u";
 	pixel_x = 10
 	},
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
-"my" = (
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/innards,
+"mz" = (
+/obj/effect/mob_spawn/corpse/human/charredskeleton,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/gibs/old,
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/decal/cleanable/ash/large,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "mB" = (
@@ -662,6 +727,14 @@
 /obj/structure/marker_beacon/burgundy,
 /turf/open/indestructible/train_platform/bottom,
 /area/trainstation/outdoor/powered_light)
+"mC" = (
+/obj/item/plate{
+	icon_state = "plate_shard4"
+	},
+/obj/structure/trap/stun,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "mF" = (
 /obj/effect/decal/cleanable/ash,
 /turf/open/floor/wood,
@@ -672,21 +745,9 @@
 /obj/structure/trap/chill,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"mK" = (
-/obj/structure/bookcase/random/religion,
-/obj/structure/detectiveboard/directional/north,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"mP" = (
+"mW" = (
+/obj/structure/trap/damage,
 /obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/up,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/gibspawner/human,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"mY" = (
-/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -703,26 +764,34 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"nm" = (
-/obj/item/chair/wood,
-/turf/open/misc/asteroid/snow/indestructible,
-/area/trainstation/outdoor/powered_light)
 "no" = (
-/obj/structure/table/wood,
-/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
+/obj/item/paper/crumpled/fluff{
+	default_raw_text = "Did that scare you? Yeah I bet it did. You coward."
+	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "nz" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/gibs/old,
-/obj/effect/decal/cleanable/blood/old,
-/turf/open/floor/wood,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/splatter/over_window,
+/turf/closed/wall/mineral/wood,
 /area/trainstation/outdoor/station)
 "nA" = (
 /obj/effect/decal/cleanable/blood/gibs/old,
 /obj/effect/spawner/random/medical/organs,
 /obj/effect/gibspawner/human,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"nD" = (
+/obj/item/book/manual/random,
+/obj/item/paper/pamphlet/cybernetics,
+/obj/item/paperwork/medical,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"nF" = (
+/obj/structure/table_frame/wood,
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "nG" = (
@@ -748,36 +817,17 @@
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 4
 	},
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
-"nR" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/gibs/old,
-/obj/effect/decal/cleanable/blood/old,
-/obj/effect/decal/cleanable/ash/large,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"nS" = (
-/obj/structure/table_frame/wood,
-/obj/effect/decal/cleanable/blood/gibs/core,
+"nY" = (
+/obj/effect/decal/cleanable/fuel_pool/hivis,
+/obj/item/flashlight/flare/torch,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"nU" = (
-/obj/item/book/manual/random,
-/obj/item/paper/pamphlet/cybernetics,
-/obj/item/paperwork/medical,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"oh" = (
-/obj/structure/deployable_barricade/wooden{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/torso,
+"oe" = (
+/obj/effect/decal/cleanable/ash,
 /obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/gibspawner/human,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -792,49 +842,37 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"ol" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/gibs/old,
-/obj/effect/decal/cleanable/blood/old,
-/obj/effect/gibspawner/human,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"op" = (
-/obj/item/plate{
-	icon_state = "plate_shard4"
-	},
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "oq" = (
 /obj/structure/chair/sofa/bench/left,
 /turf/open/indestructible/train_platform,
 /area/trainstation/outdoor/powered_light)
-"ow" = (
-/obj/item/plate{
-	icon_state = "plate_shard1"
-	},
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"ox" = (
-/obj/item/food/pizzaslice/moldy,
+"ou" = (
+/obj/item/clothing/head/costume/chicken,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "oA" = (
 /obj/effect/decal/cleanable/blood/gibs/body,
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
+/area/trainstation/outdoor/powered_light)
+"oK" = (
+/obj/effect/spawner/random/vendor_meal_sides,
+/turf/open/indestructible/train_platform,
 /area/trainstation/outdoor/powered_light)
 "oL" = (
 /obj/structure/railing/corner,
 /obj/effect/turf_decal/siding/dark/corner,
 /turf/open/indestructible/train_platform/top,
 /area/trainstation/outdoor/powered_light)
+"oN" = (
+/obj/effect/decal/cleanable/ash,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/mob_spawn/corpse/human/skeleton,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "oV" = (
 /obj/effect/decal/cleanable/concrete_dust,
 /obj/structure/deployable_barricade/wooden{
@@ -847,9 +885,10 @@
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "oX" = (
-/obj/effect/mob_spawn/corpse/human/charredskeleton,
+/obj/structure/trap/damage,
+/obj/effect/decal/cleanable/blood/gibs/down,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/carpet/red,
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "oZ" = (
 /obj/structure/deployable_barricade/wooden{
@@ -863,25 +902,17 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"pk" = (
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/mob_spawn/corpse/human/charredskeleton,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "po" = (
 /turf/closed/wall/mineral/wood,
+/area/trainstation/outdoor/station)
+"pt" = (
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "pv" = (
 /obj/effect/decal/cleanable/blood/footprints,
 /obj/structure/trap/fire,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"pw" = (
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/innards,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -891,9 +922,31 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"pN" = (
+"pJ" = (
+/obj/item/chair/wood,
+/turf/open/misc/asteroid/snow/standard_air,
+/area/trainstation/outdoor/powered_light)
+"pL" = (
+/obj/item/plate{
+	icon_state = "plate_shard3"
+	},
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"pR" = (
 /obj/effect/decal/cleanable/ash,
-/obj/item/restraints/legcuffs/beartrap/prearmed,
+/obj/structure/trap/cult,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"pT" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/closed/wall/mineral/wood,
+/area/trainstation/outdoor/station)
+"pW" = (
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/gibs/core,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -923,18 +976,32 @@
 /obj/effect/decal/cleanable/blood/footprints{
 	dir = 4
 	},
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
+"qn" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/up,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "qq" = (
 /obj/effect/decal/cleanable/blood/footprints{
 	dir = 8
 	},
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/station)
 "qy" = (
 /obj/structure/table/wood,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/carpet/red,
+/area/trainstation/outdoor/station)
+"qC" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "qE" = (
 /obj/structure/table_frame/wood,
@@ -949,25 +1016,22 @@
 "qG" = (
 /turf/open/water/hot_spring,
 /area/trainstation/outdoor/station)
-"qI" = (
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "qK" = (
 /obj/structure/chair/pew/right,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"qO" = (
-/obj/structure/barricade/wooden/crude/snow,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/up,
-/obj/effect/decal/cleanable/blood/splatter/over_window,
-/turf/closed/wall/mineral/wood,
+"qL" = (
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/mob_spawn/corpse/human/skeleton,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"qQ" = (
+/obj/effect/decal/cleanable/ants/fire,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "qT" = (
 /obj/structure/railing{
@@ -975,17 +1039,10 @@
 	},
 /turf/open/floor/stone,
 /area/trainstation/outdoor/station)
-"qV" = (
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "qZ" = (
-/obj/effect/decal/cleanable/ash,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/old,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "rb" = (
@@ -993,12 +1050,29 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/blood/gibs/body,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
-"ro" = (
-/obj/effect/decal/cleanable/blood/innards,
+"rg" = (
+/obj/effect/mob_spawn/corpse/human/charredskeleton,
+/obj/effect/decal/cleanable/blood/gibs/old,
+/obj/effect/decal/cleanable/ash/large,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"rk" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/up,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/gibspawner/human,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"ro" = (
+/obj/structure/barricade/wooden/snowed,
+/turf/open/misc/asteroid/snow/standard_air,
+/area/trainstation/outdoor/powered_light)
+"rp" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/turf/closed/wall/mineral/wood,
 /area/trainstation/outdoor/station)
 "rr" = (
 /obj/effect/turf_decal/trimline,
@@ -1006,31 +1080,14 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/indestructible/train_platform/bottom,
 /area/trainstation/outdoor/powered_light)
-"rs" = (
-/obj/effect/spawner/random/medical/organs,
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/gibspawner/human,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"rF" = (
+"ry" = (
+/obj/effect/mob_spawn/corpse/human/charredskeleton,
 /obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"rH" = (
-/obj/effect/decal/cleanable/ash,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"rM" = (
-/obj/item/plate{
-	icon_state = "plate_shard4"
+/obj/effect/decal/cleanable/blood/gibs/old,
+/obj/effect/decal/cleanable/ash/large,
+/obj/effect/decal/cleanable/blood/footprints{
+	dir = 8
 	},
-/obj/structure/trap/stun,
-/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "rQ" = (
@@ -1039,7 +1096,7 @@
 	pixel_x = 10
 	},
 /obj/effect/decal/cleanable/blood/gibs/down,
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
 "rT" = (
 /obj/item/plate{
@@ -1063,10 +1120,11 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"so" = (
+"sn" = (
 /obj/item/plate{
 	icon_state = "plate_shard1"
 	},
+/obj/effect/gibspawner/human,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -1083,46 +1141,29 @@
 	pixel_x = 15
 	},
 /obj/effect/decal/cleanable/blood/gibs/down,
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
+"sq" = (
+/obj/structure/deployable_barricade/wooden{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "sx" = (
 /obj/effect/decal/cleanable/ants/fire,
-/obj/effect/decal/cleanable/blood/gibs/down,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"sN" = (
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/up,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"sO" = (
-/obj/structure/trap/stun,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"sR" = (
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/blood/gibs/limb,
+"sY" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "sZ" = (
 /obj/item/ceramic/cup,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"ta" = (
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/innards,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -1133,24 +1174,22 @@
 /area/trainstation/outdoor/station)
 "th" = (
 /obj/effect/decal/cleanable/blood/gibs/down,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
+"tm" = (
+/obj/effect/decal/cleanable/blood/splatter/over_window,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "tn" = (
 /obj/structure/barricade/wooden/snowed,
 /obj/structure/fluff/standalone_wooden_post,
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
 "tt" = (
 /obj/effect/decal/cleanable/glitter,
 /turf/open/indestructible/train_platform,
 /area/trainstation/outdoor/powered_light)
-"tu" = (
-/obj/effect/mob_spawn/corpse/human/charredskeleton,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/gibs/old,
-/obj/effect/decal/cleanable/ash/large,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "tw" = (
 /obj/structure/railing/wooden_fencing{
 	dir = 8
@@ -1161,10 +1200,12 @@
 /obj/machinery/primitive_stove,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"tB" = (
-/obj/effect/decal/cleanable/blood/footprints,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/gibspawner/human,
+"tA" = (
+/obj/item/trash/flare,
+/obj/effect/spawner/random/medical/organs,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/limb,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -1173,53 +1214,24 @@
 /obj/effect/turf_decal/trimline,
 /turf/open/indestructible/train_platform,
 /area/trainstation/outdoor/powered_light)
-"tQ" = (
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/gibspawner/human,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"tR" = (
-/obj/effect/decal/cleanable/ash,
-/obj/structure/trap/stun,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"tV" = (
-/obj/effect/decal/cleanable/ants/fire,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "tW" = (
 /obj/effect/decal/cleanable/blood/footprints,
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
-/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"uc" = (
+/obj/effect/decal/cleanable/blood/footprints{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/blood/gibs/torso,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "uj" = (
 /obj/effect/decal/cleanable/blood/footprints,
-/turf/open/misc/dirt/dark,
-/area/trainstation/outdoor/powered_light)
-"um" = (
-/obj/effect/mob_spawn/corpse/human/charredskeleton,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/gibs/old,
-/obj/effect/decal/cleanable/blood/old,
-/obj/effect/decal/cleanable/ash/large,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"un" = (
-/obj/structure/bookcase,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"uo" = (
-/obj/item/gun/ballistic/rifle/boltaction/lionhunter{
-	name = "A gun"
-	},
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
 "uS" = (
 /obj/item/plate{
@@ -1229,28 +1241,39 @@
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "vc" = (
-/obj/effect/decal/cleanable/blood/footprints{
-	dir = 8
-	},
-/turf/open/misc/asteroid/snow/indestructible,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "vd" = (
 /obj/structure/wall_torch/spawns_lit/directional/north,
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
-"vg" = (
-/turf/open/floor/fakepit,
-/area/trainstation/outdoor/station)
-"vn" = (
-/obj/effect/decal/cleanable/blood/footprints,
-/obj/effect/decal/cleanable/dirt,
+"ve" = (
+/obj/structure/trap/stun,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"vx" = (
-/obj/effect/decal/cleanable/blood/innards,
+"vf" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
 /obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/gibspawner/human,
+/obj/effect/mob_spawn/corpse/human/charredskeleton,
 /obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"vs" = (
+/obj/effect/spawner/random/vendor_meal_sides/nt,
+/turf/open/indestructible/train_platform,
+/area/trainstation/outdoor/powered_light)
+"vu" = (
+/obj/effect/mob_spawn/corpse/human/charredskeleton,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/gibs/old,
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/decal/cleanable/ash/large,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "vy" = (
@@ -1259,30 +1282,50 @@
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 10
 	},
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
+"vA" = (
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "vC" = (
 /obj/effect/decal/cleanable/blood/gibs/body,
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 5
 	},
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
-"vD" = (
-/obj/structure/trap/cult,
+"vF" = (
+/obj/structure/closet/secure_closet/personal/cabinet,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/carpet/red,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"vG" = (
+/obj/effect/decal/cleanable/ash,
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "vJ" = (
 /turf/closed/wall/city/siding,
 /area/trainstation/outdoor/powered_light)
-"vQ" = (
-/obj/effect/decal/cleanable/blood/footprints{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/blood/gibs/core,
+"vM" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/innards,
 /obj/effect/decal/cleanable/blood/gibs/limb,
 /obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"vS" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/gibspawner/human,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "vU" = (
@@ -1298,23 +1341,27 @@
 	icon_state = "o";
 	pixel_x = 10
 	},
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
-"we" = (
-/obj/structure/barricade/wooden/crude/snow,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/turf/closed/wall/mineral/wood,
-/area/trainstation/outdoor/station)
-"wi" = (
-/obj/structure/mineral_door/wood,
-/obj/structure/barricade/wooden/crude,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
+"wl" = (
+/obj/item/paper/crumpled/fluff{
+	default_raw_text = "Please do not look for me or my mother, Strangers. I promise never to hurt anyone again";
+	name = "Plead from a revenant"
+	},
+/turf/open/misc/dirt/icy_planet,
+/area/trainstation/outdoor/powered_light)
 "ws" = (
 /obj/structure/railing/wooden_fencing/gate,
 /obj/effect/decal/cleanable/blood/footprints,
 /obj/effect/turf_decal/weather/snow/corner,
 /obj/effect/decal/cleanable/dirt,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"wu" = (
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "wx" = (
@@ -1345,42 +1392,16 @@
 	icon_state = "d"
 	},
 /obj/effect/decal/cleanable/blood/gibs/down,
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
-"wG" = (
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/dirt/dust,
+"wP" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"wI" = (
-/obj/structure/barricade/wooden/snowed,
-/turf/open/misc/asteroid/snow/indestructible,
-/area/trainstation/outdoor/powered_light)
-"wR" = (
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"wS" = (
+"wU" = (
 /obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"wY" = (
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"wZ" = (
-/obj/item/food/breadslice/moldy,
+/obj/effect/decal/cleanable/blood/innards,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -1397,33 +1418,49 @@
 	icon_state = "c"
 	},
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
-"xk" = (
-/obj/structure/bed/wood,
-/obj/item/ammo_casing/strilka310/lionhunter{
-	name = "One Bullet"
-	},
-/turf/open/misc/asteroid/snow/indestructible,
-/area/trainstation/outdoor/powered_light)
-"xv" = (
+"xl" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/gibs/old,
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/decal/cleanable/ash/large,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"xp" = (
+/obj/effect/decal/cleanable/blood/footprints,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"xB" = (
 /obj/effect/spawner/random/medical/organs,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/gibspawner/human,
-/obj/effect/gibspawner/human,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"xA" = (
-/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"xD" = (
+"xH" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
 /obj/effect/decal/cleanable/blood/innards,
-/obj/effect/mob_spawn/corpse/human/charredskeleton,
+/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"xJ" = (
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"xK" = (
+/obj/effect/decal/cleanable/blood/footprints{
+	dir = 8
+	},
+/turf/open/misc/asteroid/snow/standard_air,
+/area/trainstation/outdoor/powered_light)
 "xL" = (
 /obj/effect/decal/cleanable/cobweb,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -1438,20 +1475,9 @@
 "xS" = (
 /turf/closed/indestructible/rock/snow/ice/ore,
 /area/trainstation/outdoor/powered_light)
-"xT" = (
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"xV" = (
-/obj/structure/flora/tree/pine/style_random,
-/turf/open/cliff/snowrock,
-/area/trainstation/outdoor/powered_light)
 "xX" = (
-/obj/structure/table_frame/wood,
-/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/blood/footprints,
+/obj/effect/decal/cleanable/blood/gibs/core,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -1479,28 +1505,10 @@
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "yf" = (
-/obj/item/plate{
-	icon_state = "plate_shard1"
-	},
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/gibspawner/human,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"yz" = (
-/obj/effect/decal/cleanable/ash,
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/mob_spawn/corpse/human/skeleton,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"yB" = (
-/obj/structure/mineral_door/wood,
-/obj/structure/barricade/wooden/crude,
-/obj/structure/trap/damage,
-/obj/effect/decal/cleanable/blood/gibs/up,
-/obj/effect/decal/cleanable/blood/splatter/over_window,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "yI" = (
@@ -1508,53 +1516,57 @@
 /obj/structure/marker_beacon/burgundy,
 /turf/open/indestructible/train_platform,
 /area/trainstation/outdoor/powered_light)
-"yM" = (
-/obj/effect/decal/cleanable/ash,
-/obj/effect/mob_spawn/corpse/human/charredskeleton,
+"yR" = (
+/obj/structure/prop/general/zenithplatform3,
+/obj/structure/railing,
+/turf/open/indestructible/train_platform/top,
+/area/trainstation/outdoor/powered_light)
+"yZ" = (
+/obj/item/food/breadslice/moldy,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"zh" = (
+/obj/effect/decal/cleanable/blood/tracks,
+/turf/open/misc/asteroid/snow/standard_air,
+/area/trainstation/outdoor/powered_light)
+"zi" = (
+/obj/effect/spawner/random/medical/organs,
+/obj/effect/decal/cleanable/blood/gibs/body,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/up,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"zr" = (
+/obj/structure/trap/cult,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"zt" = (
+/obj/effect/spawner/random/medical/organs,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/gibspawner/human,
+/obj/effect/gibspawner/human,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"zv" = (
 /obj/effect/mapping_helpers/burnt_floor,
 /obj/effect/mapping_helpers/burnt_floor,
 /obj/effect/decal/cleanable/blood/gibs/old,
 /obj/effect/decal/cleanable/ash/large,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"yP" = (
-/obj/item/plate{
-	icon_state = "plate_shard3"
-	},
+"zw" = (
 /obj/effect/decal/cleanable/blood/innards,
+/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"yR" = (
-/obj/structure/prop/general/zenithplatform3,
-/obj/structure/railing,
-/turf/open/indestructible/train_platform/top,
-/area/trainstation/outdoor/powered_light)
-"yW" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/gibspawner/human,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"zh" = (
-/obj/effect/decal/cleanable/blood/tracks,
-/turf/open/misc/asteroid/snow/indestructible,
-/area/trainstation/outdoor/powered_light)
-"zj" = (
-/obj/effect/decal/cleanable/blood/gibs/body,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"zn" = (
-/obj/structure/deployable_barricade/wooden{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/innards,
+"zA" = (
+/obj/structure/trap/stun,
+/obj/effect/decal/cleanable/blood/splatter/over_window,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -1565,6 +1577,18 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"zJ" = (
+/obj/structure/bookcase/random/religion,
+/obj/structure/detectiveboard/directional/north,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"zR" = (
+/obj/structure/bed/wood,
+/obj/item/ammo_casing/strilka310/lionhunter{
+	name = "One Bullet"
+	},
+/turf/open/misc/asteroid/snow/standard_air,
+/area/trainstation/outdoor/powered_light)
 "zS" = (
 /obj/structure/table_frame/wood,
 /obj/item/plate{
@@ -1580,11 +1604,24 @@
 /obj/machinery/oven/stone,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"zW" = (
+/obj/effect/decal/cleanable/blood/footprints{
+	dir = 8
+	},
+/turf/open/misc/asteroid/snow/standard_air,
+/area/trainstation/outdoor/station)
+"zZ" = (
+/obj/structure/trap/damage,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "Aj" = (
 /obj/effect/decal/cleanable/blood/footprints{
 	dir = 4
 	},
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
 "Al" = (
 /obj/effect/turf_decal/siding/thinplating/dark{
@@ -1597,10 +1634,6 @@
 	dir = 1
 	},
 /area/trainstation/outdoor/powered_light)
-"Ao" = (
-/obj/structure/chalkboard,
-/turf/closed/wall/mineral/wood,
-/area/trainstation/outdoor/station)
 "Ap" = (
 /obj/item/melee/cultblade,
 /obj/effect/decal/cleanable/blood/trail,
@@ -1615,35 +1648,40 @@
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "As" = (
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
+"At" = (
+/obj/effect/spawner/random/medical/organs,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "Ay" = (
 /obj/machinery/smartfridge/wooden/ration_shelf,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"AH" = (
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"AQ" = (
-/obj/structure/deployable_barricade/wooden{
-	dir = 1
+"AA" = (
+/obj/item/plate{
+	icon_state = "plate_shard1"
 	},
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/torso,
 /obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/gibs/limb,
 /obj/effect/gibspawner/human,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Ba" = (
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/mob_spawn/corpse/human/skeleton,
+"AJ" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/mob_spawn/corpse/human/charredskeleton,
+/obj/effect/mob_spawn/corpse/human/charredskeleton,
 /obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"AK" = (
+/obj/structure/mineral_door/wood,
+/obj/item/soap/homemade,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "Bj" = (
@@ -1656,21 +1694,16 @@
 	},
 /turf/open/indestructible/train_platform,
 /area/trainstation/outdoor/powered_light)
-"Bt" = (
-/obj/structure/flora/tree/pine/style_random,
-/obj/structure/flora/tree/pine/style_random,
-/turf/open/misc/asteroid/snow/indestructible,
-/area/trainstation/outdoor/powered_light)
 "By" = (
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
 "Bz" = (
 /obj/effect/decal/cleanable/blood/gibs/body,
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 4
 	},
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
 "BA" = (
 /obj/machinery/smartfridge/drying/rack,
@@ -1686,42 +1719,28 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"BO" = (
-/obj/structure/table/wood,
-/obj/item/ceramic/cup,
-/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
+"BM" = (
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/mob_spawn/corpse/human/charredskeleton,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"BS" = (
-/obj/effect/mob_spawn/corpse/human/charredskeleton,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/gibs/old,
-/obj/effect/decal/cleanable/ash/large,
+"BO" = (
+/obj/structure/table/wood,
+/obj/item/ceramic/cup,
+/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "BW" = (
 /obj/structure/sign/painting/eldritch/vines,
 /turf/closed/wall/mineral/wood,
 /area/trainstation/outdoor/station)
-"BX" = (
-/obj/effect/decal/cleanable/cobweb/cobweb2,
-/obj/effect/mob_spawn/corpse/human/skeleton,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"BY" = (
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/mob_spawn/corpse/human/charredskeleton,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Ce" = (
-/obj/structure/table/wood,
-/obj/effect/gibspawner/human,
-/obj/effect/decal/cleanable/dirt/dust,
+"Cc" = (
+/obj/structure/mineral_door/wood,
+/obj/structure/barricade/wooden/crude,
+/obj/structure/trap/damage,
+/obj/effect/decal/cleanable/blood/gibs/up,
+/obj/effect/decal/cleanable/blood/splatter/over_window,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "Cf" = (
@@ -1737,9 +1756,20 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Cn" = (
+"Ch" = (
+/turf/open/cliff/snowrock,
+/area/trainstation/outdoor/powered_light)
+"Co" = (
 /obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"Cr" = (
+/obj/item/plate{
+	icon_state = "plate_shard4"
+	},
+/obj/effect/decal/cleanable/blood/innards,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -1751,26 +1781,16 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"CK" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/up,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "CM" = (
 /obj/effect/decal/cleanable/blood/footprints{
 	dir = 8
 	},
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"CO" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"CT" = (
-/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
-/obj/item/crucifix,
-/turf/open/misc/asteroid/snow/indestructible,
-/area/trainstation/outdoor/powered_light)
-"CU" = (
-/obj/effect/decal/cleanable/blood/footprints,
-/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "CZ" = (
@@ -1786,20 +1806,6 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Dc" = (
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/mob_spawn/corpse/human/charredskeleton,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Di" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/footprints{
-	dir = 8
-	},
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "Dl" = (
 /obj/item/plate{
 	icon_state = "plate_shard3"
@@ -1812,56 +1818,28 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Dq" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/gibs/old,
-/obj/effect/decal/cleanable/blood/old,
-/obj/effect/decal/cleanable/blood/old,
-/obj/effect/decal/cleanable/ash/large,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Dv" = (
-/obj/effect/decal/cleanable/blood/gibs/up,
-/obj/effect/decal/cleanable/blood/splatter/over_window,
-/obj/effect/decal/cleanable/blood/splatter/over_window,
-/turf/closed/wall/mineral/wood,
-/area/trainstation/outdoor/station)
 "DA" = (
-/obj/effect/decal/cleanable/blood/footprints,
-/obj/effect/decal/cleanable/blood/drip,
-/obj/effect/decal/cleanable/blood/drip{
-	pixel_x = 10;
-	pixel_y = 3
-	},
-/turf/open/misc/dirt/dark,
-/area/trainstation/outdoor/station)
-"DG" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"DM" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/gibs/old,
-/obj/effect/decal/cleanable/blood/old,
+/obj/effect/spawner/random/medical/organs,
+/obj/effect/decal/cleanable/blood/innards,
 /obj/effect/gibspawner/human,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"DQ" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
+"DF" = (
+/obj/structure/mineral_door/wood,
+/obj/structure/barricade/wooden/crude,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"DK" = (
+/obj/effect/decal/cleanable/ash,
+/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"DU" = (
 /obj/effect/mapping_helpers/burnt_floor,
 /obj/effect/decal/cleanable/blood/gibs/old,
 /obj/effect/decal/cleanable/blood/old,
-/obj/effect/decal/cleanable/ash/large,
 /turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"DR" = (
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/turf/closed/wall/mineral/wood,
 /area/trainstation/outdoor/station)
 "DY" = (
 /obj/structure/railing/wooden_fencing/gate,
@@ -1872,23 +1850,23 @@
 "Ea" = (
 /obj/effect/decal/cleanable/blood/gibs/body,
 /obj/structure/flora/tree/pine/style_random,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
 "Ec" = (
 /obj/effect/decal/cleanable/blood/gibs/down,
 /obj/structure/trap/fire,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
 "Ed" = (
 /obj/structure/mineral_door/wood,
 /obj/effect/mine/stun,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Ef" = (
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/up,
-/obj/effect/decal/cleanable/blood/splatter/over_window,
-/turf/closed/wall/mineral/wood,
+"Ee" = (
+/obj/effect/decal/cleanable/ash,
+/obj/item/restraints/legcuffs/beartrap/prearmed,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "Eh" = (
 /obj/effect/decal/cleanable/blood/footprints,
@@ -1912,29 +1890,31 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"Ei" = (
+/obj/effect/decal/cleanable/ash,
+/obj/effect/spawner/random/medical/organs,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/gibspawner/human,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "Ej" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/ash,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Er" = (
-/obj/item/plate{
-	icon_state = "plate_shard5"
+"Ep" = (
+/obj/effect/decal/cleanable/blood/footprints,
+/turf/open/misc/asteroid/snow/standard_air,
+/area/trainstation/outdoor/powered_light)
+"Es" = (
+/obj/structure/deployable_barricade/wooden{
+	dir = 1
 	},
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/torso,
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Ex" = (
-/obj/effect/mob_spawn/corpse/human/charredskeleton,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/gibs/old,
-/obj/effect/decal/cleanable/ash/large,
-/obj/effect/decal/cleanable/blood/footprints{
-	dir = 8
-	},
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "Ez" = (
@@ -1949,6 +1929,15 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"EE" = (
+/obj/item/book/manual/random,
+/obj/item/paperwork/medical{
+	pixel_y = -10;
+	pixel_x = -3
+	},
+/obj/structure/fluff/paper/stack,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "EM" = (
 /obj/structure/railing{
 	dir = 4
@@ -1958,48 +1947,62 @@
 	},
 /turf/open/floor/stone,
 /area/trainstation/outdoor/station)
+"EN" = (
+/obj/effect/mob_spawn/corpse/human/charredskeleton,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/gibs/old,
+/obj/effect/decal/cleanable/ash/large,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"ET" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/mob_spawn/corpse/human/charredskeleton,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"EU" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/mob_spawn/corpse/human/charredskeleton,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"EV" = (
+/obj/effect/spawner/random/medical/organs,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/gibspawner/human,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "Fc" = (
 /obj/structure/prop/general/trashblue{
 	pixel_y = 14
 	},
 /turf/open/indestructible/train_platform,
 /area/trainstation/outdoor/powered_light)
+"Ff" = (
+/obj/structure/barricade/wooden/crude/snow,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/up,
+/obj/effect/decal/cleanable/blood/splatter/over_window,
+/turf/closed/wall/mineral/wood,
+/area/trainstation/outdoor/station)
 "Fh" = (
 /obj/effect/decal/cleanable/blood/gibs/body,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Fi" = (
-/obj/effect/decal/cleanable/ash,
-/obj/item/book/manual/random,
-/obj/item/paperwork/medical{
-	pixel_x = -7;
-	pixel_y = -6
-	},
+"Fj" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/gibspawner/human,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "Fr" = (
 /obj/item/clothing/suit/chaplainsuit/armor/crusader,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"FE" = (
-/obj/structure/table_frame/wood,
-/obj/structure/trap/stun,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"FO" = (
-/obj/structure/table/wood,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"FQ" = (
-/obj/effect/decal/cleanable/ash,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "FS" = (
@@ -2015,15 +2018,11 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Gm" = (
-/obj/structure/trap/damage,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Gr" = (
-/obj/effect/spawner/random/trash/moisture_trap,
-/obj/effect/decal/cleanable/dirt/dust,
+"Ge" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/footprints{
+	dir = 8
+	},
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "Gv" = (
@@ -2031,25 +2030,8 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/blood/gibs/body,
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
-"Gy" = (
-/mob/living/basic/zombie/rotten,
-/obj/structure/railing,
-/obj/item/reagent_containers/cup/bottle,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/gibspawner/human,
-/obj/effect/gibspawner/human,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"GD" = (
-/obj/structure/table/wood,
-/obj/item/ceramic/plate,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "GE" = (
 /obj/structure/table/wood,
 /turf/open/indestructible/train_platform,
@@ -2063,18 +2045,10 @@
 	},
 /turf/open/indestructible/train_platform,
 /area/trainstation/outdoor/powered_light)
-"GR" = (
-/obj/structure/trap/stun,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "GW" = (
 /obj/item/plate{
 	icon_state = "plate_shard1"
 	},
-/obj/effect/gibspawner/human,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -2085,77 +2059,28 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"Hf" = (
+/obj/effect/decal/cleanable/blood/splatter/over_window,
+/obj/effect/decal/cleanable/blood/splatter/over_window,
+/turf/closed/wall/mineral/wood,
+/area/trainstation/outdoor/station)
 "Hj" = (
 /obj/effect/decal/cleanable/blood/gibs/body,
 /obj/effect/decal/cleanable/blood/gibs/torso,
 /obj/effect/gibspawner/human,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
-"Hm" = (
-/obj/item/fishing_hook/rescue,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Hp" = (
-/obj/structure/destructible/cult/item_dispenser/archives/library,
-/obj/item/toy/eldritch_book,
-/obj/item/photo/old{
-	desc = "An ancient polaroid that has been crumpled and rubbed enough for the image to become difficult to see. Three figures, two tall, one small. Wrinkly dots surrounding them... Water?"
-	},
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "Hq" = (
-/obj/structure/barricade/wooden/crude/snow,
-/obj/effect/decal/cleanable/blood/splatter/over_window,
-/turf/closed/wall/mineral/wood,
-/area/trainstation/outdoor/station)
-"Hv" = (
-/obj/effect/decal/cleanable/blood/footprints{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/blood/footprints,
+/obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Hz" = (
-/obj/effect/decal/cleanable/ash,
-/obj/effect/spawner/random/medical/organs,
-/obj/effect/decal/cleanable/blood/gibs/body,
-/obj/effect/decal/cleanable/blood/gibs/body,
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/gibspawner/human,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"HA" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/stone,
-/area/trainstation/outdoor/station)
-"HE" = (
-/obj/structure/prop/general/zenithplatform3,
-/obj/structure/deployable_barricade/metal,
-/obj/effect/spawner/random/vendor_meal_sides,
-/turf/open/indestructible/train_platform,
-/area/trainstation/outdoor/powered_light)
 "HI" = (
 /obj/effect/decal/cleanable/blood/footprints,
 /turf/open/floor/wood/stairs,
 /area/trainstation/outdoor/station)
 "HM" = (
 /obj/structure/table/wood,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/gibspawner/human,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"HO" = (
-/obj/effect/decal/cleanable/blood/splatter/over_window,
-/obj/effect/decal/cleanable/blood/splatter/over_window,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"HU" = (
-/obj/item/flashlight/flare/torch,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -2164,31 +2089,22 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/stone,
 /area/trainstation/outdoor/station)
-"Ic" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/closed/wall/mineral/wood,
-/area/trainstation/outdoor/station)
-"Id" = (
-/obj/structure/flora/tree/pine/style_random,
-/turf/open/misc/asteroid/snow/indestructible,
-/area/trainstation/outdoor/powered_light)
 "Ig" = (
 /obj/effect/mob_spawn/corpse/human/skeleton,
 /obj/effect/decal/cleanable/blood/gibs/body,
 /obj/effect/decal/cleanable/blood/gibs/down,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
-"Iu" = (
-/obj/structure/trap/chill,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "Iw" = (
 /obj/structure/table/wood,
 /obj/item/cutting_board,
 /obj/item/knife/combat/bone,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"Iz" = (
+/obj/effect/decal/cleanable/ash,
+/mob/living/basic/zombie/rotten,
+/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "IB" = (
@@ -2213,6 +2129,14 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"IJ" = (
+/obj/item/plate{
+	icon_state = "plate_shard3"
+	},
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "IK" = (
 /obj/structure/railing/wooden_fencing{
 	dir = 8
@@ -2220,6 +2144,17 @@
 /obj/structure/railing/wooden_fencing/gate,
 /turf/open/floor/wood/stairs,
 /area/trainstation/outdoor/powered_light)
+"IO" = (
+/obj/effect/spawner/random/medical/organs,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "IP" = (
 /obj/effect/decal/cleanable/blood/footprints{
 	dir = 4
@@ -2227,7 +2162,22 @@
 /obj/effect/decal/cleanable/blood/gibs/torso,
 /obj/effect/gibspawner/human,
 /obj/structure/trap/fire,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
+/area/trainstation/outdoor/powered_light)
+"IR" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/gibspawner/human,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"IW" = (
+/obj/item/storage/toolbox/guncase/skyrat/pistol/trappiste_small_case/wespe,
+/obj/item/ammo_box/magazine/c35sol_pistol/stendo/starts_empty,
+/obj/item/ammo_box/magazine/c35sol_pistol/stendo/starts_empty,
+/obj/item/ammo_box/magazine/c35sol_pistol/stendo/starts_empty,
+/obj/item/ammo_box/magazine/c40sol_rifle/drum/starts_empty,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
 "IZ" = (
 /obj/structure/table/wood,
@@ -2235,31 +2185,49 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Jg" = (
-/turf/closed/indestructible/rock/snow/ice/ore,
-/area/trainstation/outdoor/station)
-"Jj" = (
+"Jf" = (
+/obj/structure/trap/stun,
+/obj/effect/decal/cleanable/blood/gibs/torso,
 /obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
+/obj/effect/gibspawner/human,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"Jg" = (
+/turf/closed/indestructible/rock/snow/ice/ore,
+/area/trainstation/outdoor/station)
 "Jm" = (
 /obj/item/clothing/under/occult,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
+"Jr" = (
+/obj/effect/decal/cleanable/blood/gibs/up,
+/obj/effect/decal/cleanable/blood/splatter/over_window,
+/turf/closed/wall/mineral/wood,
+/area/trainstation/outdoor/station)
+"Jy" = (
+/obj/effect/spawner/random/medical/organs,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "Jz" = (
 /obj/structure/toilet,
 /obj/structure/curtain,
 /obj/effect/mine/sound/bwoink,
 /turf/open/floor/stone,
 /area/trainstation/outdoor/station)
-"JE" = (
-/obj/structure/barricade/wooden/crude/snow,
-/obj/effect/decal/cleanable/blood/gibs/up,
-/obj/effect/decal/cleanable/blood/splatter/over_window,
-/turf/closed/wall/mineral/wood,
+"JC" = (
+/obj/effect/decal/cleanable/blood/footprints,
+/obj/effect/decal/cleanable/blood/drip,
+/obj/effect/decal/cleanable/blood/drip{
+	pixel_x = 10;
+	pixel_y = 3
+	},
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/station)
 "JG" = (
 /obj/structure/mineral_door/wood,
@@ -2271,28 +2239,66 @@
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "JI" = (
-/obj/structure/trap/stun,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/structure/barricade/wooden/crude/snow,
+/obj/effect/decal/cleanable/blood/gibs/up,
+/obj/effect/decal/cleanable/blood/splatter/over_window,
+/turf/closed/wall/mineral/wood,
+/area/trainstation/outdoor/station)
+"JP" = (
+/obj/effect/decal/cleanable/ash,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "JR" = (
 /obj/item/shovel,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/station)
-"JY" = (
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
-/obj/effect/decal/cleanable/dirt/dust,
+"JW" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/gibs/old,
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/decal/cleanable/ash/large,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "Ka" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Kd" = (
+"Kt" = (
+/obj/effect/decal/cleanable/cobweb/cobweb2,
+/obj/effect/mob_spawn/corpse/human/skeleton,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"Kw" = (
+/obj/effect/decal/cleanable/crayon/i{
+	icon_state = "s";
+	pixel_x = -10
+	},
+/turf/open/misc/dirt/icy_planet,
+/area/trainstation/outdoor/powered_light)
+"KH" = (
+/obj/structure/mineral_door/wood,
+/obj/item/stack/ore/bananium,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"KK" = (
+/obj/item/wallframe/painting/eldritch/beauty,
+/turf/closed/wall/mineral/wood,
+/area/trainstation/outdoor/station)
+"Lc" = (
+/obj/effect/decal/cleanable/blood/footprints{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"Le" = (
 /obj/effect/decal/cleanable/ash,
 /obj/effect/decal/cleanable/blood/gibs/torso,
 /obj/effect/decal/cleanable/blood/gibs/torso,
@@ -2301,140 +2307,79 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Ke" = (
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
-/obj/effect/mob_spawn/corpse/human/charredskeleton,
-/obj/effect/gibspawner/human,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Kn" = (
-/obj/effect/decal/cleanable/blood/footprints{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Ko" = (
-/obj/effect/decal/cleanable/blood/footprints,
-/turf/open/misc/asteroid/snow/indestructible,
+"Li" = (
+/obj/structure/flora/tree/pine/style_random,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
-"Kw" = (
-/obj/effect/decal/cleanable/crayon/i{
-	icon_state = "s";
-	pixel_x = -10
-	},
-/turf/open/misc/dirt/dark,
-/area/trainstation/outdoor/powered_light)
-"KF" = (
-/obj/effect/decal/cleanable/blood/gibs/up,
-/obj/effect/decal/cleanable/blood/splatter/over_window,
-/turf/closed/wall/mineral/wood,
-/area/trainstation/outdoor/station)
-"KH" = (
-/obj/structure/mineral_door/wood,
-/obj/item/stack/ore/bananium,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"KO" = (
-/obj/structure/trap/cult,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"KY" = (
-/obj/structure/deployable_barricade/wooden{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Lf" = (
-/obj/item/paper/crumpled/fluff{
-	default_raw_text = "Please do not look for me or my mother, Strangers. I promise never to hurt anyone again";
-	name = "Plead from a revenant"
-	},
-/turf/open/misc/dirt/dark,
-/area/trainstation/outdoor/powered_light)
-"Ln" = (
-/obj/structure/mineral_door/wood,
-/obj/item/toy/plush/human,
-/obj/item/toy/plush/human,
-/obj/item/toy/plush/human,
-/obj/item/toy/plush/human,
-/obj/item/toy/plush/human,
-/obj/item/toy/plush/human,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Lo" = (
-/obj/structure/trap/fire,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/carpet/red,
-/area/trainstation/outdoor/station)
 "Lr" = (
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"LI" = (
-/obj/structure/closet/crate/wooden,
-/obj/item/slimecross/regenerative/grey,
-/obj/item/slimecross/regenerative/grey,
-/obj/item/slimecross/regenerative/grey,
-/obj/item/disk/nanite_program/regenerative_advanced,
-/obj/item/organ/monster_core/regenerative_core/legion{
-	time_to_decay = 9999
-	},
-/obj/item/organ/monster_core/regenerative_core/legion{
-	time_to_decay = 9999
-	},
-/obj/item/organ/monster_core/regenerative_core{
-	time_to_decay = 9999
-	},
-/obj/item/organ/monster_core/regenerative_core{
-	time_to_decay = 9999
-	},
-/obj/item/organ/cyberimp/chest/reviver,
-/obj/item/paper/crumpled/fluff{
-	default_raw_text = "Failed attempts, none of these worked, why didn't they? Why does everything want them to stay dead? It was not their time. It should not have been. Fuck you. I will stop trying the so called good methods. Time to call an old enemy."
-	},
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Md" = (
-/obj/effect/decal/cleanable/blood/footprints,
-/obj/effect/decal/cleanable/blood/gibs/core,
+"Lw" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
 /obj/effect/decal/cleanable/blood/gibs/limb,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Mh" = (
+"LO" = (
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/decal/cleanable/blood/gibs/limb,
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/carpet/red,
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Mi" = (
+"LS" = (
+/obj/item/wallframe/painting/eldritch/weeping,
+/turf/closed/wall/mineral/wood,
+/area/trainstation/outdoor/station)
+"Mc" = (
+/obj/effect/mapping_helpers/burnt_floor,
 /obj/structure/mineral_door/wood,
+/obj/item/book/manual/wiki/surgery,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"Me" = (
+/obj/structure/trap/stun,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"Mj" = (
+/obj/item/gun/ballistic/rifle/boltaction/lionhunter{
+	name = "A gun"
+	},
+/turf/open/misc/asteroid/snow/standard_air,
+/area/trainstation/outdoor/powered_light)
+"Mo" = (
+/obj/effect/decal/cleanable/ash,
+/obj/structure/trap/stun,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"Mt" = (
 /obj/effect/decal/cleanable/blood/footprints{
 	dir = 8
 	},
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"My" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/torso,
 /obj/effect/decal/cleanable/blood/innards,
-/obj/effect/gibspawner/human,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "MD" = (
 /turf/open/floor/stone,
+/area/trainstation/outdoor/station)
+"MJ" = (
+/obj/structure/deployable_barricade/wooden{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "MN" = (
 /obj/effect/decal/cleanable/fuel_pool,
@@ -2447,19 +2392,34 @@
 	},
 /turf/open/floor/stone,
 /area/trainstation/outdoor/station)
-"MT" = (
-/obj/item/storage/toolbox/guncase/skyrat/pistol/trappiste_small_case/wespe,
-/obj/item/ammo_box/magazine/c35sol_pistol/stendo/starts_empty,
-/obj/item/ammo_box/magazine/c35sol_pistol/stendo/starts_empty,
-/obj/item/ammo_box/magazine/c35sol_pistol/stendo/starts_empty,
-/obj/item/ammo_box/magazine/c40sol_rifle/drum/starts_empty,
-/turf/open/misc/asteroid/snow/indestructible,
-/area/trainstation/outdoor/powered_light)
-"MU" = (
-/obj/effect/decal/cleanable/blood/footprints,
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/dirt/dust,
+"MR" = (
+/obj/effect/mob_spawn/corpse/human/charredskeleton,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/gibs/old,
+/obj/effect/decal/cleanable/ash/large,
 /turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"MS" = (
+/obj/effect/decal/cleanable/ash,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"Nj" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/decal/cleanable/blood/footprints{
+	dir = 8
+	},
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"Nl" = (
+/obj/structure/barricade/wooden/crude/snow,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/turf/closed/wall/mineral/wood,
 /area/trainstation/outdoor/station)
 "Np" = (
 /obj/structure/deployable_barricade/wooden{
@@ -2469,9 +2429,17 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Nx" = (
-/obj/item/wallframe/painting/eldritch/beauty,
+"Nr" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
 /turf/closed/wall/mineral/wood,
+/area/trainstation/outdoor/station)
+"Nx" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/gibs/old,
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "NA" = (
 /obj/effect/decal/cleanable/blood/footprints{
@@ -2486,11 +2454,12 @@
 	dir = 4
 	},
 /obj/effect/gibspawner/human,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
-"NF" = (
-/obj/structure/trap/stun,
+"NC" = (
+/obj/effect/decal/cleanable/blood/gibs/body,
 /obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/limb,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -2502,25 +2471,21 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"NO" = (
-/obj/effect/decal/cleanable/ash,
-/obj/structure/trap/cult,
+"NJ" = (
+/obj/effect/decal/cleanable/blood/splatter/over_window,
+/obj/effect/decal/cleanable/blood/splatter/over_window,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"NU" = (
-/obj/effect/mob_spawn/corpse/human/charredskeleton,
-/obj/effect/decal/cleanable/blood/gibs/old,
-/obj/effect/decal/cleanable/ash/large,
+"NV" = (
+/obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "NW" = (
-/obj/item/book/manual/hydroponics_pod_people,
-/obj/item/book/manual/random,
-/obj/item/paperwork/medical,
-/obj/structure/fluff/paper/stack,
-/obj/structure/fluff/paper/stack,
-/turf/open/floor/wood,
+/obj/structure/barricade/wooden/crude/snow,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/up,
+/turf/closed/wall/mineral/wood,
 /area/trainstation/outdoor/station)
 "Of" = (
 /obj/structure/railing/wooden_fencing{
@@ -2533,18 +2498,30 @@
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 10
 	},
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
+"Oo" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "Oq" = (
-/obj/structure/mineral_door/wood,
-/obj/item/soap/homemade,
+/mob/living/basic/zombie/rotten,
+/obj/structure/railing,
+/obj/item/reagent_containers/cup/bottle,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/gibspawner/human,
+/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "Ox" = (
 /obj/structure/closet/crate/grave/fresh,
 /obj/item/clothing/under/dress/skyrat/pinktutu,
 /obj/item/food/grown/flower/harebell,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/station)
 "OB" = (
 /obj/structure/trap/fire,
@@ -2559,6 +2536,11 @@
 /obj/structure/chair/sofa/bench/right,
 /turf/open/indestructible/train_platform,
 /area/trainstation/outdoor/powered_light)
+"OG" = (
+/obj/item/fishing_hook/rescue,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "OH" = (
 /obj/effect/decal/cleanable/cobweb/cobweb2,
 /obj/structure/trap/chill,
@@ -2578,11 +2560,6 @@
 	},
 /turf/open/floor/stone,
 /area/trainstation/outdoor/station)
-"ON" = (
-/obj/effect/decal/cleanable/ash,
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "OQ" = (
 /obj/item/restraints/handcuffs/cult,
 /obj/effect/gibspawner/human,
@@ -2591,12 +2568,6 @@
 /obj/effect/spawner/random/medical/organs,
 /obj/effect/gibspawner/human,
 /turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"OZ" = (
-/obj/structure/barricade/wooden/crude/snow,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/up,
-/turf/closed/wall/mineral/wood,
 /area/trainstation/outdoor/station)
 "Pe" = (
 /obj/structure/deployable_barricade/wooden{
@@ -2610,8 +2581,9 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Pi" = (
-/obj/item/clothing/head/costume/chicken,
+"Pj" = (
+/obj/structure/table/wood,
+/obj/effect/gibspawner/human,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -2621,62 +2593,38 @@
 	},
 /turf/open/floor/stone,
 /area/trainstation/outdoor/station)
-"Pt" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/old,
-/obj/effect/gibspawner/human,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Py" = (
-/obj/effect/decal/cleanable/blood/gibs/core,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"PJ" = (
-/obj/effect/spawner/random/medical/organs,
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"PT" = (
-/obj/effect/decal/cleanable/blood/gibs/body,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/gibspawner/human,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Qm" = (
+"PL" = (
+/obj/structure/prop/general/zenithplatform3,
+/obj/structure/deployable_barricade/metal,
+/turf/open/indestructible/train_platform,
+/area/trainstation/outdoor/powered_light)
+"PM" = (
 /obj/effect/decal/cleanable/blood/footprints,
+/obj/effect/mob_spawn/corpse/human/charredskeleton,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"PP" = (
+/obj/structure/table/wood,
+/obj/effect/decal/cleanable/blood/gibs/core,
 /obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"PR" = (
+/obj/effect/decal/cleanable/blood/gibs/up,
+/obj/effect/decal/cleanable/blood/splatter/over_window,
+/obj/effect/decal/cleanable/blood/splatter/over_window,
+/turf/closed/wall/mineral/wood,
+/area/trainstation/outdoor/station)
+"PW" = (
+/obj/structure/trap/fire,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/carpet/red,
 /area/trainstation/outdoor/station)
-"Qn" = (
-/obj/item/slimecrossbeaker/autoinjector/regenpack,
-/turf/closed/wall/mineral/wood,
-/area/trainstation/outdoor/station)
-"Qo" = (
-/obj/item/pillow,
-/turf/open/misc/dirt/dark,
-/area/trainstation/outdoor/powered_light)
-"Qp" = (
-/obj/effect/mob_spawn/corpse/human/charredskeleton,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/gibs/old,
-/obj/effect/decal/cleanable/blood/old,
-/obj/effect/decal/cleanable/ash/large,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Qr" = (
-/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
-/obj/effect/gibspawner/human,
+"Qc" = (
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "Qv" = (
@@ -2684,13 +2632,6 @@
 /obj/item/towel,
 /obj/item/clothing/under/costume/skyrat/bathrobe,
 /turf/open/floor/stone,
-/area/trainstation/outdoor/station)
-"Qw" = (
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "Qz" = (
 /obj/structure/table/wood,
@@ -2715,12 +2656,6 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"QU" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/structure/mineral_door/wood,
-/obj/item/book/manual/wiki/surgery,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "QV" = (
 /obj/structure/table/wood,
 /obj/item/ceramic/cup,
@@ -2728,14 +2663,9 @@
 /turf/open/floor/carpet/red,
 /area/trainstation/outdoor/station)
 "QW" = (
-/obj/item/toy/plush/secoff,
-/obj/item/paper/crumpled/fluff{
-	default_raw_text = "Fuck you NT resources for removing the carwo-carwil arsenal, oooo theyre too dangerous oooo theres no situation where you would need such a high powered automatic rifle to stop a crewmate GUESS WHAT MFER IF WE GET THEM LEGALLY, THEY GET THEM ILLEGALY. So shut the hell up and gimme my fuckin guns back Im so god damn mand auhgurghurghughgruhgrugr"
-	},
-/turf/open/misc/asteroid/snow/indestructible,
-/area/trainstation/outdoor/powered_light)
-"QX" = (
-/obj/effect/decal/cleanable/blood/splatter/over_window,
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -2749,12 +2679,22 @@
 /obj/structure/railing,
 /turf/open/indestructible/train_platform,
 /area/trainstation/outdoor/powered_light)
+"Rd" = (
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "Re" = (
 /obj/item/plate{
 	icon_state = "plate_shard5"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"Rh" = (
+/turf/open/chasm,
 /area/trainstation/outdoor/station)
 "Rk" = (
 /obj/structure/railing/wooden_fencing{
@@ -2763,12 +2703,13 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Rt" = (
-/obj/effect/decal/cleanable/blood/footprints{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/gibspawner/human,
+"Rl" = (
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"Ry" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -2786,17 +2727,20 @@
 	},
 /obj/effect/decal/cleanable/blood/gibs/down,
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
-"RK" = (
-/obj/structure/table/wood,
-/obj/effect/decal/cleanable/blood/gibs/down,
+"RC" = (
+/obj/structure/trap/chill,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/gibs/core,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"RN" = (
+"RH" = (
 /obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/gibs/old,
 /obj/effect/decal/cleanable/blood/old,
+/obj/effect/gibspawner/human,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "RO" = (
@@ -2805,23 +2749,22 @@
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "RP" = (
-/obj/effect/spawner/random/medical/organs,
-/obj/effect/decal/cleanable/blood/innards,
+/obj/structure/flora/tree/pine/style_random,
+/turf/open/cliff/snowrock,
+/area/trainstation/outdoor/powered_light)
+"RQ" = (
+/obj/effect/decal/cleanable/blood/gibs/body,
 /obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"RU" = (
-/obj/item/book/manual/random,
-/obj/item/paperwork/research{
-	pixel_y = 10;
-	pixel_x = -5
-	},
-/obj/structure/fluff/paper/stack,
+"RT" = (
+/obj/effect/mapping_helpers/burnt_floor,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"RX" = (
-/obj/structure/trap/stun,
-/obj/effect/decal/cleanable/blood/innards,
+"Sg" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/mob_spawn/corpse/human/charredskeleton,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -2836,20 +2779,6 @@
 	dir = 1
 	},
 /area/trainstation/outdoor/powered_light)
-"Sp" = (
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/mob_spawn/corpse/human/charredskeleton,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Sy" = (
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/mob_spawn/corpse/human/charredskeleton,
-/obj/effect/mob_spawn/corpse/human/charredskeleton,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
 "SF" = (
 /obj/effect/decal/cleanable/ants/fire,
 /obj/effect/decal/cleanable/ants/fire,
@@ -2860,40 +2789,22 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"SR" = (
+/obj/structure/table/wood,
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "SU" = (
 /obj/effect/decal/cleanable/ash,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/carpet/red,
 /area/trainstation/outdoor/station)
-"SV" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/old,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"SZ" = (
-/obj/effect/spawner/random/medical/organs,
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Tc" = (
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/up,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Tf" = (
-/obj/structure/closet/secure_closet/personal/cabinet,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
+"Tk" = (
+/obj/structure/bonfire/prelit,
+/turf/open/misc/dirt/icy_planet,
+/area/trainstation/outdoor/powered_light)
 "To" = (
 /obj/effect/decal/cleanable/blood/footprints{
 	dir = 4
@@ -2901,15 +2812,35 @@
 /obj/effect/decal/cleanable/blood/footprints{
 	dir = 4
 	},
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
 "Ts" = (
 /obj/effect/decal/cleanable/blood/gibs/down,
 /obj/effect/gibspawner/human,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
-"TE" = (
-/obj/effect/decal/cleanable/ash,
+"Tu" = (
+/obj/effect/decal/cleanable/blood/footprints,
+/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/carpet/red,
+/area/trainstation/outdoor/station)
+"TK" = (
+/obj/structure/trap/stun,
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"TS" = (
+/obj/item/food/grown/apple/gold,
+/obj/structure/table/wood,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"TT" = (
+/obj/structure/trap/stun,
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/blood/gibs/limb,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -2919,15 +2850,27 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"Uf" = (
+/turf/open/indestructible/train_platform/top,
+/area/trainstation/outdoor/powered_light)
+"Ui" = (
+/obj/structure/barricade/wooden/crude/snow,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/splatter/over_window,
+/turf/closed/wall/mineral/wood,
+/area/trainstation/outdoor/station)
+"Uk" = (
+/obj/structure/table_frame/wood,
+/obj/structure/trap/stun,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "Ul" = (
 /obj/item/stack/cannonball/trashball,
 /obj/effect/decal/cleanable/concrete_dust,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Uv" = (
-/turf/open/cliff/snowrock,
-/area/trainstation/outdoor/powered_light)
 "Ux" = (
 /obj/effect/decal/cleanable/blood/footprints{
 	dir = 4
@@ -2935,8 +2878,15 @@
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 4
 	},
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
+"Uy" = (
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "UC" = (
 /turf/open/chasm/icy_planet,
 /area/trainstation/outdoor/station)
@@ -2949,6 +2899,14 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"UH" = (
+/turf/open/floor/fakepit,
+/area/trainstation/outdoor/station)
+"UJ" = (
+/obj/structure/trap/cult,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/carpet/red,
+/area/trainstation/outdoor/station)
 "UK" = (
 /obj/item/plate{
 	icon_state = "plate_shard3"
@@ -2956,17 +2914,12 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"UL" = (
-/obj/effect/spawner/random/medical/organs,
-/obj/effect/decal/cleanable/blood/gibs/body,
+"UT" = (
+/obj/effect/decal/cleanable/blood/gibs/down,
 /obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/up,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"UO" = (
-/obj/item/food/deadmouse/moldy,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -2982,16 +2935,30 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"Vb" = (
+/obj/structure/mineral_door/wood,
+/obj/effect/decal/cleanable/blood/footprints{
+	dir = 8
+	},
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"Vd" = (
+/obj/structure/table/wood,
+/obj/item/ceramic/plate,
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "Vi" = (
 /obj/structure/table/wood/cabinet,
 /obj/structure/medieval/wine_barrel,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"Vs" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/old,
-/obj/effect/gibspawner/human,
+"Vl" = (
+/obj/effect/decal/cleanable/ash,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "Vx" = (
@@ -3002,9 +2969,31 @@
 /obj/effect/decal/cleanable/glitter,
 /turf/open/indestructible/train_platform,
 /area/trainstation/outdoor/powered_light)
+"Vz" = (
+/obj/structure/deployable_barricade/wooden{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "VG" = (
 /obj/effect/decal/cleanable/glitter,
 /turf/open/indestructible/train_platform/bottom,
+/area/trainstation/outdoor/powered_light)
+"VL" = (
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"VM" = (
+/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
+/obj/item/crucifix,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
 "VP" = (
 /obj/structure/table/wood,
@@ -3019,42 +3008,75 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"VV" = (
-/obj/item/book/manual/wiki/surgery,
-/obj/item/book/manual/random,
-/obj/item/paperwork/research{
-	pixel_x = 2;
-	pixel_y = 10
-	},
-/obj/structure/fluff/paper/stack,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"We" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/gibs/old,
-/obj/effect/decal/cleanable/ash/large,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"Wx" = (
-/obj/effect/decal/cleanable/blood/gibs/torso,
+"Wc" = (
+/obj/structure/table/wood,
+/obj/item/ceramic/cup,
+/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"WE" = (
-/obj/item/wallframe/painting/eldritch/weeping,
-/turf/closed/wall/mineral/wood,
+"Wi" = (
+/obj/effect/decal/cleanable/ash,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/carpet/red,
+/area/trainstation/outdoor/station)
+"Wm" = (
+/obj/structure/flora/tree/pine/style_random,
+/obj/structure/flora/tree/pine/style_random,
+/turf/open/misc/asteroid/snow/standard_air,
+/area/trainstation/outdoor/powered_light)
+"Wy" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/decal/cleanable/blood/footprints{
+	dir = 8
+	},
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "WV" = (
 /obj/effect/gibspawner/human,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
-"Xg" = (
-/obj/item/trash/flare,
-/obj/effect/spawner/random/medical/organs,
+"WZ" = (
 /obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/innards,
 /obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
+/obj/effect/mob_spawn/corpse/human/charredskeleton,
+/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"Xa" = (
+/obj/effect/decal/cleanable/ash,
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"Xg" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/up,
+/obj/effect/decal/cleanable/blood/splatter/over_window,
+/turf/closed/wall/mineral/wood,
+/area/trainstation/outdoor/station)
+"Xj" = (
+/obj/item/book/manual/hydroponics_pod_people,
+/obj/item/book/manual/random,
+/obj/item/paperwork/medical,
+/obj/structure/fluff/paper/stack,
+/obj/structure/fluff/paper/stack,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"Xo" = (
+/obj/structure/deployable_barricade/wooden{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/innards,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/gibspawner/human,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
@@ -3067,7 +3089,7 @@
 	pixel_x = 10
 	},
 /obj/effect/decal/cleanable/blood/gibs/body,
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
 "Xs" = (
 /obj/structure/table/wood,
@@ -3080,41 +3102,26 @@
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "Xw" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/decal/cleanable/blood/old,
-/obj/effect/decal/cleanable/blood/old,
-/obj/effect/decal/cleanable/blood/footprints{
-	dir = 8
-	},
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
+/obj/item/pillow,
+/turf/open/misc/dirt/icy_planet,
+/area/trainstation/outdoor/powered_light)
 "Xz" = (
 /obj/effect/mine/explosive/flash,
 /obj/structure/mineral_door/wood,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
-"XC" = (
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/gibspawner/human,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/trainstation/outdoor/station)
-"XI" = (
-/obj/structure/deployable_barricade/wooden{
-	dir = 1
+"XK" = (
+/obj/item/book/manual/random,
+/obj/item/paperwork/research{
+	pixel_y = 10;
+	pixel_x = -5
 	},
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/gibspawner/human,
-/obj/effect/decal/cleanable/dirt/dust,
+/obj/structure/fluff/paper/stack,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "XP" = (
 /obj/structure/billboard/nanotrasen/defaced,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
 "XT" = (
 /obj/structure/table/wood,
@@ -3136,37 +3143,48 @@
 /turf/open/floor/stone,
 /area/trainstation/outdoor/station)
 "Yc" = (
-/turf/open/chasm,
+/obj/effect/decal/cleanable/ash,
+/obj/item/book/granter/crafting_recipe/boneyard_notes,
+/obj/item/book/manual/random,
+/obj/item/paperwork/research{
+	pixel_x = 5;
+	pixel_y = -4
+	},
+/obj/structure/fluff/paper/stack,
+/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "Yd" = (
 /obj/effect/decal/cleanable/crayon/i{
 	icon_state = "r";
 	pixel_x = -12
 	},
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
-"Yg" = (
-/obj/effect/spawner/random/medical/organs,
-/obj/effect/decal/cleanable/blood/gibs/down,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/decal/cleanable/blood/gibs/limb,
-/obj/effect/decal/cleanable/blood/gibs/limb,
+"Yj" = (
+/obj/effect/decal/cleanable/ash,
+/obj/item/book/manual/random,
+/obj/item/paperwork/medical{
+	pixel_x = -7;
+	pixel_y = -6
+	},
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
+"Yl" = (
+/obj/structure/table/wood,
 /obj/effect/mob_spawn/corpse/human/skeleton/cultist,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "Ym" = (
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
 "Yp" = (
 /turf/closed/indestructible/meat,
 /area/trainstation/outdoor/station)
-"Ys" = (
-/obj/effect/decal/cleanable/ash,
-/obj/effect/spawner/random/medical/organs,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/gibspawner/human,
+"Yt" = (
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "YD" = (
@@ -3179,23 +3197,15 @@
 	},
 /obj/effect/decal/cleanable/blood/gibs/body,
 /obj/effect/decal/cleanable/blood/gibs/down,
-/turf/open/misc/dirt/dark,
+/turf/open/misc/dirt/icy_planet,
 /area/trainstation/outdoor/powered_light)
-"YE" = (
-/obj/structure/barricade/wooden/crude/snow,
-/obj/effect/decal/cleanable/blood/innards,
-/obj/effect/decal/cleanable/blood/splatter/over_window,
-/turf/closed/wall/mineral/wood,
-/area/trainstation/outdoor/station)
 "YL" = (
 /obj/structure/barricade/wooden/snowed,
 /obj/structure/fluff/standalone_wooden_post,
-/turf/open/misc/asteroid/snow/indestructible,
+/turf/open/misc/asteroid/snow/standard_air,
 /area/trainstation/outdoor/powered_light)
-"Za" = (
-/obj/effect/decal/cleanable/blood/gibs/torso,
-/obj/effect/mob_spawn/corpse/human/skeleton/cultist,
-/obj/effect/decal/cleanable/dirt/dust,
+"YO" = (
+/obj/structure/bookcase,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "Zc" = (
@@ -3204,19 +3214,16 @@
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "Zf" = (
-/obj/effect/decal/cleanable/ash,
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/item/book/manual/random,
-/obj/item/paperwork/medical{
-	pixel_x = 10
+/obj/effect/decal/cleanable/blood/footprints{
+	dir = 8
 	},
-/obj/structure/fluff/paper/stack,
+/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 "Zu" = (
 /obj/structure/prop/general/zenithplatform3,
 /obj/structure/deployable_barricade/metal,
-/obj/effect/spawner/random/vendor_meal_sides/nt,
+/mob/living/basic/npc/trader,
 /turf/open/indestructible/train_platform,
 /area/trainstation/outdoor/powered_light)
 "ZB" = (
@@ -3239,6 +3246,14 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/trainstation/outdoor/station)
+"ZM" = (
+/obj/effect/decal/cleanable/blood/gibs/body,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/effect/gibspawner/human,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/trainstation/outdoor/station)
 "ZP" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/deployable_barricade/wooden{
@@ -3247,17 +3262,6 @@
 /obj/effect/gibspawner/human,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/carpet/red,
-/area/trainstation/outdoor/station)
-"ZX" = (
-/obj/effect/decal/cleanable/ash,
-/obj/item/book/granter/crafting_recipe/boneyard_notes,
-/obj/item/book/manual/random,
-/obj/item/paperwork/research{
-	pixel_x = 5;
-	pixel_y = -4
-	},
-/obj/structure/fluff/paper/stack,
-/turf/open/floor/wood,
 /area/trainstation/outdoor/station)
 
 (1,1,1) = {"
@@ -3489,9 +3493,9 @@ As
 xS
 xS
 xS
-Id
-Id
-Id
+Li
+Li
+Li
 As
 As
 As
@@ -3564,16 +3568,16 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -3645,7 +3649,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -3654,8 +3658,8 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -3722,13 +3726,13 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -3736,7 +3740,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -3770,9 +3774,9 @@ xS
 xS
 xS
 As
-kH
+xK
 Ym
-Qo
+Xw
 As
 xS
 As
@@ -3802,21 +3806,21 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -3851,10 +3855,10 @@ xS
 xS
 xS
 xS
-kH
+xK
 Ym
-jH
-Lf
+Tk
+wl
 As
 As
 As
@@ -3867,7 +3871,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -3880,7 +3884,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -3892,16 +3896,16 @@ As
 As
 As
 As
-Id
+Li
 As
-Id
-Id
-Id
-As
-As
+Li
+Li
+Li
 As
 As
-Id
+As
+As
+Li
 As
 As
 As
@@ -3933,7 +3937,7 @@ xS
 xS
 xS
 As
-kH
+xK
 As
 xS
 xS
@@ -3948,18 +3952,14 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
-Id
-Id
-Id
-As
-As
-As
-As
+Li
+Li
+Li
 As
 As
 As
@@ -3972,18 +3972,22 @@ As
 As
 As
 As
-Id
-Id
+As
+As
+As
+As
+Li
+Li
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -4028,44 +4032,44 @@ As
 As
 As
 As
-Id
+Li
 As
-Id
-As
-As
-As
-As
-As
-As
-As
-Id
-Id
-As
-As
-As
-As
-As
-Id
+Li
 As
 As
 As
 As
 As
 As
-Id
+As
+Li
+Li
 As
 As
 As
-Id
+As
+As
+Li
 As
 As
 As
 As
-Id
+As
+As
+Li
 As
 As
 As
-Id
+Li
+As
+As
+As
+As
+Li
+As
+As
+As
+Li
 As
 As
 As
@@ -4111,8 +4115,8 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -4131,13 +4135,13 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -4180,7 +4184,7 @@ As
 As
 As
 As
-kH
+xK
 As
 xS
 xS
@@ -4192,7 +4196,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -4209,9 +4213,9 @@ As
 As
 As
 As
-Id
-Id
-Id
+Li
+Li
+Li
 As
 As
 As
@@ -4219,8 +4223,8 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -4262,7 +4266,7 @@ As
 As
 xS
 As
-kH
+xK
 As
 As
 As
@@ -4277,7 +4281,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -4286,33 +4290,33 @@ As
 As
 As
 As
-Id
-Id
-Id
+Li
+Li
+Li
 As
 As
 As
 As
 As
-Bt
-Id
-Id
-Id
-Id
+Wm
+Li
+Li
+Li
+Li
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
+Li
 As
 As
-Id
-Id
-Id
-Id
+Li
+Li
+Li
+Li
 As
 As
 As
@@ -4346,55 +4350,55 @@ xS
 As
 As
 As
-Id
+Li
 As
 As
-Id
-As
-As
-As
-As
-As
-As
-Id
-As
-Id
-As
-As
-As
-Id
+Li
 As
 As
 As
 As
 As
 As
-Id
-Id
+Li
+As
+Li
+As
+As
+As
+Li
 As
 As
 As
 As
 As
 As
-Id
+Li
+Li
 As
 As
 As
 As
 As
-Id
-Id
+As
+Li
 As
 As
 As
-Id
-Id
+As
+As
+Li
+Li
 As
 As
 As
-Id
-Id
+Li
+Li
+As
+As
+As
+Li
+Li
 As
 As
 As
@@ -4426,34 +4430,32 @@ As
 xS
 xS
 xS
-kH
+xK
 As
-Id
-As
-As
+Li
 As
 As
 As
 As
 As
-Id
+As
+As
+Li
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
-Id
-Id
-Id
-Id
-As
-As
+Li
+Li
+Li
+Li
 As
 As
 As
@@ -4465,19 +4467,21 @@ As
 As
 As
 As
-Id
+As
+As
+Li
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
-Id
+Li
 As
-Id
+Li
 As
 As
 As
@@ -4510,7 +4514,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -4529,7 +4533,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -4541,26 +4545,26 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
-Id
+Li
 As
-Id
+Li
 As
-Id
+Li
 As
-Id
-As
-As
-As
-Id
+Li
 As
 As
-Id
+As
+Li
+As
+As
+Li
 As
 As
 As
@@ -4588,37 +4592,33 @@ As
 xS
 As
 As
-kH
+xK
 As
 As
 As
-Id
+Li
 As
 As
-Id
-As
-As
-As
-As
-Id
-Id
+Li
 As
 As
 As
 As
+Li
+Li
 As
 As
 As
 As
 As
-Id
-As
-As
-Id
 As
 As
 As
 As
+Li
+As
+As
+Li
 As
 As
 As
@@ -4629,7 +4629,11 @@ As
 As
 As
 As
-Id
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -4638,13 +4642,13 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
-Id
+Li
 As
-Id
+Li
 As
 As
 qk
@@ -4686,7 +4690,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -4695,38 +4699,38 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
+Li
 As
-Id
-As
-As
-As
-As
-As
-Id
+Li
 As
 As
 As
 As
 As
-As
-Id
-Id
+Li
 As
 As
 As
-Id
+As
+As
+As
+Li
+Li
+As
+As
+As
+Li
 As
 Cu
 qk
@@ -4751,7 +4755,7 @@ xS
 As
 As
 As
-kH
+xK
 As
 As
 As
@@ -4775,7 +4779,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -4790,23 +4794,23 @@ As
 As
 As
 As
-Id
+Li
 As
 As
-Id
-As
-As
-As
-As
-As
-Id
+Li
 As
 As
 As
-Id
 As
 As
-Id
+Li
+As
+As
+As
+Li
+As
+As
+Li
 As
 As
 As
@@ -4833,17 +4837,12 @@ xS
 As
 As
 As
-kH
+xK
 As
 As
 As
 As
-Id
-As
-As
-As
-As
-As
+Li
 As
 As
 As
@@ -4858,32 +4857,37 @@ As
 As
 As
 As
-Id
-As
-As
-As
-Id
-As
-As
-As
-Id
-As
-As
-As
-Id
-As
-As
-As
-Id
-Id
 As
 As
 As
 As
 As
-Id
+Li
 As
-Id
+As
+As
+Li
+As
+As
+As
+Li
+As
+As
+As
+Li
+As
+As
+As
+Li
+Li
+As
+As
+As
+As
+As
+Li
+As
+Li
 As
 As
 As
@@ -4923,8 +4927,8 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -4935,18 +4939,7 @@ As
 As
 As
 As
-Id
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
+Li
 As
 As
 As
@@ -4965,12 +4958,23 @@ As
 As
 As
 As
-Id
 As
 As
 As
 As
-Id
+As
+As
+As
+As
+As
+As
+As
+Li
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -4996,7 +5000,7 @@ xS
 xS
 As
 As
-kH
+xK
 As
 As
 As
@@ -5006,20 +5010,10 @@ As
 As
 As
 As
-Id
+Li
 As
-Id
-Id
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
+Li
+Li
 As
 As
 As
@@ -5036,7 +5030,17 @@ As
 As
 As
 As
-Id
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -5077,7 +5081,7 @@ xS
 xS
 xS
 As
-Id
+Li
 As
 As
 As
@@ -5101,7 +5105,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -5119,21 +5123,21 @@ As
 As
 As
 As
-Id
-Id
-Id
+Li
+Li
+Li
 As
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -5159,36 +5163,29 @@ xS
 xS
 xS
 As
-kH
+xK
 As
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
 As
-Id
+Li
 As
-Id
-Id
+Li
+Li
 As
-Id
-As
-As
-Id
+Li
 As
 As
-As
-As
-As
-As
-As
+Li
 As
 As
 As
@@ -5209,12 +5206,19 @@ As
 As
 As
 As
-Id
-Id
 As
 As
-Id
-Id
+As
+As
+As
+As
+As
+Li
+Li
+As
+As
+As
+Li
 As
 As
 As
@@ -5240,35 +5244,21 @@ xS
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
 As
-Id
+Li
 As
-Id
-As
-As
-As
-As
-As
-Id
+Li
 As
 As
 As
 As
 As
-As
-As
-As
-As
-As
-As
-As
-As
-Id
+Li
 As
 As
 As
@@ -5280,25 +5270,39 @@ As
 As
 As
 As
-Id
-As
-Id
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
 As
-Bt
-As
-Id
-Id
 As
 As
-Id
+As
+As
+As
+Li
+As
+Li
+As
+As
+Li
+As
+As
+As
+As
+As
+As
+Wm
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -5322,24 +5326,18 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
-Id
+Li
 As
-Id
-As
-As
-As
-As
-As
-As
+Li
 As
 As
 As
@@ -5347,40 +5345,46 @@ As
 As
 As
 As
-Id
-As
-As
-As
-As
-Id
-As
-As
-As
-As
-Id
 As
 As
 As
 As
 As
-Id
+As
+Li
 As
 As
-Id
-As
-Id
-Id
-Id
 As
 As
-Id
-As
-Id
-Id
+Li
 As
 As
-Id
-Id
+As
+As
+Li
+As
+As
+As
+As
+As
+Li
+As
+As
+Li
+As
+Li
+Li
+Li
+As
+As
+As
+As
+Li
+Li
+As
+As
+Li
+Li
 As
 As
 As
@@ -5402,36 +5406,18 @@ xS
 xS
 As
 xS
-kH
+xK
 xS
 As
-Id
+Li
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
-As
-As
-As
-As
-As
-As
-As
-As
-As
-Id
-Id
-As
-As
-As
-As
-As
-Id
-Id
+Li
 As
 As
 As
@@ -5441,28 +5427,46 @@ As
 As
 As
 As
+Li
+Li
 As
 As
 As
 As
-Id
+As
+Li
+Li
 As
 As
 As
-Id
 As
 As
 As
 As
-Id
-Id
-Id
 As
 As
 As
-Id
-Id
-Id
+As
+As
+As
+Li
+As
+As
+As
+Li
+As
+As
+As
+As
+Li
+Li
+Li
+As
+As
+As
+Li
+Li
+Li
 As
 As
 As
@@ -5496,54 +5500,54 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
-Id
-As
-As
-As
-As
-As
-As
-Id
-Id
-As
-As
-Id
-As
-Id
-As
-As
-Id
-As
-As
-As
-As
-Id
-Id
-As
-As
-Id
+Li
+Li
 As
 As
 As
 As
 As
 As
-As
-Id
-As
-As
+Li
+Li
 As
 As
-Id
+Li
+As
+Li
+As
+As
+Li
+As
+As
+As
+As
+Li
+Li
+As
+As
+Li
+As
+As
+As
+As
+As
+As
+As
+Li
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -5565,42 +5569,26 @@ xS
 As
 xS
 xS
-kH
-kH
+xK
+xK
 xS
 xS
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
-Id
-As
-As
-As
-As
-As
-Id
+Li
 As
 As
 As
 As
 As
-As
-As
-As
-Id
-As
-Id
-Id
-Id
-As
-As
-Id
+Li
 As
 As
 As
@@ -5609,10 +5597,14 @@ As
 As
 As
 As
+Li
+As
+Li
+Li
+Li
 As
 As
-As
-Id
+Li
 As
 As
 As
@@ -5624,10 +5616,22 @@ As
 As
 As
 As
-Id
+Li
 As
-Id
-Id
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+Li
+As
+Li
+Li
 As
 As
 As
@@ -5647,7 +5651,7 @@ As
 As
 xS
 xS
-kH
+xK
 As
 xS
 xS
@@ -5657,32 +5661,10 @@ As
 As
 As
 As
-Id
+Li
 As
 As
-Id
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-Id
-Id
-As
-As
-Id
-Bt
-As
-As
-As
-Id
+Li
 As
 As
 As
@@ -5694,7 +5676,17 @@ As
 As
 As
 As
-Bt
+As
+Li
+Li
+As
+As
+Li
+Wm
+As
+As
+As
+Li
 As
 As
 As
@@ -5702,14 +5694,26 @@ As
 As
 As
 As
-Id
 As
 As
-Id
 As
 As
-Id
-Id
+Wm
+As
+As
+As
+As
+As
+As
+As
+Li
+As
+As
+Li
+As
+As
+Li
+Li
 As
 As
 As
@@ -5736,29 +5740,25 @@ xS
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
-As
-As
-As
-As
-As
-Bt
-Id
-As
-As
-Id
-As
-As
-As
-Id
+Li
 As
 As
 As
 As
+As
+Wm
+Li
+As
+As
+Li
+As
+As
+As
+Li
 As
 As
 As
@@ -5776,7 +5776,11 @@ As
 As
 As
 As
-Id
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -5787,11 +5791,11 @@ As
 As
 As
 As
-Id
+Li
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -5811,49 +5815,43 @@ xS
 xS
 xS
 xS
-kH
+xK
 xS
 xS
 xS
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
-Bt
+Wm
 As
 As
 As
-Id
-Id
-As
-As
-As
-As
-Id
-As
-As
-As
-Id
-As
-As
-As
-Id
-Id
+Li
+Li
 As
 As
 As
 As
+Li
 As
 As
+As
+Li
+As
+As
+As
+Li
+Li
 As
 As
 As
@@ -5865,10 +5863,16 @@ As
 As
 As
 As
-Id
 As
-Id
-Id
+As
+As
+As
+As
+As
+Li
+As
+Li
+Li
 As
 As
 As
@@ -5900,7 +5904,7 @@ xS
 xS
 As
 As
-Id
+Li
 As
 As
 As
@@ -5914,48 +5918,48 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
-Id
-Id
-As
-As
-As
-As
-As
-Id
-Id
-Id
-Id
+Li
+Li
+Li
 As
 As
 As
 As
+As
+Li
+Li
+Li
+Li
 As
 As
 As
 As
 As
 As
-Id
-Id
+As
+As
+As
+As
+Li
+Li
 As
 As
 As
 As
 As
 As
-Id
+Li
 As
-Id
-As
-As
+Li
 As
 As
-Id
+As
+As
+Li
 As
 As
 As
@@ -5975,7 +5979,7 @@ xS
 xS
 xS
 As
-kH
+xK
 xS
 xS
 xS
@@ -5987,7 +5991,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -5998,18 +6002,7 @@ As
 As
 As
 As
-Id
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
+Li
 As
 As
 As
@@ -6028,7 +6021,6 @@ As
 As
 As
 As
-Id
 As
 As
 As
@@ -6036,8 +6028,20 @@ As
 As
 As
 As
-Id
-Id
+As
+As
+As
+As
+Li
+As
+As
+As
+As
+As
+As
+As
+Li
+Li
 As
 As
 As
@@ -6056,7 +6060,7 @@ As
 xS
 xS
 xS
-kH
+xK
 As
 xS
 xS
@@ -6075,7 +6079,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -6104,7 +6108,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -6158,7 +6162,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -6180,28 +6184,28 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
-Id
+Li
 As
 As
 As
@@ -6226,9 +6230,9 @@ xS
 xS
 xS
 xS
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
 As
 As
 As
@@ -6236,31 +6240,29 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
-Id
+Li
 As
-Id
-Id
-Id
-As
-As
+Li
+Li
+Li
 As
 As
 As
 As
-Id
-Id
-Id
-Id
-Id
-As
-Id
-Id
-Id
 As
 As
+Li
+Li
+Li
+Li
+Li
+As
+Li
+Li
+Li
 As
 As
 As
@@ -6268,22 +6270,24 @@ As
 As
 As
 As
-Id
+As
+As
+Li
 As
 As
 As
-Id
-Id
-Id
+Li
+Li
+Li
 As
 As
 As
 As
-Id
+Li
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -6292,7 +6296,7 @@ kR
 kR
 kR
 kR
-yR
+Uf
 "}
 (38,1,1) = {"
 xS
@@ -6301,18 +6305,18 @@ As
 xS
 xS
 xS
-kH
+xK
 As
 xS
 xS
 xS
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -6322,22 +6326,18 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
-Id
-As
-As
-As
-As
-As
-Id
+Li
+Li
 As
 As
 As
 As
+As
+Li
 As
 As
 As
@@ -6346,22 +6346,26 @@ As
 As
 As
 As
-Id
-As
-As
-As
-Id
-Id
-As
-As
-Id
 As
 As
 As
 As
+Li
 As
 As
-Id
+As
+Li
+Li
+As
+As
+Li
+As
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -6390,13 +6394,13 @@ xS
 xS
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -6410,33 +6414,13 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
-Id
-Id
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-Id
-As
-As
-As
-As
-Id
-As
-As
-Id
+Li
+Li
 As
 As
 As
@@ -6446,7 +6430,27 @@ As
 As
 As
 As
-Id
+As
+As
+Li
+As
+As
+As
+As
+Li
+As
+As
+Li
+As
+As
+As
+As
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -6475,47 +6479,20 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
 As
 As
 As
-Id
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-Id
-As
-As
-As
-As
-As
-As
-As
-As
-As
-Id
-As
-As
-As
-As
-As
-Id
+Li
 As
 As
 As
@@ -6526,9 +6503,36 @@ As
 As
 As
 As
+Li
 As
 As
-Id
+As
+As
+As
+As
+As
+As
+As
+Li
+As
+As
+As
+As
+As
+Li
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -6547,7 +6551,7 @@ xS
 As
 xS
 As
-kH
+xK
 As
 xS
 xS
@@ -6560,27 +6564,23 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
-Id
-As
-As
-As
-As
+Li
 As
 As
 As
@@ -6604,12 +6604,16 @@ As
 As
 As
 As
-Id
 As
 As
 As
 As
-Id
+Li
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -6644,31 +6648,29 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
-Id
-Id
-As
-As
-As
-Id
-Id
+Li
+Li
 As
 As
 As
+Li
+Li
 As
 As
-Id
 As
 As
+As
+Li
 As
 As
 As
@@ -6690,7 +6692,9 @@ As
 As
 As
 As
-Id
+As
+As
+Li
 As
 As
 As
@@ -6729,46 +6733,46 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
 As
 As
-Id
-Id
-Id
+Li
+Li
+Li
 As
 As
 As
 As
-Id
-Id
-Id
-As
-As
-As
-As
-As
+Li
+Li
+Li
 As
 As
 As
 As
 As
-Id
 As
 As
 As
 As
-Id
-Id
+As
+Li
+As
+As
+As
+As
+Li
+Li
 As
 As
 As
@@ -6814,30 +6818,23 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
 As
 As
 As
-Id
-Id
-Id
-Id
-As
-As
-As
-As
-As
-As
-As
+Li
+Li
+Li
+Li
 As
 As
 As
@@ -6848,13 +6845,20 @@ As
 As
 As
 As
-Id
-Id
 As
 As
 As
 As
-Id
+As
+As
+As
+Li
+Li
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -6875,7 +6879,7 @@ xS
 xS
 xS
 As
-kH
+xK
 xS
 xS
 xS
@@ -6899,27 +6903,21 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
 As
 As
-Id
-Id
-As
-As
-As
-As
-As
-As
+Li
+Li
 As
 As
 As
@@ -6930,7 +6928,13 @@ As
 As
 As
 As
-Id
+As
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -6983,14 +6987,14 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -7000,7 +7004,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -7008,12 +7012,12 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -7038,7 +7042,7 @@ xS
 xS
 xS
 As
-kH
+xK
 As
 xS
 xS
@@ -7069,13 +7073,13 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -7083,7 +7087,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -7095,7 +7099,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -7154,12 +7158,12 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -7172,7 +7176,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -7181,7 +7185,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -7202,7 +7206,7 @@ xS
 xS
 xS
 xS
-kH
+xK
 xS
 xS
 xS
@@ -7239,11 +7243,11 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -7259,7 +7263,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -7323,11 +7327,11 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -7336,7 +7340,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -7344,11 +7348,11 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -7366,7 +7370,7 @@ xS
 xS
 As
 xS
-kH
+xK
 xS
 xS
 xS
@@ -7407,12 +7411,12 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -7431,7 +7435,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -7491,10 +7495,10 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -7503,13 +7507,13 @@ As
 As
 As
 As
-Id
+Li
 As
 As
-Id
+Li
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -7575,13 +7579,13 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -7590,12 +7594,12 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -7610,7 +7614,7 @@ yR
 xS
 xS
 xS
-kH
+xK
 As
 xS
 xS
@@ -7657,28 +7661,28 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
 As
-Id
+Li
 As
 As
 rr
@@ -7739,29 +7743,29 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
+Li
 As
-Id
-As
-As
-Id
+Li
 As
 As
+Li
 As
 As
 As
 As
-Id
+As
+As
+Li
 As
 qk
 kR
@@ -7821,24 +7825,24 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -7856,7 +7860,7 @@ yR
 xS
 xS
 xS
-kH
+xK
 As
 xS
 xS
@@ -7903,8 +7907,8 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
@@ -7913,12 +7917,10 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
-Id
-As
-As
+Li
 As
 As
 As
@@ -7926,7 +7928,9 @@ As
 As
 As
 As
-Id
+As
+As
+Li
 qk
 Bq
 oq
@@ -7938,7 +7942,7 @@ yR
 xS
 xS
 Jg
-vc
+zW
 ad
 Jg
 Jg
@@ -7985,21 +7989,21 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -8008,7 +8012,7 @@ As
 As
 As
 As
-Id
+Li
 qk
 kR
 Fc
@@ -8049,16 +8053,16 @@ Ym
 Ym
 Ym
 po
-DG
-DG
-KO
-iS
-iS
-iS
-iS
-DG
-KO
-DG
+sY
+sY
+zr
+Qc
+Qc
+Qc
+Qc
+sY
+zr
+sY
 po
 Ym
 As
@@ -8067,29 +8071,29 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
-Id
+Li
 As
 As
 As
-Id
+Li
 As
-Id
+Li
 As
-Id
+Li
 As
 As
-Id
-Id
+Li
+Li
 As
 rV
 GQ
@@ -8131,16 +8135,16 @@ IE
 po
 po
 po
-DG
-DG
-iS
-DG
-DG
-KO
-KO
-TE
-iS
-DG
+sY
+sY
+Qc
+sY
+sY
+zr
+zr
+JP
+Qc
+sY
 IE
 Ym
 As
@@ -8149,8 +8153,8 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
@@ -8159,7 +8163,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -8167,7 +8171,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -8184,7 +8188,7 @@ yR
 ad
 ad
 ad
-vc
+zW
 UC
 UC
 UC
@@ -8213,16 +8217,16 @@ MD
 MD
 Jz
 po
-DG
-DG
-iS
-KO
-lC
-lC
-lC
-vD
+sY
+sY
+Qc
+zr
+hI
+hI
+hI
+UJ
 SU
-DG
+sY
 po
 Ym
 Ym
@@ -8231,8 +8235,8 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
@@ -8241,9 +8245,9 @@ As
 As
 As
 As
-Id
+Li
 As
-Id
+Li
 As
 As
 As
@@ -8266,7 +8270,7 @@ yR
 ad
 ad
 ad
-vc
+zW
 ad
 UC
 UC
@@ -8295,16 +8299,16 @@ EM
 MO
 MD
 po
-KO
-KO
-iS
-CO
-lC
+zr
+zr
+Qc
+dI
+hI
 QV
 qy
+hI
 lC
-Mh
-KO
+zr
 po
 Ym
 Ym
@@ -8313,8 +8317,8 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
@@ -8323,14 +8327,14 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -8348,7 +8352,7 @@ yR
 ad
 ad
 Ox
-DA
+JC
 ad
 UC
 UC
@@ -8377,16 +8381,16 @@ qG
 mg
 MD
 po
-DG
-DG
-KO
-iS
-ik
+sY
+sY
+zr
+Qc
+Wi
 qy
-oX
-vD
-Mh
-DG
+gD
+UJ
+lC
+sY
 IE
 Ym
 Ym
@@ -8395,24 +8399,24 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -8459,16 +8463,16 @@ qG
 cT
 MD
 po
-DG
-DG
-iS
-iS
-Lo
+sY
+sY
+Qc
+Qc
+PW
 qy
 qy
+hI
 lC
-Mh
-KO
+zr
 po
 Ym
 Ym
@@ -8477,20 +8481,20 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -8541,16 +8545,16 @@ qT
 OL
 MD
 po
-KO
-NO
-iS
+zr
+pR
+Qc
 OB
+hI
+hI
+UJ
+hI
 lC
-lC
-vD
-lC
-Mh
-DG
+sY
 po
 Ym
 Ym
@@ -8559,13 +8563,13 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -8623,16 +8627,16 @@ cg
 Qv
 Qv
 po
-iS
-iS
-CO
+Qc
+Qc
+dI
 OB
-DG
-TE
-NO
-TE
-iS
-DG
+sY
+JP
+pR
+JP
+Qc
+sY
 IE
 Ym
 As
@@ -8641,11 +8645,11 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
-Id
+Li
 As
 As
 As
@@ -8677,7 +8681,7 @@ ad
 Yp
 Yp
 po
-Mi
+Vb
 po
 Yp
 Yp
@@ -8688,12 +8692,12 @@ ad
 ad
 ad
 po
-Ys
-xv
+Ei
+zt
 po
-TE
-DG
-DG
+JP
+sY
+sY
 po
 po
 Ka
@@ -8705,16 +8709,16 @@ po
 po
 po
 po
-iS
-KO
-DG
+Qc
+zr
+sY
 OB
-DG
-DG
-KO
-DG
-iS
-DG
+sY
+sY
+zr
+sY
+Qc
+sY
 po
 Ym
 As
@@ -8723,8 +8727,8 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
@@ -8770,26 +8774,26 @@ po
 po
 po
 po
-RP
-cy
+DA
+EV
 po
-Tf
-DG
+vF
+sY
 QS
 po
-DG
-TE
+sY
+JP
 fM
-dg
-xA
+IJ
+lD
 UK
 fM
 po
-DG
-DG
-iS
-iS
-KO
+sY
+sY
+Qc
+Qc
+zr
 po
 po
 po
@@ -8806,7 +8810,7 @@ Ym
 As
 As
 As
-Uv
+Ch
 As
 As
 Ym
@@ -8841,44 +8845,44 @@ ad
 Yp
 Lr
 nG
-Di
+Ge
 ky
 Lr
 mF
 Yp
 po
-DG
-DG
-DG
-DG
+sY
+sY
+sY
+sY
 po
 po
 Ka
 po
 po
 Ka
-Nx
+KK
 po
-DG
-DG
+sY
+sY
 II
-yP
-kp
+pL
+zw
 UK
-wY
+vc
 po
-DG
-DG
-DG
-iS
-DG
+sY
+sY
+sY
+Qc
+sY
 po
 xL
 Cx
 pF
 km
-DG
-DG
+sY
+sY
 fM
 cP
 FV
@@ -8888,7 +8892,7 @@ Ym
 As
 Ym
 As
-Uv
+Ch
 As
 As
 As
@@ -8922,49 +8926,49 @@ yR
 ad
 po
 Lr
-ON
-ON
-Di
+Xa
+Xa
+Ge
 Lr
 Lr
 po
 po
-DG
+sY
 MN
 MN
 MN
 po
-DG
-DG
-wY
-tQ
-xA
-DG
+sY
+sY
+vc
+kK
+lD
+sY
 po
 Fh
 Fh
 NG
 IZ
 gy
-mY
-wY
+md
+vc
 po
-DG
-DG
-KO
-iS
-DG
+sY
+sY
+zr
+Qc
+sY
 po
-Qr
+kD
 fK
-DG
+sY
 Zc
 EC
 Np
-DG
+sY
 BW
 gI
-gS
+NV
 nH
 Ym
 Ym
@@ -9004,49 +9008,49 @@ jh
 ad
 po
 Lr
-cq
-cq
-hg
-yW
-cq
+qC
+qC
+Wy
+vS
+qC
 po
 po
-DG
+sY
 le
-DG
+sY
 MN
 Ed
-DG
-My
-ro
-DG
-pw
-pw
+sY
+gn
+Rl
+sY
+wU
+wU
 Ka
 Fh
-DG
-BO
+sY
+Wc
 QY
 UD
 CZ
-fu
+zA
 po
-DG
-TE
-iS
-iS
-DG
+sY
+JP
+Qc
+Qc
+sY
 po
 IB
 wx
-xA
-DG
-DG
+lD
+sY
+sY
 ZP
-lC
+hI
 cP
 gi
-gS
+NV
 DY
 Ym
 As
@@ -9085,33 +9089,33 @@ oL
 (72,1,1) = {"
 ad
 po
-rF
-yW
-cq
-hg
-ON
-cq
+RT
+vS
+qC
+Wy
+Xa
+qC
 po
 po
 sZ
-DG
-DG
-DG
+sY
+sY
+sY
 po
-TE
-tQ
-wY
-wY
-DG
-DG
+JP
+kK
+vc
+vc
+sY
+sY
 po
-DG
+sY
 UK
 bH
-bx
+HM
 QY
-ro
-QX
+Rl
+tm
 po
 po
 po
@@ -9120,15 +9124,15 @@ po
 po
 po
 ga
-fE
-DG
-DG
-Qr
+nY
+sY
+sY
+kD
 kt
-lC
+hI
 mI
-gS
-gS
+NV
+NV
 Ub
 tw
 IK
@@ -9167,18 +9171,18 @@ QZ
 (73,1,1) = {"
 ad
 po
-hq
-hq
-qZ
-Xw
-kV
-Vs
+lx
+lx
+MS
+Nj
+yf
+IR
 po
 po
 FS
-DG
-DG
-DG
+sY
+sY
+sY
 po
 po
 Ed
@@ -9188,36 +9192,36 @@ Xz
 po
 po
 fM
-dg
-FE
+IJ
+Uk
 QY
 Aq
-RX
-HO
+df
+NJ
 po
 BA
-HA
-HA
-HA
+eq
+eq
+eq
 UZ
 po
 ZB
 am
-ex
+DK
 Ej
-HU
-Qm
+kS
+Tu
 xO
 mI
-vn
-vn
+Hq
+Hq
 ws
 Of
 xY
 Ym
 uj
 As
-Ko
+Ep
 Ym
 Ym
 Ym
@@ -9249,12 +9253,12 @@ QZ
 (74,1,1) = {"
 ad
 po
-Vs
-DQ
-yM
-Ex
-nR
-hq
+IR
+mp
+fk
+ry
+JW
+lx
 po
 po
 po
@@ -9265,40 +9269,40 @@ po
 OQ
 nA
 po
-Gy
-pN
-dp
+Oq
+Ee
+TS
 po
-DG
-DG
+sY
+sY
 Aq
-Ce
-BO
-ro
-QX
+Pj
+Wc
+Rl
+tm
 po
-HA
-HA
-HA
-HA
+eq
+eq
+eq
+eq
 tc
 po
 Ha
-xA
-xA
+lD
+lD
 ne
-DG
+sY
 oZ
-lC
+hI
 cP
 iy
-gS
+NV
 DY
 Ym
 As
 As
 As
-Uv
+Ch
 As
 As
 As
@@ -9325,62 +9329,62 @@ mB
 kR
 kR
 yI
-kR
+vs
 QZ
 "}
 (75,1,1) = {"
 ad
 po
-RN
-BS
+wP
+EN
 mF
-Di
-NU
-nz
+Ge
+rg
+DU
 po
 po
-Gr
-wZ
-cb
-DG
-po
-po
-po
+gd
+yZ
+kF
+sY
 po
 po
 po
 po
 po
-DG
+po
+po
+po
+sY
 Fh
-lP
-RK
-xX
-fm
-DG
-dV
-HA
-HA
-HA
-HA
+BO
+bv
+dK
+pt
+sY
+hM
+eq
+eq
+eq
+eq
 cm
 po
 Ul
-TE
-DG
+JP
+sY
 dd
 Zc
 oV
 ya
 cP
 qK
-gS
+NV
 nH
 Ym
 As
 As
 As
-Uv
+Ch
 As
 As
 Aj
@@ -9413,47 +9417,47 @@ QZ
 (76,1,1) = {"
 ad
 po
-um
-BS
-ON
+mz
+EN
+Xa
 cK
-tu
-Qp
+MR
+vu
 po
 po
-cb
-UO
-TE
-ox
+kF
+jc
+JP
+cE
 po
-DG
-DG
-DG
-DG
-wY
-wY
+sY
+sY
+sY
+sY
+vc
+vc
 po
 fM
-so
-no
+GW
+Yl
 kU
-HM
-wY
+PP
+vc
 Re
-jf
-HA
-HA
-HA
-HA
+go
+eq
+eq
+eq
+eq
 HX
 po
 OH
 OB
-DG
-xA
-ma
+sY
+lD
+Zf
 XZ
-DG
+sY
 cP
 BJ
 hn
@@ -9461,8 +9465,8 @@ yc
 Ym
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
@@ -9489,49 +9493,49 @@ rV
 kR
 dv
 GE
-Zu
+PL
 QZ
 "}
 (77,1,1) = {"
 ad
 po
-DM
-BS
+jC
+EN
 Lr
-rF
-NU
-DM
+RT
+rg
+jC
 po
 po
-TE
-DG
-fT
-DG
-wi
-DG
-wY
-TE
-gp
-iT
-DG
+JP
+sY
+Iz
+sY
+DF
+sY
+vc
+JP
+hr
+oX
+sY
 Ed
 Fh
-DG
-no
+sY
+Yl
 Qz
-no
-DG
-wY
+Yl
+sY
+vc
 po
-jf
-KF
-jf
-KF
-KF
-kg
+go
+Jr
+go
+Jr
+Jr
+hq
 po
-kg
-kg
+hq
+hq
 Ka
 lO
 po
@@ -9543,8 +9547,8 @@ Ym
 Ym
 Ym
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 Aj
@@ -9571,53 +9575,53 @@ rV
 kR
 dv
 kR
-dP
+Zu
 QZ
 "}
 (78,1,1) = {"
 ad
 po
-RN
-Dq
-Qp
-um
-We
-hh
+wP
+xl
+vu
+mz
+zv
+Nx
 po
 po
-cb
-ox
-DG
-UO
+kF
+cE
+sY
+jc
 po
-DG
-wY
-DG
-DG
-wY
-DG
+sY
+vc
+sY
+sY
+vc
+sY
 po
-op
-DG
+Cr
+sY
 QY
 Va
-GD
-GW
-DG
-KF
+Vd
+sn
+sY
+Jr
 pg
-FQ
-Py
+vG
+Yt
 fM
-Wx
-KO
-fm
-rH
-fm
-fm
-Hv
-Wx
-KF
+Ry
+zr
+pt
+oe
+pt
+pt
+uc
+Ry
+Jr
 Ym
 As
 tn
@@ -9625,10 +9629,10 @@ As
 As
 As
 As
-Uv
-Uv
-Id
-Id
+Ch
+Ch
+Li
+Li
 As
 As
 As
@@ -9653,53 +9657,53 @@ rr
 kR
 dv
 kR
-HE
+PL
 QZ
 "}
 (79,1,1) = {"
 ad
 po
-rF
-SV
-hq
-hq
-yW
-nz
+RT
+Oo
+lx
+lx
+vS
+DU
 po
 po
-wZ
-cb
-wZ
-DG
+yZ
+kF
+yZ
+sY
 po
 po
-Oq
+AK
 po
 po
-Ln
+en
 po
 kJ
-DG
-op
-bx
+sY
+Cr
+HM
 Ez
-FO
-DG
-fm
-Dv
+SR
+sY
+pt
+PR
 fM
-wS
-xD
-ro
-Wx
-oh
-NF
-wY
-JY
-Xg
-vQ
-Wx
-JE
+UT
+BM
+Rl
+Ry
+Vz
+bY
+vc
+ee
+tA
+dU
+Ry
+JI
 Ym
 As
 As
@@ -9707,12 +9711,12 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 Aj
-Id
+Li
 As
 As
 As
@@ -9741,12 +9745,12 @@ QZ
 (80,1,1) = {"
 ad
 po
-yW
-yW
-cq
-ol
-hh
-Pt
+vS
+vS
+qC
+RH
+Nx
+Fj
 po
 po
 po
@@ -9754,34 +9758,34 @@ po
 po
 po
 po
-Yc
-vg
+Rh
+UH
 po
-gk
-DG
-Pi
+no
+sY
+ou
 po
-tR
-DG
+Mo
+sY
 QY
-FE
-nS
-wG
-Iu
-Dv
-fm
-AQ
-hD
-xT
-aG
-KY
-kG
-rs
-XC
-Rt
-Za
-ta
-KF
+Uk
+nF
+wu
+RC
+PR
+pt
+Xo
+ve
+Rd
+Co
+hH
+TK
+Jy
+bg
+jm
+bl
+vA
+Jr
 Ym
 As
 As
@@ -9789,8 +9793,8 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 bn
 As
@@ -9817,17 +9821,17 @@ qk
 GQ
 OD
 tL
-kR
+oK
 QZ
 "}
 (81,1,1) = {"
 ad
 po
-eL
-QU
-eL
-eL
-cq
+Nr
+Mc
+Nr
+Nr
+qC
 Lr
 po
 po
@@ -9836,34 +9840,34 @@ Lr
 RO
 wC
 po
-jf
-jf
-jf
-jf
-jf
-jf
+go
+go
+go
+go
+go
+go
 po
-mY
-iR
+md
+RQ
 XT
-no
-no
-Er
+Yl
+Yl
+aY
 nI
 JG
-MU
-zn
-SZ
-dR
-Gm
-qV
-Dc
-pk
-Kn
+xX
+MJ
+xB
+qZ
+do
+pW
+ET
+EU
+Mt
 Zc
-Wx
-wR
-Hq
+Ry
+vM
+hv
 Ym
 As
 As
@@ -9871,22 +9875,22 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
 As
-Id
-Id
-Id
-Id
+Li
+Li
+Li
+Li
 As
 As
 As
 As
 As
-MT
+IW
 As
 As
 As
@@ -9905,47 +9909,47 @@ QZ
 (82,1,1) = {"
 ad
 po
-un
-cx
-Zf
-Ic
+YO
+EE
+eX
+pT
 Lr
 Lr
 GP
 GP
 Lr
 Lr
-my
+dt
 fH
 po
-wY
-wY
-DG
-DG
-xA
-Ba
-jf
+vc
+vc
+sY
+sY
+lD
+qL
+go
 Ap
 rT
 qE
 Ez
 QY
 ZC
-wG
-jf
-Md
+wu
+go
+tW
 Pe
 zH
 dC
-fm
+pt
 QO
 Zc
-co
-GR
-gO
-Qw
-dc
-jf
+Lc
+TT
+xJ
+iX
+hw
+go
 Ym
 As
 As
@@ -9953,8 +9957,8 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
@@ -9964,11 +9968,11 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
-QW
+dL
 As
 As
 As
@@ -9986,10 +9990,10 @@ QZ
 "}
 (83,1,1) = {"
 ad
-Ao
-LI
-VV
-ZX
+hZ
+iE
+fU
+Yc
 po
 Lr
 el
@@ -10000,34 +10004,34 @@ Lr
 Lr
 eH
 Ka
-wY
-lL
-gp
-CU
-CU
+vc
+Vl
+hr
+xp
+xp
 Eh
 id
 oj
 Dl
 Xs
-bx
-lP
-ow
-ro
-yB
-sR
-tB
-ro
-tW
-fS
+HM
+BO
+gj
+Rl
+Cc
+hu
+fX
+Rl
+ah
+PM
 pv
-CU
-kS
-Cn
-wR
-Ke
-tQ
-KF
+xp
+zZ
+Lw
+vM
+WZ
+kK
+Jr
 Ym
 Ym
 As
@@ -10035,12 +10039,12 @@ As
 As
 As
 As
-Uv
-Uv
-Id
+Ch
+Ch
+Li
 As
 kq
-Id
+Li
 As
 As
 As
@@ -10069,9 +10073,9 @@ QZ
 (84,1,1) = {"
 ad
 po
-Hp
-Fi
-NW
+fP
+Yj
+Xj
 kJ
 Lr
 Lr
@@ -10081,35 +10085,35 @@ Lr
 Lr
 mF
 Lr
-WE
-wY
-wY
-DG
-wY
-wY
-DG
-jf
+LS
+vc
+vc
+sY
+vc
+vc
+sY
+go
 uS
 VU
 Cf
 zS
 iA
-pw
-DG
-KF
-ro
-vx
-ro
-XI
-ej
-Sp
-PJ
-PT
-Jj
-BY
-Kd
-cn
-KF
+wU
+sY
+Jr
+Rl
+Uy
+Rl
+sq
+xH
+vf
+At
+ZM
+QW
+Sg
+Le
+CK
+Jr
 Ym
 Ym
 As
@@ -10117,9 +10121,9 @@ As
 As
 As
 As
-Uv
-Uv
-Id
+Ch
+Ch
+Li
 As
 As
 As
@@ -10128,7 +10132,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -10151,10 +10155,10 @@ QZ
 (85,1,1) = {"
 ad
 po
-mK
-RU
-nU
-Qn
+zJ
+XK
+nD
+jl
 Lr
 Lr
 po
@@ -10164,34 +10168,34 @@ Lr
 Lr
 Lr
 po
-jf
+go
 Ka
-jf
-jY
+go
+Hf
 KH
-jf
+go
 po
 uS
-ro
-sO
-yf
-My
-My
+Rl
+by
+AA
+gn
+gn
 fM
-jf
+go
 fM
-qI
-NF
-dM
+LO
+bY
+Es
 sh
-Sy
-Yg
-Hz
-zj
-eJ
-qV
-Tc
-jf
+AJ
+IO
+gc
+NC
+Jf
+pW
+qn
+go
 Ym
 As
 As
@@ -10199,8 +10203,8 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
@@ -10208,14 +10212,14 @@ As
 As
 As
 As
-Id
+Li
 As
-Id
-As
-As
+Li
 As
 As
-Id
+As
+As
+Li
 As
 As
 As
@@ -10246,34 +10250,34 @@ po
 po
 po
 po
-DG
-wY
+sY
+vc
 po
-tV
-dJ
 sx
+dJ
+qQ
 po
 nl
-DG
-rM
-wY
+sY
+mC
+vc
 uS
-AH
-DG
-kg
+VL
+sY
+hq
 eM
-Py
-hB
-fg
-aG
-JI
-Cn
-DG
-UL
-mP
-sN
-Wx
-YE
+Yt
+mW
+hU
+Co
+Me
+Lw
+sY
+zi
+rk
+aj
+Ry
+Ui
 Ym
 As
 As
@@ -10281,9 +10285,9 @@ As
 As
 As
 As
-Uv
-Uv
-Id
+Ch
+Ch
+Li
 As
 Jm
 Aj
@@ -10293,7 +10297,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -10328,34 +10332,34 @@ ad
 ad
 ad
 po
-wY
-gp
+vc
+hr
 po
-Hm
+OG
 SF
-yz
+oN
 po
-jf
-jf
-jf
-jf
-jf
-jf
-jf
+go
+go
+go
+go
+go
+go
+go
 po
 po
-Hq
-Ef
-DR
-Ef
-OZ
-jf
-Ef
-qO
-jf
-we
-fh
-jf
+hv
+Xg
+rp
+Xg
+NW
+go
+Xg
+Ff
+go
+Nl
+nz
+go
 Ym
 As
 As
@@ -10363,18 +10367,18 @@ As
 As
 As
 As
-Uv
-Uv
-Id
-Id
+Ch
+Ch
+Li
+Li
 As
 Aj
 As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -10410,12 +10414,12 @@ UC
 UC
 ad
 po
-wY
-DG
+vc
+sY
 po
-BX
-yz
-wY
+Kt
+oN
+vc
 po
 ad
 ad
@@ -10445,8 +10449,8 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 Ym
@@ -10454,8 +10458,8 @@ Gv
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -10527,8 +10531,8 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 As
@@ -10609,15 +10613,15 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 sp
 Xq
 Aj
 Ea
-Id
+Li
 As
 As
 As
@@ -10691,8 +10695,8 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 RA
@@ -10708,7 +10712,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -10773,8 +10777,8 @@ As
 As
 As
 As
-Uv
-Uv
+Ch
+Ch
 As
 As
 mc
@@ -10787,10 +10791,10 @@ As
 As
 As
 As
-Id
-Id
-Id
-Id
+Li
+Li
+Li
+Li
 As
 As
 As
@@ -10852,11 +10856,11 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -10931,15 +10935,15 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-xV
-Id
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+RP
+Li
 As
 Ym
 As
@@ -10954,7 +10958,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -11009,20 +11013,20 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -11033,10 +11037,10 @@ Bz
 As
 As
 As
-Id
+Li
 As
 As
-Id
+Li
 As
 As
 As
@@ -11087,14 +11091,14 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -11165,16 +11169,16 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -11186,7 +11190,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -11197,7 +11201,7 @@ NA
 IP
 Hj
 As
-Id
+Li
 As
 As
 As
@@ -11244,14 +11248,14 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -11269,9 +11273,9 @@ As
 As
 As
 As
-Id
+Li
 As
-Id
+Li
 As
 As
 As
@@ -11282,7 +11286,7 @@ fn
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -11324,13 +11328,13 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -11352,9 +11356,9 @@ As
 As
 As
 As
-Id
-Id
-Id
+Li
+Li
+Li
 As
 ji
 Ts
@@ -11364,7 +11368,7 @@ fn
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -11404,14 +11408,14 @@ As
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -11446,7 +11450,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -11484,14 +11488,14 @@ xS
 As
 As
 As
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -11528,7 +11532,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -11562,14 +11566,14 @@ xS
 xS
 xS
 xS
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -11599,10 +11603,10 @@ As
 As
 As
 As
-Id
+Li
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -11644,11 +11648,11 @@ xS
 xS
 xS
 xS
-Uv
-Uv
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
+Ch
+Ch
 As
 As
 As
@@ -11681,17 +11685,17 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
-Id
+Li
 As
 As
 As
@@ -11725,9 +11729,9 @@ xS
 xS
 xS
 xS
-Uv
-Uv
-Uv
+Ch
+Ch
+Ch
 As
 As
 As
@@ -11740,24 +11744,7 @@ As
 As
 As
 As
-Id
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-Id
+Li
 As
 As
 As
@@ -11773,7 +11760,24 @@ As
 As
 As
 As
-Id
+As
+Li
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -11821,7 +11825,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -11832,27 +11836,27 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -11914,22 +11918,22 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -12002,7 +12006,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -12012,7 +12016,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -12079,7 +12083,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -12094,8 +12098,8 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -12151,7 +12155,7 @@ As
 As
 As
 As
-Bt
+Wm
 As
 As
 As
@@ -12165,7 +12169,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -12177,7 +12181,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -12233,8 +12237,8 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -12302,23 +12306,23 @@ As
 As
 As
 As
-Id
+Li
 As
 As
-Id
+Li
 As
-Id
-As
-As
-As
+Li
 As
 As
 As
-Id
 As
 As
 As
-Id
+Li
+As
+As
+As
+Li
 As
 As
 As
@@ -12387,7 +12391,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -12396,16 +12400,7 @@ As
 As
 As
 As
-Id
-As
-As
-As
-As
-As
-As
-As
-As
-As
+Li
 As
 As
 As
@@ -12416,7 +12411,16 @@ As
 As
 As
 As
-Id
+As
+As
+As
+As
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -12469,7 +12473,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -12478,7 +12482,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -12486,17 +12490,8 @@ As
 As
 As
 As
-Id
-Id
-As
-As
-As
-As
-As
-As
-As
-As
-As
+Li
+Li
 As
 As
 As
@@ -12510,9 +12505,18 @@ As
 As
 As
 As
-Id
-Id
-Id
+As
+As
+As
+As
+As
+As
+As
+As
+As
+Li
+Li
+Li
 As
 As
 As
@@ -12546,34 +12550,12 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
-Id
-As
-As
-As
-As
-As
-As
-As
-As
-Id
-As
-As
-As
-As
-As
-As
-As
-Id
-As
-As
-As
-As
-Id
+Li
 As
 As
 As
@@ -12582,11 +12564,33 @@ As
 As
 As
 As
+Li
 As
 As
 As
 As
-Id
+As
+As
+As
+Li
+As
+As
+As
+As
+Li
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -12642,20 +12646,20 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -12667,7 +12671,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -12749,7 +12753,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -12819,18 +12823,18 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -12888,7 +12892,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -12905,7 +12909,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -12919,7 +12923,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -12961,7 +12965,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -12986,7 +12990,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -13000,7 +13004,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -13052,7 +13056,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -13077,7 +13081,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -13138,12 +13142,10 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
-Id
-As
-As
+Li
 As
 As
 As
@@ -13171,8 +13173,10 @@ As
 As
 As
 As
-Id
-Id
+As
+As
+Li
+Li
 As
 As
 As
@@ -13208,25 +13212,19 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
-Id
-As
-As
-As
-As
-As
-As
+Li
+Li
 As
 As
 As
@@ -13253,11 +13251,17 @@ As
 As
 As
 As
-Id
 As
 As
-Id
-Id
+As
+As
+As
+As
+Li
+As
+As
+Li
+Li
 As
 As
 As
@@ -13290,7 +13294,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -13366,20 +13370,20 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
-Id
+Li
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -13448,19 +13452,13 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
-Id
-As
-As
-As
-As
-As
-As
+Li
 As
 As
 As
@@ -13471,10 +13469,16 @@ As
 As
 As
 As
-Id
 As
-Id
-Id
+As
+As
+As
+As
+As
+Li
+As
+Li
+Li
 As
 As
 As
@@ -13542,7 +13546,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -13554,23 +13558,15 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
 As
-Id
-Id
-As
-As
-As
-As
-As
-As
-As
-Id
+Li
+Li
 As
 As
 As
@@ -13578,7 +13574,15 @@ As
 As
 As
 As
-Id
+Li
+As
+As
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -13618,7 +13622,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -13660,7 +13664,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -13710,7 +13714,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -13796,12 +13800,12 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -13864,7 +13868,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -13872,15 +13876,7 @@ As
 As
 As
 As
-Id
-As
-As
-As
-As
-As
-As
-As
-As
+Li
 As
 As
 As
@@ -13902,7 +13898,15 @@ As
 As
 As
 As
-Id
+As
+As
+As
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -13912,7 +13916,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -13938,7 +13942,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -13954,7 +13958,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -13973,7 +13977,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -13987,8 +13991,8 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -14020,24 +14024,11 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-Bt
+Li
 As
 As
 As
@@ -14050,11 +14041,24 @@ As
 As
 As
 As
+Wm
 As
 As
 As
 As
-Id
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -14102,15 +14106,11 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
-As
-As
-As
-As
+Li
 As
 As
 As
@@ -14121,8 +14121,12 @@ As
 As
 As
 As
-Id
-Id
+As
+As
+As
+As
+Li
+Li
 As
 As
 As
@@ -14133,11 +14137,7 @@ As
 As
 As
 As
-Id
-As
-As
-As
-As
+Li
 As
 As
 As
@@ -14159,7 +14159,11 @@ As
 As
 As
 As
-Id
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -14207,26 +14211,26 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
-Id
+Li
 As
-Id
-Id
-As
-As
-As
-As
-As
-As
-Id
+Li
+Li
 As
 As
 As
 As
-Id
+As
+As
+Li
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -14284,7 +14288,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -14298,14 +14302,11 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
-Id
-As
-As
-As
+Li
 As
 As
 As
@@ -14324,7 +14325,10 @@ As
 As
 As
 As
-Id
+As
+As
+As
+Li
 As
 As
 As
@@ -14362,24 +14366,15 @@ As
 As
 As
 As
-Id
+Li
 As
-Id
-As
-As
-As
-wI
-wI
-wI
+Li
 As
 As
 As
-As
-As
-As
-As
-As
-Id
+ro
+ro
+ro
 As
 As
 As
@@ -14388,15 +14383,24 @@ As
 As
 As
 As
-As
-Id
-As
+Li
 As
 As
 As
 As
 As
-Id
+As
+As
+As
+As
+Li
+As
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -14440,7 +14444,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -14449,18 +14453,18 @@ As
 As
 As
 As
-wI
+ro
 As
-nm
-As
-As
+pJ
 As
 As
 As
 As
 As
 As
-Id
+As
+As
+Li
 As
 As
 As
@@ -14531,16 +14535,16 @@ As
 As
 As
 As
-wI
-uo
-CT
+ro
+Mj
+VM
 As
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -14551,12 +14555,12 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -14596,7 +14600,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -14613,8 +14617,8 @@ As
 As
 As
 As
-wI
-xk
+ro
+zR
 As
 As
 As
@@ -14648,7 +14652,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -14686,34 +14690,22 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
-wI
-wI
-wI
-As
-As
-Id
-Id
+ro
+ro
+ro
 As
 As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-Id
+Li
+Li
 As
 As
 As
@@ -14722,7 +14714,19 @@ As
 As
 As
 As
-Id
+As
+As
+As
+Li
+As
+As
+As
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -14769,7 +14773,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -14778,12 +14782,12 @@ As
 As
 As
 As
-wI
-wI
+ro
+ro
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -14851,7 +14855,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -14865,7 +14869,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -14929,21 +14933,11 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
-As
-As
-As
-As
-As
-As
-As
-As
-As
-Id
+Li
 As
 As
 As
@@ -14953,12 +14947,7 @@ As
 As
 As
 As
-As
-As
-As
-As
-As
-Id
+Li
 As
 As
 As
@@ -14973,8 +14962,23 @@ As
 As
 As
 As
+Li
 As
-Id
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -15011,22 +15015,12 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
-Id
-As
-As
-As
-As
-As
-As
-As
-As
-As
-Id
+Li
 As
 As
 As
@@ -15036,7 +15030,17 @@ As
 As
 As
 As
-Id
+Li
+As
+As
+As
+As
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -15050,7 +15054,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -15088,17 +15092,12 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
-Id
-As
-As
-As
-As
-As
+Li
 As
 As
 As
@@ -15118,7 +15117,12 @@ As
 As
 As
 As
-Id
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -15171,23 +15175,19 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
-Id
-As
-As
-As
-As
-As
-Id
-Id
+Li
 As
 As
 As
 As
+As
+Li
+Li
 As
 As
 As
@@ -15209,7 +15209,11 @@ As
 As
 As
 As
-Id
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -15219,11 +15223,11 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -15254,7 +15258,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -15265,19 +15269,8 @@ As
 As
 As
 As
-Id
-Id
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
-As
+Li
+Li
 As
 As
 As
@@ -15301,12 +15294,23 @@ As
 As
 As
 As
-Id
 As
 As
 As
 As
-Id
+As
+As
+As
+As
+As
+As
+As
+Li
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -15348,7 +15352,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -15373,7 +15377,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -15445,7 +15449,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -15470,7 +15474,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -15521,20 +15525,18 @@ As
 As
 As
 As
-Id
+Li
 As
-Id
-As
-As
+Li
 As
 As
 As
 As
 As
 As
-Id
 As
 As
+Li
 As
 As
 As
@@ -15551,8 +15553,10 @@ As
 As
 As
 As
-Id
-Id
+As
+As
+Li
+Li
 As
 As
 As
@@ -15603,7 +15607,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -15612,9 +15616,9 @@ As
 As
 As
 As
-Id
+Li
 As
-Id
+Li
 As
 As
 As
@@ -15680,7 +15684,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -15714,7 +15718,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -15834,9 +15838,9 @@ As
 As
 As
 As
-Id
-Id
-Id
+Li
+Li
+Li
 As
 As
 As
@@ -15860,12 +15864,12 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -15912,20 +15916,14 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
-Id
-Id
-As
-As
-As
-As
-As
-As
+Li
+Li
 As
 As
 As
@@ -15941,7 +15939,13 @@ As
 As
 As
 As
-Id
+As
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -16001,8 +16005,8 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -16034,8 +16038,8 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -16077,21 +16081,14 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
 As
 As
 As
-Id
-As
-As
-As
-As
-As
-As
-As
+Li
 As
 As
 As
@@ -16105,7 +16102,14 @@ As
 As
 As
 As
-Id
+As
+As
+As
+As
+As
+As
+As
+Li
 As
 As
 As
@@ -16160,7 +16164,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -16179,15 +16183,15 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -16242,7 +16246,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -16251,8 +16255,8 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
@@ -16325,7 +16329,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -16335,7 +16339,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -16408,7 +16412,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -16455,7 +16459,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -16537,7 +16541,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -16591,7 +16595,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -16599,7 +16603,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -16682,7 +16686,7 @@ As
 As
 As
 As
-Id
+Li
 As
 As
 As
@@ -16758,8 +16762,8 @@ As
 As
 As
 As
-Id
-Id
+Li
+Li
 As
 As
 As
