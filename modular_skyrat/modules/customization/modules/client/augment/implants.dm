@@ -17,7 +17,7 @@
 	path = /obj/item/organ/cyberimp/brain/wound_scanner
 
 /datum/augment_item/implant/brain/comms_signing
-	name = "Signing Digitiser Implant"
+	name = "Signing Digitiser"
 	cost = 1
 	path = /obj/item/organ/cyberimp/brain/comms_signing
 
