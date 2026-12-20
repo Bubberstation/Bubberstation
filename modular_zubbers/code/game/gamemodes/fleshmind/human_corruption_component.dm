@@ -89,11 +89,10 @@
 		REMOVE_TRAIT(parent_mob, trait, "fleshmind")
 	parent_mob.remove_filter("corruption_glow")
 	parent_mob.update_appearance()
-	log_combat(parent_mob, null, "deconverted", "deconverted message", "[parent_mob] has been deconverted from the fleshmind")
+	log_combat(parent_mob, parent_mob, "deconverted", "deconverted message", "[parent_mob] has been deconverted from the fleshmind")
 	if(our_controller && parent_mob.client)
 		LAZYREMOVE(our_controller.infected_crew, parent_mob)
-	for(var/datum/antagonist/wire_priest/priest in parent_mob.mind.antag_datums)
-		qdel(priest)
+	parent_mob.mind.remove_antag_datum(/datum/antagonist/wire_corrupted)
 
 	parent_mob.lighting_cutoff_blue -= 40
 	parent_mob.lighting_cutoff_green -= 30
