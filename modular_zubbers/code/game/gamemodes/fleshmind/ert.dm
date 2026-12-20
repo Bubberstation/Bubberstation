@@ -7,12 +7,12 @@
 	return FALSE
 
 
-/datum/ert/odst/fleshmind
+/datum/ert/odst/wireweed
 	rename_team = "end-game ODST"
 	polldesc = "the last defense of centcom"
 
 
-/datum/ert/odst/fleshmind/post_setup(datum/team/incoming_team)
+/datum/ert/odst/wireweed/post_setup(datum/team/incoming_team)
 	var/list/valid_turfs = list()
 	var/list/possible_spawn_areas = typecacheof(typesof(/area/shuttle/escape))
 
