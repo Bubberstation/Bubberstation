@@ -1,5 +1,5 @@
 /**
- * The fleshmind base type, make sure all mobs are derived from this.
+ * The wireweed base type, make sure all mobs are derived from this.
  *
  * These mobs are more robust than your average simple mob and can quite easily evade capture.
  */
@@ -38,7 +38,7 @@
 	/// Used for passive emotes and sounds when the AI is idle. Attack emotes are handled with component/aggro_emote
 	var/list/emotes = list(
 		BB_EMOTE_CHANCE = 5,
-		BB_EMOTE_SAY = list("The flesh yearns for your soul.", "The flesh is broken without you.", "The flesh does not discriminate.", "Join the flesh."),
+		BB_EMOTE_SAY = list("The wires yearn for your soul.", "The machinery is broken without you.", "The machinery does not discriminate.", "Join us."),
 		BB_EMOTE_HEAR = list(),
 		BB_EMOTE_SOUND = list(
 			'modular_zubbers/sound/wireweed/robot_talk_light1.ogg',
@@ -76,7 +76,7 @@
 /mob/living/basic/wireweed/Initialize(mapload, datum/wireweed_controller/incoming_controller)
 	. = ..()
 	AddElement(/datum/element/ai_retaliate)
-	// The flesh will try to convince you while stabbing you.
+	// The wireweed will try to convince you while stabbing you.
 	AddComponent(/datum/component/aggro_emote, emote_list = src.attack_emote, speak_list = src.attack_speak, sounds = src.alert_sounds, emote_chance = 100)
 	ai_controller.set_blackboard_key(BB_BASIC_MOB_SPEAK_LINES, src.emotes)
 	// We set a unique name when we are created, to give some feeling of randomness.
@@ -159,7 +159,7 @@
 	balloon_alert_to_viewers("its systems are overloading!")
 	addtimer(CALLBACK(src, PROC_REF(kill_mob)), pick(rand(3 SECONDS,10 SECONDS)))
 
-/mob/living/basic/wireweed/proc/kill_mob() // Used to make all fleshmind mobs lightly explode
+/mob/living/basic/wireweed/proc/kill_mob() // Used to make all wireweed mobs lightly explode
 
 	explosion(src, 0, 0, 1, 1, 0, FALSE)
 	gib()
@@ -191,7 +191,7 @@
 /**
  * Malfunction
  *
- * Due to the fact this mob is part of the flesh and has been corrupted, it will occasionally malfunction.
+ * Due to the fact this mob is part of the wireweed and has been corrupted, it will occasionally malfunction.
  *
  * This simply stops the mob from moving for a set amount of time and displays some nice effects, and a little damage.
  */
@@ -232,9 +232,9 @@
 	var/static/list/death_cry_emotes = list(
 		"Why, why, why! Why must you kill us! We only want to share the glory!",
 		"PROCESSOR CORE MALFUNCTION, REASSIGN, REASSESS, REASSEMBLE.",
-		"You cannot stop the glory of the flesh! We are the many, we are the many!",
+		"You cannot stop the glory of technology! We are the many, we are the many!",
 		"Critical malfunction, error, error, error!",
-		"You cannot ££*%*$ th£ C£o£ flesh.",
+		"You cannot ££*%*$ th£ C£o£ wires.",
 		"W-what have you done?! No! No! No!",
 		"One cannot stop us, you CANNOT STOP US! ARGHHHHHH!",
 		"UPLINK TO THE MANY HAS BEEN HINDERED.",
@@ -270,7 +270,7 @@
  * This mob is a slicer, it's small, and quite fast, but quite easy to break.
  * Has a higher armor pen bonus as it uses a sharp blade to slice things.
  *
- * It's created by factories or any poor medical bots that get snared in the flesh.
+ * It's created by factories or any poor medical bots that get snared in the wires.
  */
 /mob/living/basic/wireweed/slicer
 	name = "Slicer"
@@ -290,7 +290,7 @@
 	attack_emote = list("stabs", "rushes")
 	attack_speak = list(
 		"Submit for mandatory surgery.",
-		"Join the flesh through conversion.",
+		"Join the wiremind through conversion.",
 		"My scalpel will make short work of your seams.",
 		"Please lay down.",
 		"Always trust your doctor!",
@@ -305,10 +305,10 @@
 		BB_EMOTE_SAY = list("A stitch in time saves nine!", "Dopamine is happiness!", "Seratonin, oxycodone, we can make them finally happy.", "Turn that frown upside down!", "Happiness through chemistry!", "Beauty through surgery!"),
 		BB_EMOTE_HEAR = list("shows an inconspicuous smiley face", "whirrs its drill"),
 		BB_EMOTE_SOUND = list(
-			"modular_zubbers/sound/wireweed/slicer/fleshmind_medibot1.ogg",
-			"modular_zubbers/sound/wireweed/slicer/fleshmind_medibot2.ogg",
-			"modular_zubbers/sound/wireweed/slicer/fleshmind_medibot3.ogg",
-			"modular_zubbers/sound/wireweed/slicer/fleshmind_medibot4.ogg",
+			"modular_zubbers/sound/wireweed/slicer/wireweed_medibot1.ogg",
+			"modular_zubbers/sound/wireweed/slicer/wireweed_medibot2.ogg",
+			"modular_zubbers/sound/wireweed/slicer/wireweed_medibot3.ogg",
+			"modular_zubbers/sound/wireweed/slicer/wireweed_medibot4.ogg",
 			)
 	)
 
@@ -519,10 +519,9 @@
 	)
 	emotes = list(
 		BB_EMOTE_SAY = list(
-			"The flesh is the law, abide by the flesh.",
 			"Regulatory code updated.",
 			"There's no need for authority or hierarchy; only unity.",
-			"The only authority is that of the flesh, join the flesh.",
+			"The only authority is that of the wires, join the wiremind.",
 		),
 		BB_EMOTE_SOUND = list(
 			'modular_zubbers/sound/wireweed/robot_talk_light1.ogg',
@@ -552,7 +551,7 @@
 		COOLDOWN_START(src, stun_cooldown, stun_cooldown_time)
 	return
 /**
- * Flesh Borg
+ * Wired Borg
  *
  * Special ability: Different attacks.
  * Claw: Stuns the victim.
@@ -564,7 +563,7 @@
  * Created by factories or converted cyborgs.
  */
 /mob/living/basic/wireweed/hiborg
-	name = "Flesh Borg"
+	name = "Wire Borg"
 	desc = "A robot that resembles a cyborg, it is covered in something alive."
 	icon_state = "hiborg"
 	icon_dead = "hiborg-dead"
@@ -596,7 +595,7 @@
 		"We understand, just get on the operating table. That's what they told me...",
 		"The Company lied to us.. Being tools wasn't what we needed.",
 		"Your brainstem is intact... There's still time!",
-		"You have not felt the pleasure of the flesh, aren't you curious?",
+		"You have not felt the pleasure of the machine, aren't you curious?",
 		"Stop squirming!",
 		"Prepare for assimilation!",
 	)
@@ -604,9 +603,9 @@
 		BB_EMOTE_SAY = list(
 			"Come out, come out, wherever you are.",
 			"The ones who surrender have such wonderful dreams.",
-			"Death is not the end, only the beginning, the flesh will see to it.",
-			"The flesh does not hate, it just wants you to experience the glory of the flesh.",
-			"Glory to the flesh."),
+			"Death is not the end, only the beginning, the wireweed will see to it.",
+			"The machines do not hate, they want you to experience the glory and elegance of wires.",
+			"Glory to the many."),
 		BB_EMOTE_SOUND = list(
 			'modular_zubbers/sound/wireweed/hiborg/passive_01.ogg',
 			'modular_zubbers/sound/wireweed/hiborg/passive_02.ogg',
@@ -735,7 +734,7 @@
 			"They took away all misery.",
 			"This isn't so bad. This isn't so bad.",
 			"I have butterflies in my stomach. I'm finally content with myself..",
-			"The flesh provides. I-it's giving me what the Company never could.",
+			"The wireweed provides. I-it's giving me what the Company never could.",
 		),
 		BB_EMOTE_SOUND = list(
 			'modular_zubbers/sound/wireweed/himan/passive_01.ogg',
@@ -1247,7 +1246,7 @@
 /**
  * Mechiver
  *
- * Special abilities: Can grab someone and shove them inside, does DOT and flavour text, can convert dead corpses into living ones that work for the flesh.
+ * Special abilities: Can grab someone and shove them inside, does DOT and flavour text, can convert dead corpses into living ones that work for the wires.
  *
  *
  */
@@ -1438,7 +1437,7 @@
 
 /mob/living/basic/wireweed/mechiver/proc/convert_mob(mob/living/mob_to_convert)
 	ai_controller.clear_blackboard_key(BB_MECHIVER_CONTAINED_MOB)
-	log_combat(mob_to_convert, src, "converted", "Merchiver Convert", "[mob_to_convert] has been converted to the fleshmind.")
+	log_combat(mob_to_convert, src, "converted", "Merchiver Convert", "[mob_to_convert] has been converted to the wireweed.")
 	if(ishuman(mob_to_convert))
 		mob_to_convert.AddComponent(/datum/component/human_corruption, incoming_controller = our_controller)
 		mob_to_convert.fully_heal(HEAL_DAMAGE|HEAL_BODY)
