@@ -309,8 +309,8 @@
 	. = ..()
 	notify_ghosts("New fleshmind core at [get_area(src)]", src)
 	update_appearance()
-	if(!(src in GLOB.fleshmind_cores))
-		GLOB.fleshmind_cores += src
+	if(!(src in GLOB.wireweed_cores))
+		GLOB.wireweed_cores += src
 	SSpoints_of_interest.make_point_of_interest(src)
 	if(spawn_controller)
 		our_controller = new controller_type(src)
@@ -319,7 +319,7 @@
 
 /obj/structure/wireweed/structure/core/Destroy()
 	STOP_PROCESSING(SSobj, src)
-	GLOB.fleshmind_cores -= src
+	GLOB.wireweed_cores -= src
 	return ..()
 
 /obj/structure/wireweed/structure/core/atom_destruction(damage_flag)

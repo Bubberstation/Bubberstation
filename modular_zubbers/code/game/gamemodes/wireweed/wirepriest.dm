@@ -76,7 +76,7 @@
 	player_mind.active = TRUE
 
 	var/spawn_location
-	var/obj/structure/wireweed/structure/core/core = pick(GLOB.fleshmind_cores)
+	var/obj/structure/wireweed/structure/core/core = pick(GLOB.wireweed_cores)
 	var/datum/wireweed_controller/controller = core.our_controller
 	if(core)
 		spawn_location = core.loc

@@ -101,4 +101,4 @@
 #define MECHIVER_CONVERSION_TIME 20 SECONDS // Time to convert someone inside
 #define MECHIVER_CONSUME_COOLDOWN 1 MINUTES // How long it takes to be ready to consume again
 
-GLOBAL_LIST_EMPTY(fleshmind_cores)
+GLOBAL_LIST_EMPTY(wireweed_cores)
