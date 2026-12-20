@@ -1,4 +1,3 @@
-
 /datum/job/wire_priest
 	title = ROLE_WIRE_PRIEST
 

@@ -42,7 +42,6 @@
 	var/datum/antagonist/wire_corrupted/wire_priest/priest_datum = mind.has_antag_datum(/datum/antagonist/wire_corrupted/wire_priest)
 	priest_datum.brain_jack = new_core.our_controller
 	mind.transfer_to(priest)
-	priest_datum.on_gain_physical_state()
 	message_admins("[ADMIN_LOOKUPFLW(priest)] has been made into a physical Wire Priest.")
 	qdel(src)
 
