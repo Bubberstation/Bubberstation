@@ -55,3 +55,22 @@
 	new /obj/item/toy/plush/carpplushie(src)
 	new /obj/item/bedsheet/syndie(src)
 
+/obj/item/storage/box/syndie_kit/imp_hard_spear
+	name = "hardlight spear implant box"
+	desc = "Remember your promise."
+
+/obj/item/storage/box/syndie_kit/imp_hard_spear/PopulateContents()
+	new /obj/item/implanter/hard_spear(src)
+
+/obj/item/storage/box/syndie_kit/imp_hard_spear/bundle
+	name = "hardlight spear implant bundle"
+
+/obj/item/storage/box/syndie_kit/imp_hard_spear/bundle/PopulateContents()
+	for(var/i in 1 to 5)
+		new /obj/item/implanter/hard_spear(src)
+
+/obj/item/storage/box/syndie_kit/imp_hard_spear/max
+	name = "commanding hardlight spear implant box"
+
+/obj/item/storage/box/syndie_kit/imp_hard_spear/max/PopulateContents()
+	new /obj/item/implanter/hard_spear/max(src)
