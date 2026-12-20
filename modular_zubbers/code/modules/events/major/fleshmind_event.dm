@@ -1,7 +1,7 @@
-/datum/round_event_control/fleshmind
-	name = "Fleshmind"
-	description = "Spawns a fleshmind"
-	typepath = /datum/round_event/fleshmind
+/datum/round_event_control/wireweed
+	name = "Wireweed"
+	description = "Spawns a wireweed, a mess of wires that infects metal and flesh alike"
+	typepath = /datum/round_event/wireweed
 	max_occurrences = 1
 	weight = 10
 	min_players = 35
@@ -9,15 +9,15 @@
 	earliest_start = 60 MINUTES
 	track = EVENT_TRACK_MAJOR
 
-/datum/round_event/fleshmind
+/datum/round_event/wireweed
 	fakeable = FALSE
 	announce_when = 200
 	end_when = 201
 
-/datum/round_event/fleshmind/announce(fake)
+/datum/round_event/wireweed/announce(fake)
 	priority_announce("Confirmed outbreak of level CLASSIFIED biohazard aboard [station_name()]. Station quarantine subroutines activated.", "Critical Biohazard Alert", ANNOUNCER_MUTANTS)
 
-/datum/round_event/fleshmind/start()
+/datum/round_event/wireweed/start()
 	var/mob/chosen_one = SSpolling.poll_ghost_candidates(check_jobban = ROLE_WIRE_PRIEST, role = ROLE_WIRE_PRIEST, role_name_text = "Wirepriest eye", amount_to_pick = 1, alert_pic = /obj/structure/wireweed/structure/core)
 	if(isnull(chosen_one))
 		return fallback_spawn() // Fallback raw spawning
@@ -25,7 +25,7 @@
 	new_priest.PossessByPlayer(chosen_one.key)
 	qdel(chosen_one)
 
-/datum/round_event/fleshmind/proc/fallback_spawn()
+/datum/round_event/wireweed/proc/fallback_spawn()
 	var/turf/current_turf = get_turf(src)
 
 	if(wireweed_is_valid_turf(current_turf))
@@ -34,7 +34,7 @@
 	var/turf/spawn_turf = wireweed_get_valid_loc()
 
 	if(!spawn_turf)
-		CRASH("Fleshmind failed to pick a valid turf!")
+		CRASH("Wireweed failed to pick a valid turf!")
 
 	new /obj/structure/wireweed/structure/core(spawn_turf)
 
@@ -49,7 +49,7 @@
 		/area/station/science/xenobiology,
 		/area/station/construction/mining/aux_base,
 		/area/station/service/chapel/office,
-		/area/station/security/prison/garden, // Who out here growing their fleshmind
+		/area/station/security/prison/garden, // Who out here growing their wireweed
 		/area/station/science/circuits,
 		/area/station/service/kitchen/coldroom, // Unlikely, but still
 		/area/station/medical/chemistry, // These are super isolated on some stations
