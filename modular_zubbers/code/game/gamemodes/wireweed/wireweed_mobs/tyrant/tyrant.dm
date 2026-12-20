@@ -4,7 +4,7 @@
 	icon = 'modular_zubbers/icons/wireweed/tyrant.dmi'
 	icon_state = "tyrant"
 	icon_dead = "tyrant_dead"
-	ai_controller = /datum/ai_controller/basic_controller/fleshmind/tyrant
+	ai_controller = /datum/ai_controller/basic_controller/wireweed/tyrant
 	health = 2000
 	maxHealth = 2000
 	speed = 6
