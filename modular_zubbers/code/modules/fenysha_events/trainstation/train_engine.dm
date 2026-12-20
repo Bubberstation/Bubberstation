@@ -285,7 +285,7 @@
 
 /obj/machinery/power/train_turbine/core_rotor/end_processing()
 	. = ..()
-	soundloop.stop()
+	soundloop?.stop()
 
 /obj/machinery/power/train_turbine/core_rotor/is_active()
 	return active
@@ -641,22 +641,71 @@
 			return TRUE
 
 
+/datum/asset/simple/train_turbine_guide
+	assets = list(
+		"train_turbine_heaters.png" = 'modular_zubbers/icons/fenysha_events/guides/train_turbine_heaters.png',
+		"train_turbine_power.png" = 'modular_zubbers/icons/fenysha_events/guides/train_turbine_power.png',
+	)
+
 /obj/item/paper/guides/jobs/atmos/train_turbine
 	name = "Paper - \"Quick Guide to the Train Turbine!\""
-	default_raw_text = "<B>How to operate the train's steam turbine</B><BR>\
-	- Secure a canister of hot water vapor with a wrench in front of the inlet compressor.<BR>\
-	- Turn on the temperature heaters, activate the pump, and set the required pressure depending on the desired power output.<BR>\
-	- For water recirculation: pry open the floor with a crowbar and make sure the liquid pipes are connected to the stator outlet.<BR>\
-	- Replace the standard outlet with the special turbine outlet (using a wrench).<BR>\
-	- Load plasma sheets into the heaters, connect the water supply from the north.<BR>\
-	- The heaters convert liquid water back into steam.<BR>\
-	- Use the control console: the turbine spins as fast as the steam pushed into it. Throttle it with the intake regulator, and close the regulator to stop.<BR>\
-	- Balance power and temperature - overheating quickly destroys the turbine!<BR>\
-	- There is an emergency vent for rapid cooling.<BR>\
-	- The turbine returns cooled water for reuse.<BR>\
-	- Upgraded parts: the compressor gives more RPM from the same steam, the rotor raises the safe RPM, the stator gives more power per RPM and loses less water.<BR>\
-	- The steam must be hot enough (>400K), otherwise the compressor won't accept it.<BR>\
-	- Special acceleration mechanism: every 15 minutes of continuous operation, power increases by 10%."
+
+/obj/item/paper/guides/jobs/atmos/train_turbine/Initialize(mapload)
+	. = ..()
+	// advanced_html keeps the images and inline styles
+	add_raw_text(guide_text(), advanced_html = TRUE)
+	update_appearance()
+
+/obj/item/paper/guides/jobs/atmos/train_turbine/ui_assets(mob/user)
+	return ..() + get_asset_datum(/datum/asset/simple/train_turbine_guide)
+
+/obj/item/paper/guides/jobs/atmos/train_turbine/proc/guide_text()
+	var/list/urls = get_asset_datum(/datum/asset/simple/train_turbine_guide).get_url_mappings()
+	var/heaters_url = urls["train_turbine_heaters.png"]
+	var/power_url = urls["train_turbine_power.png"]
+	var/list/html = list(
+		"<div style='font-family:Verdana,sans-serif;font-size:12px;line-height:1.4'>",
+		"<div style='text-align:center;font-size:18px;font-weight:bold'>Train Steam Turbine</div>",
+		"<div style='text-align:center;font-size:11px;color:#555;margin-bottom:8px'>Quick operating guide</div>",
+		"The turbine turns hot steam into power and condenses it back into water. The plasma heaters boil that water into steam again, so it runs in a loop.",
+		"<div style='font-size:15px;font-weight:bold;border-bottom:2px solid #444;margin:14px 0 6px;padding-bottom:2px'>1. Make steam</div>",
+		"<div style='text-align:center;margin:8px 0'><img src='[heaters_url]' style='width:250px;border:2px solid #444;border-radius:4px'><div style='font-size:11px;font-style:italic;color:#555;margin-top:3px'>Plasma heaters beside the canister port. White ducts bring water in, purple pipes carry steam out.</div></div>",
+		"<ul style='margin:4px 0;padding-left:20px'>",
+		"<li>Wrench a water vapor canister onto the port by the heaters and open its valve. This fills the loop the first time.</li>",
+		"<li>Load plasma sheets into each heater, up to 50.</li>",
+		"<li>Click a heater to switch it on. It stays on and runs whenever it has power, plasma and at least 10u of water.</li>",
+		"<li>The compressor rejects steam colder than 400 K. Hotter steam gives more RPM.</li>",
+		"</ul>",
+		"<div style='font-size:15px;font-weight:bold;border-bottom:2px solid #444;margin:14px 0 6px;padding-bottom:2px'>2. Feed the turbine</div>",
+		"<div style='text-align:center;margin:8px 0'><img src='[power_url]' style='width:250px;border:2px solid #444;border-radius:4px'><div style='font-size:11px;font-style:italic;color:#555;margin-top:3px'>The steam pump (centre) feeds the turbine. The SMES units on the right store its output.</div></div>",
+		"<ul style='margin:4px 0;padding-left:20px'>",
+		"<li>Turn on the steam pump and raise its pressure.</li>",
+		"<li>The more steam is pushed in, the faster the turbine spins and the more power it makes.</li>",
+		"<li>The pump is the throttle: lower the pressure to slow down.</li>",
+		"</ul>",
+		"<div style='font-size:15px;font-weight:bold;border-bottom:2px solid #444;margin:14px 0 6px;padding-bottom:2px'>3. Control console</div>",
+		"<ul style='margin:4px 0;padding-left:20px'>",
+		"<li>Switch the turbine on. RPM follows the steam flow, there is no target to set.</li>",
+		"<li>The intake regulator sets how hard the compressor draws from the pipe. 0% closes it.</li>",
+		"<li>To shut down: close the regulator, wait for 0 RPM, then switch off.</li>",
+		"</ul>",
+		"<div style='font-size:15px;font-weight:bold;border-bottom:2px solid #444;margin:14px 0 6px;padding-bottom:2px'>4. Water return</div>",
+		"<ul style='margin:4px 0;padding-left:20px'>",
+		"<li>The stator condenses used steam and sends the water back to the heaters through the fluid ducts. Keep them connected.</li>",
+		"<li>A stock stator returns 90% of the water. When the steam flow drops, add another canister.</li>",
+		"</ul>",
+		"<div style='border-left:5px solid #b00;background:#f6dcdc;padding:6px 8px;margin:10px 0'><b>DANGER</b><br>Above 90% of maximum RPM the rotor takes damage. At 0% integrity it explodes. Watch the integrity bar and throttle back.</div>",
+		"<div style='font-size:15px;font-weight:bold;border-bottom:2px solid #444;margin:14px 0 6px;padding-bottom:2px'>Upgrades</div>",
+		"<table style='border-collapse:collapse;width:100%'>",
+		"<tr><td style='border:1px solid #888;padding:3px 6px'><b>Compressor</b></td><td style='border:1px solid #888;padding:3px 6px'>More RPM from the same steam</td></tr>",
+		"<tr><td style='border:1px solid #888;padding:3px 6px'><b>Rotor</b></td><td style='border:1px solid #888;padding:3px 6px'>Higher maximum RPM</td></tr>",
+		"<tr><td style='border:1px solid #888;padding:3px 6px'><b>Stator</b></td><td style='border:1px solid #888;padding:3px 6px'>More power per RPM, less water lost</td></tr>",
+		"</table>",
+		"<div style='margin-top:4px'>With the turbine off: screwdriver the panel open, right-click with a crowbar to pull the part, use the sheets it asks for on it, then put it back and close the panel.</div>",
+		"<div style='border-left:5px solid #06c;background:#dce9f6;padding:6px 8px;margin:10px 0'><b>TIP</b><br>Power climbs by 10% for every 15 minutes of continuous running.</div>",
+		"</div>",
+	)
+	return html.Join()
 
 #undef PRESSURE_MAX
 #undef MINIMUM_TURBINE_PRESSURE

@@ -115,6 +115,9 @@
 		/datum/design/board/train_turbine_stator,
 		/datum/design/board/train_turbine_console,
 		/datum/design/board/train_heater,
+		/datum/design/turbine_part_compressor,
+		/datum/design/turbine_part_rotor,
+		/datum/design/turbine_part_stator,
 	))
 		LAZYSET(unlocked_designs, design_path, TRUE)
 

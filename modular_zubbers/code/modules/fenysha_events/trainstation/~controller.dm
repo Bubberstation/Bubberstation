@@ -633,6 +633,7 @@ SUBSYSTEM_DEF(train_controller)
 		for(var/datum/train_station/next in loaded_station.possible_next)
 			data["possible_next"] += list(list(
 				"name" = next.name,
+				"ref" = REF(next),
 				"type" = "[next.type]"
 			))
 
@@ -702,20 +703,7 @@ SUBSYSTEM_DEF(train_controller)
 				return
 			usr.client.debug_variables(src)
 		if("choose_next")
-			var/raw_id = params["station_type"]
-			if(!istext(raw_id))
-				return
-
-			var/station_path_text = raw_id
-			var/hash_pos = findtext(raw_id, "#")
-			if(hash_pos)
-				station_path_text = copytext(raw_id, 1, hash_pos)
-
-			var/station_type = text2path(station_path_text)
-			if(!station_type)
-				return
-
-			var/datum/train_station/next = locate(station_type) in known_stations
+			var/datum/train_station/next = locate(params["station_ref"]) in known_stations
 			if(next && loaded_station && (next in loaded_station.possible_next))
 				planned_to_load = next
 			return TRUE

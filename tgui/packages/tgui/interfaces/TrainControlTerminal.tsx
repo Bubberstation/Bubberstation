@@ -85,6 +85,7 @@ export interface MapData {
 
 export interface PossibleNextStation {
   name: string;
+  ref: string;
   type: string;
 }
 
@@ -1240,10 +1241,8 @@ const SelectedStationPanel = (props: SelectedStationPanelProps) => (
       </LabeledList.Item>
     </LabeledList>
     {!props.read_only &&
-      (() => {
-        const base = props.selectedObject.id.split('#')[0];
-        return props.possibleSet.has(base);
-      })() &&
+      !!props.selectedObject.station_ref &&
+      props.possibleSet.has(props.selectedObject.station_ref) &&
       !props.is_moving && (
         <Button
           mt={2}
@@ -1260,17 +1259,17 @@ const SelectedStationPanel = (props: SelectedStationPanelProps) => (
 
 type PossibleNextListProps = {
   possible_next: PossibleNextStation[];
-  onChoose: (type: string) => void;
+  onChoose: (ref: string) => void;
 };
 
 const PossibleNextList = (props: PossibleNextListProps) => (
   <Section title="Possible Destinations">
     {props.possible_next.map((st) => (
       <Button
-        key={st.type}
+        key={st.ref}
         fluid
         mt={0.5}
-        onClick={() => props.onChoose(st.type)}
+        onClick={() => props.onChoose(st.ref)}
       >
         → {st.name}
       </Button>
@@ -1697,7 +1696,7 @@ export const TrainControlTerminal = () => {
   } | null>(null);
   const [nodeDragging, setNodeDragging] = useState(false);
 
-  const possibleSet = new Set(possible_next.map((s) => s.type));
+  const possibleSet = new Set(possible_next.map((s) => s.ref));
   const selectedObject = map_data.objects.find((o) => o.id === selectedId);
 
   // Track the viewport size so we can center on the train precisely.
@@ -1897,9 +1896,9 @@ export const TrainControlTerminal = () => {
 
   const setAsNext = () => {
     if (!selectedObject) return;
-    const base = selectedObject.id.split('#')[0];
-    if (!possibleSet.has(base)) return;
-    act('choose_next', { station_type: selectedObject.id });
+    const ref = selectedObject.station_ref;
+    if (!ref || !possibleSet.has(ref)) return;
+    act('choose_next', { station_ref: ref });
     setSelectedId(null);
   };
 
@@ -2124,10 +2123,10 @@ export const TrainControlTerminal = () => {
             {!is_moving && possible_next.length > 0 && (
               <PossibleNextList
                 possible_next={possible_next}
-                onChoose={(type) => {
-                  act('choose_next', { station_type: type });
-                  const obj = map_data.objects.find((o) =>
-                    o.id.startsWith(type),
+                onChoose={(ref) => {
+                  act('choose_next', { station_ref: ref });
+                  const obj = map_data.objects.find(
+                    (o) => o.station_ref === ref,
                   );
                   setSelectedId(obj ? obj.id : null);
                 }}

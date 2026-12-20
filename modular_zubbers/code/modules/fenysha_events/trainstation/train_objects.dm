@@ -439,20 +439,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/button/auto_detect, 24)
 				TC.stop_moving()
 			return TRUE
 		if("choose_next")
-			var/raw_id = params["station_type"]
-			if(!istext(raw_id))
-				return
-
-			var/station_path_text = raw_id
-			var/hash_pos = findtext(raw_id, "#")
-			if(hash_pos)
-				station_path_text = copytext(raw_id, 1, hash_pos)
-
-			var/station_type = text2path(station_path_text)
-			if(!station_type)
-				return
-
-			var/datum/train_station/next = locate(station_type) in TC.known_stations
+			var/datum/train_station/next = locate(params["station_ref"]) in TC.known_stations
 			if(!next || !TC.loaded_station || !(next in TC.loaded_station.possible_next))
 				return
 			TC.planned_to_load = next
