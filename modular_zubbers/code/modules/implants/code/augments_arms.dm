@@ -185,7 +185,7 @@
 
 /obj/item/melee/implantarmblade/shield/proc/dual_saya_check(mob/living/user)
 	var/equipped_shields = 0
-	for(var/obj/item/melee/implantarmblade/shield/saya in user.get_held_items)
+	for(var/obj/item/melee/implantarmblade/shield/saya in user.get_all_held_items())
 		equipped_shields++
 		if(equipped_shields >= 2)
 			return TRUE
@@ -216,7 +216,7 @@
 
 /datum/status_effect/shield_mantis_defense/on_apply()
 	. = ..()
-	for(var/obj/item/melee/implantarmblade/shield/saya in owner.get_held_items)
+	for(var/obj/item/melee/implantarmblade/shield/saya in owner.get_all_held_items())
 		saya.block_chance += 50
 		active_sayas += saya
 	owner.add_movespeed_modifier(/datum/movespeed_modifier/shield_blades)

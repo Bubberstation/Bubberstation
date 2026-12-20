@@ -233,8 +233,8 @@ GLOBAL_VAR_INIT(changeling_zombies_detected,FALSE)
 	host.drop_all_held_items()
 
 	//Give armblades.
-	for(var/hand_index=1,hand_index<=length(host.get_held_items),hand_index++)
-		generate_armblade(host,hand_index)
+	for(var/hand_index in 1 to host.get_num_held_items())
+		generate_armblade(host, hand_index)
 
 	//Give suit.
 	if(host.wear_suit)
