@@ -117,7 +117,7 @@
 /obj/item/organ/cyberimp/arm/toolkit/armblade/shield
 	name = "S.A.Y.A. arm defense system implants"
 	desc = "Shield blade implants that allow user to block upcoming attacks at the cost of mobility and offense."
-	items_to_create = list(/obj/item/melee/implantarmblade/shield)
+	items_list = list(/obj/item/melee/implantarmblade/shield)
 	icon = 'modular_zubbers/icons/obj/implants/SAYA_armblade.dmi'
 	icon_state = "shield_mantis"
 
