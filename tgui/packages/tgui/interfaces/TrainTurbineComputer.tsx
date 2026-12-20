@@ -9,6 +9,7 @@ import {
   Section,
   Slider,
 } from 'tgui-core/components';
+import type { BooleanLike } from 'tgui-core/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -31,6 +32,8 @@ interface TurbineData {
   compressor_too_cold: boolean;
   regulator: number;
   steam_flow: number;
+  low_flow: BooleanLike;
+  vent_ready: BooleanLike;
 }
 
 export const TrainTurbineComputer = () => {
@@ -52,6 +55,8 @@ export const TrainTurbineComputer = () => {
     water_output_rate,
     regulator,
     steam_flow,
+    low_flow,
+    vent_ready,
   } = data;
 
   if (!connected) {
@@ -166,6 +171,13 @@ export const TrainTurbineComputer = () => {
                     />{' '}
                     mol/s
                   </Box>
+                  {!!low_flow && (
+                    <Box color="average" fontSize="0.9rem" textAlign="center">
+                      <Icon name="triangle-exclamation" mr={1} />
+                      Too little steam to spin up. Raise the pump pressure or
+                      open the intake regulator.
+                    </Box>
+                  )}
                 </LabeledList.Item>
 
                 <LabeledList.Item>
@@ -174,7 +186,7 @@ export const TrainTurbineComputer = () => {
                     color="bad"
                     icon="exclamation-triangle"
                     onClick={() => act('emergency_vent')}
-                    disabled={!active}
+                    disabled={!active || !vent_ready}
                     fluid
                   />
                 </LabeledList.Item>

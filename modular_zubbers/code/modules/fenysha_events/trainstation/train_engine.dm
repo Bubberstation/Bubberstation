@@ -183,11 +183,11 @@
 	/// Pressure after the compressor
 	var/compressor_pressure = MINIMUM_TURBINE_PRESSURE
 	/// Atmos connector for the inlet pipes
-	var/datum/gas_machine_connector/connector
+	var/datum/gas_machine_connector/reversed/connector
 
 /obj/machinery/power/train_turbine/inlet_compressor/post_machine_initialize()
 	. = ..()
-	connector = new /datum/gas_machine_connector/reversed(loc, src, null, CELL_VOLUME * 0.5)
+	connector = new(loc, src, null, CELL_VOLUME * 0.5)
 
 /obj/machinery/power/train_turbine/inlet_compressor/Destroy()
 	QDEL_NULL(connector)
@@ -256,6 +256,8 @@
 	var/stator_tier_bonus = 0.25
 	/// Steam through the rotor in moles/second, readout only
 	var/steam_flow_rate = 0
+	/// Steam flow below this shows a low flow warning on the console
+	var/low_flow_threshold = 10
 	/// Water pushed to the outlet in units/second, readout only
 	var/water_output_rate = 0
 
@@ -266,6 +268,7 @@
 
 	COOLDOWN_DECLARE(turbine_damage_alert)
 	COOLDOWN_DECLARE(turbine_effects_update)
+	COOLDOWN_DECLARE(emergency_vent_cd)
 
 /obj/machinery/power/train_turbine/core_rotor/Initialize(mapload)
 	. = ..()
@@ -450,13 +453,22 @@
 
 
 /obj/machinery/power/train_turbine/core_rotor/proc/emergency_vent()
-	if(!active || !turbine)
-		return
-	/*
-	if(full_dump)
-		rpm *= 0.5  // Sharp drop in RPM
-		balloon_alert_to_viewers("emergency vent activated!")
-	*/
+	if(!active || QDELETED(compressor))
+		return FALSE
+	if(!COOLDOWN_FINISHED(src, emergency_vent_cd))
+		return FALSE
+	COOLDOWN_START(src, emergency_vent_cd, 30 SECONDS)
+
+	var/turf/vent_turf = get_turf(compressor)
+	var/obj/machinery/atmospherics/components/unary/inlet = compressor.connector?.gas_connector
+	var/datum/pipeline/inlet_line = inlet?.parents[1]
+	for(var/datum/gas_mixture/steam as anything in list(compressor.machine_gasmix, inlet?.airs[1], inlet_line?.air))
+		if(steam)
+			vent_turf.assume_air(steam.remove_ratio(1))
+	rpm *= 0.5
+	playsound(src, 'sound/machines/clockcult/steam_whoosh.ogg', 75, TRUE)
+	balloon_alert_to_viewers("emergency vent!")
+	return TRUE
 
 
 /obj/machinery/power/train_turbine/core_rotor/proc/apply_thrust_to_train()
@@ -605,6 +617,8 @@
 
 	.["regulator"] = main_control.compressor ? main_control.compressor.intake_regulator : 0
 	.["steam_flow"] = main_control.steam_flow_rate
+	.["low_flow"] = main_control.active && !.["compressor_too_cold"] && main_control.steam_flow_rate < main_control.low_flow_threshold
+	.["vent_ready"] = COOLDOWN_FINISHED(main_control, emergency_vent_cd)
 	.["water_production"] = main_control.water_production_rate
 
 
@@ -645,6 +659,7 @@
 	assets = list(
 		"train_turbine_heaters.png" = 'modular_zubbers/icons/fenysha_events/guides/train_turbine_heaters.png',
 		"train_turbine_power.png" = 'modular_zubbers/icons/fenysha_events/guides/train_turbine_power.png',
+		"train_turbine_console.png" = 'modular_zubbers/icons/fenysha_events/guides/train_turbine_console.png',
 	)
 
 /obj/item/paper/guides/jobs/atmos/train_turbine
@@ -660,9 +675,11 @@
 	return ..() + get_asset_datum(/datum/asset/simple/train_turbine_guide)
 
 /obj/item/paper/guides/jobs/atmos/train_turbine/proc/guide_text()
-	var/list/urls = get_asset_datum(/datum/asset/simple/train_turbine_guide).get_url_mappings()
+	var/datum/asset/simple/train_turbine_guide/images = get_asset_datum(/datum/asset/simple/train_turbine_guide)
+	var/list/urls = images.get_url_mappings()
 	var/heaters_url = urls["train_turbine_heaters.png"]
 	var/power_url = urls["train_turbine_power.png"]
+	var/console_url = urls["train_turbine_console.png"]
 	var/list/html = list(
 		"<div style='font-family:Verdana,sans-serif;font-size:12px;line-height:1.4'>",
 		"<div style='text-align:center;font-size:18px;font-weight:bold'>Train Steam Turbine</div>",
@@ -684,9 +701,21 @@
 		"<li>The pump is the throttle: lower the pressure to slow down.</li>",
 		"</ul>",
 		"<div style='font-size:15px;font-weight:bold;border-bottom:2px solid #444;margin:14px 0 6px;padding-bottom:2px'>3. Control console</div>",
+		"<div style='text-align:center;margin:8px 0'><img src='[console_url]' style='width:100%;border:2px solid #444;border-radius:4px'><div style='font-size:11px;font-style:italic;color:#555;margin-top:3px'>The turbine control console.</div></div>",
+		"<table style='border-collapse:collapse;width:100%;margin-top:6px'>",
+		"<tr><td style='border:1px solid #888;padding:3px 6px;white-space:nowrap'><b>Power</b></td><td style='border:1px solid #888;padding:3px 6px'>Switches the turbine on and off. It can only be switched off at 0 RPM. A red note here means the steam at the inlet is colder than 400 K.</td></tr>",
+		"<tr><td style='border:1px solid #888;padding:3px 6px;white-space:nowrap'><b>Integrity</b></td><td style='border:1px solid #888;padding:3px 6px'>Rotor health. It drops while over 90% of maximum RPM, and at 0% the rotor explodes.</td></tr>",
+		"<tr><td style='border:1px solid #888;padding:3px 6px;white-space:nowrap'><b>Power Output</b></td><td style='border:1px solid #888;padding:3px 6px'>Power the turbine is making right now.</td></tr>",
+		"<tr><td style='border:1px solid #888;padding:3px 6px;white-space:nowrap'><b>Intake Regulator</b></td><td style='border:1px solid #888;padding:3px 6px'>How hard the compressor draws steam from the pipe. 0% closes the intake.</td></tr>",
+		"<tr><td style='border:1px solid #888;padding:3px 6px;white-space:nowrap'><b>Steam Flow</b></td><td style='border:1px solid #888;padding:3px 6px'>Steam passing through the rotor. RPM follows this number.</td></tr>",
+		"<tr><td style='border:1px solid #888;padding:3px 6px;white-space:nowrap'><b>Emergency Gas Vent</b></td><td style='border:1px solid #888;padding:3px 6px'>Dumps the steam at the inlet into the room and halves the RPM. The steam is hot and any water in it is lost.</td></tr>",
+		"<tr><td style='border:1px solid #888;padding:3px 6px;white-space:nowrap'><b>RPM and bar</b></td><td style='border:1px solid #888;padding:3px 6px'>Current speed against the rotor's maximum. The bar reads OVERLOAD past the maximum.</td></tr>",
+		"<tr><td style='border:1px solid #888;padding:3px 6px;white-space:nowrap'><b>Temperatures</b></td><td style='border:1px solid #888;padding:3px 6px'>Steam temperature in the compressor and rotor temperature vs it's limit</td></tr>",
+		"<tr><td style='border:1px solid #888;padding:3px 6px;white-space:nowrap'><b>Compressor</b></td><td style='border:1px solid #888;padding:3px 6px'>Steam pressure inside the compressor.</td></tr>",
+		"<tr><td style='border:1px solid #888;padding:3px 6px;white-space:nowrap'><b>Water Output</b></td><td style='border:1px solid #888;padding:3px 6px'>Water being sent back to the heaters. Buffered is water still waiting in the stator.</td></tr>",
+		"</table>",
 		"<ul style='margin:4px 0;padding-left:20px'>",
 		"<li>Switch the turbine on. RPM follows the steam flow, there is no target to set.</li>",
-		"<li>The intake regulator sets how hard the compressor draws from the pipe. 0% closes it.</li>",
 		"<li>To shut down: close the regulator, wait for 0 RPM, then switch off.</li>",
 		"</ul>",
 		"<div style='font-size:15px;font-weight:bold;border-bottom:2px solid #444;margin:14px 0 6px;padding-bottom:2px'>4. Water return</div>",
@@ -752,6 +781,8 @@
 	var/obj/item/stack/sheet/mineral/plasma/plasma_stack
 	/// Maximum number of plasma sheets the heater can hold
 	var/max_plasma_sheets = 50
+	/// Fraction left of the sheet being burned, keeps the stack in whole sheets
+	var/burning_sheet = 0
 
 /obj/machinery/plumbing/train_heater/Initialize(mapload)
 	. = ..()
@@ -793,6 +824,8 @@
 /obj/machinery/plumbing/train_heater/attackby(obj/item/item, mob/user, params)
 	if(istype(item, /obj/item/stack/sheet/mineral/plasma))
 		var/obj/item/stack/sheet/mineral/plasma/incoming = item
+		if(QDELETED(plasma_stack))
+			plasma_stack = null
 		var/current_amount = plasma_stack?.amount || 0
 		var/free_space = max_plasma_sheets - current_amount
 		if(free_space <= 0)
@@ -843,7 +876,7 @@
 		return "not anchored!"
 	if(!powered(ignore_use_power = TRUE))
 		return "no power!"
-	if(QDELETED(plasma_stack) || plasma_stack.amount <= 0)
+	if(burning_sheet <= 0 && (QDELETED(plasma_stack) || plasma_stack.amount <= 0))
 		return "no plasma fuel!"
 	if(!reagents.has_reagent(/datum/reagent/water, 10))
 		return "no water!"
@@ -860,8 +893,13 @@
 			end_processing()
 		return
 
-	var/plasma_consumed = min(PLASMA_SHEET_CONSUMPTION_RATE * seconds_per_tick, plasma_stack.amount)
-	plasma_stack.use(plasma_consumed)
+	var/plasma_consumed = PLASMA_SHEET_CONSUMPTION_RATE * seconds_per_tick
+	if(burning_sheet < plasma_consumed && plasma_stack?.use(1))
+		burning_sheet += 1
+		if(QDELETED(plasma_stack))
+			plasma_stack = null
+	plasma_consumed = min(plasma_consumed, burning_sheet)
+	burning_sheet -= plasma_consumed
 	var/energy_generated = plasma_consumed * PLASMA_SHEET_BURN_ENERGY
 
 	if(temperature < target_temperature)
