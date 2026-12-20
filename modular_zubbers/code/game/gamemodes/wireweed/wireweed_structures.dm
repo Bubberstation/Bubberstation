@@ -70,7 +70,7 @@
 	. = ..()
 	if(user.has_faction(FACTION_WIREWEED) && converted_desc)
 		var/composed_message
-		composed_message = "Being one with the <b>flesh</b> tells you that: <br>"
+		composed_message = "Being one with the <b>wireweed</b> tells you that: <br>"
 		composed_message += converted_desc
 		. += composed_message
 
@@ -270,7 +270,7 @@
  *
  * This is simply the holder for the controller datum, however, has some cool interactions.
  *
- * There can be more than one core in the flesh.
+ * There can be more than one core.
  */
 /obj/structure/wireweed/structure/core
 	name = "\improper UNASSIGNED Processor Unit"
@@ -541,7 +541,7 @@
 						if(prob(50))
 							word = pick("CORRUPTED", "DESTROYED", "SIMULATED", "SYMBIOSIS", "UTILIZED", "REMOVED", "ACQUIRED", "UPGRADED")
 						else
-							word = pick("CRAVEN", "FLESH", "PROGRESS", "ABOMINATION", "ENSNARED", "ERROR", "FAULT")
+							word = pick("CRAVEN", "PROGRESS", "ABOMINATION", "ENSNARED", "ERROR", "FAULT")
 			if(word_num != msg_words.len)
 				word += " "
 			msg += word

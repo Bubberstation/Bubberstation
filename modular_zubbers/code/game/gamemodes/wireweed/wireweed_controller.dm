@@ -339,7 +339,7 @@
 	addtimer(CALLBACK(src, PROC_REF(wireweed_end_final)), 1 MINUTES, TIMER_CLIENT_TIME)
 
 /datum/wireweed_controller/proc/wireweed_end_final()
-	priority_announce("ERROR, SHUTTLE NAVIGATION SUBROUTINES SUBVERTED. %$%$£%$^^&^^ H%AD TO EVA%UA£ION, SPREAD THE FLESH!", "&^$^£&&*$&£", ANNOUNCER_ICARUS)
+	priority_announce("ERROR, SHUTTLE NAVIGATION SUBROUTINES SUBVERTED. %$%$£%$^^&^^ H%AD TO EVA%UA£ION, SPREAD THE LOVE OF THE MANY!", "&^$^£&&*$&£", ANNOUNCER_ICARUS)
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(play_cinematic), /datum/cinematic/wireweed, world, CALLBACK(src, PROC_REF(wireweed_call_shuttle))), 15 SECONDS, TIMER_CLIENT_TIME)
 
 /datum/wireweed_controller/proc/wireweed_call_shuttle()

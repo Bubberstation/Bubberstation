@@ -38,7 +38,7 @@
 
 	var/mob/living/carbon/human/infected_human = parent
 
-	to_chat(infected_human, span_hypnophrase("Your mind feels at ease, your mind feels one with the flesh."))
+	to_chat(infected_human, span_hypnophrase("Your mind feels at ease, your mind feels one with the wireweed."))
 	to_chat(infected_human, span_userdanger("IMPORTANT INFO, MUST READ: [WIREWEED_CONTROLLED_MOB_POLICY]"))
 
 	RegisterSignal(infected_human, COMSIG_ATOM_UPDATE_OVERLAYS, PROC_REF(update_parent_overlays))

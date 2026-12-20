@@ -25,7 +25,7 @@ export const AntagInfoWirePriest = (props) => {
                     entities, structures, mobs are your ally. You must not
                     attack them. You must roleplay that you are part of the
                     wireweed. Your number one goal is converting other hosts and
-                    spreading the flesh.
+                    spreading the wire corruption.
                   </BlockQuote>
                 </Stack.Item>
                 <Stack.Divider />
@@ -37,19 +37,19 @@ export const AntagInfoWirePriest = (props) => {
                   <br />
                   <br />
                   <span style={tipstyle}>Defend:&ensp;</span>
-                  Call flesh reinforcements and use your knife to defend the
-                  your core. Remember, if you die, you will no longer be loyal
-                  to your precious wireweed, protecct it with your life.
+                  Call reinforcements and use your stagg to defend the your
+                  core. Remember, if you die, you will no longer be loyal to
+                  your precious wireweed, protecct it with your life.
                   <br />
                   <br />
                   <span style={tipstyle}>Convert:&ensp;</span>
                   Convert station dwellers with mechivers, rally them using the
-                  call flesh reinforcements ability. You may be weak alone, but
-                  with numbers you can easily overwhelm the crew.
+                  call reinforcements ability. You may be weak alone, but with
+                  numbers you can easily overwhelm the crew.
                   <br />
                   <br />
                   <span style={tipstyle}>Communicate:&ensp;</span>
-                  Speak with your fellow enlightened ones using your flesh chat
+                  Speak with your fellow enlightened ones using your chat
                   ability. Communication is key afterall.
                 </Stack.Item>
               </Stack>

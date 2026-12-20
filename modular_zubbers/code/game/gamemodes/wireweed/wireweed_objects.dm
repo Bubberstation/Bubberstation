@@ -1,7 +1,7 @@
 // Wire Priest Robes
 /obj/item/clothing/suit/hooded/techpriest/wireweed
 	name = "wire priest's robes"
-	desc = "The flesh does not discriminate. Join the flesh."
+	desc = "The machine does not discriminate. Join the many."
 	icon_state = "wirepriest"
 	icon = 'modular_zubbers/icons/wireweed/wireweed_clothing.dmi'
 	worn_icon = 'modular_zubbers/icons/wireweed/wireweed_clothing_worn.dmi'
@@ -12,7 +12,7 @@
 	name = "wire priest's hood"
 	icon = 'modular_zubbers/icons/wireweed/wireweed_clothing.dmi'
 	worn_icon = 'modular_zubbers/icons/wireweed/wireweed_clothing_worn.dmi'
-	desc = "The flesh does not discriminate. Join the flesh."
+	desc = "The machine does not discriminate. Join the many."
 	icon_state = "wirepriesthood"
 	armor_type = /datum/armor/head_helmet
 	flash_protect = FLASH_PROTECTION_WELDER

@@ -33,7 +33,7 @@
 	"We can help you, just lay down where you are.", \
 	"We felt so lonely before, don't you ever feel that way?", \
 	"We want to help you, but you have to work with us.", \
-	"You're not part of the flesh, but it's not hard to join...", \
+	"You're not part of the many, but it's not hard to join...", \
 	"I-I'm not some tool, I can think for myself.",)
 
 #define PAIN_RESPONSE_EMOTES list("starts crying.", \
