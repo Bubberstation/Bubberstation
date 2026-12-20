@@ -2,11 +2,11 @@
 	/// A hard ref to our controller.
 	var/datum/wireweed_controller/our_controller
 	var/static/list/actions_to_give = list(
-		/datum/action/cooldown/fleshmind_create_structure,
-		/datum/action/cooldown/fleshmind_create_structure/basic,
-		/datum/action/cooldown/fleshmind_plant_weeds,
-		/datum/action/cooldown/fleshmind_flesh_call,
-		/datum/action/innate/fleshmind_flesh_chat,
+		/datum/action/cooldown/wireweed_create_structure,
+		/datum/action/cooldown/wireweed_create_structure/basic,
+		/datum/action/cooldown/wireweed_plant_weeds,
+		/datum/action/cooldown/wireweed_wire_call,
+		/datum/action/innate/wireweed_wire_chat,
 
 	)
 	var/list/granted_actions = list()

@@ -65,11 +65,11 @@
 	COOLDOWN_DECLARE(special_ability_cooldown)
 	/// Default actions to give the mob
 	var/static/list/default_actions = list(
-		/datum/action/cooldown/fleshmind_create_structure,
-		/datum/action/cooldown/fleshmind_create_structure/basic,
-		/datum/action/cooldown/fleshmind_plant_weeds,
-		/datum/action/cooldown/fleshmind_flesh_call,
-		/datum/action/innate/fleshmind_flesh_chat,
+		/datum/action/cooldown/wireweed_create_structure,
+		/datum/action/cooldown/wireweed_create_structure/basic,
+		/datum/action/cooldown/wireweed_plant_weeds,
+		/datum/action/cooldown/wireweed_wire_call,
+		/datum/action/innate/wireweed_wire_chat,
 	)
 
 

@@ -1,4 +1,4 @@
-/datum/action/cooldown/fleshmind_create_structure
+/datum/action/cooldown/wireweed_create_structure
 	name = "Create Tech Structure"
 	desc = "Creates a tech structure of your choice at your location(must be on wireweed)."
 	background_icon_state = "bg_fugu"
@@ -13,7 +13,7 @@
 		/obj/structure/wireweed/structure/turret,
 	)
 
-/datum/action/cooldown/fleshmind_create_structure/Activate(atom/target)
+/datum/action/cooldown/wireweed_create_structure/Activate(atom/target)
 	var/datum/component/human_corruption/our_component = owner.GetComponent(/datum/component/human_corruption)
 	if(!our_component?.our_controller)
 		to_chat(owner, span_warning("There is no hive link to tunnel this power through!"))
@@ -42,7 +42,7 @@
 	owner_controller.spawn_structure(get_turf(owner), picked_stucture_type)
 	StartCooldownSelf()
 
-/datum/action/cooldown/fleshmind_create_structure/basic
+/datum/action/cooldown/wireweed_create_structure/basic
 	name = "Create Basic Structure"
 	desc = "Creates a basic structure of your choice at your location(must be on wireweed)."
 	button_icon_state = "mjollnir1"
@@ -53,15 +53,15 @@
 	)
 	cooldown_time = 5 SECONDS
 
-/datum/action/cooldown/fleshmind_flesh_call
-	name = "Call Flesh Reinforcements"
-	desc = "Gets all fleshmind mobs to come to your location in a radius."
+/datum/action/cooldown/wireweed_wire_call
+	name = "Call Reinforcements"
+	desc = "Gets all wireweed mobs to come to your location in a radius."
 	background_icon_state = "bg_fugu"
 	button_icon = 'icons/obj/signs.dmi'
 	button_icon_state = "bio"
 	cooldown_time = 2 MINUTES
 
-/datum/action/cooldown/fleshmind_flesh_call/Activate(atom/target)
+/datum/action/cooldown/wireweed_wire_call/Activate(atom/target)
 	for(var/mob/living/basic/wireweed/iterating_mob in view(DEFAULT_VIEW_RANGE, owner))
 		if(iterating_mob.faction_check_atom(owner.get_faction(), iterating_mob))
 			continue
@@ -70,23 +70,23 @@
 	playsound(owner, 'modular_skyrat/modules/horrorform/sound/horror_scream.ogg', 100, TRUE)
 	StartCooldownSelf()
 
-/datum/action/innate/fleshmind_flesh_chat
-	name = "Flesh Chat"
-	desc = "Sends a message to all other sentient fleshmind beings."
+/datum/action/innate/wireweed_wire_chat
+	name = "Wire Chat"
+	desc = "Sends a message to all other sentient wireweed beings."
 	background_icon_state = "bg_fugu"
 	button_icon = 'icons/mob/actions/actions_changeling.dmi'
 	button_icon_state = "hivemind_link"
 
-/datum/action/innate/fleshmind_flesh_chat/Activate(atom/target)
-	var/message = tgui_input_text(owner, "Send a message to the fleshmind.", "Flesh Chat")
+/datum/action/innate/wireweed_wire_chat/Activate(atom/target)
+	var/message = tgui_input_text(owner, "Send a message to the wireweed.", "Wire Chat")
 	if(!message)
 		return
 	for(var/mob/iterating_mob in GLOB.player_list)
 		if(!(iterating_mob.has_faction(FACTION_FLESHMIND)) && !isobserver(iterating_mob))
 			continue
-		to_chat(iterating_mob, span_purple("<b>FLESHMIND ([owner]):</b> [message]"))
+		to_chat(iterating_mob, span_purple("<b>WIREWEED ([owner]):</b> [message]"))
 
-/datum/action/cooldown/fleshmind_plant_weeds
+/datum/action/cooldown/wireweed_plant_weeds
 	name = "Create Wireweed"
 	desc = "Creates a single patch of wireweed at your location."
 	button_icon = 'modular_zubbers/icons/wireweed/wireweed_structures.dmi'
@@ -94,7 +94,7 @@
 	button_icon_state = "wires-0"
 	cooldown_time = 10 SECONDS
 
-/datum/action/cooldown/fleshmind_plant_weeds/Activate(atom/target)
+/datum/action/cooldown/wireweed_plant_weeds/Activate(atom/target)
 	var/datum/component/human_corruption/our_component = owner.GetComponent(/datum/component/human_corruption)
 	if(!our_component?.our_controller)
 		to_chat(owner, span_warning("There is no hive link to tunnel this power through!"))
