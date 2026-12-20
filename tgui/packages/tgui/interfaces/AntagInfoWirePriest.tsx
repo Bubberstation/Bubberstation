@@ -15,7 +15,7 @@ export const AntagInfoWirePriest = (props) => {
     <Window width={660} height={660}>
       <Window.Content backgroundColor="#0d0d0d">
         <Stack fill>
-          <Stack.Item width="50%">
+          <Stack.Item>
             <Section fill>
               <Stack vertical fill>
                 <Stack.Item fontSize="25px">You are the Wire Priest</Stack.Item>

@@ -1425,7 +1425,6 @@
 /mob/living/basic/wireweed/mechiver/proc/release_mob()
 	if(!contained_mob)
 		return
-
 	hatch_open = TRUE
 	update_appearance()
 	flick("[base_icon_state]-opening", src)
@@ -1439,9 +1438,14 @@
 	ai_controller.clear_blackboard_key(BB_MECHIVER_CONTAINED_MOB)
 	log_combat(mob_to_convert, src, "converted", "Merchiver Convert", "[mob_to_convert] has been converted to the wireweed.")
 	if(ishuman(mob_to_convert))
-		mob_to_convert.AddComponent(/datum/component/human_corruption, incoming_controller = our_controller)
 		mob_to_convert.fully_heal(HEAL_DAMAGE|HEAL_BODY)
 		mob_to_convert.heal_and_revive(0, span_danger("[mob_to_convert] jolts haphazardly as the machine rips them from the jaws of death!"))
+		if(mob_to_convert.mind)
+			var/datum/antagonist/wire_corrupted/corrupted_datum = new()
+			corrupted_datum.brain_jack = our_controller
+			mob_to_convert.mind.add_antag_datum(corrupted_datum)
+		else
+			mob_to_convert.AddComponent(/datum/component/human_corruption, incoming_controller = our_controller)
 		contained_mob.forceMove(get_turf(src))
 		return
 

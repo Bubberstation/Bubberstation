@@ -39,7 +39,7 @@
 	if(isnull(mind))
 		return
 	var/mob/living/carbon/human/priest = new(spawn_turf)
-	var/datum/antagonist/wire_priest/priest_datum = mind.has_antag_datum(/datum/antagonist/wire_priest)
+	var/datum/antagonist/wire_corrupted/wire_priest/priest_datum = mind.has_antag_datum(/datum/antagonist/wire_corrupted/wire_priest)
 	priest_datum.brain_jack = new_core.our_controller
 	mind.transfer_to(priest)
 	priest_datum.on_gain_physical_state()
@@ -55,8 +55,8 @@
 
 /mob/eye/wire_priest/mind_initialize()
 	. = ..()
-	if(!mind.has_antag_datum(/datum/antagonist/wire_priest))
-		mind.add_antag_datum(/datum/antagonist/wire_priest)
+	if(!mind.has_antag_datum(/datum/antagonist/wire_corrupted/wire_priest))
+		mind.add_antag_datum(/datum/antagonist/wire_corrupted/wire_priest)
 
 /datum/hud/wire_eye/initialize_screen_objects()
 	. = ..()
