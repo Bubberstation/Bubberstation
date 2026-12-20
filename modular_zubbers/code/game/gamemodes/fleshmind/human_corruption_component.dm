@@ -63,7 +63,7 @@
 	infected_human.add_faction(FACTION_WIREWEED)
 
 	for(var/trait in traits_to_give)
-		ADD_TRAIT(infected_human, trait, "fleshmind")
+		ADD_TRAIT(infected_human, trait, "wireweed")
 
 	create_glow()
 	infected_human.light_range = 3
@@ -86,10 +86,10 @@
 		COMSIG_LIVING_DEATH,
 	))
 	for(var/trait in traits_to_give)
-		REMOVE_TRAIT(parent_mob, trait, "fleshmind")
+		REMOVE_TRAIT(parent_mob, trait, "wireweed")
 	parent_mob.remove_filter("corruption_glow")
 	parent_mob.update_appearance()
-	log_combat(parent_mob, null, "deconverted", "deconverted message", "[parent_mob] has been deconverted from the fleshmind")
+	log_combat(parent_mob, null, "deconverted", "deconverted message", "[parent_mob] has been deconverted from the wireweed")
 	if(our_controller && parent_mob.client)
 		LAZYREMOVE(our_controller.infected_crew, parent_mob)
 	for(var/datum/antagonist/wire_priest/priest in parent_mob.mind.antag_datums)

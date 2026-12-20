@@ -1,7 +1,7 @@
 /**
  * Corrupt Structures
  *
- * Contains all of the structures that the fleshmind can use.
+ * Contains all of the structures that the wireweed can use.
  *
  * Has some inbuilt features, such as a special ability with trigger turfs.
  */
@@ -307,7 +307,7 @@
 
 /obj/structure/wireweed/structure/core/Initialize(mapload, spawn_controller = TRUE)
 	. = ..()
-	notify_ghosts("New fleshmind core at [get_area(src)]", src)
+	notify_ghosts("New wireweed core at [get_area(src)]", src)
 	update_appearance()
 	if(!(src in GLOB.wireweed_cores))
 		GLOB.wireweed_cores += src
@@ -765,7 +765,7 @@
 	max_integrity = 300
 	converted_desc = "A Spiker shoots neurotoxin at nearby enemies. Useful for if those pesky uninitiated decide to attack your kernel."
 	/// The projectile we fire.
-	var/projectile_type = /obj/projectile/fleshmind_flechette
+	var/projectile_type = /obj/projectile/wireweed_flechette
 
 /obj/structure/wireweed/structure/turret/Initialize(mapload)
 	. = ..()
@@ -806,7 +806,7 @@
 	new_projectile.fired_from = src
 	new_projectile.fire()
 
-/obj/projectile/fleshmind_flechette
+/obj/projectile/wireweed_flechette
 	name = "organic flechette"
 	icon = 'modular_zubbers/icons/wireweed/wireweed_structures.dmi'
 	icon_state = "goo_proj"

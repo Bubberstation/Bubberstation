@@ -12,7 +12,7 @@
 	show_name_in_check_antagonists = TRUE
 	show_to_ghosts = TRUE
 	ui_name = "AntagInfoWirePriest"
-	suicide_cry = "FOR THE FLESHMIND!!"
+	suicide_cry = "FOR THE MANY!!"
 	var/datum/outfit/outfit = /datum/outfit/wire_priest
 	var/datum/wireweed_controller/brain_jack
 	var/initial_pass_flags
@@ -84,7 +84,7 @@
 		return MAP_ERROR
 
 	if(isnull(controller))
-		stack_trace("Wire Priest event tried to spawn but no fleshmind controller was found on the core!")
+		stack_trace("Wire Priest event tried to spawn but no wireweed controller was found on the core!")
 		return EVENT_CANT_RUN
 
 	var/mob/living/carbon/human/priest = new(spawn_location)

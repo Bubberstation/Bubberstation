@@ -34,7 +34,7 @@
 /**
  * Wireweed
  *
- * These are the arteries of the fleshmind, they are required for spreading and support machine life.
+ * These are the arteries and wires of the wireweed, they are required for spreading and support machine life.
  */
 /obj/structure/wireweed/wireweed
 	name = "wireweed"

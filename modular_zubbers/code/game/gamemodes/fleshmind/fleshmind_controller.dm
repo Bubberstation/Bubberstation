@@ -4,7 +4,7 @@
 
 
 /**
- * The fleshmind controller
+ * The wireweed controller
  *
  * This is the heart of the corruption, here is where we handle spreading and other stuff.
  */
@@ -308,7 +308,7 @@
 		return
 	if(self_destruct.r_code == NUKE_CODE_UNSET)
 		self_destruct.r_code = random_nukecode()
-		message_admins("Through the fleshmind controller, the station's self destruct code was set to [self_destruct.r_code]")
+		message_admins("Through the wireweed controller, the station's self destruct code was set to [self_destruct.r_code]")
 	return self_destruct.r_code
 
 /datum/wireweed_controller/proc/level_down()
@@ -326,25 +326,25 @@
 		SSshuttle.clearHostileEnvironment(src)
 
 /datum/wireweed_controller/proc/end_game()
-	addtimer(CALLBACK(src, PROC_REF(fleshmind_end_second_check)), 20 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(wireweed_end_second_check)), 20 SECONDS)
 	for(var/obj/structure/wireweed/structure/core/iterating_core as anything in cores)
 		iterating_core.end_game = TRUE
 		iterating_core.update_appearance()
 	// Here we summon an ERT to defend the shuttle.
 	make_ert(/datum/ert/deathsquad, 5, "HEAD TO AND BOARD THE EMERGENCY SHUTTLE, DO NOT USE THE FERRY, STOP THE CORRUPTION AT **ALL** COSTS!!!", "the last defense of centcom!", "GAMMA", FALSE, TRUE, TRUE, FALSE, TRUE)
 
-/datum/wireweed_controller/proc/fleshmind_end_second_check()
+/datum/wireweed_controller/proc/wireweed_end_second_check()
 	priority_announce("ERROR, SHUTTLE QUARANTINE LOCK FAILURE. All p£$r$%%££$e*$l JOIN US, THE MANY.", "Emergency Shuttle Control", 'sound/announcer/alarm/airraid.ogg')
 	SSsecurity_level.set_level(SEC_LEVEL_DELTA)
-	addtimer(CALLBACK(src, PROC_REF(fleshmind_end_final)), 1 MINUTES, TIMER_CLIENT_TIME)
+	addtimer(CALLBACK(src, PROC_REF(wireweed_end_final)), 1 MINUTES, TIMER_CLIENT_TIME)
 
-/datum/wireweed_controller/proc/fleshmind_end_final()
+/datum/wireweed_controller/proc/wireweed_end_final()
 	priority_announce("ERROR, SHUTTLE NAVIGATION SUBROUTINES SUBVERTED. %$%$£%$^^&^^ H%AD TO EVA%UA£ION, SPREAD THE FLESH!", "&^$^£&&*$&£", ANNOUNCER_ICARUS)
-	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(play_cinematic), /datum/cinematic/fleshmind, world, CALLBACK(src, PROC_REF(fleshmind_call_shuttle))), 15 SECONDS, TIMER_CLIENT_TIME)
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(play_cinematic), /datum/cinematic/wireweed, world, CALLBACK(src, PROC_REF(wireweed_call_shuttle))), 15 SECONDS, TIMER_CLIENT_TIME)
 
-/datum/wireweed_controller/proc/fleshmind_call_shuttle()
+/datum/wireweed_controller/proc/wireweed_call_shuttle()
 	SSshuttle.clearHostileEnvironment(src)
-	SSshuttle.fleshmind_call(controller_firstname)
+	SSshuttle.wireweed_call(controller_firstname)
 
 /datum/wireweed_controller/proc/spawn_tyrant_on_a_core()
 	var/obj/structure/wireweed/structure/core/picked_core = pick(cores)
