@@ -117,7 +117,6 @@
 /obj/item/organ/cyberimp/arm/toolkit/armblade/shield
 	name = "S.A.Y.A. arm defense system implants"
 	desc = "Shield blade implants that allow user to block upcoming attacks at the cost of mobility and offense."
-	items_list = list(/obj/item/melee/implantarmblade/shield)
 	icon = 'modular_zubbers/icons/obj/implants/SAYA_armblade.dmi'
 	icon_state = "shield_mantis"
 
@@ -163,6 +162,7 @@
 
 /obj/item/melee/implantarmblade/shield/Initialize(mapload)
 	. = ..()
+	items_list = list(/obj/item/melee/implantarmblade/shield)
 	AddElement(/datum/element/manufacturer_examine, COMPANY_MURAMASA)
 
 /obj/item/melee/implantarmblade/shield/attack_self(mob/living/user)
