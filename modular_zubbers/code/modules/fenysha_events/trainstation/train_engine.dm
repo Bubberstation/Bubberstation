@@ -28,8 +28,7 @@
 
 /obj/machinery/train_engine/Initialize(mapload)
 	. = ..()
-	// Claim the engine slot only if it is free, so building a second rotor cannot steal the train's
-	// drive away from the working one.
+	// A second engine must not steal the slot
 	if(QDELETED(SStrain_controller.train_engine))
 		SStrain_controller.train_engine = src
 	SSpoints_of_interest.make_point_of_interest(src)
@@ -38,8 +37,6 @@
 
 /obj/machinery/train_engine/Destroy(force)
 	end_processing()
-	// Release before the parent runs, and only if we are the engine - otherwise scrapping a spare
-	// rotor unsets the live one and the train refuses to move.
 	if(SStrain_controller.train_engine == src)
 		SStrain_controller.train_engine = null
 
@@ -63,9 +60,6 @@
 	if(!powered() || !use_energy(moving_power_usage))
 		balloon_alert_to_viewers("Insufficient power - train engine shutting down!")
 
-		// The engine itself doesn't control the train.
-		// Train movement should be stopped by the train controller
-		// when it detects insufficient power.
 		SStrain_controller.stop_moving()
 
 		return
@@ -89,8 +83,6 @@
 	can_atmos_pass = ATMOS_PASS_DENSITY
 	processing_flags = START_PROCESSING_MANUALLY
 
-	/// Efficiency of this part (depends on installed upgrades)
-	var/efficiency = 0.5
 	/// Installed module (upgrade)
 	var/obj/item/turbine_parts/installed_part
 	/// Path to the module that can be installed
@@ -98,7 +90,7 @@
 	/// Internal gas mixture
 	var/datum/gas_mixture/machine_gasmix
 	/// Theoretical gas volume inside the part
-	var/gas_theoretical_volume = 1000  // Base value, overridden in children
+	var/gas_theoretical_volume = 1000
 
 	/// Reference to the turbine core (shared by all parts)
 	var/obj/machinery/power/train_turbine/core_rotor/rotor
@@ -112,7 +104,6 @@
 		installed_part = locate(part_path) in component_parts
 		if(installed_part)
 			component_parts -= installed_part
-			efficiency = installed_part.get_tier_value(TURBINE_MAX_EFFICIENCY) || efficiency
 
 	air_update_turf(TRUE)
 	update_appearance(UPDATE_OVERLAYS)
@@ -128,6 +119,9 @@
 
 /obj/machinery/power/train_turbine/proc/is_active()
 	return rotor?.active || FALSE
+
+/obj/machinery/power/train_turbine/proc/part_tier()
+	return installed_part?.current_tier || TURBINE_PART_TIER_ONE
 
 /// Transfers gases from one mixture to another, accounting for work and thermal effects
 /obj/machinery/power/train_turbine/proc/transfer_gases(datum/gas_mixture/input_mix, datum/gas_mixture/output_mix, work_amount_to_remove = 0, intake_size = 1)
@@ -180,12 +174,9 @@
 	base_icon_state = "inlet_compressor"
 	circuit = /obj/item/circuitboard/machine/train_turbine_compressor
 	part_path = /obj/item/turbine_parts/compressor
-	// Matches a tier 1 compressor part, so pulling the part out is a downgrade and slotting a tier 1
-	// back in is a no-op. Left at the base 0.5 these read *better* stripped than stock.
-	efficiency = 0.25
 	gas_theoretical_volume = 1000
 
-	/// Steam intake regulator (0.01–1.0)
+	/// Steam intake regulator (0–1), 0 is closed
 	var/intake_regulator = 0.5
 	/// Compressor work this tick
 	var/compressor_work = 0
@@ -196,7 +187,6 @@
 
 /obj/machinery/power/train_turbine/inlet_compressor/post_machine_initialize()
 	. = ..()
-	// Steam comes in on the face away from the rotor.
 	connector = new /datum/gas_machine_connector/reversed(loc, src, null, CELL_VOLUME * 0.5)
 
 /obj/machinery/power/train_turbine/inlet_compressor/Destroy()
@@ -240,33 +230,34 @@
 	base_icon_state = "core_rotor"
 	circuit = /obj/item/circuitboard/machine/train_turbine_rotor
 	part_path = /obj/item/turbine_parts/rotor
-	efficiency = 0.25
 	gas_theoretical_volume = 3000
 
 	var/active = FALSE
 	var/rpm = 0
-	var/max_rpm = 7000
+	var/max_rpm = 6000
 	var/produced_energy = 0
 	var/max_temperature = 1000
-	var/efficiency_rate = 120
+	/// Energy per RPM with a tier 1 stator
+	var/efficiency_rate = 54
 	var/work_time = 0
 	var/damage = 0
 	var/damage_archived = 0
 	var/all_parts_connected = FALSE
 
-	var/steam_consumption_rate = 0.1
-	/// Water reagent recovered per mole of steam consumed. Set to 1/(heater moles-per-unit) so the
-	/// steam→water→steam loop conserves mass; the 0.9 multiplier at the call site is the 10% loop loss.
+	/// Water units per mole of steam, the inverse of the heater's moles per unit
 	var/water_production_rate = 0.1
-	/// Moles of steam pulled per second at full regulator + full target RPM. Sets the looped water volume. (Tune for balance.)
-	var/steam_flow_scale = 400
-	/// RPM produced per (mole/sec of steam × K of superheat above the minimum). (Tune for balance.)
-	var/power_per_throughput = 1
-	/// Water reagent pushed to the outlet this tick, in units/second. Diagnostic readout only.
+	/// RPM per (mole/sec of steam × K above the minimum steam temperature)
+	var/power_per_throughput = 0.18
+	/// Extra RPM per steam for each compressor tier
+	var/compressor_tier_bonus = 0.25
+	/// Extra max RPM for each rotor tier
+	var/rotor_tier_rpm_bonus = 2000
+	/// Extra power per RPM for each stator tier
+	var/stator_tier_bonus = 0.25
+	/// Steam through the rotor in moles/second, readout only
+	var/steam_flow_rate = 0
+	/// Water pushed to the outlet in units/second, readout only
 	var/water_output_rate = 0
-
-	/// Target RPM as % of maximum (0–1). Set from the control panel.
-	var/target_rpm = 0
 
 	var/datum/looping_sound/turbine_loop/soundloop
 	/// References to the adjacent parts
@@ -284,8 +275,7 @@
 	connect_to_network()
 
 /obj/machinery/power/train_turbine/core_rotor/Destroy()
-	// Clears compressor.rotor / turbine.rotor so surviving parts do not hold a deleted core. Must run
-	// before the soundloop goes, since end_processing() stops it.
+	// Before the soundloop goes, end_processing() stops it
 	deactivate_parts()
 	QDEL_NULL(soundloop)
 	return ..()
@@ -340,12 +330,12 @@
 		deactivate_parts()
 		return PROCESS_KILL
 
-	var/target_flow_multiplier = target_rpm / max_rpm
 	var/inlet_temperature = compressor.compress_gases()
 	if(!inlet_temperature || inlet_temperature < MIN_STEAM_TEMPERATURE)
 		rpm = max(rpm - 50 * seconds_per_tick, 0)
 		produced_energy = 0
 		water_output_rate = 0
+		steam_flow_rate = 0
 		return
 
 	var/datum/gas_mixture/compressor_gas = compressor.machine_gasmix
@@ -354,32 +344,24 @@
 		rpm = max(rpm - 500 * seconds_per_tick, 0)
 		produced_energy = 0
 		water_output_rate = 0
+		steam_flow_rate = 0
 		return
 
-	// Steam we want to pull this tick (regulator knob × RPM throttle) vs. what's actually in the compressor.
-	// Power is gated by the steam we ACTUALLY consume, so you can't spin up without real throughput.
-	var/steam_demand = steam_consumption_rate * compressor.intake_regulator * steam_flow_scale * target_flow_multiplier * seconds_per_tick
-	var/steam_consumed = min(available_steam, steam_demand)
+	var/steam_consumed = available_steam
 
 	compressor_gas.moles[/datum/gas/water_vapor] -= steam_consumed
 	compressor_gas.garbage_collect()
 
-	var/total_efficiency = (compressor.efficiency + efficiency + turbine.efficiency) / 3
+	var/compressor_multiplier = 1 + compressor_tier_bonus * (compressor.part_tier() - 1)
+	var/stator_multiplier = 1 + stator_tier_bonus * (turbine.part_tier() - 1)
 
-	// Enthalpy-flux model: power scales with the steam mass flow × how superheated it is.
-	// steam_consumed is per-tick, so divide back out to a per-second rate to stay tick-length independent.
-	var/steam_rate = steam_consumed / seconds_per_tick
+	steam_flow_rate = steam_consumed / seconds_per_tick
 	var/temp_factor = max(inlet_temperature - MIN_STEAM_TEMPERATURE, 0)
-	var/base_power = steam_rate * temp_factor * power_per_throughput * total_efficiency
+	var/sustained_rpm = steam_flow_rate * temp_factor * power_per_throughput * compressor_multiplier
+	rpm = lerp(rpm, sustained_rpm, 0.1)
+	produced_energy = rpm * efficiency_rate * stator_multiplier
 
-	// target_rpm is an upper throttle limit set on the console, NOT a free power source: the turbine
-	// can only spin up to what the current steam throughput sustains. Trickle steam => base_power ~0 => no power.
-	var/rpm_ceiling = min(base_power, target_rpm)
-	rpm = lerp(rpm, rpm_ceiling, 0.1)
-	// Output power depends only on the current RPM
-	produced_energy = rpm * efficiency_rate * total_efficiency
-
-	var/water_produced = steam_consumed * water_production_rate * 0.9
+	var/water_produced = steam_consumed * water_production_rate * turbine.water_recovery()
 	turbine.produce_water(water_produced)
 	water_output_rate = water_produced / seconds_per_tick
 	machine_gasmix.temperature = lerp(machine_gasmix.temperature, inlet_temperature * 0.8 + T20C * 0.2, 0.05)
@@ -406,8 +388,7 @@
 
 	if(get_integrity() <= 0)
 		explosion(src, devastation_range = 0, heavy_impact_range = 2, light_impact_range = 4)
-		deactivate_parts()
-		qdel(src)
+		deconstruct(FALSE)
 		return PROCESS_KILL
 
 	work_time += seconds_per_tick
@@ -428,17 +409,13 @@
 		balloon_alert(user, "parts missing!")
 		return FALSE
 
-	target_rpm = min(target_rpm, max_rpm)
 	all_parts_connected = TRUE
 
 	if(!check_only)
 		compressor.rotor = src
 		turbine.rotor = src
 		max_temperature = 1000 + (installed_part?.get_tier_value(TURBINE_MAX_TEMP) || 0) * 0.1
-		max_rpm = 5950 + (installed_part?.get_tier_value(TURBINE_MAX_RPM) || 0) * 0.001
-		// From our own installed tier. Averaging the neighbours here discarded every rotor upgrade,
-		// and process() already averages all three parts when it computes total_efficiency.
-		efficiency = installed_part?.get_tier_value(TURBINE_MAX_EFFICIENCY) || initial(efficiency)
+		max_rpm = initial(max_rpm) + rotor_tier_rpm_bonus * (part_tier() - 1)
 
 	return TRUE
 
@@ -448,6 +425,7 @@
 	all_parts_connected = FALSE
 	rpm = 0
 	produced_energy = 0
+	steam_flow_rate = 0
 	compressor?.rotor = null
 	turbine?.rotor = null
 	compressor = null
@@ -495,7 +473,6 @@
 	base_icon_state = "inlet_compressor"
 	circuit = /obj/item/circuitboard/machine/train_turbine_stator
 	part_path = /obj/item/turbine_parts/stator
-	efficiency = 0.85
 	gas_theoretical_volume = 6000
 
 	var/turf/open/output_turf
@@ -513,6 +490,17 @@
 /obj/machinery/power/train_turbine/turbine_outlet/Destroy()
 	QDEL_NULL(plumbing)
 	return ..()
+
+/// Fraction of consumed steam returned as water
+/obj/machinery/power/train_turbine/turbine_outlet/proc/water_recovery()
+	switch(part_tier())
+		if(TURBINE_PART_TIER_TWO)
+			return 0.94
+		if(TURBINE_PART_TIER_THREE)
+			return 0.97
+		if(TURBINE_PART_TIER_FOUR)
+			return 1
+	return 0.9
 
 /obj/machinery/power/train_turbine/turbine_outlet/proc/produce_water(amount)
 	reagents.add_reagent(/datum/reagent/water, amount)
@@ -563,9 +551,7 @@
 /obj/machinery/computer/train_turbine_computer/proc/register_machine(obj/machinery/power/train_turbine/core_rotor/machine)
 	rotor_ref = WEAKREF(machine)
 
-/// The core this console drives. A console built in-round has no mapping_id to match on, so fall back
-/// to the train's engine - there is only ever one - rather than showing a dead UI until someone
-/// multitools it. An explicit multitool link still wins.
+/// The linked core, falling back to the train's engine for consoles built in-round
 /obj/machinery/computer/train_turbine_computer/proc/resolve_rotor()
 	var/obj/machinery/power/train_turbine/core_rotor/linked = rotor_ref?.resolve()
 	if(!QDELETED(linked))
@@ -617,9 +603,8 @@
 	.["outlet_water_volume"] = main_control.turbine?.reagents.total_volume || 0
 	.["water_output_rate"] = main_control.water_output_rate
 
-	.["regulator"] = main_control.compressor?.intake_regulator || 0.5
-	.["target_rpm"] = main_control.target_rpm
-	.["steam_consumption"] = main_control.steam_consumption_rate
+	.["regulator"] = main_control.compressor ? main_control.compressor.intake_regulator : 0
+	.["steam_flow"] = main_control.steam_flow_rate
 	.["water_production"] = main_control.water_production_rate
 
 
@@ -648,21 +633,7 @@
 				return FALSE
 			if(QDELETED(main_control.compressor))
 				return FALSE
-			main_control.compressor.intake_regulator = clamp(text2num(val), 0.01, 1)
-			return TRUE
-
-		if("set_target_rpm")
-			var/val = text2num(params["target"])
-			if(isnull(val))
-				return FALSE
-			main_control.target_rpm = clamp(val, 0, main_control.max_rpm)
-			return TRUE
-
-		if("adjust_steam_rate")
-			var/adjust = text2num(params["adjust"])
-			if(isnull(adjust))
-				return FALSE
-			main_control.steam_consumption_rate = clamp(main_control.steam_consumption_rate + adjust, 0.01, 2)
+			main_control.compressor.intake_regulator = clamp(text2num(val), 0, 1)
 			return TRUE
 
 		if("emergency_vent")
@@ -679,10 +650,11 @@
 	- Replace the standard outlet with the special turbine outlet (using a wrench).<BR>\
 	- Load plasma sheets into the heaters, connect the water supply from the north.<BR>\
 	- The heaters convert liquid water back into steam.<BR>\
-	- Use the control console: set the target RPM, adjust the intake, and watch the temperature and pressure.<BR>\
+	- Use the control console: the turbine spins as fast as the steam pushed into it. Throttle it with the intake regulator, and close the regulator to stop.<BR>\
 	- Balance power and temperature - overheating quickly destroys the turbine!<BR>\
 	- There is an emergency vent for rapid cooling.<BR>\
 	- The turbine returns cooled water for reuse.<BR>\
+	- Upgraded parts: the compressor gives more RPM from the same steam, the rotor raises the safe RPM, the stator gives more power per RPM and loses less water.<BR>\
 	- The steam must be hot enough (>400K), otherwise the compressor won't accept it.<BR>\
 	- Special acceleration mechanism: every 15 minutes of continuous operation, power increases by 10%."
 
@@ -712,7 +684,7 @@
 	circuit = /obj/item/circuitboard/machine/train_heater
 	can_atmos_pass = ATMOS_PASS_DENSITY
 	buffer = HEATER_WATER_VOLUME
-	// steam outlet is REVERSE_DIR(dir); NORTH puts it on the south face where the mapped pipes are
+	// Steam outlet is REVERSE_DIR(dir)
 	dir = NORTH
 
 	/// Whether the heater is active
@@ -733,7 +705,7 @@
 	var/max_plasma_sheets = 50
 
 /obj/machinery/plumbing/train_heater/Initialize(mapload)
-	. = ..() // /obj/machinery/plumbing handles reagent creation (buffer), anchoring and context
+	. = ..()
 	internal_gasmix = new
 	internal_gasmix.volume = 500 // For steam
 
@@ -780,18 +752,15 @@
 
 		var/to_load = min(incoming.amount, free_space)
 		if(plasma_stack)
-			// Top up the existing stack and consume the inserted sheets.
 			plasma_stack.add(to_load)
 			incoming.use(to_load)
 			balloon_alert(user, "loaded [to_load] sheet\s ([plasma_stack.amount]/[max_plasma_sheets])")
 		else if(to_load >= incoming.amount)
-			// The whole stack fits - just move it in.
 			if(!user.transferItemToLoc(incoming, src))
 				return TRUE
 			plasma_stack = incoming
 			balloon_alert(user, "loaded [plasma_stack.amount] sheet\s ([plasma_stack.amount]/[max_plasma_sheets])")
 		else
-			// Only part of the stack fits - split off what we can hold.
 			var/obj/item/stack/sheet/mineral/plasma/loaded = incoming.split_stack(to_load)
 			loaded.forceMove(src)
 			plasma_stack = loaded
@@ -811,33 +780,36 @@
 	if(!anchored)
 		balloon_alert(user, "anchor first!")
 		return
-	if(!plasma_stack || plasma_stack.amount <= 0)
-		balloon_alert(user, "no plasma fuel!")
-		return
-	if(!reagents.has_reagent(/datum/reagent/water, 10))
-		balloon_alert(user, "no water to heat! (min 10u)")
-		return
 	active = !active
-	if(active)
-		begin_processing()
+	if(!active)
+		balloon_alert(user, "turned off")
 	else
-		active = FALSE
-	balloon_alert(user, active ? "activated" : "turned off")
+		begin_processing()
+		var/missing = missing_to_run()
+		balloon_alert(user, missing ? "on, [missing]" : "activated")
 	update_appearance(UPDATE_OVERLAYS)
+
+/obj/machinery/plumbing/train_heater/proc/missing_to_run()
+	if(!anchored)
+		return "not anchored!"
+	if(!powered(ignore_use_power = TRUE))
+		return "no power!"
+	if(QDELETED(plasma_stack) || plasma_stack.amount <= 0)
+		return "no plasma fuel!"
+	if(!reagents.has_reagent(/datum/reagent/water, 10))
+		return "no water!"
+	return null
 
 
 /obj/machinery/plumbing/train_heater/process(seconds_per_tick)
-	if(!active && temperature > T20C)
+	if(QDELETED(plasma_stack))
+		plasma_stack = null
+
+	if(!active || missing_to_run())
 		temperature = max(temperature - 1 * seconds_per_tick, T20C)
-		if(temperature <= T20C)
-			temperature = T20C
+		if(!active && temperature <= T20C)
 			end_processing()
 		return
-
-	if((!active || !powered(ignore_use_power = TRUE) || !plasma_stack || plasma_stack.amount <= 0) && temperature <= T20C)
-		active = FALSE
-		end_processing()
-		return PROCESS_KILL
 
 	var/plasma_consumed = min(PLASMA_SHEET_CONSUMPTION_RATE * seconds_per_tick, plasma_stack.amount)
 	plasma_stack.use(plasma_consumed)

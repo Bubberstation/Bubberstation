@@ -655,6 +655,7 @@ SUBSYSTEM_DEF(train_controller)
 				continue
 			all_stations += list(list(
 				"name" = station.name,
+				"ref" = REF(station),
 				"type" = "[station.type]",
 				"loaded" = (station == loaded_station)
 			))
@@ -735,24 +736,16 @@ SUBSYSTEM_DEF(train_controller)
 			if(isnum(new_cd) && new_cd > 0)
 				return TRUE
 		if("load_station")
-			var/raw_id = params["station_type"]
-			if(!istext(raw_id))
+			// Custom stations all share one type
+			var/datum/train_station/to_load = locate(params["station_ref"]) in known_stations
+			if(!to_load)
 				return
 
-			var/station_path_text = raw_id
-			var/hash_pos = findtext(raw_id, "#")
-			if(hash_pos)
-				station_path_text = copytext(raw_id, 1, hash_pos)
-
-			var/station_type = text2path(station_path_text)
-			if(!station_type)
+			var/confirm = tgui_alert(usr, "Are you sure want to load station [to_load.name]?", "Station loading", list("Yes", "Nevermind"))
+			if(confirm != "Yes" || QDELETED(to_load))
 				return
 
-			var/confirm = tgui_alert(usr, "Are you sure want to load station [raw_id]?", "Station loading", list("Yes", "Nevermind"))
-			if(confirm != "Yes")
-				return
-
-			INVOKE_ASYNC(src, PROC_REF(load_station), station_type)
+			INVOKE_ASYNC(src, PROC_REF(load_station), to_load)
 			return TRUE
 		if("unload_station")
 			if(loaded_station)

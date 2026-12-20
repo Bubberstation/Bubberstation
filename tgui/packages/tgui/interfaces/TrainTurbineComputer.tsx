@@ -30,9 +30,7 @@ interface TurbineData {
   water_output_rate: number;
   compressor_too_cold: boolean;
   regulator: number;
-  steam_consumption: number;
-
-  target_rpm: number;
+  steam_flow: number;
 }
 
 export const TrainTurbineComputer = () => {
@@ -53,8 +51,7 @@ export const TrainTurbineComputer = () => {
     rotor_pressure,
     water_output_rate,
     regulator,
-    steam_consumption,
-    target_rpm,
+    steam_flow,
   } = data;
 
   if (!connected) {
@@ -103,7 +100,7 @@ export const TrainTurbineComputer = () => {
                   {!!active && rpm > 0 && (
                     <Box inline color="bad" ml={1} fontSize="0.9rem">
                       <Icon name="lock" rotation={45} />
-                      Stop the rotation before shutting down
+                      Close the intake regulator to stop the rotation
                     </Box>
                   )}
                   {!!compressor_too_cold && (
@@ -149,7 +146,7 @@ export const TrainTurbineComputer = () => {
               <LabeledList>
                 <LabeledList.Item label="Intake Regulator">
                   <Slider
-                    minValue={0.01}
+                    minValue={0}
                     maxValue={1}
                     step={0.01}
                     stepPixelSize={10}
@@ -162,31 +159,12 @@ export const TrainTurbineComputer = () => {
                 </LabeledList.Item>
 
                 <LabeledList.Item labelWrap label="Steam Flow">
-                  <Flex direction="row" align="center">
-                    <Button
-                      icon="minus"
-                      onClick={() =>
-                        act('adjust_steam_rate', { adjust: -0.05 })
-                      }
-                    />
-                    <Box
-                      mx={2}
-                      width="100px"
-                      textAlign="center"
-                      fontSize="1.2rem"
-                    >
-                      <AnimatedNumber
-                        value={steam_consumption}
-                        format={(v) => v.toFixed(2)}
-                      />
-                    </Box>
-                    <Button
-                      icon="plus"
-                      onClick={() => act('adjust_steam_rate', { adjust: 0.05 })}
-                    />
-                  </Flex>
-                  <Box fontSize="0.8rem" opacity={0.7} textAlign="center">
-                    mol/tick (condensation → water)
+                  <Box fontSize="1.2rem" textAlign="center">
+                    <AnimatedNumber
+                      value={steam_flow}
+                      format={(v) => v.toFixed(1)}
+                    />{' '}
+                    mol/s
                   </Box>
                 </LabeledList.Item>
 
@@ -291,7 +269,7 @@ export const TrainTurbineComputer = () => {
             </Flex>
           </Flex.Item>
 
-          {/* Right column — temperatures, pressure, target RPM */}
+          {/* Right column — temperatures, pressure */}
           <Flex.Item grow={1} basis={0} minWidth="290px">
             <Section title="Temperatures" mb={2}>
               <LabeledList>
@@ -314,7 +292,7 @@ export const TrainTurbineComputer = () => {
               </LabeledList>
             </Section>
 
-            <Section title="Pressure" mb={2}>
+            <Section title="Pressure">
               <LabeledList>
                 <LabeledList.Item label="Compressor">
                   <ProgressBar value={compressor_pressure / 1000} color="good">
@@ -337,28 +315,6 @@ export const TrainTurbineComputer = () => {
               </LabeledList>
             </Section>
 
-            <Section title="Target RPM">
-              <Box textAlign="center" fontSize="1.3rem" mb={1}>
-                <AnimatedNumber value={target_rpm} /> RPM
-              </Box>
-              <Slider
-                minValue={0}
-                maxValue={max_rpm}
-                step={100}
-                stepPixelSize={4}
-                value={target_rpm}
-                onChange={(_, value) =>
-                  act('set_target_rpm', { target: value })
-                }
-                unit="RPM"
-                height="28px"
-                fontSize="1.1rem"
-              />
-              <Box textAlign="center" mt={1} opacity={0.8}>
-                {((target_rpm / max_rpm) * 100).toFixed(1)}% of maximum (
-                {max_rpm} RPM)
-              </Box>
-            </Section>
           </Flex.Item>
         </Flex>
 

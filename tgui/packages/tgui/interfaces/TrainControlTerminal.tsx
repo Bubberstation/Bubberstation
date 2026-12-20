@@ -90,6 +90,7 @@ export interface PossibleNextStation {
 
 export interface AdminStation {
   name: string;
+  ref: string;
   type: string;
   loaded: BooleanLike;
 }
@@ -1076,7 +1077,7 @@ type AdminPanelProps = {
   onForceStart: () => void;
   onForceStop: () => void;
   onUnload: () => void;
-  onLoad: (type: string) => void;
+  onLoad: (ref: string) => void;
   onCreateStation: () => void;
   onVV: () => void;
   onExportPreset: () => void;
@@ -1179,11 +1180,12 @@ const AdminPanel = (props: AdminPanelProps) => {
         ) : (
           props.all_stations.map((st) => (
             <Button
-              key={st.type}
+              key={st.ref}
               fluid
               icon="train"
               color={st.loaded ? 'good' : 'default'}
-              onClick={() => props.onLoad(st.type)}
+              tooltip={st.type}
+              onClick={() => props.onLoad(st.ref)}
             >
               {st.name}
               {st.loaded ? ' (Loaded)' : ''}
@@ -2082,7 +2084,7 @@ export const TrainControlTerminal = () => {
                   onForceStart={() => act('start_moving')}
                   onForceStop={() => act('stop_moving')}
                   onUnload={() => act('unload_station')}
-                  onLoad={(type) => act('load_station', { station_type: type })}
+                  onLoad={(ref) => act('load_station', { station_ref: ref })}
                   onCreateStation={createStation}
                   onVV={() => act('open_vv')}
                   onExportPreset={() => act('export_preset')}

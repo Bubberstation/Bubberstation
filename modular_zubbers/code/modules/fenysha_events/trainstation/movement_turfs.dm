@@ -55,6 +55,35 @@
 /turf/open/moving/ex_act(severity, target)
 	return
 
+/turf/open/moving/proc/is_train_hole()
+	return istype(loc, /area/trainstation/indoors/train)
+
+/turf/open/moving/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
+	. = ..()
+	if(ITEM_INTERACT_ANY_BLOCKER & .)
+		return .
+	if(!is_train_hole())
+		return .
+
+	if(istype(tool, /obj/item/stack/rods))
+		balloon_alert(user, "use floor tiles!")
+		return ITEM_INTERACT_BLOCKING
+
+	if(ismetaltile(tool))
+		build_with_floor_tiles(tool, user)
+		return ITEM_INTERACT_SUCCESS
+
+/turf/open/moving/rcd_vals(mob/user, obj/item/construction/rcd/the_rcd)
+	if(is_train_hole() && the_rcd.mode == RCD_TURF && the_rcd.rcd_design_path == /turf/open/floor/plating/rcd)
+		return list("delay" = 0, "cost" = 3)
+	return FALSE
+
+/turf/open/moving/rcd_act(mob/user, obj/item/construction/rcd/the_rcd, list/rcd_data)
+	if(is_train_hole() && rcd_data[RCD_DESIGN_MODE] == RCD_TURF && rcd_data[RCD_DESIGN_PATH] == /turf/open/floor/plating/rcd)
+		place_on_top(/turf/open/floor/plating, flags = CHANGETURF_INHERIT_AIR)
+		return TRUE
+	return FALSE
+
 /turf/open/moving/Enter(atom/movable/mover)
 	. = ..()
 	if(fake)

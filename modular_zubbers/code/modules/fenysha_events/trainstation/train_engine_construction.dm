@@ -178,7 +178,7 @@
 	if(installed_part)
 		. += span_notice("A tier [installed_part.current_tier] part is installed.")
 	else if(panel_open)
-		. += span_warning("It has no upgrade part installed, and runs at base efficiency.")
+		. += span_warning("It has no upgrade part installed, and performs like a tier 1 part.")
 	if(panel_open)
 		. += span_notice("It can be rotated with a [EXAMINE_HINT("wrench")], or pried apart with a [EXAMINE_HINT("crowbar")].")
 
@@ -223,7 +223,7 @@
 		return
 	user.put_in_hands(installed_part)
 	balloon_alert(user, "part removed")
-	// max_temperature / max_rpm / efficiency are only recomputed by the core's scan.
+	// max_temperature / max_rpm are only recomputed by the core's scan.
 	relink_turbine(user)
 	return ITEM_INTERACT_SUCCESS
 
@@ -247,7 +247,6 @@
 		balloon_alert(user, "part installed")
 	user.transferItemToLoc(tool, src)
 	installed_part = tool
-	efficiency = installed_part.get_tier_value(TURBINE_MAX_EFFICIENCY) || efficiency
 	// Re-scan so an upgraded tier raises max_temperature and max_rpm straight away, rather than on
 	// whatever next happens to relink the turbine.
 	relink_turbine(user)
@@ -258,7 +257,6 @@
 	. = ..()
 	if(gone == installed_part)
 		installed_part = null
-		efficiency = initial(efficiency)
 
 /// Drop the upgrade part rather than deleting it with the machine, and drop the core's stale links.
 /obj/machinery/power/train_turbine/on_deconstruction(disassembled)
