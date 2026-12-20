@@ -461,6 +461,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	if (!load_character(new_slot))
 		tainted_character_profiles = TRUE
 		randomise_appearance_prefs()
+		set_default_languages() // BUBBER EDIT ADDITION
 		all_quirks = list()
 		recently_updated_keys |= /datum/preference/name/real_name
 		save_character(TRUE) // BUBBER EDIT - PREVIOUS: save_character()

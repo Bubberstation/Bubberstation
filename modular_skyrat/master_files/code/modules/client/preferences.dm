@@ -58,6 +58,14 @@
 	languages[try_get_common_language()] = UNDERSTOOD_LANGUAGE | SPOKEN_LANGUAGE
 	save_character()
 
+/// Sets our languages to the ones our species speaks by default
+/datum/preferences/proc/set_default_languages()
+	languages = list()
+	var/datum/language_holder/language_holder = get_adjusted_language_holder()
+	for(var/language in language_holder.spoken_languages)
+		languages[language] = UNDERSTOOD_LANGUAGE | SPOKEN_LANGUAGE
+	qdel(language_holder)
+
 /datum/preferences/proc/print_bodypart_change_line(key)
 	var/acc_name = mutant_bodyparts[key][MUTANT_INDEX_NAME]
 	var/shown_colors = 0
