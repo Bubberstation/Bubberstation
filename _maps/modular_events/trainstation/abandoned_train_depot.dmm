@@ -27,6 +27,15 @@
 	},
 /turf/open/floor/iron/dark,
 /area/trainstation/indoors/station)
+"aP" = (
+/obj/structure/chair/office{
+	dir = 4
+	},
+/obj/item/cardboard_cutout{
+	starting_cutout = "Private Security Officer"
+	},
+/turf/open/floor/iron/dark,
+/area/trainstation/indoors/station)
 "aR" = (
 /obj/structure/fluff/bus/passable,
 /obj/effect/landmark/start/medical_doctor,
@@ -2638,7 +2647,9 @@
 /turf/open/floor/plating,
 /area/trainstation/outdoor)
 "TN" = (
-/mob/living/basic/trooper/nanotrasen/peaceful,
+/obj/item/cardboard_cutout{
+	starting_cutout = "Private Security Officer"
+	},
 /turf/open/floor/iron/dark,
 /area/trainstation/indoors/station)
 "TP" = (
@@ -4359,12 +4370,12 @@ fo
 jE
 jE
 Fv
-jE
-jE
-jE
+TN
 jE
 jE
 TN
+jE
+jE
 jE
 fo
 TP
@@ -4403,9 +4414,9 @@ jE
 fo
 xt
 jE
+jE
+jE
 TN
-jE
-jE
 jE
 Cq
 fo
@@ -4443,11 +4454,11 @@ fo
 jE
 jE
 fo
-TN
-vP
 jE
-vP
-TN
+aP
+jE
+aP
+jE
 vP
 TN
 fo
