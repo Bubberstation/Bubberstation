@@ -282,6 +282,7 @@
 	crate_type = /obj/structure/closet/crate/wooden
 	discountable = SUPPLY_PACK_STD_DISCOUNTABLE
 
+/* // BUBBER EDIT REMOVAL - START - No orderable presents
 /datum/supply_pack/costumes_toys/christmas
 	name = "Surplus Christmas Gifts"
 	desc = "This crate contains pre-wrapped gifts addressed to station employees, sourced at random from Nanotrasen surplus as part of a morale boosting initiative."
@@ -317,3 +318,4 @@
 	parcel.drag_slowdown = crate.drag_slowdown
 	crate.forceMove(parcel)
 	parcel.name = "christmas gifts"
+*/ // BUBBER EDIT REMOVAL - END
