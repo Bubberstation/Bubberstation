@@ -1776,6 +1776,15 @@
 	},
 /turf/open/floor/iron/cafeteria,
 /area/trainstation/indoors/station/powered)
+"bXE" = (
+/turf/open/mirage{
+	target_turf_x = 85;
+	target_turf_y = -79;
+	range = 1;
+	density = 1;
+	opacity = 1
+	},
+/area/trainstation/indoors/station/powered)
 "bXS" = (
 /obj/effect/turf_decal/tile/purple/opposingcorners{
 	dir = 4
@@ -3381,6 +3390,10 @@
 	dir = 1;
 	color = "#878787"
 	},
+/obj/effect/step_trigger/teleporter/offset{
+	teleport_x_offset = -85;
+	teleport_y_offset = 79
+	},
 /turf/open/floor/iron/stairs{
 	dir = 8
 	},
@@ -3660,10 +3673,6 @@
 /area/trainstation/indoors/station/powered)
 "dCo" = (
 /obj/machinery/light/directional/east,
-/obj/effect/step_trigger/teleporter/offset{
-	teleport_x_offset = 85;
-	teleport_y_offset = -79
-	},
 /turf/open/floor/iron/white/textured_large,
 /area/trainstation/indoors/station/powered)
 "dCS" = (
@@ -5360,11 +5369,13 @@
 /turf/open/floor/iron/dark,
 /area/trainstation/indoors/station/powered)
 "ffq" = (
-/obj/effect/step_trigger/teleporter/offset{
-	teleport_x_offset = -85;
-	teleport_y_offset = 79
+/turf/open/mirage{
+	target_turf_x = -85;
+	target_turf_y = 79;
+	range = 1;
+	density = 1;
+	opacity = 1
 	},
-/turf/open/floor/iron/white/textured_large,
 /area/trainstation/indoors/station/powered)
 "ffL" = (
 /obj/structure/dresser,
@@ -21812,8 +21823,7 @@
 	target_turf_x = -85;
 	target_turf_y = 79;
 	range = 1;
-	opacity = 1;
-	density = 1
+	opacity = 1
 	},
 /area/trainstation/indoors/station/powered)
 "uKx" = (
@@ -23385,11 +23395,15 @@
 /turf/open/floor/wood/large,
 /area/trainstation/indoors/station/powered)
 "wiF" = (
-/turf/open/mirage{
-	target_turf_x = 85;
-	target_turf_y = -79;
-	range = 1;
-	density = 1;
+/obj/structure/railing{
+	dir = 1;
+	color = "#878787"
+	},
+/obj/effect/step_trigger/teleporter/offset{
+	teleport_x_offset = 85;
+	teleport_y_offset = -79
+	},
+/turf/open/floor/iron/stairs{
 	dir = 8
 	},
 /area/trainstation/indoors/station/powered)
@@ -25024,7 +25038,7 @@
 	},
 /obj/structure/table/reinforced,
 /obj/item/paper{
-	default_raw_text = "<font color=Blue size=4><b>Have I truly become a monster?</b></font>";
+	default_raw_text = "<font color="Blue" size="2"><b>Have I truly become a monster?</b></font>";
 	name = "Ultimatum"
 	},
 /obj/item/pen{
@@ -25190,7 +25204,12 @@
 /turf/open/floor/plating,
 /area/trainstation/indoors/station/controll)
 "xVm" = (
-/turf/cordon,
+/turf/open/mirage{
+	target_turf_x = 85;
+	target_turf_y = -79;
+	range = 1;
+	opacity = 1
+	},
 /area/trainstation/indoors/station/powered)
 "xVp" = (
 /obj/structure/table/wood,
@@ -34525,7 +34544,7 @@ jEJ
 jEJ
 oEj
 viv
-xVm
+bXE
 xVm
 viv
 bll
