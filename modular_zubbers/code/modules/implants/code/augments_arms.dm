@@ -162,8 +162,12 @@
 
 /obj/item/melee/implantarmblade/shield/Initialize(mapload)
 	. = ..()
-	items_list = list(/obj/item/melee/implantarmblade/shield)
 	AddElement(/datum/element/manufacturer_examine, COMPANY_MURAMASA)
+
+/obj/item/melee/implantarmblade/shield/get_init_items()
+	return list(
+		/obj/item/melee/implantarmblade/shield
+	)
 
 /obj/item/melee/implantarmblade/shield/attack_self(mob/living/user)
 	if(!user.has_status_effect(/datum/status_effect/shield_mantis_defense))
