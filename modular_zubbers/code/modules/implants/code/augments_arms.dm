@@ -185,10 +185,12 @@
 
 /obj/item/melee/implantarmblade/shield/proc/dual_saya_check(mob/living/user)
 	var/equipped_shields = 0
-	for(var/obj/item/melee/implantarmblade/shield/saya in user.get_all_held_items())
-		equipped_shields++
-		if(equipped_shields >= 2)
-			return TRUE
+	for(var/hand_index in 1 to user.get_num_held_items())
+		var/obj/item/melee/implantarmblade/shield/saya = user.get_item_for_held_index(hand_index)
+		if(istype(saya))
+			equipped_shields++
+			if(equipped_shields >= 2)
+				return TRUE
 	return FALSE
 
 /obj/item/melee/implantarmblade/shield/attack(mob/living/target, mob/living/user, list/modifiers, list/attack_modifiers)
@@ -216,9 +218,11 @@
 
 /datum/status_effect/shield_mantis_defense/on_apply()
 	. = ..()
-	for(var/obj/item/melee/implantarmblade/shield/saya in owner.get_all_held_items())
-		saya.block_chance += 50
-		active_sayas += saya
+	for(var/hand_index in 1 to owner.get_num_held_items())
+		var/obj/item/melee/implantarmblade/shield/saya = owner.get_item_for_held_index(hand_index)
+		if(istype(saya))
+			saya.block_chance += 50
+			active_sayas += saya
 	owner.add_movespeed_modifier(/datum/movespeed_modifier/shield_blades)
 	owner.balloon_alert_to_viewers("starts blocking!")
 	RegisterSignal(owner, SIGNAL_ADDTRAIT(TRAIT_INCAPACITATED), PROC_REF(defense_check))
