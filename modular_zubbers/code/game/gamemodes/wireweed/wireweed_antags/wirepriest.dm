@@ -8,7 +8,7 @@
 
 	show_to_ghosts = TRUE
 	ui_name = "AntagInfoWirePriest"
-	suicide_cry = "FOR THE FLESHMIND!!"
+	suicide_cry = "FOR THE MANY!!"
 	var/datum/outfit/outfit = /datum/outfit/wire_priest
 
 /datum/antagonist/wire_corrupted/wire_priest/get_preview_icon()

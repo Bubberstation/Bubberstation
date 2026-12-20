@@ -7,7 +7,7 @@
 	show_name_in_check_antagonists = TRUE
 	show_to_ghosts = TRUE
 	ui_name = "AntagInfoWireCorrupted"
-	suicide_cry = "FOR THE FLESHMIND!!"
+	suicide_cry = "FOR THE MANY!!"
 	var/datum/wireweed_controller/brain_jack
 	var/initial_pass_flags
 
