@@ -356,6 +356,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 			if (preference.savefile_identifier != PREFERENCE_CHARACTER)
 				continue
 			value_cache -= preference.type
+		reset_character_skyrat() // BUBBER EDIT ADDITION
 		return FALSE
 
 	var/data_validity_integer = check_savedata_version(save_data)

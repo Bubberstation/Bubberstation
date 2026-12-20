@@ -95,6 +95,19 @@
 		save_character(TRUE)
 
 
+/// Resets the modular customizations to their defaults to ensure it doesn't inherit anything
+/datum/preferences/proc/reset_character_skyrat()
+	augments = list()
+	augment_limb_styles = list()
+	features = MANDATORY_FEATURE_LIST
+	mutant_bodyparts = list()
+	body_markings = list()
+	mismatched_customization = FALSE
+	allow_advanced_colors = FALSE
+	alt_job_titles = list()
+	languages = list()
+	food_preferences = list()
+
 /// Brings a savefile up to date with modular preferences. Called if savefile_needs_update_skyrat() returned a value higher than 0
 /datum/preferences/proc/update_character_skyrat(current_version, list/save_data)
 	to_chat(parent, custom_boxed_message("red_box", span_bolddanger("Updating preference values, if you don't see the second half of this message, ahelp immediately!")))
@@ -286,16 +299,16 @@
 
 /// Saves the modular customizations of a character on the savefile
 /datum/preferences/proc/save_character_skyrat(list/save_data, updated)
-	save_data["augments"] = augments
-	save_data["augment_limb_styles"] = augment_limb_styles
-	save_data["features"] = features
-	save_data["mutant_bodyparts"] = mutant_bodyparts
-	save_data["body_markings"] = body_markings
+	save_data["augments"] = deep_copy_list(augments)
+	save_data["augment_limb_styles"] = deep_copy_list(augment_limb_styles)
+	save_data["features"] = deep_copy_list(features)
+	save_data["mutant_bodyparts"] = deep_copy_list(mutant_bodyparts)
+	save_data["body_markings"] = deep_copy_list(body_markings)
 	save_data["mismatched_customization"] = mismatched_customization
 	save_data["allow_advanced_colors"] = allow_advanced_colors
-	save_data["alt_job_titles"] = alt_job_titles
-	save_data["languages"] = languages
-	save_data["food_preferences"] = food_preferences
+	save_data["alt_job_titles"] = deep_copy_list(alt_job_titles)
+	save_data["languages"] = deep_copy_list(languages)
+	save_data["food_preferences"] = deep_copy_list(food_preferences)
 	//if(updated) // BUBBER EDIT - This is bullshit, results in newly created characters getting invalid data. Load character should forcefully migrate it, so we can safely assume its up to date
 	//	save_data["modular_version"] = MODULAR_SAVEFILE_VERSION_MAX
 	save_data["modular_version"] = MODULAR_SAVEFILE_VERSION_MAX
