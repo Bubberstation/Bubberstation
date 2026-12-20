@@ -146,7 +146,7 @@
 /mob/living/basic/wireweed/tyrant/death()
 	if(our_controller)
 		our_controller.point_event -= 150 // Very hefty debuf if the boss dies.
-		our_controller.spread_progress_per_second = FLESHCORE_SPREAD_PROGRESS_PER_SUBSYSTEM_FIRE * 0.75 // Take the L
+		our_controller.spread_progress_per_second = WIRECORE_SPREAD_PROGRESS_PER_SUBSYSTEM_FIRE * 0.75 // Take the L
 	return ..()
 
 /mob/living/basic/wireweed/tyrant/emp_act(severity)

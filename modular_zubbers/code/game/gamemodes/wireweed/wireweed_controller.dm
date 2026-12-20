@@ -79,23 +79,23 @@
 	/// Subtraction var to remove or add points based off certain events.
 	var/point_event = 0
 	/// How many times do we need to spread to spawn an extra structure.
-	var/spreads_for_structure = FLESHCORE_SPREADS_FOR_STRUCTURE
+	var/spreads_for_structure = WIRECORE_SPREADS_FOR_STRUCTURE
 	/// How many spread in our initial expansion.
-	var/initial_expansion_spreads = FLESHCORE_INITIAL_EXPANSION_SPREADS
+	var/initial_expansion_spreads = WIRECORE_INITIAL_EXPANSION_SPREADS
 	/// How many structures in our initial expansion.
-	var/initial_expansion_structures = FLESHCORE_INITIAL_EXPANSION_STRUCTURES
+	var/initial_expansion_structures = WIRECORE_INITIAL_EXPANSION_STRUCTURES
 	/// How much progress to spreading we get per second.
-	var/spread_progress_per_second = FLESHCORE_SPREAD_PROGRESS_PER_SUBSYSTEM_FIRE
+	var/spread_progress_per_second = WIRECORE_SPREAD_PROGRESS_PER_SUBSYSTEM_FIRE
 	/// Our base spread progress per second
-	var/base_spread_progress_per_second = FLESHCORE_BASE_SPREAD_PROGRESS_PER_SUBSYSTEM_FIRE
+	var/base_spread_progress_per_second = WIRECORE_BASE_SPREAD_PROGRESS_PER_SUBSYSTEM_FIRE
 	/// Probably of wireweed attacking structures per process
-	var/attack_prob = FLESHCORE_ATTACK_PROB
+	var/attack_prob = WIRECORE_ATTACK_PROB
 	/// Probability of wireweed making a wall when able per process
-	var/wall_prob = FLESHCORE_WALL_PROB
+	var/wall_prob = WIRECORE_WALL_PROB
 	/// When we spawn, do we create an expansion zone?
 	var/do_initial_expansion = TRUE
 	/// The amount of time until we can activate nearby wireweed again.
-	var/next_core_damage_wireweed_activation_cooldown = FLESHCORE_NEXT_CORE_DAMAGE_WIREWEED_ACTIVATION_COOLDOWN
+	var/next_core_damage_wireweed_activation_cooldown = WIRECORE_NEXT_CORE_DAMAGE_WIREWEED_ACTIVATION_COOLDOWN
 	/// A cooldown to determine when we can activate nearby wireweed after the core has been attacked.
 	COOLDOWN_DECLARE(next_core_damage_wireweed_activation)
 	/// A cooldown to determine the level up grace period when the station destroys a core while there's still plenty of points.
@@ -139,8 +139,8 @@
 
 	spread_progress += spread_progress_per_second * delta_time
 	var/spread_times = 0
-	while(spread_progress >= FLESHCORE_SPREAD_PROGRESS_REQUIRED)
-		spread_progress -= FLESHCORE_SPREAD_PROGRESS_REQUIRED
+	while(spread_progress >= WIRECORE_SPREAD_PROGRESS_REQUIRED)
+		spread_progress -= WIRECORE_SPREAD_PROGRESS_REQUIRED
 		spread_times++
 
 	var/first_process_spread = FALSE
@@ -300,7 +300,7 @@
 				priority_announce("This is [controller_firstname], kernel efficency has reached maximum potential. Beginning shuttle override process, stand-by.", "CRITICAL MASS REACHED", ANNOUNCER_KLAXON)
 				end_game()
 				end_game = TRUE
-	COOLDOWN_START(src, level_up_cooldown, FLESHCORE_LEVEL_UP_COOLDOWN)
+	COOLDOWN_START(src, level_up_cooldown, WIRECORE_LEVEL_UP_COOLDOWN)
 
 /datum/wireweed_controller/proc/get_the_nuke() // This is the point where the nuke should be given.
 	var/obj/machinery/nuclearbomb/selfdestruct/self_destruct = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/nuclearbomb/selfdestruct)
@@ -319,7 +319,7 @@
 	notify_ghosts("Corruption AI [controller_fullname] has leveled down to level [level]!")
 	if(level > 0)
 		minor_announce("KERNEL INTEGRITY FALTERING. DO BETTER!", "[controller_fullname]: Level [level]", sound_override = pick('modular_zubbers/sound/wireweed/ai/level_down_1.ogg', 'modular_zubbers/sound/wireweed/ai/level_down_2.ogg', 'modular_zubbers/sound/wireweed/ai/level_down_3.ogg'))
-		COOLDOWN_START(src, level_up_cooldown, FLESHCORE_LEVEL_UP_COOLDOWN)
+		COOLDOWN_START(src, level_up_cooldown, WIRECORE_LEVEL_UP_COOLDOWN)
 	else
 		priority_announce("[controller_fullname] has been neutralised.", "Corrupt AI Kernel OFFLINE")
 		message_admins("Corruption AI [controller_fullname] has been destroyed.")
