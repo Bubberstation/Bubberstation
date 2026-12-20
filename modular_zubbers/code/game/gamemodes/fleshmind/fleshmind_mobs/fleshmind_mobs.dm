@@ -7,7 +7,7 @@
 	name = "broken"
 	icon = 'modular_zubbers/icons/wireweed/wireweed_mobs.dmi'
 	icon_state = "error"
-	faction = list(FACTION_FLESHMIND)
+	faction = list(FACTION_WIREWEED)
 	speak_emote = list("mechanically states")
 	basic_mob_flags = DEL_ON_DEATH
 	mob_biotypes = MOB_ROBOTIC
@@ -80,7 +80,7 @@
 	AddComponent(/datum/component/aggro_emote, emote_list = src.attack_emote, speak_list = src.attack_speak, sounds = src.alert_sounds, emote_chance = 100)
 	ai_controller.set_blackboard_key(BB_BASIC_MOB_SPEAK_LINES, src.emotes)
 	// We set a unique name when we are created, to give some feeling of randomness.
-	name = "[pick(FLESHMIND_NAME_MODIFIER_LIST)] [name]"
+	name = "[pick(WIREWEED_NAME_MODIFIER_LIST)] [name]"
 	our_controller = incoming_controller
 	for(var/iterating_action in default_actions)
 		var/datum/action/new_action = new iterating_action
@@ -870,7 +870,7 @@
 	maxHealth = 130
 	speed = 3
 	attack_sound = 'sound/items/weapons/bladeslice.ogg'
-	light_color = FLESHMIND_LIGHT_BLUE
+	light_color = WIREWEED_LIGHT_BLUE
 	light_range = 2
 	mob_size = MOB_SIZE_HUMAN
 	var/datum/action/cooldown/mob_cooldown/treader_dispense_nanites/nanites
@@ -949,7 +949,7 @@
 	impact_effect_type = /obj/effect/temp_visual/impact_effect/neurotoxin
 	hitsound = 'modular_skyrat/modules/black_mesa/sound/mobs/bullsquid/splat1.ogg'
 	hitsound_wall = 'modular_skyrat/modules/black_mesa/sound/mobs/bullsquid/splat1.ogg'
-	faction = list(FACTION_FLESHMIND)
+	faction = list(FACTION_WIREWEED)
 
 /obj/projectile/treader/on_hit(atom/target, blocked, pierce_hit)
 	new /obj/effect/decal/cleanable/greenglow(target.loc)

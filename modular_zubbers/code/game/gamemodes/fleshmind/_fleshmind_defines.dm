@@ -3,7 +3,7 @@
 /// A list of objects that are considered part of a door, used to determine if a wireweed should attack it.
 #define DOOR_OBJECT_LIST list(/obj/machinery/door/airlock, /obj/structure/door_assembly, /obj/machinery/door/firedoor, /obj/machinery/door/window)
 
-#define FACTION_FLESHMIND "fleshmind"
+#define FACTION_WIREWEED "wireweed"
 
 #define MALFUNCTION_RESET_TIME 3 SECONDS
 
@@ -18,7 +18,7 @@
 #define MOB_EMP_LIGHT_DAMAGE 5
 #define MOB_EMP_HEAVY_DAMAGE 10
 
-#define FLESHMIND_NAME_MODIFIER_LIST list ("Warped", "Altered", "Modified", "Upgraded", "Abnormal")
+#define WIREWEED_NAME_MODIFIER_LIST list ("Warped", "Altered", "Modified", "Upgraded", "Abnormal")
 
 /// The range at which most of our objects, mobs and structures activate at. 7 seems to be the perfect number.
 #define DEFAULT_VIEW_RANGE 7
@@ -31,7 +31,7 @@
 
 #define MECHIVER_CONSUME_HEALTH_THRESHOLD 0.3
 
-#define FLESHMIND_LIGHT_BLUE "#50edd9"
+#define WIREWEED_LIGHT_BLUE "#50edd9"
 
 /// Core is in danger, engage turboboosters
 #define MOB_RALLY_SPEED 1
@@ -39,12 +39,10 @@
 /// The max spread distance a wireweed can spread thru a vent.
 #define MAX_VENT_SPREAD_DISTANCE 15
 
-#define CONTROLLED_MOB_POLICY "You are part of the fleshmind, this means any fleshmind entities, structures, mobs are your ally. You must not attack them. \n \
-	You must roleplay that you are part of the fleshmind. Your number one goal is converting other hosts and spreading the flesh."
+#define WIREWEED_CONTROLLED_MOB_POLICY "You are part of the wireweed, this means any wireweed entities, structures, mobs are your ally. You must not attack them. \n \
+	You must roleplay that you are part of the wireweed. Your number one goal is converting other hosts and spreading the corruption."
 
-#define FLESHMIND_EVENT_MAKE_CORRUPTION_CHANCE 2
-
-#define FLESHMIND_EVENT_MAKE_CORRUPT_MOB 1
+#define WIREWEED_EVENT_MAKE_CORRUPTION_CHANCE 2
 
 // CONTROLLER RELATED DEFINES
 

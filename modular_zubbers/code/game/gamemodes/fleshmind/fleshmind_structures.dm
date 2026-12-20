@@ -11,10 +11,10 @@
 	icon = 'modular_zubbers/icons/wireweed/wireweed_machines.dmi'
 	icon_state = "infected_machine"
 	base_icon_state = "infected_machine"
-	faction = list(FACTION_FLESHMIND)
+	faction = list(FACTION_WIREWEED)
 	density = TRUE
 	layer = ABOVE_OBJ_LAYER
-	light_color = FLESHMIND_LIGHT_BLUE
+	light_color = WIREWEED_LIGHT_BLUE
 	light_power = 1
 	light_range = 2
 	/// Are we inoperative?
@@ -63,12 +63,12 @@
 
 /obj/structure/wireweed/structure/examine(mob/user)
 	. = ..()
-	if(user.has_faction(FACTION_FLESHMIND) && converted_desc)
+	if(user.has_faction(FACTION_WIREWEED) && converted_desc)
 		. += span_notice("This item could be examined further...")
 
 /obj/structure/wireweed/structure/examine_more(mob/user)
 	. = ..()
-	if(user.has_faction(FACTION_FLESHMIND) && converted_desc)
+	if(user.has_faction(FACTION_WIREWEED) && converted_desc)
 		var/composed_message
 		composed_message = "Being one with the <b>flesh</b> tells you that: <br>"
 		composed_message += converted_desc
@@ -815,4 +815,4 @@
 	impact_effect_type = /obj/effect/temp_visual/impact_effect/neurotoxin
 	hitsound = 'modular_skyrat/modules/black_mesa/sound/mobs/bullsquid/splat1.ogg'
 	hitsound_wall = 'modular_skyrat/modules/black_mesa/sound/mobs/bullsquid/splat1.ogg'
-	faction = list(FACTION_FLESHMIND)
+	faction = list(FACTION_WIREWEED)

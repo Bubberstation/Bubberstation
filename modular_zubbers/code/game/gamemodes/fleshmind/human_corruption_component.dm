@@ -39,7 +39,7 @@
 	var/mob/living/carbon/human/infected_human = parent
 
 	to_chat(infected_human, span_hypnophrase("Your mind feels at ease, your mind feels one with the flesh."))
-	to_chat(infected_human, span_userdanger("IMPORTANT INFO, MUST READ: [CONTROLLED_MOB_POLICY]"))
+	to_chat(infected_human, span_userdanger("IMPORTANT INFO, MUST READ: [WIREWEED_CONTROLLED_MOB_POLICY]"))
 
 	RegisterSignal(infected_human, COMSIG_ATOM_UPDATE_OVERLAYS, PROC_REF(update_parent_overlays))
 	RegisterSignal(infected_human, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
@@ -60,7 +60,7 @@
 		granted_actions += new_action
 		RegisterSignal(new_action, COMSIG_QDELETING, PROC_REF(action_destroyed))
 
-	infected_human.add_faction(FACTION_FLESHMIND)
+	infected_human.add_faction(FACTION_WIREWEED)
 
 	for(var/trait in traits_to_give)
 		ADD_TRAIT(infected_human, trait, "fleshmind")
@@ -78,7 +78,7 @@
 /datum/component/human_corruption/Destroy(force, silent)
 	QDEL_LIST(granted_actions)
 	var/mob/living/parent_mob = parent
-	parent_mob.remove_faction(FACTION_FLESHMIND)
+	parent_mob.remove_faction(FACTION_WIREWEED)
 	UnregisterSignal(parent, list(
 		COMSIG_ATOM_UPDATE_OVERLAYS,
 		COMSIG_ATOM_EXAMINE,
@@ -164,7 +164,7 @@
 	if (!istype(parent_movable))
 		return
 
-	parent_movable.add_filter("corruption_glow", 2, list("type" = "outline", "color" = FLESHMIND_LIGHT_BLUE, "size" = 2))
+	parent_movable.add_filter("corruption_glow", 2, list("type" = "outline", "color" = WIREWEED_LIGHT_BLUE, "size" = 2))
 	addtimer(CALLBACK(src, PROC_REF(start_glow_loop), parent_movable), rand(0.1 SECONDS, 1.9 SECONDS))
 
 /datum/component/human_corruption/proc/start_glow_loop(atom/movable/parent_movable)

@@ -7,7 +7,7 @@
 	anchored = TRUE
 	pass_flags_self = parent_type::pass_flags_self | PASSBLOB
 	/// Our faction
-	var/faction_types = list(FACTION_FLESHMIND)
+	var/faction_types = list(FACTION_WIREWEED)
 	/// A reference to our controller.
 	var/datum/wireweed_controller/our_controller
 	/// The minimum core level for us to spawn at

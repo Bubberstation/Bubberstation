@@ -82,7 +82,7 @@
 	if(!message)
 		return
 	for(var/mob/iterating_mob in GLOB.player_list)
-		if(!(iterating_mob.has_faction(FACTION_FLESHMIND)) && !isobserver(iterating_mob))
+		if(!(iterating_mob.has_faction(FACTION_WIREWEED)) && !isobserver(iterating_mob))
 			continue
 		to_chat(iterating_mob, span_purple("<b>WIREWEED ([owner]):</b> [message]"))
 

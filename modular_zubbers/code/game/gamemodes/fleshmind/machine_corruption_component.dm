@@ -94,7 +94,7 @@
 
 	var/obj/machinery/parent_machinery = parent
 	original_faction = parent_machinery.get_faction()
-	parent_machinery.set_faction(list(FACTION_FLESHMIND))
+	parent_machinery.set_faction(list(FACTION_WIREWEED))
 
 	RegisterSignal(parent_machinery, COMSIG_ATOM_UPDATE_OVERLAYS, PROC_REF(handle_overlays))
 	parent_machinery.update_appearance()
@@ -128,7 +128,7 @@
 
 	parent_machinery.update_appearance()
 
-	parent_machinery.light_color = FLESHMIND_LIGHT_BLUE
+	parent_machinery.light_color = WIREWEED_LIGHT_BLUE
 	parent_machinery.light_power = 1
 	parent_machinery.light_range = 2
 	parent_machinery.update_light()
@@ -173,7 +173,7 @@
 	if(!isliving(user))
 		return
 	var/mob/living/living_user = user
-	if((living_user.has_faction(FACTION_FLESHMIND)))
+	if((living_user.has_faction(FACTION_WIREWEED)))
 		return
 	if(!living_user.can_interact_with(parent_machinery))
 		return
@@ -220,7 +220,7 @@
 
 /datum/component/machine_corruption/proc/update_name()
 	var/obj/machinery/parent_machinery = parent
-	parent_machinery.name = "[pick(FLESHMIND_NAME_MODIFIER_LIST)] [parent_machinery.name]"
+	parent_machinery.name = "[pick(WIREWEED_NAME_MODIFIER_LIST)] [parent_machinery.name]"
 
 /datum/component/machine_corruption/proc/on_examine(atom/examined, mob/user, list/examine_list)
 	SIGNAL_HANDLER
