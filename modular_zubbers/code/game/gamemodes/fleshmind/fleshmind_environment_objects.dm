@@ -1,8 +1,8 @@
 /**
- * fleshmind basetype(abstract)
+ * wireweed basetype(abstract)
  */
 /obj/structure/wireweed
-	icon = 'modular_zubbers/icons/wireweed/fleshmind_structures.dmi'
+	icon = 'modular_zubbers/icons/wireweed/wireweed_structures.dmi'
 	icon_state = "wires"
 	anchored = TRUE
 	pass_flags_self = parent_type::pass_flags_self | PASSBLOB

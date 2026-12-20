@@ -120,8 +120,8 @@
 		RegisterSignal(new_core, COMSIG_QDELETING, PROC_REF(core_death))
 		new_core.name = "[controller_fullname] Processor Unit"
 		register_new_asset(new_core)
-	SScorruption.can_fire = TRUE
-	START_PROCESSING(SScorruption, src)
+	SSwireweed.can_fire = TRUE
+	START_PROCESSING(SSwireweed, src)
 	if(do_initial_expansion)
 		initial_expansion()
 	SSshuttle.registerHostileEnvironment(src)
@@ -163,7 +163,7 @@
 	controlled_structures = null
 	controlled_walls = null
 	cores = null
-	STOP_PROCESSING(SScorruption, src)
+	STOP_PROCESSING(SSwireweed, src)
 	return ..()
 
 /datum/wireweed_controller/proc/initial_expansion()

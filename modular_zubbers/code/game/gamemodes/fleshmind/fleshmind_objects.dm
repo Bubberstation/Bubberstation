@@ -1,17 +1,17 @@
 // Wire Priest Robes
-/obj/item/clothing/suit/hooded/techpriest/fleshmind
+/obj/item/clothing/suit/hooded/techpriest/wireweed
 	name = "wire priest's robes"
 	desc = "The flesh does not discriminate. Join the flesh."
 	icon_state = "wirepriest"
-	icon = 'modular_zubbers/icons/wireweed/fleshmind_clothing.dmi'
-	worn_icon = 'modular_zubbers/icons/wireweed/fleshmind_clothing_onmob.dmi'
-	hoodtype = /obj/item/clothing/head/hooded/techpriest/fleshmind
+	icon = 'modular_zubbers/icons/wireweed/wireweed_clothing.dmi'
+	worn_icon = 'modular_zubbers/icons/wireweed/wireweed_clothing_worn.dmi'
+	hoodtype = /obj/item/clothing/head/hooded/techpriest/wireweed
 	armor_type = /datum/armor/suit_armor
 
-/obj/item/clothing/head/hooded/techpriest/fleshmind
+/obj/item/clothing/head/hooded/techpriest/wireweed
 	name = "wire priest's hood"
-	icon = 'modular_zubbers/icons/wireweed/fleshmind_clothing.dmi'
-	worn_icon = 'modular_zubbers/icons/wireweed/fleshmind_clothing_onmob.dmi'
+	icon = 'modular_zubbers/icons/wireweed/wireweed_clothing.dmi'
+	worn_icon = 'modular_zubbers/icons/wireweed/wireweed_clothing_worn.dmi'
 	desc = "The flesh does not discriminate. Join the flesh."
 	icon_state = "wirepriesthood"
 	armor_type = /datum/armor/head_helmet
@@ -26,9 +26,9 @@
 	throwforce = 7
 	reach = 2
 	w_class = WEIGHT_CLASS_BULKY
-	icon = 'modular_zubbers/icons/wireweed/fleshmind_objects.dmi'
-	lefthand_file = 'modular_zubbers/icons/wireweed/fleshmind_objects_onmob_l.dmi'
-	righthand_file = 'modular_zubbers/icons/wireweed/fleshmind_objects_onmob_r.dmi'
+	icon = 'modular_zubbers/icons/wireweed/wireweed_objects.dmi'
+	lefthand_file = 'modular_zubbers/icons/wireweed/wireweed_objects_worn_l.dmi'
+	righthand_file = 'modular_zubbers/icons/wireweed/wireweed_objects_worn_r.dmi'
 	icon_state = "wireprieststaff"
 
 /obj/item/wire_priest_staff/Initialize(mapload)

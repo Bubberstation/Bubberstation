@@ -38,7 +38,7 @@
 	brain_jack = null
 
 /datum/antagonist/wire_priest/get_preview_icon()
-	var/datum/universal_icon/icon = uni_icon('modular_zubbers/icons/wireweed/fleshmind_machines.dmi', "core")
+	var/datum/universal_icon/icon = uni_icon('modular_zubbers/icons/wireweed/wireweed_machines.dmi', "core")
 	icon.scale(ANTAGONIST_PREVIEW_ICON_SIZE, ANTAGONIST_PREVIEW_ICON_SIZE)
 	return icon
 
@@ -119,7 +119,7 @@
 
 	uniform = /obj/item/clothing/under/rank/rnd/roboticist
 	belt = /obj/item/storage/belt/utility/full
-	suit = /obj/item/clothing/suit/hooded/techpriest/fleshmind
+	suit = /obj/item/clothing/suit/hooded/techpriest/wireweed
 	gloves = /obj/item/clothing/gloves/color/black
 	shoes = /obj/item/clothing/shoes/laceup
 	l_hand = /obj/item/wire_priest_staff
