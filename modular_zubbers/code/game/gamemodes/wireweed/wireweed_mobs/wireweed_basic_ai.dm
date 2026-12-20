@@ -1,7 +1,7 @@
 #define MECHIVER_CORPSE_RANGE 10
 
 /datum/ai_controller/basic_controller/wireweed
-	behavior_tree_json = "modular_zubbers/code/game/gamemodes/wireweed/wireweed_mobs/fleshmind.bt.json"
+	behavior_tree_json = "modular_zubbers/code/game/gamemodes/wireweed/wireweed_mobs/wireweed.bt.json"
 	ai_movement = /datum/ai_movement/jps
 
 	blackboard = list(
@@ -13,11 +13,11 @@
 		BB_TARGET_MINIMUM_STAT = HARD_CRIT,
 	)
 
-/datum/ai_controller/basic_controller/wireweed/fleshmind_melee
-	behavior_tree_json = "modular_zubbers/code/game/gamemodes/wireweed/wireweed_mobs/fleshmind_melee.bt.json"
+/datum/ai_controller/basic_controller/wireweed/wireweed_melee
+	behavior_tree_json = "modular_zubbers/code/game/gamemodes/wireweed/wireweed_mobs/wireweed_melee.bt.json"
 
-/datum/ai_controller/basic_controller/wireweed/fleshmind_ranged
-	behavior_tree_json = "modular_zubbers/code/game/gamemodes/wireweed/wireweed_mobs/fleshmind_ranged.bt.json"
+/datum/ai_controller/basic_controller/wireweed/wireweed_ranged
+	behavior_tree_json = "modular_zubbers/code/game/gamemodes/wireweed/wireweed_mobs/wireweed_ranged.bt.json"
 
 /datum/ai_controller/basic_controller/wireweed/treader
 	behavior_tree_json = "modular_zubbers/code/game/gamemodes/wireweed/wireweed_mobs/treader.bt.json"

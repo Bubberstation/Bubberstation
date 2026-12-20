@@ -331,7 +331,7 @@
 /mob/living/basic/wireweed/floater
 	name = "Floater"
 	desc = "A small organ robot. It has a fucking bomb on it."
-	ai_controller = /datum/ai_controller/basic_controller/wireweed/fleshmind_melee
+	ai_controller = /datum/ai_controller/basic_controller/wireweed/wireweed_melee
 	icon_state = "bomber"
 	attack_speak = list(
 		"COME GIVE US A HUG!",
@@ -432,7 +432,7 @@
 	name = "Globber"
 	desc = "A small robot that resembles a cleanbot, this one is dripping with acid."
 	icon_state = "lobber"
-	ai_controller = /datum/ai_controller/basic_controller/wireweed/fleshmind_ranged
+	ai_controller = /datum/ai_controller/basic_controller/wireweed/wireweed_ranged
 	malfunction_chance = MALFUNCTION_CHANCE_MEDIUM
 	melee_damage_lower = 1 // Ranged only
 	melee_damage_upper = 1
@@ -500,7 +500,7 @@
 	name = "Stunner"
 	desc = "A small robot that resembles a secbot, it rumbles with hatred."
 	icon_state = "stunner"
-	ai_controller = /datum/ai_controller/basic_controller/wireweed/fleshmind_melee
+	ai_controller = /datum/ai_controller/basic_controller/wireweed/wireweed_melee
 	malfunction_chance = MALFUNCTION_CHANCE_MEDIUM
 	melee_damage_lower = 1 // Not very harmful, just annoying.
 	melee_damage_upper = 2
@@ -965,7 +965,7 @@
 	name = "Phaser"
 	icon_state = "phaser-1"
 	base_icon_state = "phaser"
-	ai_controller = /datum/ai_controller/basic_controller/wireweed/fleshmind_melee
+	ai_controller = /datum/ai_controller/basic_controller/wireweed/wireweed_melee
 	health = 105
 	maxHealth = 105
 	malfunction_chance = null
