@@ -193,7 +193,7 @@
 	slot_flags = null
 	self_charging = FALSE //IT'S A SPEAR
 	interaction_flags_item = NONE
-	item_flags = NEEDS_PERMIT | DROPDEL | ABSTRACT | NO_MAT_REDEMPTION
+	item_flags = NEEDS_PERMIT | DROPDEL | ABSTRACT | NO_MAT_REDEMPTION | NO_BLOOD_ON_ITEM
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
 	light_system = OVERLAY_LIGHT
 	//light_outer_range = 3
