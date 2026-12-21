@@ -173,11 +173,11 @@
 	fire_sound = 'sound/items/weapons/fwoosh.ogg'
 	pinless = TRUE
 	force = 30
+	throwforce = 30
 	demolition_mod = 1.5
 	wound_bonus = -5
 	exposed_wound_bonus = 20
 	armour_penetration = 60
-	//armour_ignorance = 5 //Go on, be an esword
 	block_chance = 0
 	sharpness = SHARP_POINTY
 	w_class = WEIGHT_CLASS_HUGE
@@ -203,8 +203,8 @@
 	ammo_type = /obj/item/ammo_casing/magic/hardlight_spear
 	fire_delay = 0.4 SECONDS
 	block_sound = 'sound/items/weapons/block_blade.ogg'
-	attack_verb_continuous = list("harpoons, javelins, bolts, aura farms, impales, skewers, lances, pierces")
-	attack_verb_simple = list("harpoon, javelin, bolt, aura farm, impale, skewer, lance, pierce")
+	attack_verb_continuous = list("harpoons", "javelins", "bolts", "aura farms", "impales", "skewers", "lances", "pierces")
+	attack_verb_simple = list("harpoon", "javelin", "bolt", "aura farm", "impale", "skewer", "lance", "pierce")
 
 //obj/item/gun/magic/hardlight_spear/attack_hand(mob/user, list/modifiers)
 //	. = ..()
