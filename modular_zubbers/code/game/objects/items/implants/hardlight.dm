@@ -203,6 +203,8 @@
 	ammo_type = /obj/item/ammo_casing/magic/hardlight_spear
 	fire_delay = 0.4 SECONDS
 	block_sound = 'sound/items/weapons/block_blade.ogg'
+	attack_verb_continuous = list("harpoons, javelins, bolts, aura farms, impales, skewers, lances, pierces")
+	attack_verb_simple = list("harpoon, javelin, bolt, aura farm, impale, skewer, lance, pierce")
 
 //obj/item/gun/magic/hardlight_spear/attack_hand(mob/user, list/modifiers)
 //	. = ..()
