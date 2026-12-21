@@ -6,14 +6,14 @@
 	var/living_only
 	/// List of emotes to play
 	var/list/emote_list
-// BUBBER EDIT - START: FLESHMIND
+// BUBBER EDIT BEGIN: WIREWEED
 	/// Audiable emotes to play
 	var/list/audible_emote_list
 	/// Do we taunt the target?
 	var/list/speak_list
 	/// Do we play any sounds?
 	var/list/sounds
-// BUBBER EDIT - END
+// BUBBER EDIT END
 	/// Chance to play an emote
 	var/emote_chance
 	/// Chance to subtract every time we play an emote (permanently)
@@ -25,9 +25,9 @@
 	target_key = BB_CURRENT_TARGET,
 	living_only = FALSE,
 	list/emote_list,
-	list/speak_list, // BUBBER EDIT - ADDITION: FLESHMIND
-	list/sounds, // BUBBER EDIT - ADDITION: FLESHMIND
-	list/audible_emote_list, // BUBBER EDIT - ADDITION: FLESHMIND
+	list/speak_list, // BUBBER EDIT - ADDITION: WIREWEED
+	list/sounds, // BUBBER EDIT - ADDITION: WIREWEED
+	list/audible_emote_list, // BUBBER EDIT - ADDITION: WIREWEED
 	emote_chance = 30,
 	minimum_chance = 2,
 	subtract_chance = 7,
@@ -41,9 +41,9 @@
 
 	src.target_key = target_key
 	src.emote_list = emote_list
-	src.speak_list = speak_list // BUBBER EDIT - ADDITION: FLESHMIND
-	src.sounds = sounds // BUBBER EDIT - ADDITION: FLESHMIND
-	src.audible_emote_list = audible_emote_list // BUBBER EDIT - ADDITION: FLESHMIND
+	src.speak_list = speak_list // BUBBER EDIT - ADDITION: WIREWEED
+	src.sounds = sounds // BUBBER EDIT - ADDITION: WIREWEED
+	src.audible_emote_list = audible_emote_list // BUBBER EDIT - ADDITION: WIREWEED
 	src.emote_chance = emote_chance
 	src.minimum_chance = minimum_chance
 	src.subtract_chance = subtract_chance
@@ -60,7 +60,7 @@
 /datum/component/aggro_emote/proc/on_target_changed(atom/source)
 	SIGNAL_HANDLER
 	var/atom/new_target = source.ai_controller.blackboard[target_key]
-// BUBBER EDIT - START: FLESHMIND
+// BUBBER EDIT - START: WIREWEED
 	var/mob/living/mob = source
 /// Used to pick and choose between emotes and audiable sounds
 
@@ -81,7 +81,7 @@
 	if (living_only && !isliving(new_target))
 		return // If we don't want to bark at food items or chairs or windows
 
-// BUBBER EDIT - START: FLESHMIND
+// BUBBER EDIT - START: WIREWEED
 /// Randomly choose between each emote
 	if(isnull(sound_to_play))
 		return
