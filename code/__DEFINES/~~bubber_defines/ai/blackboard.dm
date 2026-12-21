@@ -11,7 +11,7 @@
 // What we use to get friends
 #define BB_TARGETING_STRATEGY_FRIEND "bb_targetting_fren"
 
-// Fleshmind Mobs
+// Wireweed Mobs
 #define BB_MECHIVER_DEAD_TARGET "mechiver_dead_target"
 #define BB_MECHIVER_CONTAINED_MOB "mechiver_contained_mob"
 #define BB_MECHIVER_TARGET_STAT "mechiver_target_stat"
