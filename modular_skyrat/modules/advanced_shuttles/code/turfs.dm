@@ -109,7 +109,7 @@
 	name = "shuttle floor"
 	floor_tile = /obj/item/stack/tile/mineral/titanium/shuttle_arrivals
 	icon = 'modular_skyrat/modules/advanced_shuttles/icons/wagon.dmi'
-	icon_state = "floor"
+	base_icon_state = "floor"
 
 /turf/open/floor/iron/shuttle/arrivals/airless
 	initial_gas_mix = AIRLESS_ATMOS
