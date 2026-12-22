@@ -320,5 +320,5 @@ Due to some fuckery with how these templates work; the bottom left turf of your 
 /datum/map_template/condo/silverfish_shuttle_space
 	name = "Condo - Shuttle Home, Space"
 	mappath = "_maps/bubber/condos/silverfish_shuttle_condo_space.dmm"
-	landing_zone_x_offset = 3
-	landing_zone_y_offset = 6
+	landing_zone_x_offset = 4
+	landing_zone_y_offset = 5
