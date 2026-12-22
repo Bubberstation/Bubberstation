@@ -53,7 +53,7 @@
 	addtimer(CALLBACK(src, TYPE_PROC_REF(/mob/living/basic/carp/metacarp, spawn_carp)), time_between_carp_spawns)
 
 /mob/living/basic/carp/metacarp/proc/spawn_carp()
-	if(count_carp() < max_living_carp_spawns)
+	if(subcarp.len < max_living_carp_spawns)
 		var/mycarp = new carp_spawn_type(get_turf(src))
 		subcarp += mycarp
 		new /obj/effect/temp_visual/lesser_carp_rift/exit(get_turf(src))
