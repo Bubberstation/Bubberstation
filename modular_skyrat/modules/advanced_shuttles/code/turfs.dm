@@ -67,7 +67,6 @@
 /turf/open/floor/iron/shuttle/ferry/floor
 	name = "shuttle floor"
 	icon = 'modular_skyrat/modules/advanced_shuttles/icons/erokez.dmi'
-	icon_state = "floor1"
 	base_icon_state = "floor1"
 
 /turf/open/floor/iron/shuttle/ferry/airless
@@ -89,7 +88,6 @@
 	name = "shuttle floor"
 	floor_tile = /obj/item/stack/tile/mineral/titanium/shuttle_evac
 	icon = 'modular_skyrat/modules/advanced_shuttles/icons/evac_shuttle.dmi'
-	icon_state = "floor"
 	base_icon_state = "floor"
 
 /turf/open/floor/iron/shuttle/evac/airless
