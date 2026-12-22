@@ -39,7 +39,7 @@
 			return
 		return HAS_TRAIT(movable, TRAIT_MOVE_FLYING) || HAS_TRAIT(movable, TRAIT_MOVE_FLOATING)
 
-/turf/open/mountainside{
+/turf/open/mountainside
 	name = "mountainside"
 	icon = 'modular_skyrat/master_files/icons/obj/medieval/background_mountainside.dmi'
 	icon_state = "0,0"
