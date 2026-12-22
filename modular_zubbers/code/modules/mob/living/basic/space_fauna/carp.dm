@@ -113,7 +113,7 @@
 	if (SSresearch.is_core_available(anomaly_type))
 		SSresearch.increment_existing_anomaly_cores(anomaly_type)
 		new anomaly_type(get_turf(src))
-	else // You exceeded the cap sorry
+	else // You exceeded the ca(r)p sorry
 		visible_message(span_warning("The anomaly core loses its lustre as it falls to the ground, there is too little ambient energy to support another core of this type."))
 		new /obj/item/inert_anomaly(get_turf(src))
 	qdel(src)
