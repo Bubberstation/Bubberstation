@@ -1309,7 +1309,7 @@
 /obj/structure/cargo_shelf,
 /obj/structure/closet/crate/cargo{
 	name = "SALVAGE SUPP";
-	desc = "An unassuming steel crate with "SALVAGE SUPP" written on it with marker."
+	desc = "An unassuming steel crate with "SALVAGESUPP" written on it with marker."
 	},
 /turf/closed/wall/mineral/plastitanium/survival,
 /area/misc/condo)
@@ -1488,6 +1488,17 @@
 	},
 /turf/open/floor/plating/reinforced,
 /area/misc/condo)
+"DF" = (
+/obj/structure/mecha_wreckage/clarke,
+/turf/open/floor/catwalk_floor,
+/area/misc/condo)
+"Ej" = (
+/obj/structure/rack,
+/obj/item/knife/hunting,
+/obj/item/knife/combat,
+/obj/item/knife/combat,
+/turf/open/floor/catwalk_floor,
+/area/misc/condo)
 "Es" = (
 /obj/structure/window/reinforced/survival_pod/spawner/directional/west,
 /obj/structure/window/reinforced/survival_pod/spawner/directional/north,
@@ -1563,7 +1574,9 @@
 /obj/effect/turf_decal/stripes/red/line{
 	dir = 4
 	},
-/obj/machinery/light/floor,
+/obj/effect/turf_decal/caution/stand_clear{
+	dir = 8
+	},
 /turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "JA" = (
@@ -1648,8 +1661,14 @@
 /turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "PS" = (
-/obj/machinery/light/floor,
 /obj/structure/closet/generic/wall/directional/west,
+/obj/item/shovel/spade,
+/obj/item/plant_analyzer,
+/obj/item/hatchet,
+/obj/item/gun/energy/floragun,
+/obj/item/secateurs,
+/obj/item/geneshears,
+/obj/item/cultivator,
 /turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "Qb" = (
@@ -1765,7 +1784,7 @@
 /turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "Vz" = (
-/obj/machinery/light/directional/east,
+/obj/structure/closet/generic/wall/directional/west,
 /turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "VF" = (
@@ -1800,6 +1819,10 @@
 /obj/structure/cargo_shelf,
 /obj/structure/closet/crate/radiation,
 /turf/closed/wall/mineral/plastitanium/survival,
+/area/misc/condo)
+"YA" = (
+/obj/structure/mecha_wreckage/ripley,
+/turf/open/floor/catwalk_floor,
 /area/misc/condo)
 "YG" = (
 /obj/machinery/computer{
@@ -1986,7 +2009,7 @@ oJ
 (6,1,1) = {"
 cZ
 sT
-PS
+Vz
 Po
 PS
 sT
@@ -2016,9 +2039,9 @@ oJ
 "}
 (7,1,1) = {"
 Ch
+Ej
 Rc
-Rc
-ZG
+Ff
 Ph
 Ph
 sq
@@ -2080,7 +2103,7 @@ oJ
 cZ
 fz
 ZG
-Vz
+ZG
 ZG
 qA
 cZ
@@ -2264,11 +2287,11 @@ oJ
 "}
 (15,1,1) = {"
 tb
-eq
+kZ
 Rc
 ZG
 Rc
-Rc
+DF
 IM
 wh
 oJ
@@ -2295,11 +2318,11 @@ oJ
 "}
 (16,1,1) = {"
 wR
-kZ
+eq
 Rc
-ZG
+Ff
 Rc
-Rc
+YA
 JA
 wh
 oJ
