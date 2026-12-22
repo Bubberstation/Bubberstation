@@ -4,7 +4,7 @@
 
 	min_players = 24
 	max_occurrences = 5
-	weight = 8
+	weight = 4
 	description = "Spawns an anomalous carp that spawns in more carp."
 	min_wizard_trigger_potency = 0
 	max_wizard_trigger_potency = 2

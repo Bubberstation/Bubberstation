@@ -61,20 +61,6 @@
 		RegisterSignal(mycarp, COMSIG_LIVING_DEATH, PROC_REF(on_subcarp_death))
 		spawn_carp_after_delay()
 
-/mob/living/basic/carp/metacarp/proc/count_carp()
-	var/carpcount = 0
-	for(var/listitem as anything in subcarp)
-		if(!isliving(listitem))
-			subcarp -= listitem
-			continue
-		var/mob/living/livingobj = listitem
-		if(livingobj.health <= 0)
-			subcarp -= livingobj
-			UnregisterSignal(livingobj, COMSIG_LIVING_DEATH)
-			continue
-		carpcount++
-	return carpcount
-
 /mob/living/basic/carp/metacarp/proc/on_subcarp_death(mob/living/source)
 	if(!isnull(source))
 		UnregisterSignal(source, COMSIG_LIVING_DEATH)
