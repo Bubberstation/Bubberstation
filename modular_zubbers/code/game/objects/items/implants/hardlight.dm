@@ -172,7 +172,7 @@
 	desc = "A spear made out of hardened light."
 	fire_sound = 'sound/items/weapons/fwoosh.ogg'
 	pinless = TRUE
-	force = 30
+	force = 25
 	throwforce = 30
 	demolition_mod = 1.5
 	wound_bonus = -5
