@@ -132,7 +132,7 @@
 
 /obj/machinery/syndicatebomb/badmin/clown/ezbomb
 	name = "Clown EZ-Bomb"
-	desc = "A clown-themed bomb stolen from Nanotrasen. An entry-level engineer can defuse this by snipping the 'Activate' wire."
+	desc = "A clown-themed bomb from Clown Planet. Its construction is poor; an entry-level engineer can defuse this by snipping the 'Activate' wire."
 	color = "#33bb33"
 	minimum_timer = 400
 	timer_set = 400
