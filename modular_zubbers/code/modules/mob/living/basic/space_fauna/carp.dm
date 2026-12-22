@@ -62,7 +62,7 @@
 		spawn_carp_after_delay()
 
 /mob/living/basic/carp/metacarp/proc/count_carp()
-	. = 0
+	var/carpcount = 0
 	for(var/listitem as anything in subcarp)
 		if(!isliving(listitem))
 			subcarp -= listitem
@@ -72,7 +72,8 @@
 			subcarp -= livingobj
 			UnregisterSignal(livingobj, COMSIG_LIVING_DEATH)
 			continue
-		. ++
+		carpcount++
+	return carpcount
 
 /mob/living/basic/carp/metacarp/proc/on_subcarp_death(mob/living/source)
 	if(!isnull(source))
