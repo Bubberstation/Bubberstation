@@ -85,6 +85,8 @@
 	min_players = 0
 	description = "A team of Clown troublemakers will try to clown up an important location."
 	tags = list(TAG_COMMUNAL, TAG_COMBAT, TAG_NPC_ANTAG, TAG_DESTRUCTIVE, TAG_CLOWN)
+
+/datum/round_event/stray_cargo/syndie_bombsquad/clown
 	pod_entities = 9
 	possible_entities = list(
 		/mob/living/basic/clown,\
