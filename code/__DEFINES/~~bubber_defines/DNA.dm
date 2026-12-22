@@ -140,6 +140,7 @@
 #define SPECIES_FELINE_PRIMITIVE "primitive_felinid"
 #define SPECIES_PROTEAN "protean"
 #define SPECIES_GAS "serpentid"
+#define SPECIES_LYCAN "lycan"
 
 #define SPECIES_MUTANT "mutant"
 #define SPECIES_MUTANT_INFECTIOUS "infectious_mutant"
@@ -167,6 +168,7 @@
 #define FEATURE_XENODORSAL "xenodorsal"
 #define FEATURE_XENOHEAD "xenohead"
 #define FEATURE_TAUR "taur"
+#define FEATURE_EYES_OPACITY "eyes_opacity"
 
 #define MUTATION_SOURCE_SPECIES "species"
 #define MUTATION_SOURCE_QUIRK "quirk"
