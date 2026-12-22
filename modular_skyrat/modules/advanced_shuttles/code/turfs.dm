@@ -84,7 +84,7 @@
 	icon = 'modular_skyrat/modules/advanced_shuttles/icons/evac_shuttle.dmi'
 	icon_state = "9,1"
 
-/turf/open/floor/iron/shuttle/evac/floor
+/turf/open/floor/iron/shuttle/evac
 	name = "shuttle floor"
 	floor_tile = /obj/item/stack/tile/mineral/titanium/shuttle_evac
 	icon = 'modular_skyrat/modules/advanced_shuttles/icons/evac_shuttle.dmi'
@@ -105,7 +105,7 @@
 	icon = 'modular_skyrat/modules/advanced_shuttles/icons/wagon.dmi'
 	icon_state = "3,1"
 
-/turf/open/floor/iron/shuttle/arrivals/floor
+/turf/open/floor/iron/shuttle/arrivals
 	name = "shuttle floor"
 	floor_tile = /obj/item/stack/tile/mineral/titanium/shuttle_arrivals
 	icon = 'modular_skyrat/modules/advanced_shuttles/icons/wagon.dmi'

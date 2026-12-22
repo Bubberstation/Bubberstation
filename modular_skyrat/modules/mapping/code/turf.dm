@@ -44,3 +44,4 @@
 	icon = 'modular_skyrat/master_files/icons/obj/medieval/background_mountainside.dmi'
 	icon_state = "0,0"
 	base_icon_state = "0,0"
+
