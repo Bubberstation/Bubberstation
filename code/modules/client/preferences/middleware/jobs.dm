@@ -54,6 +54,9 @@
 	LAZYSET(preferences.alt_job_titles, job_title, new_job_title)
 
 	return TRUE
+
+/datum/preference_middleware/jobs/reset_character()
+	preferences.alt_job_titles = list()
 // BUBBER EDIT ADDITION END
 
 /datum/preference_middleware/jobs/get_constant_data()

@@ -61,4 +61,9 @@
 	SHOULD_NOT_SLEEP(TRUE)
 	SHOULD_CALL_PARENT(FALSE)
 	return
+
+/// Called when an empty slot is loaded, to cleanup whatever state the previous character had
+/datum/preference_middleware/proc/reset_character()
+	SHOULD_NOT_SLEEP(TRUE)
+	return
 //SKYRAT EDIT END

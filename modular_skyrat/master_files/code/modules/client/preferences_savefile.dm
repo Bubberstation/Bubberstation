@@ -95,19 +95,6 @@
 		save_character(TRUE)
 
 
-/// Resets the modular customizations to their defaults to ensure it doesn't inherit anything
-/datum/preferences/proc/reset_character_skyrat()
-	augments = list()
-	augment_limb_styles = list()
-	features = MANDATORY_FEATURE_LIST
-	mutant_bodyparts = list()
-	body_markings = list()
-	mismatched_customization = FALSE
-	allow_advanced_colors = FALSE
-	alt_job_titles = list()
-	languages = list()
-	food_preferences = list()
-
 /// Brings a savefile up to date with modular preferences. Called if savefile_needs_update_skyrat() returned a value higher than 0
 /datum/preferences/proc/update_character_skyrat(current_version, list/save_data)
 	to_chat(parent, custom_boxed_message("red_box", span_bolddanger("Updating preference values, if you don't see the second half of this message, ahelp immediately!")))

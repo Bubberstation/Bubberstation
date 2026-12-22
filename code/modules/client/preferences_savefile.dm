@@ -356,7 +356,10 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 			if (preference.savefile_identifier != PREFERENCE_CHARACTER)
 				continue
 			value_cache -= preference.type
-		reset_character_skyrat() // BUBBER EDIT ADDITION
+		// BUBBER EDIT ADDITION START
+		for (var/datum/preference_middleware/preference_middleware as anything in middleware)
+			preference_middleware.reset_character()
+		// BUBBER EDIT ADDITION END
 		return FALSE
 
 	var/data_validity_integer = check_savedata_version(save_data)
@@ -461,7 +464,6 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	if (!load_character(new_slot))
 		tainted_character_profiles = TRUE
 		randomise_appearance_prefs()
-		set_default_languages() // BUBBER EDIT ADDITION
 		all_quirks = list()
 		recently_updated_keys |= /datum/preference/name/real_name
 		save_character(TRUE) // BUBBER EDIT - PREVIOUS: save_character()

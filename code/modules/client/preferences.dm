@@ -145,7 +145,6 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			return // SKYRAT EDIT - Don't remove this. Just don't. Nothing is worth forced random characters.
 	//we couldn't load character data so just randomize the character appearance + name
 	randomise_appearance_prefs() //let's create a random character then - rather than a fat, bald and naked man.
-	set_default_languages() // BUBBER EDIT ADDITION
 	if(parent)
 		apply_all_client_preferences()
 		parent.set_macros()
