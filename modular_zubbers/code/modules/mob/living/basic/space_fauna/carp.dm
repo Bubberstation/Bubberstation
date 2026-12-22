@@ -119,7 +119,7 @@
 	qdel(src)
 
 /mob/living/basic/carp/metacarp/death(gibbed)
-	for(var/i = 0; i < carp_spawn_on_violent_death; i ++)
+	for(var/i = 0; i < carp_spawn_on_violent_death; i++)
 		new carp_spawn_type(loc)
 	do_sparks(3)
 	playsound(get_turf(src),'sound/effects/magic/repulse.ogg', 100, TRUE)
