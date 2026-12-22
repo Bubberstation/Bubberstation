@@ -28,6 +28,7 @@
 /turf/open/skyline
 	name = "long way down"
 	icon = 'modular_skyrat/master_files/icons/obj/skyscraper/background.dmi'
+	icon_state = "0,34"
 	base_icon_state = "0,34"
 
 // Don't let things enter if they can't fly
@@ -37,3 +38,9 @@
 		if(HAS_TRAIT(src, TRAIT_CHASM_STOPPED)) // lets people walk on catwalks and such
 			return
 		return HAS_TRAIT(movable, TRAIT_MOVE_FLYING) || HAS_TRAIT(movable, TRAIT_MOVE_FLOATING)
+
+/turf/open/mountainside{
+	name = "mountainside"
+	icon = 'modular_skyrat/master_files/icons/obj/medieval/background_mountainside.dmi'
+	icon_state = "0,0"
+	base_icon_state = "0,0"
