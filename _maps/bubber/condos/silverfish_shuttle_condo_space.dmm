@@ -15,9 +15,8 @@
 /turf/open/floor/wood,
 /area/misc/condo)
 "ac" = (
-/obj/structure/cargo_shelf,
-/obj/structure/closet/crate/cardboard,
-/turf/closed/wall/mineral/plastitanium/survival,
+/obj/structure/flora/bush/grassy/style_random,
+/turf/open/floor/grass,
 /area/misc/condo)
 "ad" = (
 /obj/machinery/power/shuttle_engine/heater{
@@ -60,7 +59,8 @@
 /turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "al" = (
-/obj/structure/rack/gunrack,
+/obj/structure/cargo_shelf,
+/obj/structure/closet/crate/engineering,
 /turf/closed/wall/mineral/plastitanium/survival,
 /area/misc/condo)
 "am" = (
@@ -343,11 +343,6 @@
 /obj/machinery/meter,
 /turf/open/floor/catwalk_floor,
 /area/misc/condo)
-"aX" = (
-/obj/structure/cargo_shelf,
-/obj/structure/closet/crate/hydroponics,
-/turf/closed/wall/mineral/plastitanium/survival,
-/area/misc/condo)
 "bc" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
 /obj/machinery/vending/boozeomat/cafe{
@@ -381,10 +376,15 @@
 	},
 /area/misc/condo)
 "bj" = (
-/obj/effect/turf_decal/stripes/red/line{
+/obj/effect/turf_decal/stripes/red/end{
 	dir = 4
 	},
-/obj/machinery/light/floor,
+/obj/machinery/door/window/right/directional/north,
+/obj/machinery/door/window/right/directional/south,
+/obj/effect/step_trigger/teleporter/offset{
+	teleport_y_offset = -15
+	},
+/obj/structure/window/reinforced/spawner/directional/east,
 /turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "bk" = (
@@ -409,15 +409,6 @@
 /obj/item/gun/energy/laser/practice,
 /obj/item/gun/energy/laser/practice,
 /turf/open/floor/mineral/plastitanium/pod/dark,
-/area/misc/condo)
-"bm" = (
-/obj/effect/turf_decal/stripes/red/end{
-	dir = 4
-	},
-/obj/structure/window/reinforced/spawner/directional/east,
-/obj/machinery/door/window/right/directional/south,
-/obj/machinery/door/window/right/directional/north,
-/turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "bp" = (
 /obj/machinery/door/airlock/external/glass/ruin{
@@ -518,10 +509,6 @@
 /obj/machinery/firealarm/directional/west,
 /turf/open/floor/carpet/black,
 /area/misc/condo)
-"bF" = (
-/obj/machinery/cell_charger_multi/wall_mounted/directional/north,
-/turf/open/floor/mineral/plastitanium/pod/dark/large,
-/area/misc/condo)
 "bG" = (
 /obj/structure/table/reinforced/titaniumglass,
 /obj/machinery/griddle/frontier_tabletop{
@@ -539,16 +526,6 @@
 	},
 /turf/open/floor/plating/reinforced,
 /area/misc/condo)
-"bI" = (
-/obj/structure/chair/comfy/shuttle{
-	color = null;
-	dir = 1
-	},
-/obj/effect/turf_decal/stripes/red/line{
-	dir = 1
-	},
-/turf/open/floor/iron/shuttle/exploration/blanktile,
-/area/misc/condo)
 "bJ" = (
 /obj/effect/turf_decal/trimline/yellow/warning{
 	dir = 6
@@ -556,14 +533,11 @@
 /turf/open/floor/plating/reinforced,
 /area/misc/condo)
 "bK" = (
-/obj/machinery/button/door/directional/south{
-	name = "Cargo Bay Door"
+/obj/structure/chair/comfy/shuttle{
+	color = null
 	},
-/obj/effect/turf_decal/stripes/red/corner{
-	dir = 4
-	},
-/obj/structure/closet/generic/wall/directional/east,
-/turf/open/floor/mineral/plastitanium/pod/dark/large,
+/obj/effect/turf_decal/stripes/red/line,
+/turf/open/floor/iron/shuttle/exploration/blanktile,
 /area/misc/condo)
 "bL" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
@@ -654,6 +628,10 @@
 	dir = 5
 	},
 /turf/open/floor/plating/reinforced,
+/area/misc/condo)
+"bY" = (
+/obj/item/toy/plush/hyutopi_plush,
+/turf/open/floor/grass,
 /area/misc/condo)
 "bZ" = (
 /turf/open/floor/iron/shuttle/exploration/invertcorner{
@@ -1125,6 +1103,10 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/iron/colony/white/texture,
 /area/misc/condo)
+"dy" = (
+/obj/structure/flora/bush/flowers_yw/style_random,
+/turf/open/floor/grass,
+/area/misc/condo)
 "dz" = (
 /obj/structure/table/reinforced/titaniumglass,
 /obj/machinery/biogenerator/foodricator{
@@ -1144,41 +1126,32 @@
 /turf/open/floor/mineral/plastitanium/pod/light,
 /area/misc/condo)
 "eq" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on{
-	dir = 1
-	},
-/obj/machinery/firealarm/directional/south,
-/obj/machinery{
-	icon = 'modular_skyrat/modules/colony_fabricator/icons/ore_silo.dmi';
-	icon_state = "silo";
-	name = "colony ore silo";
-	density = 1
-	},
-/obj/structure/extinguisher_cabinet/directional/east,
-/turf/open/floor/catwalk_floor,
+/obj/machinery/light/directional/east,
+/turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "fz" = (
+/obj/effect/turf_decal/stripes/red/end{
+	dir = 8
+	},
+/obj/machinery/button/elevator/directional/west,
+/obj/machinery/door/window/left/directional/north,
+/obj/machinery/door/window/left/directional/south,
+/turf/open/floor/mineral/plastitanium/pod/dark/large,
+/area/misc/condo)
+"fK" = (
+/obj/structure/cargo_shelf,
+/obj/structure/closet/crate/cardboard,
+/turf/closed/wall/mineral/plastitanium/survival,
+/area/misc/condo)
+"gb" = (
 /obj/structure/cargo_shelf,
 /obj/structure/closet/crate/cargo/mining,
 /turf/closed/wall/mineral/plastitanium/survival,
 /area/misc/condo)
-"fK" = (
-/obj/effect/turf_decal/stripes/red/line{
-	dir = 4
-	},
-/turf/open/floor/mineral/plastitanium/pod/dark/large,
-/area/misc/condo)
 "hg" = (
-/obj/effect/turf_decal/stripes/red/end{
-	dir = 8
-	},
-/obj/effect/step_trigger/teleporter/offset{
-	teleport_y_offset = 15
-	},
-/obj/machinery/button/elevator/directional/west,
-/obj/machinery/door/window/left/directional/south,
-/obj/machinery/door/window/left/directional/north,
-/turf/open/floor/mineral/plastitanium/pod/dark/large,
+/obj/structure/cargo_shelf,
+/obj/structure/closet/crate/engineering/electrical,
+/turf/closed/wall/mineral/plastitanium/survival,
 /area/misc/condo)
 "hD" = (
 /obj/machinery/computer/operating{
@@ -1187,13 +1160,9 @@
 /turf/open/floor/mineral/plastitanium/pod/dark,
 /area/misc/condo)
 "if" = (
-/obj/effect/turf_decal/stripes/red/end{
-	dir = 8
-	},
-/obj/machinery/button/elevator/directional/west,
-/obj/machinery/door/window/left/directional/north,
-/obj/machinery/door/window/left/directional/south,
-/turf/open/floor/mineral/plastitanium/pod/dark/large,
+/obj/structure/cargo_shelf,
+/obj/structure/closet/crate/trashcart,
+/turf/closed/wall/mineral/plastitanium/survival,
 /area/misc/condo)
 "in" = (
 /obj/structure/reagent_dispensers/foamtank,
@@ -1228,24 +1197,9 @@
 /turf/open/floor/wood,
 /area/misc/condo)
 "kf" = (
-/obj/structure/safe/floor,
-/turf/open/floor/mineral/plastitanium/pod/dark/large,
-/area/misc/condo)
-"kw" = (
 /obj/structure/cargo_shelf,
-/obj/structure/closet/crate/cargo{
-	name = "SALVAGE SUPP";
-	desc = "An unassuming steel crate with "SALVAGE SUPP" written on it with marker."
-	},
+/obj/structure/closet/crate/hydroponics,
 /turf/closed/wall/mineral/plastitanium/survival,
-/area/misc/condo)
-"kZ" = (
-/obj/machinery/button/door/directional/north{
-	name = "Cargo Bay Door"
-	},
-/obj/effect/turf_decal/stripes/red/corner,
-/obj/structure/closet/generic/wall/directional/east,
-/turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "lE" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
@@ -1256,21 +1210,27 @@
 	initial_gas_mix = "o2=22.01;n2=82.12;co2=0.11;TEMP=292.73"
 	},
 /area/misc/condo)
+"nc" = (
+/obj/structure/rack/gunrack,
+/obj/item/gun/energy/plasmacutter/adv,
+/obj/item/gun/energy/plasmacutter/adv,
+/turf/closed/wall/mineral/plastitanium/survival,
+/area/misc/condo)
 "oJ" = (
-/turf/open/floor/mineral/plastitanium/pod/dark/large,
-/area/misc/condo)
-"oS" = (
-/obj/machinery/light/floor,
-/obj/structure/extinguisher_cabinet/directional/north,
-/turf/open/floor/mineral/plastitanium/pod/dark/large,
-/area/misc/condo)
-"pc" = (
 /obj/structure/flora/bush/flowers_br/style_random,
 /turf/open/floor/grass,
 /area/misc/condo)
 "pu" = (
-/obj/structure/flora/bush/generic/style_random,
-/turf/open/floor/grass,
+/obj/item/storage/bag/ore{
+	pixel_y = 5;
+	pixel_x = 4
+	},
+/obj/item/storage/bag/ore,
+/turf/open/floor/catwalk_floor,
+/area/misc/condo)
+"pO" = (
+/obj/effect/turf_decal/stripes/red/line,
+/turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "pP" = (
 /obj/effect/turf_decal/trimline/yellow/end{
@@ -1289,26 +1249,52 @@
 /obj/structure/extinguisher_cabinet/directional/south,
 /turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
-"qM" = (
-/obj/item/storage/bag/ore{
-	pixel_y = 5;
-	pixel_x = 4
+"qL" = (
+/obj/machinery/light/small/directional/west,
+/obj/structure/closet/secure_closet/freezer/fridge/all_access{
+	dir = 8;
+	anchored = 1
 	},
-/obj/item/storage/bag/ore,
-/turf/open/floor/catwalk_floor,
+/obj/item/reagent_containers/condiment/vinegar,
+/obj/item/reagent_containers/condiment/vinegar,
+/obj/structure/extinguisher_cabinet/directional/west,
+/turf/open/floor/iron/colony/white/texture,
+/area/misc/condo)
+"qM" = (
+/obj/item/toy/plush/mothroach_plush,
+/obj/structure/flora/bush/flowers_br/style_random,
+/turf/open/floor/grass,
 /area/misc/condo)
 "sq" = (
-/turf/open/misc/asteroid/airless,
+/obj/effect/turf_decal/stripes/red/end{
+	dir = 8
+	},
+/obj/effect/step_trigger/teleporter/offset{
+	teleport_y_offset = 15
+	},
+/obj/machinery/button/elevator/directional/west,
+/obj/machinery/door/window/left/directional/south,
+/obj/machinery/door/window/left/directional/north,
+/turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "sT" = (
 /obj/machinery/hydroponics/constructable/fullupgrade,
 /turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "tb" = (
-/obj/structure/rack/gunrack,
-/obj/item/gun/energy/plasmacutter/adv,
-/obj/item/gun/energy/plasmacutter/adv,
-/turf/closed/wall/mineral/plastitanium/survival,
+/obj/structure/chair/comfy/shuttle{
+	color = null;
+	dir = 1
+	},
+/obj/machinery/airalarm/directional/west{
+	req_access = null
+	},
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 1
+	},
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 4
+	},
 /area/misc/condo)
 "tg" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
@@ -1352,21 +1338,18 @@
 /turf/open/floor/wood,
 /area/misc/condo)
 "uy" = (
-/obj/structure/flatpack_cart,
-/turf/open/floor/catwalk_floor,
-/area/misc/condo)
-"wh" = (
-/obj/item/toy/plush/hyutopi_plush,
+/obj/structure/flora/bush/flowers_pp/style_random,
 /turf/open/floor/grass,
 /area/misc/condo)
 "wR" = (
-/obj/machinery/power/port_gen/pacman/wood,
-/turf/open/floor/catwalk_floor,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 4
+	},
+/turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
-"xZ" = (
-/obj/structure/cargo_shelf,
-/obj/structure/closet/crate/engineering,
-/turf/closed/wall/mineral/plastitanium/survival,
+"xF" = (
+/obj/structure/safe/floor,
+/turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "yM" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
@@ -1376,13 +1359,13 @@
 /obj/machinery/door/window/left/directional/north,
 /turf/open/floor/catwalk_floor,
 /area/misc/condo)
-"zj" = (
-/obj/effect/light_emitter/fake_outdoors,
-/turf/open/floor/grass,
-/area/misc/condo)
 "zn" = (
 /obj/structure/flora/bush/ferny/style_random,
 /turf/open/floor/grass,
+/area/misc/condo)
+"zs" = (
+/obj/structure/rack/gunrack,
+/turf/closed/wall/mineral/plastitanium/survival,
 /area/misc/condo)
 "zC" = (
 /turf/closed/indestructible/fakedoor/blast_door,
@@ -1402,13 +1385,19 @@
 /turf/open/floor/mineral/plastitanium/pod/dark,
 /area/misc/condo)
 "Ax" = (
-/obj/machinery/cell_charger_multi/wall_mounted/directional/south,
+/obj/structure/weightmachine/weightlifter,
 /turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "AM" = (
-/obj/structure/cargo_shelf,
-/obj/structure/closet/crate/trashcart,
-/turf/closed/wall/mineral/plastitanium/survival,
+/obj/machinery{
+	icon = 'icons/obj/machines/engine/other.dmi';
+	icon_state = "port_smes";
+	name = "portable power storage unit";
+	density = 1;
+	anchored = 0;
+	desc = "A portable, high-capacity superconducting magnetic energy storage (SMES) unit. Requires a separate power connector port to actually interface with power networks."
+	},
+/turf/open/floor/catwalk_floor,
 /area/misc/condo)
 "Bk" = (
 /obj/structure/toilet{
@@ -1456,8 +1445,8 @@
 /turf/open/floor/grass,
 /area/misc/condo)
 "Cq" = (
-/obj/structure/flora/bush/grassy/style_random,
-/turf/open/floor/grass,
+/obj/machinery/cell_charger_multi/wall_mounted/directional/south,
+/turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "CV" = (
 /obj/effect/turf_decal/trimline/yellow/warning{
@@ -1528,18 +1517,12 @@
 /turf/open/floor/iron/colony/white/texture,
 /area/misc/condo)
 "FV" = (
-/obj/machinery{
-	icon = 'icons/obj/machines/engine/other.dmi';
-	icon_state = "port_smes";
-	name = "portable power storage unit";
-	density = 1;
-	anchored = 0;
-	desc = "A portable, high-capacity superconducting magnetic energy storage (SMES) unit. Requires a separate power connector port to actually interface with power networks."
-	},
-/turf/open/floor/catwalk_floor,
+/obj/machinery/light/floor,
+/obj/structure/closet/generic/wall/directional/west,
+/turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "Hp" = (
-/obj/structure/flora/bush/flowers_yw/style_random,
+/obj/effect/light_emitter/fake_outdoors,
 /turf/open/floor/grass,
 /area/misc/condo)
 "HZ" = (
@@ -1554,17 +1537,27 @@
 	},
 /turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
-"Jh" = (
-/obj/machinery/light/directional/east,
-/obj/item/kirbyplants/synthetic/plant26,
-/obj/structure/extinguisher_cabinet/directional/east,
-/turf/open/floor/iron/shuttle/exploration/side{
-	dir = 8
+"IM" = (
+/turf/open/misc/asteroid/airless,
+/area/misc/condo)
+"Jb" = (
+/obj/machinery/button/door/directional/south{
+	name = "Cargo Bay Door"
 	},
+/obj/effect/turf_decal/stripes/red/corner{
+	dir = 4
+	},
+/obj/structure/closet/generic/wall/directional/east,
+/turf/open/floor/mineral/plastitanium/pod/dark/large,
+/area/misc/condo)
+"Jh" = (
+/obj/machinery/light/floor,
+/obj/structure/extinguisher_cabinet/directional/north,
+/turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "JA" = (
 /obj/structure/cargo_shelf,
-/obj/structure/closet/crate/engineering/atmos,
+/obj/structure/closet/crate/internals,
 /turf/closed/wall/mineral/plastitanium/survival,
 /area/misc/condo)
 "JH" = (
@@ -1579,9 +1572,8 @@
 /turf/open/floor/mineral/plastitanium/pod/light,
 /area/misc/condo)
 "Kb" = (
-/obj/structure/cargo_shelf,
-/obj/structure/closet/crate/internals,
-/turf/closed/wall/mineral/plastitanium/survival,
+/obj/machinery/power/port_gen/pacman/wood,
+/turf/open/floor/catwalk_floor,
 /area/misc/condo)
 "KW" = (
 /obj/machinery/light/small/directional/west,
@@ -1591,8 +1583,8 @@
 	},
 /area/misc/condo)
 "LT" = (
-/obj/structure/ore_box,
-/turf/open/floor/catwalk_floor,
+/obj/structure/flora/bush/generic/style_random,
+/turf/open/floor/grass,
 /area/misc/condo)
 "MS" = (
 /obj/structure/window/reinforced/survival_pod/spawner/directional/south,
@@ -1607,14 +1599,12 @@
 	},
 /area/misc/condo)
 "Nn" = (
-/obj/effect/turf_decal/stripes/red/line{
-	dir = 1
-	},
-/turf/open/floor/mineral/plastitanium/pod/dark/large,
+/obj/machinery/power/port_gen/pacman/pre_loaded,
+/turf/open/floor/catwalk_floor,
 /area/misc/condo)
 "Nv" = (
-/obj/machinery/suit_storage_unit/industrial/loader,
-/turf/closed/wall/mineral/plastitanium/survival,
+/obj/structure/ore_box,
+/turf/open/floor/catwalk_floor,
 /area/misc/condo)
 "NH" = (
 /obj/machinery/power/shuttle_engine/heater{
@@ -1632,31 +1622,39 @@
 /turf/open/floor/catwalk_floor,
 /area/misc/condo)
 "Pj" = (
-/obj/machinery/light/small/directional/west,
-/obj/structure/closet/secure_closet/freezer/fridge/all_access{
-	dir = 8;
-	anchored = 1
+/obj/machinery/light/directional/south,
+/obj/effect/turf_decal/bot/right,
+/obj/structure/reagent_dispensers/watertank/high,
+/turf/open/floor/mineral/plastitanium/pod/dark{
+	initial_gas_mix = "o2=22.05;n2=82.3;co2=0.13;TEMP=292.31"
 	},
-/obj/item/reagent_containers/condiment/vinegar,
-/obj/item/reagent_containers/condiment/vinegar,
-/obj/structure/extinguisher_cabinet/directional/west,
-/turf/open/floor/iron/colony/white/texture,
 /area/misc/condo)
 "Po" = (
-/obj/effect/turf_decal/stripes/red/end{
+/obj/structure/chair/comfy/shuttle{
+	color = null
+	},
+/obj/machinery{
+	icon_state = "control";
+	name = "turret control panel";
+	pixel_x = -30;
+	base_icon_state = "control";
+	icon = 'icons/obj/machines/turret_control.dmi'
+	},
+/obj/effect/turf_decal/stripes/red/line,
+/turf/open/floor/iron/shuttle/exploration/side{
 	dir = 4
 	},
-/obj/machinery/door/window/right/directional/north,
-/obj/machinery/door/window/right/directional/south,
-/obj/effect/step_trigger/teleporter/offset{
-	teleport_y_offset = -16
-	},
-/obj/structure/window/reinforced/spawner/directional/east,
-/turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "PC" = (
-/obj/item/toy/plush/myrthel_plush,
-/turf/open/floor/grass,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 1
+	},
+/turf/open/floor/mineral/plastitanium/pod/dark/large,
+/area/misc/condo)
+"PS" = (
+/obj/structure/cargo_shelf,
+/obj/structure/closet/crate/radiation,
+/turf/closed/wall/mineral/plastitanium/survival,
 /area/misc/condo)
 "Qb" = (
 /obj/structure/table/reinforced/plastitaniumglass,
@@ -1683,24 +1681,33 @@
 	},
 /area/misc/condo)
 "QP" = (
-/obj/structure/cargo_shelf,
-/obj/structure/closet/crate/engineering/electrical,
-/turf/closed/wall/mineral/plastitanium/survival,
+/obj/machinery/atmospherics/components/unary/vent_pump/on{
+	dir = 1
+	},
+/obj/machinery/firealarm/directional/south,
+/obj/machinery{
+	icon = 'modular_skyrat/modules/colony_fabricator/icons/ore_silo.dmi';
+	icon_state = "silo";
+	name = "colony ore silo";
+	density = 1
+	},
+/obj/structure/extinguisher_cabinet/directional/east,
+/turf/open/floor/catwalk_floor,
 /area/misc/condo)
 "QW" = (
-/obj/machinery/light/floor,
-/obj/structure/closet/generic/wall/directional/west,
-/turf/open/floor/mineral/plastitanium/pod/dark/large,
+/turf/open/space/basic,
 /area/misc/condo)
 "Rc" = (
 /turf/open/floor/catwalk_floor,
 /area/misc/condo)
 "Ry" = (
-/turf/closed/mineral/asteroid,
+/obj/machinery/cell_charger_multi/wall_mounted/directional/north,
+/turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "RN" = (
-/obj/machinery/power/port_gen/pacman/pre_loaded,
-/turf/open/floor/catwalk_floor,
+/obj/structure/cargo_shelf,
+/obj/structure/closet/crate/engineering/atmos,
+/turf/closed/wall/mineral/plastitanium/survival,
 /area/misc/condo)
 "RX" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
@@ -1713,17 +1720,18 @@
 /area/misc/condo)
 "Ti" = (
 /obj/structure/cargo_shelf,
-/obj/structure/closet/crate/radiation,
+/obj/structure/closet/crate/cargo{
+	name = "SALVAGE SUPP";
+	desc = "An unassuming steel crate with "SALVAGE SUPP" written on it with marker."
+	},
 /turf/closed/wall/mineral/plastitanium/survival,
 /area/misc/condo)
 "TE" = (
-/obj/structure/flora/bush/flowers_pp/style_random,
-/turf/open/floor/grass,
+/turf/closed/mineral/asteroid,
 /area/misc/condo)
 "UF" = (
-/obj/item/toy/plush/mothroach_plush,
-/obj/structure/flora/bush/flowers_br/style_random,
-/turf/open/floor/grass,
+/obj/machinery/suit_storage_unit/industrial/loader,
+/turf/closed/wall/mineral/plastitanium/survival,
 /area/misc/condo)
 "UI" = (
 /obj/machinery/oven/range_frontier{
@@ -1733,23 +1741,27 @@
 /turf/open/floor/iron/colony/white/texture,
 /area/misc/condo)
 "UP" = (
-/obj/structure/weightmachine/weightlifter,
-/turf/open/floor/mineral/plastitanium/pod/dark/large,
+/obj/item/toy/plush/myrthel_plush,
+/turf/open/floor/grass,
 /area/misc/condo)
 "UT" = (
-/obj/effect/turf_decal/stripes/red/line,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 4
+	},
+/obj/machinery/light/floor,
 /turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
-"Vz" = (
-/obj/machinery/light/directional/south,
-/obj/effect/turf_decal/bot/right,
-/obj/structure/reagent_dispensers/watertank/high,
-/turf/open/floor/mineral/plastitanium/pod/dark{
-	initial_gas_mix = "o2=22.05;n2=82.3;co2=0.13;TEMP=292.31"
+"Vo" = (
+/obj/machinery/button/door/directional/north{
+	name = "Cargo Bay Door"
 	},
+/obj/effect/turf_decal/stripes/red/corner,
+/obj/structure/closet/generic/wall/directional/east,
+/turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 "VF" = (
-/turf/open/space/basic,
+/obj/structure/flatpack_cart,
+/turf/open/floor/catwalk_floor,
 /area/misc/condo)
 "XI" = (
 /obj/effect/turf_decal/trimline/yellow/warning{
@@ -1770,13 +1782,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/iron/shuttle/exploration/blanktile,
 /area/misc/condo)
-"Ym" = (
-/obj/structure/chair/comfy/shuttle{
-	color = null
-	},
-/obj/effect/turf_decal/stripes/red/line,
-/turf/open/floor/iron/shuttle/exploration/blanktile,
-/area/misc/condo)
 "YG" = (
 /obj/machinery/computer{
 	dir = 8;
@@ -1794,145 +1799,140 @@
 /area/misc/condo)
 "Zj" = (
 /obj/structure/chair/comfy/shuttle{
-	color = null
-	},
-/obj/machinery{
-	icon_state = "control";
-	name = "turret control panel";
-	pixel_x = -30;
-	base_icon_state = "control";
-	icon = 'icons/obj/machines/turret_control.dmi'
-	},
-/obj/effect/turf_decal/stripes/red/line,
-/turf/open/floor/iron/shuttle/exploration/side{
-	dir = 4
-	},
-/area/misc/condo)
-"Zu" = (
-/obj/structure/chair/comfy/shuttle{
 	color = null;
 	dir = 1
-	},
-/obj/machinery/airalarm/directional/west{
-	req_access = null
 	},
 /obj/effect/turf_decal/stripes/red/line{
 	dir = 1
 	},
+/turf/open/floor/iron/shuttle/exploration/blanktile,
+/area/misc/condo)
+"Zu" = (
+/obj/machinery/light/directional/east,
+/obj/item/kirbyplants/synthetic/plant26,
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/iron/shuttle/exploration/side{
-	dir = 4
+	dir = 8
 	},
 /area/misc/condo)
+"ZG" = (
+/obj/effect/turf_decal/stripes/red/end{
+	dir = 4
+	},
+/obj/structure/window/reinforced/spawner/directional/east,
+/obj/machinery/door/window/right/directional/south,
+/obj/machinery/door/window/right/directional/north,
+/turf/open/floor/mineral/plastitanium/pod/dark/large,
+/area/misc/condo)
 "ZX" = (
-/obj/machinery/light/directional/east,
 /turf/open/floor/mineral/plastitanium/pod/dark/large,
 /area/misc/condo)
 
 (1,1,1) = {"
-Ry
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
+TE
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
 "}
 (2,1,1) = {"
-sq
-sq
-sq
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
+IM
+IM
+IM
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
 "}
 (3,1,1) = {"
-sq
-Ry
-Ry
-Ry
-Ry
-Ry
-VF
-VF
-VF
-VF
-VF
-VF
+IM
+TE
+TE
+TE
+TE
+TE
+QW
+QW
+QW
+QW
+QW
+QW
 cZ
 bp
 cZ
 aj
 br
 ai
-VF
+QW
 dj
 br
 aj
 cZ
 YO
 cZ
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
 "}
 (4,1,1) = {"
-Ry
-Ry
-Ry
-Ry
-Ry
-Ry
-Ry
-VF
-VF
-VF
-VF
+TE
+TE
+TE
+TE
+TE
+TE
+TE
+QW
+QW
+QW
+QW
 ap
 cZ
 ao
@@ -1948,22 +1948,22 @@ cZ
 ao
 cZ
 an
-VF
-VF
-VF
+QW
+QW
+QW
 "}
 (5,1,1) = {"
-Ry
+TE
 cZ
 cZ
-Nv
+UF
 cZ
 cZ
-Ry
-VF
-VF
-VF
-VF
+TE
+QW
+QW
+QW
+QW
 ad
 cZ
 iX
@@ -1979,21 +1979,21 @@ cZ
 au
 cZ
 ad
-VF
-VF
-VF
+QW
+QW
+QW
 "}
 (6,1,1) = {"
 cZ
 sT
-QW
-kf
-QW
+FV
+xF
+FV
 sT
 cZ
-Ry
-VF
-VF
+TE
+QW
+QW
 XI
 cZ
 cZ
@@ -2011,20 +2011,20 @@ aQ
 cZ
 cZ
 aM
-VF
-VF
+QW
+QW
 "}
 (7,1,1) = {"
 Ch
 Rc
 Rc
-oJ
+ZX
 Ph
 Ph
-aX
-Ry
-VF
-VF
+kf
+TE
+QW
+QW
 cZ
 cZ
 cb
@@ -2042,20 +2042,20 @@ aS
 da
 cZ
 cZ
-VF
-VF
+QW
+QW
 "}
 (8,1,1) = {"
 cB
 Rc
 Rc
-oJ
-RN
-wR
-Ti
-Ry
-VF
-VF
+ZX
+Nn
+Kb
+PS
+TE
+QW
+QW
 cZ
 at
 bR
@@ -2071,26 +2071,26 @@ cR
 cj
 cR
 aW
-Vz
+Pj
 cZ
-VF
-VF
+QW
+QW
 "}
 (9,1,1) = {"
 cZ
-oS
-oJ
+Jh
 ZX
-oJ
+eq
+ZX
 qA
 cZ
-Ry
-VF
-VF
+TE
+QW
+QW
 cZ
 ck
 cR
-eq
+QP
 cZ
 dp
 lE
@@ -2104,20 +2104,20 @@ bU
 cR
 bi
 cZ
-VF
-VF
+QW
+QW
 "}
 (10,1,1) = {"
 cZ
 Ow
-oJ
+ZX
 cZ
-oJ
-UP
+ZX
+Ax
 cZ
-Ry
-VF
-VF
+TE
+QW
+QW
 cZ
 cZ
 tW
@@ -2135,20 +2135,20 @@ cZ
 tW
 cZ
 cZ
-VF
-VF
+QW
+QW
 "}
 (11,1,1) = {"
-xZ
-FV
-UT
-if
-Nn
+al
+AM
+pO
+fz
+PC
 in
-Kb
-Ry
-VF
-VF
+JA
+TE
+QW
+QW
 bA
 tZ
 bv
@@ -2156,30 +2156,30 @@ bE
 aU
 KW
 bL
-Zj
-hg
-Zu
+Po
+sq
+tb
 bL
 bM
 bq
 bG
 dv
-Pj
+qL
 cQ
-VF
-VF
+QW
+QW
 "}
 (12,1,1) = {"
-QP
-FV
-UT
-Po
-Nn
-uy
-JA
-Ry
+hg
+AM
+pO
+bj
+PC
 VF
-VF
+RN
+TE
+QW
+QW
 bA
 aw
 bv
@@ -2187,9 +2187,9 @@ bT
 cK
 bz
 Ye
-Ym
-bm
-bI
+bK
+ZG
+Zj
 Ye
 bZ
 bP
@@ -2197,20 +2197,20 @@ UI
 dv
 cf
 cQ
-VF
-VF
+QW
+QW
 "}
 (13,1,1) = {"
 cZ
-bF
-oJ
-HZ
-oJ
-Ax
-cZ
 Ry
-VF
-VF
+ZX
+HZ
+ZX
+Cq
+cZ
+TE
+QW
+QW
 cZ
 bc
 cM
@@ -2228,20 +2228,20 @@ cr
 dv
 ct
 cZ
-VF
-VF
+QW
+QW
 "}
 (14,1,1) = {"
-tb
+nc
 Ff
-oJ
-oJ
-oJ
+ZX
+ZX
+ZX
 Ff
-al
-Ry
-VF
-VF
+zs
+TE
+QW
+QW
 bA
 aD
 cM
@@ -2259,20 +2259,20 @@ dz
 dv
 db
 cQ
-VF
-VF
+QW
+QW
 "}
 (15,1,1) = {"
-kw
-qM
+Ti
+pu
 Rc
-oJ
+ZX
 Rc
 Rc
-AM
-Ry
-VF
-VF
+if
+TE
+QW
+QW
 bA
 cV
 cM
@@ -2284,26 +2284,26 @@ cL
 dk
 dd
 Qb
-Jh
+Zu
 MS
 am
 dv
 Fx
 cQ
-VF
-VF
+QW
+QW
 "}
 (16,1,1) = {"
-fz
-LT
+gb
+Nv
 Rc
-oJ
+ZX
 Rc
 Rc
-ac
-Ry
-VF
-VF
+fK
+TE
+QW
+QW
 cZ
 cZ
 ah
@@ -2321,20 +2321,20 @@ cZ
 JH
 cZ
 cZ
-VF
-VF
+QW
+QW
 "}
 (17,1,1) = {"
 cZ
-kZ
-fK
-bj
-fK
-bK
+Vo
+wR
+UT
+wR
+Jb
 cZ
-Ry
-VF
-VF
+TE
+QW
+QW
 cZ
 cv
 aa
@@ -2352,471 +2352,471 @@ cD
 cM
 cT
 cZ
-VF
-VF
+QW
+QW
 "}
 (18,1,1) = {"
-Ry
+TE
 cZ
 zC
 zC
 zC
 cZ
-Ry
-Ry
-VF
-VF
+TE
+TE
+QW
+QW
 cZ
 cv
 dq
 aa
 bH
 bJ
-VF
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
+QW
 ca
 di
 cI
 du
 dn
 cZ
-VF
-VF
+QW
+QW
 "}
 (19,1,1) = {"
-Ry
-Ry
-Ry
-Ry
-Ry
-Ry
-Ry
-VF
-VF
-VF
+TE
+TE
+TE
+TE
+TE
+TE
+TE
+QW
+QW
+QW
 cZ
 cZ
 Ew
 aa
 bH
-VF
-VF
-VF
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
+QW
+QW
+QW
 di
 ab
 ar
 cZ
 cZ
-VF
-VF
+QW
+QW
 "}
 (20,1,1) = {"
-Ry
-Ry
-Ry
-Ry
-Ry
-Ry
-sq
-VF
-VF
-VF
+TE
+TE
+TE
+TE
+TE
+TE
+IM
+QW
+QW
+QW
 cA
 cZ
 Ex
 bf
 cZ
-VF
-VF
-VF
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
+QW
+QW
+QW
 cZ
 RX
 jv
 cZ
 CV
-VF
-VF
+QW
+QW
 "}
 (21,1,1) = {"
-Ry
-Ry
-pc
-Ry
-Ry
-sq
-sq
-sq
-VF
-VF
-VF
+TE
+TE
+oJ
+TE
+TE
+IM
+IM
+IM
+QW
+QW
+QW
 cZ
 cZ
 dA
 cZ
-VF
-VF
-VF
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
+QW
+QW
+QW
 cZ
 aK
 cZ
 cZ
-VF
-VF
-VF
+QW
+QW
+QW
 "}
 (22,1,1) = {"
-Ry
 TE
-pc
-Ry
-Ry
-Ry
-sq
-sq
-VF
-VF
-VF
+uy
+oJ
+TE
+TE
+TE
+IM
+IM
+QW
+QW
+QW
 NH
 cZ
 bB
 cZ
-VF
-VF
-VF
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
+QW
+QW
+QW
 cZ
 Bk
 cZ
 NH
-VF
-VF
-VF
+QW
+QW
+QW
 "}
 (23,1,1) = {"
-Ry
-pc
+TE
+oJ
 zn
-pc
-Ry
-Ry
-Ry
-sq
-VF
-VF
-VF
+oJ
+TE
+TE
+TE
+IM
+QW
+QW
+QW
 bX
 cZ
 cZ
 cZ
-VF
-VF
-VF
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
+QW
+QW
+QW
 cZ
 cZ
 cZ
 bh
-VF
-VF
-VF
+QW
+QW
+QW
 "}
 (24,1,1) = {"
-Ry
 TE
-zj
+uy
 Hp
-Ry
-Ry
-Ry
-sq
-VF
-VF
-VF
-VF
+dy
+TE
+TE
+TE
+IM
+QW
+QW
+QW
+QW
 cA
 cZ
 cZ
-VF
-VF
-VF
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
+QW
+QW
+QW
 cZ
 cZ
 az
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
 "}
 (25,1,1) = {"
-Ry
-pu
-wh
-pc
-Ry
-Ry
-sq
-VF
-VF
-VF
-VF
-VF
-VF
+TE
+LT
+bY
+oJ
+TE
+TE
+IM
+QW
+QW
+QW
+QW
+QW
+QW
 cZ
 cZ
-VF
-VF
-VF
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
+QW
+QW
+QW
 cZ
 cZ
-VF
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
+QW
 "}
 (26,1,1) = {"
-Ry
-PC
-UF
-Cq
-Ry
-Ry
-Ry
-VF
-VF
-VF
-VF
-VF
-VF
+TE
+UP
+qM
+ac
+TE
+TE
+TE
+QW
+QW
+QW
+QW
+QW
+QW
 cZ
 cZ
-VF
-VF
-VF
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
+QW
+QW
+QW
 cZ
 cZ
-VF
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
+QW
 "}
 (27,1,1) = {"
-Ry
-pc
+TE
+oJ
 Cp
 aI
-Ry
-Ry
-Ry
-sq
-VF
-VF
-VF
-VF
-VF
-VF
+TE
+TE
+TE
+IM
+QW
+QW
+QW
+QW
+QW
+QW
 cZ
-VF
-VF
-VF
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
+QW
+QW
+QW
 cZ
-VF
-VF
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
+QW
+QW
 "}
 (28,1,1) = {"
-Ry
 TE
-pc
-Hp
-Ry
-Ry
-Ry
-sq
-VF
-VF
-VF
-VF
-VF
-VF
+uy
+oJ
+dy
+TE
+TE
+TE
+IM
+QW
+QW
+QW
+QW
+QW
+QW
 cZ
-VF
-VF
-VF
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
+QW
+QW
+QW
 cZ
-VF
-VF
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
+QW
+QW
 "}
 (29,1,1) = {"
-Ry
+TE
 aI
-pu
+LT
 zn
-pc
-Ry
-sq
-sq
-VF
-VF
-VF
-VF
-VF
-VF
+oJ
+TE
+IM
+IM
+QW
+QW
+QW
+QW
+QW
+QW
 pP
-VF
-VF
-VF
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
+QW
+QW
+QW
 av
-VF
-VF
-VF
-VF
-VF
-VF
+QW
+QW
+QW
+QW
+QW
+QW
 "}
 (30,1,1) = {"
-Ry
-pc
-Hp
-zj
 TE
-Ry
-sq
-sq
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
+oJ
+dy
+Hp
+uy
+TE
+IM
+IM
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
 "}
 (31,1,1) = {"
-Ry
-Ry
-pu
-pc
-Cq
-Ry
-Ry
-sq
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
+TE
+TE
+LT
+oJ
+ac
+TE
+TE
+IM
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
 "}
 (32,1,1) = {"
-Ry
-Ry
-Ry
-Ry
-Ry
-Ry
-Ry
-sq
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
-VF
+TE
+TE
+TE
+TE
+TE
+TE
+TE
+IM
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
+QW
 "}
