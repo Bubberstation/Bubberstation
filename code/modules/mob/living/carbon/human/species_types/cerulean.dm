@@ -32,9 +32,9 @@
 		They are slightly more durable, and adore Martian culinary culture, though not much else..."
 
 /datum/species/human/cerulean/get_species_description()
-	return "Ceruleans are descendants of humans and vastly altered \"Animalids\" \
+	return list("Ceruleans are descendants of humans and vastly altered \"Animalids\" \
 		who originated from a populace of fanatic body modders devoted to perfecting biomechanics. \
-		Not much of these origins remain, par for their insatiable drive to endlessly chase scientific advancement."
+		Not much of these origins remain, par for their insatiable drive to endlessly chase scientific advancement.",) // BUBBER EDIT: Adds it as a list to TGUI doesnt explode, likely fixed next upstream
 
 /datum/species/human/cerulean/get_species_lore()
 	return list(
