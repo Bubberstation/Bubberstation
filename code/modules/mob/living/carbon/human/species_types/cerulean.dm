@@ -34,8 +34,7 @@
 /datum/species/human/cerulean/get_species_description()
 	return list("Ceruleans are descendants of humans and vastly altered \"Animalids\" \
 		who originated from a populace of fanatic body modders devoted to perfecting biomechanics. \
-		Not much of these origins remain, par for their insatiable drive to endlessly chase scientific advancement.",) // BUBBER EDIT: Adds it as a list to TGUI doesnt explode, likely fixed next upstream
-
+		Not much of these origins remain, par for their insatiable drive to endlessly chase scientific advancement.",) // BUBBER EDIT: Bubber adds an override to humans.dm that requires a list
 /datum/species/human/cerulean/get_species_lore()
 	return list(
 		"Ceruleans are a scarcely common \"Animalid\" variant, sought mostly for their labor in vacuum environments. \
