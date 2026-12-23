@@ -82,7 +82,10 @@
 	icon_state = "sign_1"
 	base_icon_state = "sign_1"
 
-
+/turf/open/floor/iron/shuttle/ferry/sign2
+	icon = 'modular_skyrat/modules/advanced_shuttles/icons/erokez.dmi'
+	icon_state = "sign_2"
+	base_icon_state = "sign_2"
 
 /*
 *	EVAC
