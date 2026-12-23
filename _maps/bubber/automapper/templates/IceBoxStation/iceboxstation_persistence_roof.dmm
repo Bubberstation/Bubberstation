@@ -746,9 +746,7 @@
 	dir = 6
 	},
 /obj/effect/turf_decal/weather/snow,
-/turf/open/floor/plating/reinforced/icebox{
-	icon_state = "darkfull"
-	},
+/turf/open/floor/plating/reinforced/icebox/darkfull,
 /area/ruin/space/has_grav/bubbers/persistance/shieldgen)
 "nN" = (
 /obj/machinery/button/door/directional/west{
@@ -871,9 +869,7 @@
 	dir = 8
 	},
 /obj/effect/turf_decal/weather/snow,
-/turf/open/floor/plating/reinforced/icebox{
-	icon_state = "darkfull"
-	},
+/turf/open/floor/plating/reinforced/icebox/darkfull,
 /area/ruin/space/has_grav/bubbers/persistance/shieldgen)
 "pM" = (
 /obj/structure/railing/corner,
@@ -902,6 +898,12 @@
 "pY" = (
 /obj/effect/turf_decal/tile/dark_red/half{
 	dir = 8
+	},
+/turf/open/floor/plating/reinforced/icebox/darkfull,
+/area/ruin/space/has_grav/bubbers/persistance/roof)
+"qc" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 9
 	},
 /turf/open/floor/plating/reinforced/icebox/darkfull,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
@@ -1171,9 +1173,7 @@
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "sZ" = (
 /obj/effect/turf_decal/weather/snow,
-/turf/open/floor/plating/reinforced/icebox{
-	icon_state = "darkfull"
-	},
+/turf/open/floor/plating/reinforced/icebox/darkfull,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "ta" = (
 /obj/machinery/atmospherics/pipe/multiz/scrubbers/visible/layer4,
@@ -1246,7 +1246,9 @@
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
 "uv" = (
-/obj/effect/turf_decal/weather/snow,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 5
+	},
 /turf/open/floor/plating/reinforced/icebox/darkfull,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "uI" = (
@@ -1569,12 +1571,6 @@
 /obj/machinery/light/directional/west,
 /turf/open/floor/catwalk_floor/iron_dark/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/shieldgen)
-"zK" = (
-/obj/machinery/modular_shield/module/well{
-	dir = 1
-	},
-/turf/open/floor/plating/reinforced/icebox/darkfull,
-/area/ruin/space/has_grav/bubbers/persistance/shieldgen)
 "zM" = (
 /obj/structure/deployable_barricade/snow{
 	dir = 4
@@ -1606,9 +1602,7 @@
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 1
 	},
-/turf/open/floor/plating/reinforced/icebox{
-	icon_state = "darkfull"
-	},
+/turf/open/floor/plating/reinforced/icebox/darkfull,
 /area/ruin/space/has_grav/bubbers/persistance/shieldgen)
 "Am" = (
 /obj/structure/railing,
@@ -2012,6 +2006,12 @@
 "Je" = (
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
+"Jj" = (
+/obj/machinery/modular_shield/module/well{
+	dir = 1
+	},
+/turf/open/floor/plating/reinforced/icebox/darkfull,
+/area/ruin/space/has_grav/bubbers/persistance/shieldgen)
 "Jn" = (
 /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal,
 /area/ruin/space/has_grav/bubbers/persistance/shieldgen)
@@ -2043,9 +2043,7 @@
 	dir = 6
 	},
 /obj/effect/turf_decal/weather/snow,
-/turf/open/floor/plating/reinforced/icebox{
-	icon_state = "darkfull"
-	},
+/turf/open/floor/plating/reinforced/icebox/darkfull,
 /area/ruin/space/has_grav/bubbers/persistance/shieldgen)
 "JQ" = (
 /obj/machinery/light/floor,
@@ -2261,12 +2259,6 @@
 	dir = 8
 	},
 /obj/effect/turf_decal/weather/snow/corner,
-/turf/open/floor/plating/reinforced/icebox/darkfull,
-/area/ruin/space/has_grav/bubbers/persistance/roof)
-"Mu" = (
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 9
-	},
 /turf/open/floor/plating/reinforced/icebox/darkfull,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "Mx" = (
@@ -2530,9 +2522,7 @@
 	dir = 5
 	},
 /obj/effect/turf_decal/weather/snow,
-/turf/open/floor/plating/reinforced/icebox{
-	icon_state = "darkfull"
-	},
+/turf/open/floor/plating/reinforced/icebox/darkfull,
 /area/ruin/space/has_grav/bubbers/persistance/shieldgen)
 "QI" = (
 /obj/structure/deployable_barricade/snow{
@@ -2737,12 +2727,6 @@
 	dir = 9
 	},
 /obj/effect/turf_decal/weather/snow,
-/turf/open/floor/plating/reinforced/icebox/darkfull,
-/area/ruin/space/has_grav/bubbers/persistance/roof)
-"Ux" = (
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 5
-	},
 /turf/open/floor/plating/reinforced/icebox/darkfull,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "UL" = (
@@ -3310,7 +3294,7 @@ ug
 ug
 ug
 kS
-uv
+sZ
 sE
 sE
 sE
@@ -3358,8 +3342,8 @@ xl
 xl
 ZU
 sE
-uv
-uv
+sZ
+sZ
 sE
 jH
 Ui
@@ -3382,7 +3366,7 @@ ug
 ug
 ug
 vu
-uv
+sZ
 sE
 sE
 sE
@@ -3403,7 +3387,7 @@ ug
 ug
 ug
 ug
-Ux
+uv
 Ui
 Ui
 sE
@@ -3430,7 +3414,7 @@ kH
 kH
 zh
 sE
-uv
+sZ
 sE
 Gg
 dq
@@ -3439,7 +3423,7 @@ yP
 yP
 dq
 Qa
-uv
+sZ
 nx
 kH
 zx
@@ -3457,8 +3441,8 @@ ug
 Qa
 sE
 sE
-uv
-uv
+sZ
+sZ
 DH
 ss
 ug
@@ -3504,7 +3488,7 @@ px
 Ui
 eJ
 Ui
-uv
+sZ
 yP
 BP
 Je
@@ -3615,7 +3599,7 @@ ug
 ug
 ug
 ug
-Mu
+qc
 Po
 AU
 Po
@@ -3687,7 +3671,7 @@ ug
 ug
 ug
 ug
-Ux
+uv
 nR
 zk
 vo
@@ -3823,7 +3807,7 @@ oJ
 oJ
 oJ
 aK
-zK
+Jj
 ug
 ug
 ug
@@ -3831,7 +3815,7 @@ ug
 ug
 ug
 ug
-Mu
+qc
 Bp
 zk
 TL
@@ -3869,7 +3853,7 @@ ug
 eT
 Li
 iB
-uv
+sZ
 sE
 DH
 DH
@@ -3952,7 +3936,7 @@ em
 nN
 dq
 sF
-uv
+sZ
 VX
 ug
 jr
@@ -4002,7 +3986,7 @@ xl
 SF
 sE
 sE
-uv
+sZ
 qn
 ff
 Li
@@ -4104,7 +4088,7 @@ eH
 iB
 Li
 iB
-uv
+sZ
 sE
 rG
 LK
@@ -4119,7 +4103,7 @@ ug
 bA
 ug
 ug
-Ux
+uv
 nR
 zk
 sE
@@ -4176,7 +4160,7 @@ kS
 iB
 Li
 iB
-uv
+sZ
 sE
 rG
 LK
@@ -4203,7 +4187,7 @@ iB
 Li
 xg
 ug
-Ux
+uv
 Ju
 xl
 dI
@@ -4239,12 +4223,12 @@ iB
 Li
 xg
 ug
-Ux
+uv
 hr
 hr
 Ot
 ug
-Ux
+uv
 iB
 Li
 iB
@@ -4312,7 +4296,7 @@ Li
 xg
 ug
 ug
-Ux
+uv
 Ug
 ug
 ug
@@ -4388,7 +4372,7 @@ ug
 ug
 ug
 ug
-Mu
+qc
 ff
 Li
 ff
@@ -4406,7 +4390,7 @@ ug
 ug
 ug
 Qa
-uv
+sZ
 Ui
 nR
 zk
@@ -4435,7 +4419,7 @@ VQ
 SG
 fZ
 ug
-Mu
+qc
 iB
 Li
 iB
@@ -4449,8 +4433,8 @@ sE
 sE
 sE
 sE
-uv
-uv
+sZ
+sZ
 iB
 Li
 xg
@@ -4464,7 +4448,7 @@ Qa
 iB
 Li
 iB
-uv
+sZ
 sE
 rG
 LK
@@ -4543,7 +4527,7 @@ LK
 oJ
 oJ
 rG
-zK
+Jj
 fZ
 ug
 ug
@@ -4615,7 +4599,7 @@ LK
 oJ
 oJ
 rG
-zK
+Jj
 JM
 ug
 ug
@@ -4635,7 +4619,7 @@ iB
 Li
 xg
 ug
-Ux
+uv
 Ju
 xl
 dI
@@ -4687,7 +4671,7 @@ LK
 Rf
 oJ
 rG
-zK
+Jj
 VX
 ug
 ug
@@ -4752,14 +4736,14 @@ sE
 ff
 Li
 ff
-uv
-uv
+sZ
+sZ
 rG
 LK
 oJ
 oJ
 rG
-zK
+Jj
 VX
 ug
 ug
@@ -4819,7 +4803,7 @@ ug
 ug
 ug
 Qa
-uv
+sZ
 Ui
 iB
 Li
@@ -4831,15 +4815,15 @@ LK
 oJ
 oJ
 rG
-zK
-uv
+Jj
+sZ
 AD
 ug
 eT
 Li
 xg
-Mu
-uv
+qc
+sZ
 nR
 zk
 TL
@@ -4865,7 +4849,7 @@ dI
 dI
 xl
 ZU
-uv
+sZ
 fZ
 gP
 eT
@@ -4889,8 +4873,8 @@ xg
 ug
 ug
 ug
-Mu
-uv
+qc
+sZ
 bm
 Jn
 zy
@@ -4903,14 +4887,14 @@ LK
 bq
 oJ
 rG
-zK
+Jj
 sE
 JM
 ug
 eT
 Li
 iB
-uv
+sZ
 sE
 nR
 zk
@@ -5081,7 +5065,7 @@ dI
 dI
 xl
 ZU
-uv
+sZ
 VX
 gP
 Wx
@@ -5231,7 +5215,7 @@ wX
 ff
 Li
 ff
-uv
+sZ
 sE
 Uh
 sE
@@ -5240,13 +5224,13 @@ sE
 sE
 sE
 Uh
-uv
+sZ
 sE
 sE
 sE
 sE
 nZ
-uv
+sZ
 sE
 sE
 sE
@@ -5355,7 +5339,7 @@ iB
 Li
 xg
 ug
-Mu
+qc
 Ju
 xl
 dI
@@ -5400,8 +5384,8 @@ zZ
 rU
 Li
 iB
-uv
-uv
+sZ
+sZ
 hj
 LK
 oJ
@@ -5427,7 +5411,7 @@ iB
 Li
 xg
 ug
-Ux
+uv
 Ju
 xl
 dI
@@ -5452,7 +5436,7 @@ sG
 sE
 sG
 It
-uv
+sZ
 sG
 sG
 sE
@@ -5514,7 +5498,7 @@ dI
 xl
 SF
 Yb
-uv
+sZ
 sE
 iB
 Li
@@ -5523,14 +5507,14 @@ sE
 sE
 Uh
 sE
-uv
-uv
+sZ
+sZ
 sE
 sE
 Uh
 sE
-uv
-uv
+sZ
+sZ
 sE
 sE
 vB
@@ -5603,7 +5587,7 @@ sE
 sG
 dZ
 sE
-uv
+sZ
 sE
 Lg
 Gv
@@ -5671,12 +5655,12 @@ It
 sE
 sG
 sG
-uv
+sZ
 It
 It
-uv
-uv
-uv
+sZ
+sZ
+sZ
 Dk
 Gv
 FS
@@ -5688,7 +5672,7 @@ qV
 sy
 Li
 ff
-uv
+sZ
 sE
 hj
 LK
@@ -5737,7 +5721,7 @@ Li
 ff
 sG
 sG
-uv
+sZ
 sG
 It
 sE
@@ -5746,9 +5730,9 @@ sG
 sE
 It
 It
-uv
-uv
-uv
+sZ
+sZ
+sZ
 Dk
 Gv
 gi
@@ -5810,16 +5794,16 @@ ol
 sE
 sE
 nZ
-uv
-uv
+sZ
+sZ
 sE
 sE
 sE
 Uh
 sE
 sE
-uv
-uv
+sZ
+sZ
 sE
 Dk
 Gv
@@ -5963,8 +5947,8 @@ sE
 sG
 sG
 sE
-uv
-uv
+sZ
+sZ
 Dk
 Gv
 An
@@ -6036,7 +6020,7 @@ sG
 sG
 sE
 sE
-uv
+sZ
 rS
 Wc
 eF
@@ -6101,12 +6085,12 @@ Uh
 sE
 sE
 sE
-uv
-uv
+sZ
+sZ
 Uh
 sE
 sE
-uv
+sZ
 sE
 sE
 vB
@@ -6172,10 +6156,10 @@ sE
 sE
 sG
 ip
-uv
+sZ
 It
 sc
-uv
+sZ
 sG
 lZ
 sE
@@ -6192,7 +6176,7 @@ rA
 rU
 Li
 iB
-uv
+sZ
 sE
 oJ
 oJ
@@ -6244,13 +6228,13 @@ sE
 sE
 sG
 sG
-uv
+sZ
 It
 It
 sE
 sG
 sG
-uv
+sZ
 sG
 sG
 sE
@@ -6265,7 +6249,7 @@ ff
 Li
 ff
 eJ
-uv
+sZ
 oJ
 oJ
 Rf
@@ -6322,14 +6306,14 @@ It
 sE
 sG
 sG
-uv
+sZ
 sG
 sG
 sE
 sE
 VY
 sE
-uv
+sZ
 sE
 Te
 gP
@@ -6386,23 +6370,23 @@ SU
 gP
 Qa
 Uh
-uv
-uv
+sZ
+sZ
 sE
 sE
 sE
 Uh
 sE
-uv
-uv
+sZ
+sZ
 sE
 sE
-uv
+sZ
 sE
 VY
 sE
 sE
-uv
+sZ
 ne
 gP
 SU
@@ -6457,20 +6441,20 @@ gP
 SU
 gP
 VO
-uv
+sZ
 It
 pt
-uv
+sZ
 sG
 FB
 sE
 It
 kk
-uv
+sZ
 sG
 Oq
 nZ
-uv
+sZ
 Tr
 sE
 sE
@@ -6541,8 +6525,8 @@ It
 sE
 sG
 sG
-uv
-uv
+sZ
+sZ
 VY
 sE
 sE
@@ -6614,11 +6598,11 @@ sE
 sG
 sG
 sE
-uv
+sZ
 lc
 sE
 sE
-uv
+sZ
 AR
 gP
 SU
@@ -6673,13 +6657,13 @@ Pt
 gP
 gP
 OZ
-uv
+sZ
 sE
 sE
 sE
 sE
-uv
-uv
+sZ
+sZ
 sE
 sE
 sE
@@ -6828,9 +6812,9 @@ wp
 wp
 SG
 sE
-uv
+sZ
 JS
-uv
+sZ
 sE
 sE
 tl

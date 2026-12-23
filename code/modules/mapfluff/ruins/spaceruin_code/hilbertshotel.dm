@@ -281,6 +281,18 @@ GLOBAL_VAR_INIT(hhMysteryRoomNumber, rand(1, 999999))
 	footstep = FOOTSTEP_FLOOR
 	tiled_turf = FALSE
 
+/turf/open/indestructible/hoteltile/cafeteria
+	icon_state = "cafeteria"
+
+/turf/open/indestructible/hoteltile/darkfull
+	icon_state = "darkfull"
+
+/turf/open/indestructible/hoteltile/floor
+	icon_state = "floor"
+
+/turf/open/indestructible/hoteltile/white
+	icon_state = "white"
+
 /turf/open/space/bluespace
 	name = "\proper bluespace hyperzone"
 	icon_state = "bluespace"
