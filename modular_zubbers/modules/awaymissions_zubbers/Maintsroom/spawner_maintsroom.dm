@@ -6,7 +6,7 @@
 		/turf/open/floor/white = 37,
 		/obj/structure/table/reinforced = 23,
 		/obj/effect/spawner/random/environmentally_safe_anomaly/immobile = 4,
-		/obj/effect/decal/remains/human = 0.5,
+		/obj/effect/decal/remains/human = 1,
 		/obj/effect/decal/remains/robot = 0.4,
 		/obj/effect/decal/remains/xeno = 0.4,
 		/obj/structure/fluff/clockwork/clockgolem_remains = 0.4,
