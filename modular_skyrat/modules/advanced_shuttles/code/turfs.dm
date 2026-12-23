@@ -67,10 +67,22 @@
 /turf/open/floor/iron/shuttle/ferry/floor
 	name = "shuttle floor"
 	icon = 'modular_skyrat/modules/advanced_shuttles/icons/erokez.dmi'
-	base_icon_state = "floor1"
+	icon_state = "floor"
 
 /turf/open/floor/iron/shuttle/ferry/airless
 	initial_gas_mix = AIRLESS_ATMOS
+
+/turf/open/floor/iron/shuttle/ferry/floor1
+	icon = 'modular_skyrat/modules/advanced_shuttles/icons/erokez.dmi'
+	icon_state = "floor1"
+	base_icon_state = "floor1"
+
+/turf/open/floor/iron/shuttle/ferry/sign1
+	icon = 'modular_skyrat/modules/advanced_shuttles/icons/erokez.dmi'
+	icon_state = "sign_1"
+	base_icon_state = "sign_1"
+
+
 
 /*
 *	EVAC
@@ -88,10 +100,50 @@
 	name = "shuttle floor"
 	floor_tile = /obj/item/stack/tile/mineral/titanium/shuttle_evac
 	icon = 'modular_skyrat/modules/advanced_shuttles/icons/evac_shuttle.dmi'
-	base_icon_state = "floor"
+	icon_state = "floor"
 
 /turf/open/floor/iron/shuttle/evac/airless
 	initial_gas_mix = AIRLESS_ATMOS
+
+/turf/open/floor/iron/shuttle/evac/floor_arrows
+	icon = 'modular_skyrat/modules/advanced_shuttles/icons/evac_shuttle.dmi'
+	icon_state = "8,2"
+	base_icon_state = "8,2"
+
+/turf/open/floor/iron/shuttle/evac/floor1117
+	icon = 'modular_skyrat/modules/advanced_shuttles/icons/evac_shuttle.dmi'
+	icon_state = "11,17"
+	base_icon_state = "11,17"
+
+/turf/open/floor/iron/shuttle/evac/floor1118
+	icon = 'modular_skyrat/modules/advanced_shuttles/icons/evac_shuttle.dmi'
+	icon_state = "11,18"
+	base_icon_state = "11,18"
+
+/turf/open/floor/iron/shuttle/evac/floor213
+	icon = 'modular_skyrat/modules/advanced_shuttles/icons/evac_shuttle.dmi'
+	icon_state = "2,13"
+	base_icon_state = "2,13"
+
+/turf/open/floor/iron/shuttle/evac/floor513
+	icon = 'modular_skyrat/modules/advanced_shuttles/icons/evac_shuttle.dmi'
+	icon_state = "5,13"
+	base_icon_state = "5,13"
+
+/turf/open/floor/iron/shuttle/evac/floor113
+	icon = 'modular_skyrat/modules/advanced_shuttles/icons/evac_shuttle.dmi'
+	icon_state = "11,3"
+	base_icon_state = "11,3"
+
+/turf/open/floor/iron/shuttle/evac/floor1113
+	icon = 'modular_skyrat/modules/advanced_shuttles/icons/evac_shuttle.dmi'
+	icon_state = "11,13"
+	base_icon_state = "11,13"
+
+/turf/open/floor/iron/shuttle/evac/floor1131
+	icon = 'modular_skyrat/modules/advanced_shuttles/icons/evac_shuttle.dmi'
+	icon_state = "11,31"
+	base_icon_state = "11,31"
 
 /*
 *	ARRIVALS
@@ -109,10 +161,25 @@
 	name = "shuttle floor"
 	floor_tile = /obj/item/stack/tile/mineral/titanium/shuttle_arrivals
 	icon = 'modular_skyrat/modules/advanced_shuttles/icons/wagon.dmi'
-	base_icon_state = "floor"
+	icon_state = "floor"
 
 /turf/open/floor/iron/shuttle/arrivals/airless
 	initial_gas_mix = AIRLESS_ATMOS
+
+/turf/open/floor/iron/shuttle/arrivals/sign1
+	icon = 'modular_skyrat/modules/advanced_shuttles/icons/wagon.dmi'
+	icon_state = "sign_1"
+	base_icon_state = "sign_1"
+
+/turf/open/floor/iron/shuttle/arrivals/sign2
+	icon = 'modular_skyrat/modules/advanced_shuttles/icons/wagon.dmi'
+	icon_state = "sign_2"
+	base_icon_state = "sign_2"
+
+/turf/open/floor/iron/shuttle/arrivals/sign3
+	icon = 'modular_skyrat/modules/advanced_shuttles/icons/wagon.dmi'
+	icon_state = "sign_3"
+	base_icon_state = "sign_3"
 
 /*
 *	CARGO
