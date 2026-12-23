@@ -5763,9 +5763,7 @@
 "ejs" = (
 /obj/structure/fluff/bus/passable/seat,
 /obj/effect/mob_spawn/corpse/human/scientist_zombie,
-/turf/open/floor/iron/dark/textured_large{
-	icon_state = "bus"
-	},
+/turf/open/floor/iron/dark/bus,
 /area/awaymission/black_mesa/black_ops_bus)
 "ekr" = (
 /obj/structure/chair/office{
@@ -7321,6 +7319,10 @@
 /obj/effect/random_mob_placer/xen,
 /turf/open/misc/xen,
 /area/awaymission/black_mesa/xen/vortigaunt_village)
+"huu" = (
+/obj/structure/fluff/bus/passable/seat/driver,
+/turf/open/floor/iron/dark/bus,
+/area/awaymission/black_mesa/black_ops_bus)
 "hvZ" = (
 /obj/machinery/medical_kiosk,
 /turf/open/floor/iron/textured_large,
@@ -9679,9 +9681,7 @@
 "lZa" = (
 /obj/structure/fluff/bus/passable,
 /obj/item/banhammer,
-/turf/open/floor/iron/dark/textured_large{
-	icon_state = "bus"
-	},
+/turf/open/floor/iron/dark/bus,
 /area/awaymission/black_mesa/black_ops_bus)
 "lZj" = (
 /obj/structure/fluff/paper/stack{
@@ -10960,6 +10960,11 @@
 /obj/item/disk/tech_disk,
 /turf/open/floor/iron/textured,
 /area/awaymission/black_mesa/black_ops_entrance)
+"oDb" = (
+/obj/structure/fluff/bus/passable,
+/obj/item/food/meatball,
+/turf/open/floor/iron/dark/bus,
+/area/awaymission/black_mesa/black_ops_bus)
 "oDW" = (
 /obj/structure/closet/crate/bin,
 /obj/item/pen,
@@ -11630,6 +11635,12 @@
 /obj/effect/gibspawner/human/bodypartless,
 /turf/open/floor/iron/textured,
 /area/awaymission/black_mesa/employee_dorm_room)
+"pYV" = (
+/obj/structure/fluff/bus/passable{
+	icon_state = "topdoor"
+	},
+/turf/open/floor/iron/dark/bus,
+/area/awaymission/black_mesa/black_ops_bus)
 "pYW" = (
 /obj/effect/mob_spawn/corpse/human/scientist_zombie,
 /turf/open/floor/iron/textured,
@@ -13380,6 +13391,10 @@
 	},
 /turf/open/floor/iron/textured,
 /area/awaymission/black_mesa/black_ops_button)
+"tmh" = (
+/obj/structure/fluff/bus/passable,
+/turf/open/floor/iron/dark/bus,
+/area/awaymission/black_mesa/black_ops_bus)
 "tmC" = (
 /obj/structure/flora/biolumi/flower/weaklight,
 /obj/structure/alien/weeds/xen,
@@ -14935,6 +14950,10 @@
 /obj/structure/reagent_dispensers/water_cooler,
 /turf/open/floor/iron/dark,
 /area/awaymission/black_mesa/hecu_zone_camp)
+"wsh" = (
+/obj/structure/fluff/bus/passable/seat,
+/turf/open/floor/iron/dark/bus,
+/area/awaymission/black_mesa/black_ops_bus)
 "wsl" = (
 /obj/structure/railing/corner{
 	dir = 8
@@ -65027,8 +65046,8 @@ oXe
 bWx
 xlZ
 kdM
-gDg
-oXe
+wsh
+tmh
 bWx
 jDi
 ltG
@@ -65285,7 +65304,7 @@ xUH
 gCB
 kdM
 ejs
-oXe
+tmh
 xUH
 jDi
 ltG
@@ -65542,7 +65561,7 @@ jyc
 jDi
 kdM
 ejs
-jSt
+oDb
 jyc
 jDi
 ltG
@@ -66055,13 +66074,13 @@ oXe
 jyc
 jDi
 kdM
-gDg
-oXe
+wsh
+tmh
 jyc
 jDi
 kdM
-gDg
-oXe
+wsh
+tmh
 bWx
 jDi
 vqZ
@@ -66312,13 +66331,13 @@ hdA
 xZR
 jDi
 kdM
-uzy
-hdA
+huu
+pYV
 xZR
 jDi
 kdM
 ejs
-oXe
+tmh
 xUH
 jDi
 vqZ
@@ -66575,7 +66594,7 @@ kNj
 jDi
 kdM
 ejs
-jSt
+oDb
 jyc
 iNa
 vqZ
@@ -66832,7 +66851,7 @@ ltG
 jDi
 kdM
 ejs
-oXe
+tmh
 jyc
 jDi
 vqZ
@@ -67089,7 +67108,7 @@ ltG
 jDi
 kdM
 ejs
-oXe
+tmh
 jyc
 jDi
 vqZ
@@ -67345,8 +67364,8 @@ ltG
 ltG
 ltG
 kdM
-uzy
-hdA
+huu
+pYV
 xZR
 ltG
 pNo
