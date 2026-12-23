@@ -190,7 +190,8 @@
 /obj/machinery{
 	icon = 'icons/obj/weapons/turrets.dmi';
 	icon_state = "turretCover";
-	density = 1
+	density = 1;
+	name = "turret"
 	},
 /turf/open/floor/plating/reinforced/airless,
 /area/misc/condo)
@@ -1193,7 +1194,9 @@
 /area/misc/condo)
 "fK" = (
 /obj/structure/platform,
-/obj/item/stack/wall_filling/plastitanium/survivalpod,
+/obj/item/stack/wall_filling/plastitanium/survivalpod{
+	amount = 50
+	},
 /turf/open/floor/plating,
 /area/misc/condo)
 "gb" = (
@@ -1727,6 +1730,9 @@
 "PC" = (
 /obj/effect/light_emitter/fake_outdoors,
 /turf/open/floor/iron,
+/area/misc/condo)
+"PM" = (
+/turf/closed/wall/mineral/plastitanium/survival/nodiagonal,
 /area/misc/condo)
 "PS" = (
 /obj/structure/platform,
@@ -2675,7 +2681,7 @@ JA
 JA
 JA
 cZ
-cZ
+PM
 az
 JA
 JA
