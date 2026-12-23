@@ -1,5 +1,6 @@
 //Robots
 #define issynthetic(A) (is_species(A,/datum/species/synthetic))
+#define isholosynth(A) (is_species(A,/datum/species/synthetic/holosynth)) // BUBBER EDIT ADDITION - HOLOSYNTH
 //Actual Species
 #define isvox(A) (is_species(A,/datum/species/vox))
 #define isvoxprimalis(A) (is_species(A,/datum/species/vox_primalis))

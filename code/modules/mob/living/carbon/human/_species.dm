@@ -1429,6 +1429,12 @@ GLOBAL_LIST_EMPTY(features_by_species)
 /datum/species/proc/prepare_human_for_preview(mob/living/carbon/human/human)
 	return
 
+// BUBBER EDIT ADDITION START - HOLOSYNTH
+/// Allows a species to post-process the generated preferences preview icon (tints, opacity, etc).
+/datum/species/proc/preview_icon_after_effects(datum/universal_icon/dummy_icon, mob/living/carbon/human/target)
+	return
+// BUBBER EDIT ADDITION END
+
 /// Returns a list of all organ typepaths this species probably has
 /datum/species/proc/get_organs(include_brain = TRUE)
 	var/list/mut_organs = list()

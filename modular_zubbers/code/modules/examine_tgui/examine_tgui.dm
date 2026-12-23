@@ -1,5 +1,17 @@
 /atom/movable/screen/map_view/examine_panel_screen/proc/update_character(mob/target)
+	// BUBBER EDIT ADDITION START - HOLOSYNTH
+	// The scanline alpha mask does not play nicely with the cached preview appearance.
+	var/mob/living/carbon/human/holo_target
+	if(isholosynth(target))
+		holo_target = target
+		holo_target.remove_filter(HOLOSYNTH_SCANLINE_FILTER_ID)
+	// BUBBER EDIT ADDITION END
 	var/mutable_appearance/current_mob_appearance = new(target.appearance)
+	// BUBBER EDIT ADDITION START - HOLOSYNTH
+	if(holo_target)
+		var/datum/species/synthetic/holosynth/holo_species = holo_target.dna.species
+		holo_species.refresh_scanline(holo_target)
+	// BUBBER EDIT ADDITION END
 	current_mob_appearance.setDir(SOUTH)
 	current_mob_appearance.transform = matrix() // We reset their rotation, in case they're lying down.
 

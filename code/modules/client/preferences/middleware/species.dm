@@ -23,6 +23,7 @@
 		dummy_icon.scale(64, 64)
 		dummy_icon.crop(15, 64 - 31, 15 + 31, 64)
 		dummy_icon.scale(64, 64)
+		dummy.dna.species.preview_icon_after_effects(dummy_icon, dummy) // BUBBER EDIT ADDITION - HOLOSYNTH
 		insert_icon(sanitize_css_class_name(initial(species_type.name)), dummy_icon)
 
 		SSatoms.prepare_deletion(dummy)

@@ -204,6 +204,7 @@
 #include "holder_loving.dm"
 #include "holidays.dm"
 #include "holofan_placement.dm"
+#include "holosynth.dm"
 #include "huds.dm"
 #include "hulk.dm"
 #include "human_through_recycler.dm"

@@ -98,3 +98,8 @@
 
 /// Prevents from being buckled to anything
 #define TRAIT_NO_BUCKLE "trait_no_buckle"
+
+// BUBBER EDIT ADDITION START - HOLOSYNTH
+/// The trait for Holosynths
+#define TRAIT_HOLOSYNTH "holosynthetic"
+// BUBBER EDIT ADDITION END
