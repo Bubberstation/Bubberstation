@@ -293,6 +293,14 @@ GLOBAL_VAR_INIT(hhMysteryRoomNumber, rand(1, 999999))
 /turf/open/indestructible/hoteltile/white
 	icon_state = "white"
 
+/turf/open/indestructible/hoteltile/plating
+	icon_state = "plating"
+
+/turf/open/indestructible/hoteltile/carpet_royalblack255
+	icon = 'icons/turf/floors/carpet_royalblack.dmi'
+	icon_state = "carpet_royalblack-255"
+	base_icon_state = "carpet_royalblack"
+
 /turf/open/space/bluespace
 	name = "\proper bluespace hyperzone"
 	icon_state = "bluespace"
