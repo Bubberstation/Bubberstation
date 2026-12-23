@@ -145,6 +145,11 @@
 	icon_state = "11,31"
 	base_icon_state = "11,31"
 
+/turf/open/floor/iron/shuttle/evac/floorsec2
+	icon = 'modular_skyrat/modules/advanced_shuttles/icons/evac_shuttle.dmi'
+	icon_state = "floorsec2"
+	base_icon_state = "floorsec2"
+
 /*
 *	ARRIVALS
 */
