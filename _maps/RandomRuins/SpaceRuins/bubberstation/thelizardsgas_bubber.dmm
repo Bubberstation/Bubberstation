@@ -10,7 +10,7 @@
 "ay" = (
 /obj/structure/flora/rock/pile/style_random,
 /turf/closed/mineral/iron,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "aK" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -107,7 +107,7 @@
 "bW" = (
 /obj/effect/spawner/random/structure/billboard/lizardsgas,
 /turf/open/misc/asteroid/airless,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "cm" = (
 /obj/machinery/telecomms/relay/preset/ruskie{
 	id = "Lizgas Relay";
@@ -165,7 +165,7 @@
 	pixel_y = 16
 	},
 /turf/open/misc/asteroid/airless,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "dM" = (
 /obj/structure/table,
 /obj/item/flatpacked_machine{
@@ -193,7 +193,7 @@
 /area/ruin/space/has_grav/thelizardsgas)
 "eV" = (
 /turf/closed/mineral/iron,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "fA" = (
 /obj/item/food/popsicle/creamsicle_berry{
 	pixel_y = 4;
@@ -248,7 +248,7 @@
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/simple/pink/hidden/layer2,
 /obj/structure/closet/emcloset/wall/directional/east,
-/turf/open/floor/plating,
+/turf/open/floor/catwalk_floor/iron_smooth,
 /area/ruin/space/has_grav/thelizardsgas)
 "gZ" = (
 /obj/machinery/door/airlock/bathroom{
@@ -273,7 +273,7 @@
 /obj/machinery/door/airlock/external/glass,
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/layer_manifold/pink,
-/turf/open/floor/plating,
+/turf/open/floor/iron/smooth_large,
 /area/ruin/space/has_grav/thelizardsgas)
 "iz" = (
 /obj/machinery/holopad,
@@ -308,9 +308,20 @@
 /obj/effect/mapping_helpers/burnt_floor,
 /obj/effect/turf_decal/bot,
 /obj/structure/closet/crate/engineering/electrical{
-	name = "ultra budget solar panel crate"
+	name = "frontier solar panel crate"
 	},
 /obj/item/flatpacked_machine/solar_tracker,
+/obj/item/flatpacked_machine/solar,
+/obj/item/flatpacked_machine/solar,
+/obj/item/flatpacked_machine/solar,
+/obj/item/flatpacked_machine/solar,
+/obj/item/flatpacked_machine/solar,
+/obj/item/flatpacked_machine/solar,
+/obj/item/flatpacked_machine/solar,
+/obj/item/flatpacked_machine/solar,
+/obj/item/flatpacked_machine/solar,
+/obj/item/flatpacked_machine/solar,
+/obj/item/flatpacked_machine/solar,
 /obj/item/flatpacked_machine/solar,
 /obj/item/flatpacked_machine/solar,
 /obj/item/flatpacked_machine/solar,
@@ -334,12 +345,16 @@
 /obj/machinery/atmospherics/pipe/smart/simple/pink/hidden,
 /obj/structure/window/reinforced/spawner/directional/west,
 /obj/structure/table/reinforced,
-/obj/item/radio/entertainment/speakers/physical{
-	pixel_x = 0;
-	pixel_y = 10
-	},
 /obj/structure/desk_bell{
 	pixel_x = 8
+	},
+/obj/item/boombox{
+	pixel_x = 1;
+	pixel_y = 14
+	},
+/obj/item/music_tape/robocop{
+	pixel_x = -4;
+	pixel_y = 0
 	},
 /turf/open/floor/iron/dark/small,
 /area/ruin/space/has_grav/thelizardsgas)
@@ -403,20 +418,35 @@
 	req_access = list("lizard_gas")
 	},
 /obj/structure/table/reinforced,
+/obj/machinery/light_switch/directional/west{
+	pixel_y = 6;
+	pixel_x = -24
+	},
 /obj/item/flatpack{
 	board = /obj/item/circuitboard/machine/quantumpad;
 	name = "flatpacked quantum pad";
 	pixel_y = 12;
-	pixel_x = 4
+	pixel_x = -1
 	},
 /obj/item/flatpack{
 	board = /obj/item/circuitboard/machine/quantumpad;
 	name = "flatpacked quantum pad";
-	pixel_x = -5
+	pixel_x = -5;
+	pixel_y = 3
 	},
-/obj/machinery/light_switch/directional/west{
-	pixel_y = 6;
-	pixel_x = -24
+/obj/item/paper{
+	pixel_x = 12;
+	default_raw_text = "Management decided that you guys need to attract more customers in a convenient, efficient, and especially <B>cost-cutting</B> method. Solution? Quantum pads! Honestly, I have no clue what the science behind this stuff is, all I care is that it basically links two places together. So, if you get a customer who you <B>think</B> could <B>potentially</B> bring others along, hand it over to them along with a multitool, make sure it is linked properly. As it turns out that the activity of plasma-operated vehicles on lavaland is much lower than we predicted, so we're hoping trying to expand our trade with spacefaring folks will bring in that extra revenue we want.<BR><BR>-Supply Manager, Jasper 'Jas' Statham";
+	name = "Quantum Pad Shipment";
+	pixel_y = -9
+	},
+/obj/item/multitool{
+	pixel_x = 9;
+	pixel_y = 5
+	},
+/obj/item/stack/package_wrap{
+	pixel_x = -5;
+	pixel_y = -8
 	},
 /turf/open/floor/iron/dark/small,
 /area/ruin/space/has_grav/thelizardsgas)
@@ -442,7 +472,7 @@
 "mL" = (
 /obj/structure/flora/rock/style_random,
 /turf/open/misc/asteroid/airless,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "mN" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -508,11 +538,12 @@
 	},
 /area/ruin/space/has_grav/thelizardsgas)
 "rC" = (
-/obj/effect/spawner/structure/window/reinforced/plasma,
 /obj/machinery/atmospherics/pipe/smart/simple/pink/hidden{
 	dir = 9
 	},
-/turf/open/floor/plating,
+/obj/structure/window/reinforced/plasma/spawner/directional/north,
+/obj/structure/frame/machine/secured,
+/turf/open/floor/iron/dark/textured_large,
 /area/ruin/space/has_grav/thelizardsgas)
 "rL" = (
 /obj/effect/decal/cleanable/dirt,
@@ -535,9 +566,10 @@
 /turf/open/floor/iron/white/side,
 /area/ruin/space/has_grav/thelizardsgas)
 "sB" = (
-/obj/effect/spawner/structure/window/reinforced/plasma,
 /obj/machinery/atmospherics/pipe/smart/simple/green/visible,
-/turf/open/floor/plating,
+/obj/structure/window/reinforced/plasma/spawner/directional/north,
+/obj/structure/frame/machine/secured,
+/turf/open/floor/iron/dark/textured_large,
 /area/ruin/space/has_grav/thelizardsgas)
 "sN" = (
 /obj/effect/spawner/random/food_or_drink/donkpockets,
@@ -581,7 +613,7 @@
 "ua" = (
 /obj/effect/spawner/random/structure/billboard/roadsigns,
 /turf/open/misc/asteroid/airless,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "uf" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -601,6 +633,30 @@
 "uh" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/noticeboard/directional/west,
+/obj/item/paper{
+	pixel_x = -5;
+	pixel_y = 7;
+	name = "Lizard's Gas Food Menu";
+	color = "#6D6D6D";
+	default_raw_text = "<table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center></center></font></th></tr><tr><th><font color=white size=8><center>Lizard's Gas®</center></font></th></tr><tr><th bgcolor=MediumOrchid><font color=white size=5><center><p>Food Menu</center></font></th></tr><tr><th><font color=white size=4><center></center></font></th></tr></table><hr><br>Welcome to your local Lizard's Gas Service Station! We offer plenty of services here, including food, drink, and medicine.<br>Below is our menu for the food we have available, please let us know what you'd like to buy!<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><i><b>№  Name & Price</b></i></font></th></tr></table><hr><br><b><u>COMBOS</u></b><br>• Engine Kickstarter: Five pastries¹, two snacks, and a drink - all for only 100 credits!<br>• Full Refuel: Main Course², two sides, one snack/pastry, and one drink, all for only 120 credits!<br><br><b><u>Burgers</u></b><br>01. Burger: 40 credits<br>02. Cheese Burger: 50 credits<br>03. Bacon Burger: 50 credits<br>04. Fish Burger: 60 credits<br>05. Chicken Burger: 60 credits<br>06. Crab Burger: 80 credits<br>07. Big Bite Burger: 90 credits<br>08. Big Blue Burger: 300 credits<br>09. Sloppy Moe: 80 credits<br>10. McRib: 70 credits<br>11. McGuffin: 70 credits<br>12. Rootburger: 50 credits<br>13. Chicken Rootwich: 60 credits<br>14. Fish Rootburger: 70 credits<br>15. Root-Guffin: 80 credits<br>16. Sssloppy Moe: 90 credits<br><br><b><u>Hotdogs & Sandwiches</u></b><br>17. Hotdog: 50 credits<br>18. Danish Hotdog: 60 credits<br>19. Sandwich: 60 credits<br>20. Grilled Cheese Sandwich: 50 credits<br>21. Philly Cheesesteak: 60 credits<br>22. BLT: 60 credits<br><br><b><u>Sides</u></b><br>23. Fries: 15 credits<br>24. Cheesy Fries: 20 credits<br>25. Izakaya Fries: 20 credits<br>26. Wild Duck Fries: 25 credits<br>27. Salt N' Chilli Fries: 20 credits<br>28. Poutine: 20 credits<br>29. Onion Rings: 15 credits<br>30. Chicken Nuggets (6): 40 credits<br>31. Fried Chicken: 20 credits<br>32. Nachos: 15 credits<br>33. Cheesy Nachos: 20 credits<br>34. Cuban Nachos: 25 credits<br>35. Garlic Bread: 20 credits<br><br><b><u>Salads</u></b><br>36. Antipasto Salad: 70 credits<br>37. Caesar Salad: 70 credits<br>38. Greek Salad Salad: 70 credits<br>39. Herb Salad: 50 credits<br>40. Kale Salad: 60 credits<br>41. Potato Salad: 60 credits<br>42. Valid Salad: 60 credits<br><br><b><u>Pastries & Dairies</u></b><br>43. Donuts (any): 30 credits<br>44. Jelly Donuts (any): 40 credits<br>45. Cornuto: 30 credits<br>46. Icecream Sandwich: 30 credits<br>47. Yoghurt: 30 credits<br><br><b><u>Others</u></b><br>48. Fish and Chips: 40 credits<br>49. Refried Beans: 50 credits<br>50. Mashed Potatoes: 50 credits<br>51. Sausage with Eggs: 30 credits<br>52. Omelette Du Fromage: 40 credits<br>53. Canned Tomatoes: 20 credits<br>54. Canned Beans: 20 credits<br>55. Canned Peaches: 20 credits<br>56. Canned Tuna: 20 credits<br><br><b><u>Hemophage Specials</u></b><br>57. Boat Noodles: 50 credits<br>58. Dinuguan: 80 credits<br>59. Blood Soup: 60 credits<br><br><b><u>CHAP Specials</u></b><br>60. CHAP: 50 credits<br>61. Chappy Patty: 70 credits<br>62. Chap Hash: 70 credits<br>63. Chapsilog: 70 credits<br><br><b><u>Snacks</u></b><br>64. Candy Bar: 20 credits<br>65. Sticko Biscuit (any): 25 credits<br>66. Chocolate Bar: 25 credits<br>67. Chips (any): 20 credits<br>68. Boritos (any): 20 credits<br><br>We can do takeaway, just ask!<br><br><hr><font color=DarkGrey size=1><i><b>¹Can also be any dairy product.</b></i></font><br><font color=DarkGrey size=1><i><b>²Items from the Burgers, Hotdogs/Sandwiches, Salads, Others, and CHAP Specials - excluding the Big Blue Burger.</b></i></font><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><center>How to ensure a pleasant visit</center></font></th></tr></table><hr><br>During your visit to Lizard's Gas, it is paramount to maintain a pleasant and civil environment, so please keep in mind the following:<br>• Be kind to the employees of Lizard's Gas! While they might be here to serve you, they are still people, and treat them as such.<br>• If you are still unsure what to order, please leave the line and re-queue once you do figure out your order. The time of the employees and other customers is valuable!<br>• Do not litter the service station,<br>• Not all items will always be available, we apologize!<br>• Please return any utensils after finishing your food.<br>• Don't forget to pay! Lizard's Gas has an active 24/7 surveillance camera system.<br>• Do not attempt to enter the staff only areas.<br>• Do not assault any other customer or employee, verbally or physically.<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center>Lizard's Gas®</center></font></th></tr></table>";
+	desc = "Strange, what is the menu of Lizard's Gas doing here?"
+	},
+/obj/item/paper{
+	pixel_x = 0;
+	pixel_y = 4;
+	name = "Lizard's Gas Drinks Menu";
+	color = "#4A8ED5";
+	default_raw_text = "<table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center></center></font></th></tr><tr><th><font color=white size=8><center>Lizard's Gas®</center></font></th></tr><tr><th bgcolor=MediumOrchid><font color=white size=5><center><p>Drinks Menu</center></font></th></tr><tr><th><font color=white size=4><center></center></font></th></tr></table><hr><br>Welcome to your local Lizard's Gas Service Station! We offer plenty of services here, including food, drink, and medicine.<br>Below is our menu for the drinks¹ we have available, please let us know what you'd like to buy!<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><i><b>№  Name & Price</b></i></font></th></tr></table><hr><br><b><u>Smoothies</u></b><br>01. Berry Blast: 20 credits<br>02. Strawberry Banana: 20 credits<br>03. Vanilla Dream: 20 credits<br>04. Funky Monkey Smoothie: 20 credits<br>05. Gibb Floats: 20 credits<br><br><b><u>Sodas</u></b><br>06. Space Cola: 15 credits<br>07. Dr. Gibb: 15 credits<br>08. Melon Soda: 15 credits<br>09. Pwr Game: 15 credits<br>10. SM Wind: 15 credits<br>11. Sol Dry: 15 credits<br>12. Soda Water: 10 credits<br><br><b><u>Non-carbonated</u></b><br>13. Coffee: 20 credits<br>14. Iced Coffee: 25 credits<br>15. Cafe Latte: 25 credits<br>16. Soy Latte: 25 credits<br>17. Tea: 10 credits<br>18. Iced Tea: 15 credits<br>19. Juices (any): 15 credits<br>20. Water: 5 credits<br><br><b><u>Alcoholic²</u></b><br>21. Space Beer: 30 credits<br>22. Vodka: 80 credits<br>23. Fernet: 120 credits<br><br>We can do takeaway, just ask!<br><br><hr><font color=DarkGrey size=1><i><b>¹All drinks can be upsized to large, at double price (Normal: 50u, Large: 100u).</b></i></font><br><font color=DarkGrey size=1><i><b>²The sale of alcohol requires an ID to be presented, alcohol won't be sold to those below the age of 21.</b></i></font><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><center>How to ensure a pleasant visit</center></font></th></tr></table><hr><br>During your visit to Lizard's Gas, it is paramount to maintain a pleasant and civil environment, so please keep in mind the following:<br>• Be kind to the employees of Lizard's Gas! While they might be here to serve you, they are still people, and treat them as such.<br>• If you are still unsure what to order, please leave the line and re-queue once you do figure out your order. The time of the employees and other customers is valuable!<br>• Do not litter the service station,<br>• Not all items will always be available, we apologize!<br>• Please return any utensils after finishing your food.<br>• Don't forget to pay! Lizard's Gas has an active 24/7 surveillance camera system.<br>• Do not attempt to enter the staff only areas.<br>• Do not assault any other customer or employee, verbally or physically.<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center>Lizard's Gas®</center></font></th></tr></table>";
+	desc = "Strange, what is the menu of Lizard's Gas doing here?"
+	},
+/obj/item/paper{
+	pixel_x = 5;
+	pixel_y = 1;
+	name = "Lizard's Gas Medical Menu";
+	color = "#C35D5B";
+	default_raw_text = "<table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center></center></font></th></tr><tr><th><font color=white size=8><center>Lizard's Gas®</center></font></th></tr><tr><th bgcolor=MediumOrchid><font color=white size=5><center><p>Medical Menu</center></font></th></tr><tr><th><font color=white size=4><center></center></font></th></tr></table><hr><br>Welcome to your local Lizard's Gas Service Station! We offer plenty of services here, including food, drink, and medicine.<br>Below is our menu for the medical options we have available, please let us know what you'd like to buy!<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><i><b>№  Name & Price</b></i></font></th></tr></table><hr><br><b><u>First Aid</u></b><br>01. Red Sun Balm: 25 credits<br>02. Ointment: 30 credits<br>03. Sealed Aseptic Gauze: 25 credits<br>04. Regenerative Mesh: 75 credits<br>05. Hemostatic Mesh: 50 credits<br>06. Bruise Pack: 50 credits<br>07. First Aid Bandages (Six Pack): 100 credits<br>08. Sutures: 50 credits<br>09. Hemostatic Sutures: 75 credits<br>10. Coagulant-F Packet: 50 credits<br>11. Rapid Coagulant Applicator: 100 credits<br>12. Medical Gauze: 20 credits<br>13. Bone Gel: 40 credits<br>14. Surgical Tape: 40 credits<br>15. Subdermal Splint Applicator: 100 credits<br><br><b><u>Medicines</u></b><br>16. Bruise Patch: 50 credits<br>17. Burn Patch: 50 credits<br>18. Synthflesh Patch: 150 credits<br>19. Amollin Painkiller: 20 credits<br>20. Iron Pill: 15 credits<br>21. Probital Pill: 40 credits<br>22. Epinephrine Pill: 40 credits<br>23. Convermol Pill: 40 credits<br>24. Multiver Pill: 40 credits<br>25. Potassium Iodide Pill: 30 credits<br>26. Insulin Pill: 30 credits<br>27. Psicodine Pill Pill: 50 credits<br>28. Ondansetron Pill: 50 credits<br>29. Sansufentanyl Pill: 50 credits<br>30. Mannitol Pill: 75 credits<br>31. Neurine Pill: 100 credits<br>32. Albuterol Canister: 150 credits<br><br><b><u>Autoinjectors</u></b><br>33. Occuisate Sensory Restoration Injector: 100 credits<br>34. Calopine Emergency Stabilizant Injector: 100 credits<br>35. Halobinin Soberant Injector: 100 credits<br>36. Synthetic Cleaner Autoinjector: 100 credits<br>37. Synthetic Smart-Solder Autoinjector: 100 credits<br><br><b><u>Bloodpacks¹</u></b><br>38. Regular Types: 50 credits<br>39. Universal (O-) Type: 75 credits<br><br><b><u>Synth Meds</u></b><br>40. Robotic Repair Patch: 25 credits<br>41. Robotic Repair Spray: 150 credits<br>42. Premium Robotic Repair Spray: 250 credits<br><br>Purchases above 300 credits come with a free frontier medical kit!<br><br><hr><font color=DarkGrey size=1><i><b>¹If unsure of your own blood type, please purchase O- blood or consult to a medical doctor first. Lizard's Gas® is not legally responsible to how the customer uses bloodpacks and/or medicines.</b></i></font><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><center>How to ensure a pleasant visit</center></font></th></tr></table><hr><br>During your visit to Lizard's Gas, it is paramount to maintain a pleasant and civil environment, so please keep in mind the following:<br>• Be kind to the employees of Lizard's Gas! While they might be here to serve you, they are still people, and treat them as such.<br>• If you are still unsure what to order, please leave the line and re-queue once you do figure out your order. The time of the employees and other customers is valuable!<br>• Do not litter the service station,<br>• Not all items will always be available, we apologize!<br>• Please return any utensils after finishing your food.<br>• Don't forget to pay! Lizard's Gas has an active 24/7 surveillance camera system.<br>• Do not attempt to enter the staff only areas.<br>• Do not assault any other customer or employee, verbally or physically.<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center>Lizard's Gas®</center></font></th></tr></table>";
+	desc = "Strange, what is the menu of Lizard's Gas doing here?"
+	},
 /turf/open/floor/iron/white/corner,
 /area/ruin/space/has_grav/thelizardsgas)
 "uw" = (
@@ -627,7 +683,7 @@
 /area/ruin/space/has_grav/thelizardsgas)
 "wb" = (
 /turf/open/misc/asteroid/airless,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "wl" = (
 /turf/open/floor/iron/white/side{
 	dir = 5
@@ -675,6 +731,7 @@
 /obj/structure/cable/layer1,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
 /turf/open/floor/catwalk_floor/iron_smooth,
 /area/ruin/space/has_grav/thelizardsgas)
 "xq" = (
@@ -691,7 +748,7 @@
 "xy" = (
 /obj/structure/closet/crate/secure/loot,
 /turf/open/misc/asteroid/airless,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "yG" = (
 /obj/structure/table/reinforced,
 /obj/effect/spawner/random/entertainment/cigarette_pack,
@@ -704,7 +761,7 @@
 /area/ruin/space/has_grav/thelizardsgas)
 "yL" = (
 /turf/closed/mineral/random/high_chance,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "yU" = (
 /obj/effect/turf_decal/siding{
 	dir = 8;
@@ -769,10 +826,9 @@
 /turf/open/floor/iron/smooth,
 /area/ruin/space/has_grav/thelizardsgas)
 "AJ" = (
-/obj/effect/mapping_helpers/broken_floor,
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/simple/pink/hidden/layer2,
-/turf/open/floor/plating,
+/turf/open/floor/catwalk_floor/iron_smooth,
 /area/ruin/space/has_grav/thelizardsgas)
 "AN" = (
 /obj/effect/spawner/random/vending/colavend,
@@ -790,7 +846,7 @@
 /area/ruin/space/has_grav/thelizardsgas)
 "Bi" = (
 /turf/closed/mineral/random/asteroid,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "Bu" = (
 /obj/machinery/atmospherics/pipe/smart/simple/pink/hidden/layer2,
 /turf/open/floor/catwalk_floor/airless,
@@ -856,6 +912,16 @@
 /obj/structure/marker_beacon/teal,
 /obj/effect/turf_decal/weather/snow,
 /turf/open/floor/iron/freezer,
+/area/ruin/space/has_grav/thelizardsgas)
+"Dx" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/turf_decal/tile/neutral/opposingcorners,
+/obj/structure/safe/floor,
+/obj/item/book/granter/crafting_recipe/dusting/laser_musket_prime,
+/obj/item/book/granter/crafting_recipe/death_sandwich,
+/obj/item/music_tape/jazz,
+/obj/item/storage/box/music_tapes,
+/turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/thelizardsgas)
 "DG" = (
 /turf/open/floor/engine/plasma{
@@ -1024,7 +1090,7 @@
 	dir = 1
 	},
 /turf/open/floor/plating/airless,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "JA" = (
 /obj/item/seeds/onion,
 /obj/item/seeds/garlic,
@@ -1053,13 +1119,11 @@
 /obj/item/storage/bag/plants/portaseeder,
 /obj/item/storage/box/beakers,
 /obj/item/reagent_containers/cup/watering_can,
+/obj/item/survivalcapsule/botany,
 /obj/structure/closet/generic/wall/directional/west{
 	name = "botanical supplies"
 	},
 /obj/machinery/duct,
-/obj/item/reagent_containers/cup/bottle/nutrient/ez,
-/obj/item/soil_sack/gel,
-/obj/item/soil_sack/rich,
 /turf/open/floor/catwalk_floor/iron_smooth,
 /area/ruin/space/has_grav/thelizardsgas)
 "JC" = (
@@ -1094,7 +1158,7 @@
 /obj/effect/turf_decal/sand/plating,
 /obj/machinery/atmospherics/components/unary/passive_vent/layer2,
 /turf/open/floor/plating/airless,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "Ki" = (
 /obj/effect/turf_decal/bot_white,
 /obj/effect/decal/cleanable/dirt,
@@ -1221,7 +1285,7 @@
 /obj/item/chair/plastic,
 /obj/item/chair/plastic,
 /turf/open/misc/asteroid/airless,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "NV" = (
 /obj/machinery/atmospherics/pipe/smart/simple/pink/hidden,
 /obj/structure/cable,
@@ -1284,7 +1348,6 @@
 /obj/structure/disposalpipe/segment{
 	dir = 5
 	},
-/obj/structure/cable/layer1,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/structure/cable/multilayer/connected,
@@ -1307,12 +1370,12 @@
 /obj/item/pickaxe,
 /obj/item/mining_scanner,
 /obj/item/mining_scanner,
-/turf/open/floor/plating,
+/turf/open/floor/catwalk_floor/iron_smooth,
 /area/ruin/space/has_grav/thelizardsgas)
 "Qg" = (
 /obj/structure/flora/rock/pile/style_random,
 /turf/closed/mineral/random/asteroid,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "Qi" = (
 /obj/machinery/atmospherics/components/unary/portables_connector/layer2{
 	dir = 8
@@ -1358,7 +1421,7 @@
 	req_access = list("lizard_gas")
 	},
 /turf/closed/mineral/random/asteroid,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "QQ" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
@@ -1367,7 +1430,7 @@
 "RB" = (
 /obj/structure/marker_beacon/burgundy,
 /turf/open/misc/asteroid/airless,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "RO" = (
 /obj/structure/marker_beacon/olive,
 /obj/effect/spawner/random/vending/snackvend,
@@ -1377,14 +1440,16 @@
 "SX" = (
 /obj/machinery/door/airlock/hatch,
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/all/lizard_gas,
 /turf/open/floor/iron/dark/small,
 /area/ruin/space/has_grav/thelizardsgas)
 "Tj" = (
 /obj/machinery/atmospherics/pipe/smart/simple/pink/hidden{
 	dir = 6
 	},
-/obj/effect/spawner/structure/window/reinforced/plasma,
-/turf/open/floor/plating,
+/obj/structure/window/reinforced/plasma/spawner/directional/north,
+/obj/structure/frame/machine/secured,
+/turf/open/floor/iron/dark/textured_large,
 /area/ruin/space/has_grav/thelizardsgas)
 "TZ" = (
 /obj/machinery/portable_atmospherics/scrubber,
@@ -1408,11 +1473,11 @@
 "Um" = (
 /obj/structure/flora/rock/pile/style_random,
 /turf/open/misc/asteroid/airless,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "Uq" = (
 /obj/structure/table/wood,
 /turf/open/misc/asteroid/airless,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "UO" = (
 /turf/open/floor/iron/white/side{
 	dir = 1
@@ -1486,7 +1551,7 @@
 	pixel_y = 14
 	},
 /turf/open/misc/asteroid/airless,
-/area/ruin/space/has_grav/thelizardsgas)
+/area/ruin/space/has_grav/mineable_asteroid)
 "VW" = (
 /obj/machinery/atmospherics/components/unary/portables_connector/visible/layer4{
 	dir = 1
@@ -1505,7 +1570,7 @@
 /obj/structure/cable,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/smart/simple/pink/hidden/layer2,
-/turf/open/floor/plating,
+/turf/open/floor/catwalk_floor/iron_smooth,
 /area/ruin/space/has_grav/thelizardsgas)
 "Ww" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1584,14 +1649,12 @@
 	pixel_x = -4;
 	pixel_y = 6
 	},
-/obj/item/stack/sheet/iron/twenty{
-	pixel_x = 4;
-	pixel_y = 4
-	},
 /obj/item/stack/sheet/glass{
 	amount = 20;
 	pixel_y = 8
 	},
+/obj/item/stack/sheet/iron/fifty,
+/obj/item/flatpacked_machine/ore_thumper,
 /turf/open/floor/iron/smooth,
 /area/ruin/space/has_grav/thelizardsgas)
 "Zs" = (
@@ -1658,14 +1721,14 @@ yL
 yL
 yL
 Bi
+yL
 Bi
+yL
 Bi
-Bi
-Bi
-Bi
+yL
 wb
 wb
-Bi
+yL
 wb
 wb
 wb
@@ -1687,13 +1750,13 @@ wb
 wb
 wb
 Um
-yL
+Bi
 yL
 yL
 Bi
 Bi
-eV
-Bi
+yL
+yL
 Bi
 Bi
 Um
@@ -1720,15 +1783,15 @@ dz
 wb
 xy
 yL
+Bi
 yL
 yL
 yL
 Bi
+yL
 Bi
-Qg
-Bi
-Bi
-Qg
+yL
+yL
 mL
 wb
 bW
@@ -1752,12 +1815,12 @@ wb
 wb
 yL
 yL
-yL
-yL
+Bi
 yL
 Bi
 Bi
 Bi
+yL
 Bi
 Bi
 Bi
@@ -1781,18 +1844,18 @@ yL
 MV
 Um
 wb
+Bi
 yL
+Bi
 yL
-yL
-yL
-yL
+Bi
 yL
 yL
 Bi
 Qg
+yL
 Bi
-Bi
-eV
+yL
 Bi
 wb
 wb
@@ -1810,22 +1873,22 @@ CA
 "}
 (7,1,1) = {"
 yL
+Bi
 yL
 yL
 yL
+Bi
 yL
 yL
 yL
-yL
-yL
-yL
+Bi
 yL
 Bi
 Bi
 Bi
 Bi
 Bi
-Bi
+yL
 RB
 VS
 RB
@@ -1874,7 +1937,7 @@ Jg
 "}
 (9,1,1) = {"
 Bi
-eV
+yL
 Bi
 yL
 LA
@@ -1907,7 +1970,7 @@ de
 (10,1,1) = {"
 Bi
 Bi
-Bi
+yL
 Bi
 LA
 DG
@@ -1915,7 +1978,7 @@ OQ
 jv
 sB
 bF
-QQ
+Dx
 QQ
 OI
 uh
@@ -1938,7 +2001,7 @@ MB
 "}
 (11,1,1) = {"
 Bi
-Bi
+yL
 Bi
 Bi
 LA
@@ -1971,7 +2034,7 @@ WP
 (12,1,1) = {"
 CA
 Bi
-Bi
+yL
 Bi
 LA
 DG
@@ -2163,7 +2226,7 @@ CA
 (18,1,1) = {"
 Bi
 Bi
-Bi
+yL
 Bi
 Hb
 mK
@@ -2194,9 +2257,9 @@ CA
 "}
 (19,1,1) = {"
 Bi
+yL
 Bi
-Bi
-Bi
+yL
 mR
 mR
 rL
@@ -2225,9 +2288,9 @@ CA
 CA
 "}
 (20,1,1) = {"
-Bi
+yL
 eV
-Bi
+yL
 Bi
 Bi
 mR
@@ -2260,7 +2323,7 @@ CA
 Bi
 Bi
 Bi
-Bi
+yL
 Bi
 mR
 VL
@@ -2275,7 +2338,7 @@ yL
 yL
 yL
 yL
-yL
+Bi
 yL
 wb
 CA
@@ -2303,10 +2366,10 @@ Hb
 Ct
 bK
 Hb
+Bi
 yL
-yL
-yL
-yL
+Bi
+Bi
 yL
 wb
 Um
@@ -2323,7 +2386,7 @@ CA
 (23,1,1) = {"
 yL
 yL
-yL
+Bi
 yL
 Bi
 mR
@@ -2336,7 +2399,7 @@ mR
 Hb
 mR
 yL
-yL
+Bi
 yL
 yL
 RB
@@ -2354,7 +2417,7 @@ CA
 "}
 (24,1,1) = {"
 yL
-yL
+Bi
 yL
 yL
 yL
@@ -2388,7 +2451,7 @@ CA
 CA
 yL
 yL
-yL
+Bi
 yL
 yL
 yL
@@ -2396,10 +2459,10 @@ mR
 mR
 mR
 Bi
+yL
+yL
 Bi
-Bi
-Bi
-Bi
+yL
 Bi
 wb
 mL
@@ -2421,19 +2484,19 @@ CA
 wb
 yL
 yL
+Bi
+Bi
 yL
+Bi
+Bi
+Bi
+Bi
+Bi
+Bi
 yL
+Bi
+Bi
 yL
-Bi
-Bi
-Bi
-Bi
-Bi
-Bi
-Bi
-Bi
-Bi
-Bi
 wb
 wb
 wb
@@ -2452,18 +2515,18 @@ CA
 CA
 CA
 yL
+Bi
 yL
 yL
 yL
 yL
 Bi
+yL
+yL
 Bi
+yL
 Bi
-Bi
-Bi
-Bi
-Bi
-Bi
+yL
 mL
 wb
 Bi
@@ -2487,12 +2550,12 @@ CA
 yL
 yL
 yL
+Bi
+Bi
 yL
 Bi
 Bi
-Bi
-Bi
-Bi
+yL
 Bi
 Bi
 Bi
@@ -2520,15 +2583,15 @@ CA
 wb
 yL
 Bi
+yL
 Bi
-Bi
-Bi
+yL
 ay
+yL
 Bi
 Bi
 Bi
-Bi
-Bi
+yL
 wb
 Um
 wb
@@ -2557,7 +2620,7 @@ Bi
 Bi
 Bi
 Bi
-Bi
+yL
 wb
 Um
 wb

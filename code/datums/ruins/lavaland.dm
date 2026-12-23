@@ -15,6 +15,7 @@
 	description = "Seemingly plucked from a tropical destination, this beach is calm and cool, with the salty waves roaring softly in the background. \
 	Comes with a rustic wooden bar and suicidal bartender."
 	suffix = "lavaland_biodome_beach.dmm"
+	cost = 1000 //BUBBER EDIT - Original: N/A. Just completely nukes this from orbit on top of blacklisting it.
 	enclosed_for_terrain = TRUE
 
 /datum/map_template/ruin/lavaland/biodome/winter
@@ -83,9 +84,9 @@
 	id = "golem-ship"
 	description = "Lumbering humanoids, made out of precious metals, move inside this ship. They frequently leave to mine more minerals, which they somehow turn into more of them. \
 	Seem very intent on research and individual liberty, and also geology-based naming?"
-	cost = 20
-	prefix = "_maps/RandomRuins/AnywhereRuins/"
-	suffix = "golem_ship.dmm"
+	cost = 1000 //BUBBER EDIT - Original: 10. Revert this change once golems are actually maintained.
+	prefix = "_maps/RandomRuins/AnywhereRuins/bubberstation/" // BUBBER EDIT - Original: _maps/RandomRuins/AnywhereRuins/
+	suffix = "golem_ship_bubber.dmm" // BUBBER EDIT - Original: golem_ship.dmm
 	allow_duplicates = FALSE
 
 /datum/map_template/ruin/lavaland/gaia
@@ -232,7 +233,8 @@
 	name = "Lava-Ruin Makeshift Shelter"
 	id = "hermitcave"
 	description = "A place of shelter for a lone hermit, scraping by to live another day."
-	suffix = "lavaland_surface_hermit.dmm"
+	prefix = "_maps/RandomRuins/LavaRuins/bubberstation/" //BUBBER ADDITION
+	suffix = "lavaland_surface_hermit_bubber.dmm" //BUBBER EDIT - ORIGINAL: lavaland_surface_hermit.dmm
 	allow_duplicates = FALSE
 	cost = 10
 

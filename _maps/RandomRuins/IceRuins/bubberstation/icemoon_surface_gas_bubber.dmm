@@ -166,20 +166,20 @@
 /turf/open/floor/iron/white/small,
 /area/ruin/thelizardsgas_lavaland)
 "cK" = (
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 4
+/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
+/obj/machinery/camera/autoname/directional/east{
+	network = list("lizardgas");
+	c_tag = "Exterior - West"
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
-/area/icemoon/underground/unexplored)
+/obj/machinery/light/directional/east,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
+/area/ruin/thelizardsgas_lavaland)
 "cN" = (
-/obj/effect/turf_decal/weather/snow,
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 5
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
 	},
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 10
-	},
-/turf/open/floor/asphalt/lavaland/outdoors,
 /area/icemoon/underground/unexplored)
 "cR" = (
 /obj/structure/deployable_barricade/guardrail{
@@ -222,7 +222,9 @@
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 10
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/ruin/thelizardsgas_lavaland)
 "dj" = (
 /obj/effect/decal/cleanable/dirt/dust,
@@ -247,9 +249,18 @@
 /area/ruin/thelizardsgas_lavaland)
 "dn" = (
 /obj/effect/turf_decal/weather/snow/corner{
-	dir = 1
+	dir = 10
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 9
+	},
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 4
+	},
+/obj/effect/turf_decal/weather/snow,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/icemoon/underground/unexplored)
 "dw" = (
 /obj/structure/cable,
@@ -261,9 +272,26 @@
 	baseturfs = /turf/open/floor/plating/snowed/smoothed/icemoon
 	},
 /area/ruin/thelizardsgas_lavaland)
+"dx" = (
+/obj/structure/table,
+/obj/item/reagent_containers/spray/cleaner{
+	pixel_x = 7;
+	pixel_y = 7
+	},
+/obj/item/reagent_containers/spray/cleaner{
+	pixel_x = -7;
+	pixel_y = 14
+	},
+/turf/open/misc/asteroid/snow/icemoon,
+/area/icemoon/underground/unexplored)
 "dC" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
-/turf/open/floor/asphalt/lavaland/outdoors,
+/obj/structure/sink/gasstation{
+	dir = 4;
+	pixel_x = -14
+	},
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/ruin/thelizardsgas_lavaland)
 "dH" = (
 /obj/machinery/portable_atmospherics/canister/oxygen,
@@ -273,8 +301,9 @@
 /area/ruin/thelizardsgas_lavaland)
 "dK" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
-/obj/effect/turf_decal/weather/snow/corner,
-/turf/open/floor/asphalt/lavaland/outdoors,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/ruin/thelizardsgas_lavaland)
 "dU" = (
 /mob/living/basic/regal_rat/controlled{
@@ -283,6 +312,7 @@
 	unsuitable_cold_damage = 0;
 	unique_name = 0;
 	ghost_controllable = 1;
+	damage_coeff = list("brute" = 1, "burn" = 0, "toxin" = 1, "stamina" = 0, "oxygen" = 0);
 	unsuitable_atmos_damage = 0;
 	habitable_atmos = list("min_oxy" = 0, "max_oxy" = 0, "min_plas" = 0, "max_plas" = 1, "min_co2" = 0, "max_co2" = 5, "min_n2" = 0, "max_n2" = 0);
 	dir = 4;
@@ -357,15 +387,12 @@
 /turf/open/floor/tram/plate,
 /area/ruin/thelizardsgas_lavaland)
 "fr" = (
-/obj/effect/turf_decal/weather/snow,
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 10
+/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
+/obj/effect/turf_decal/weather/snow/corner,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
 	},
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 5
-	},
-/turf/open/floor/asphalt/lavaland/outdoors,
-/area/icemoon/underground/unexplored)
+/area/ruin/thelizardsgas_lavaland)
 "fw" = (
 /obj/machinery/camera/autoname/directional/east{
 	network = list("lizardgas");
@@ -437,18 +464,13 @@
 	},
 /area/ruin/thelizardsgas_lavaland)
 "fP" = (
-/obj/structure/sign/warning/fire/directional/north,
-/obj/structure/reagent_dispensers/fueltank/large{
-	anchored = 1
+/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 1
 	},
-/obj/structure/railing{
-	dir = 8
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
 	},
-/obj/structure/railing{
-	dir = 4
-	},
-/obj/machinery/light/dim/directional/south,
-/turf/open/floor/asphalt/lavaland/outdoors,
 /area/ruin/thelizardsgas_lavaland)
 "fX" = (
 /obj/machinery/atmospherics/components/binary/valve/layer2,
@@ -558,11 +580,12 @@
 /turf/open/floor/wood/parquet,
 /area/ruin/thelizardsgas_lavaland)
 "gP" = (
-/obj/effect/turf_decal/weather/snow,
 /obj/effect/turf_decal/weather/snow/corner{
-	dir = 9
+	dir = 8
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/icemoon/underground/unexplored)
 "hb" = (
 /obj/effect/turf_decal/siding/thinplating_new{
@@ -577,6 +600,14 @@
 	},
 /turf/open/floor/iron{
 	baseturfs = /turf/open/floor/plating/snowed/smoothed/icemoon
+	},
+/area/ruin/thelizardsgas_lavaland)
+"hc" = (
+/obj/machinery/duct,
+/obj/machinery/light/directional/north,
+/obj/structure/sign/warning/chem_diamond/directional/north,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
 	},
 /area/ruin/thelizardsgas_lavaland)
 "hp" = (
@@ -594,9 +625,11 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/weather/snow/corner{
-	dir = 4
+	dir = 8
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/icemoon/underground/unexplored)
 "ij" = (
 /obj/structure/window/reinforced/spawner/directional/west,
@@ -624,11 +657,14 @@
 	},
 /area/ruin/thelizardsgas_lavaland)
 "iE" = (
-/obj/effect/turf_decal/arrows{
-	dir = 1
+/obj/machinery/duct,
+/obj/machinery/atmospherics/components/unary/portables_connector/visible{
+	dir = 4
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
-/area/icemoon/underground/unexplored)
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
+/area/ruin/thelizardsgas_lavaland)
 "iF" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
@@ -714,13 +750,17 @@
 	},
 /area/ruin/thelizardsgas_lavaland)
 "jz" = (
-/obj/structure/railing,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
+/obj/effect/turf_decal/weather/snow,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 6
+	},
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 10
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
-/area/ruin/thelizardsgas_lavaland)
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
+/area/icemoon/underground/unexplored)
 "jB" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/rack,
@@ -787,9 +827,11 @@
 /area/ruin/thelizardsgas_lavaland)
 "kJ" = (
 /obj/effect/turf_decal/weather/snow/corner{
-	dir = 5
+	dir = 4
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/icemoon/underground/unexplored)
 "kQ" = (
 /obj/effect/turf_decal/siding/thinplating_new{
@@ -812,20 +854,28 @@
 /area/ruin/thelizardsgas_lavaland)
 "li" = (
 /obj/structure/sink/gasstation{
-	dir = 4;
-	pixel_x = -14
+	dir = 8;
+	pixel_x = 14
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/ruin/thelizardsgas_lavaland)
 "ll" = (
-/obj/effect/turf_decal/arrows{
-	dir = 1
-	},
-/obj/effect/turf_decal/weather/snow/corner{
+/obj/structure/fans/tiny/forcefield{
 	dir = 8
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
-/area/icemoon/underground/unexplored)
+/obj/machinery/door/poddoor/shutters/window{
+	dir = 8;
+	id = "lizardshutters_garage"
+	},
+/obj/machinery/door/poddoor{
+	id = "lizardshutters_garage_reinforcement"
+	},
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
+/area/ruin/thelizardsgas_lavaland)
 "lu" = (
 /obj/structure/closet/crate/bin,
 /obj/effect/turf_decal/siding/dark,
@@ -835,18 +885,26 @@
 /turf/open/floor/iron/dark/smooth_edge,
 /area/ruin/thelizardsgas_lavaland)
 "lx" = (
-/obj/effect/turf_decal/weather/snow,
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 9
+/obj/structure/fence/end{
+	dir = 8
 	},
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 6
-	},
-/turf/open/floor/asphalt/lavaland/outdoors,
+/turf/open/misc/asteroid/snow/icemoon,
 /area/icemoon/underground/unexplored)
 "lA" = (
 /obj/structure/cable,
 /turf/closed/wall/r_wall,
+/area/ruin/thelizardsgas_lavaland)
+"lI" = (
+/obj/structure/railing{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 9
+	},
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/ruin/thelizardsgas_lavaland)
 "lS" = (
 /obj/structure/cable,
@@ -940,6 +998,27 @@
 	},
 /turf/open/floor/iron/dark/textured_large,
 /area/ruin/thelizardsgas_lavaland)
+"mu" = (
+/obj/structure/sign/warning/electric_shock/directional/south,
+/obj/machinery/light/small/directional/south,
+/turf/open/floor/plating/snowed/smoothed/icemoon,
+/area/ruin/thelizardsgas_lavaland)
+"my" = (
+/obj/structure/sign/warning/fire/directional/south,
+/obj/structure/reagent_dispensers/fueltank/large{
+	anchored = 1
+	},
+/obj/structure/railing{
+	dir = 8
+	},
+/obj/structure/railing{
+	dir = 4
+	},
+/obj/machinery/light/dim/directional/north,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
+/area/ruin/thelizardsgas_lavaland)
 "mF" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 8
@@ -950,39 +1029,19 @@
 	},
 /area/ruin/thelizardsgas_lavaland)
 "mG" = (
-/obj/structure/table/reinforced,
-/obj/structure/window/reinforced/spawner/directional/east{
-	pixel_x = 3
+/obj/structure/fans/tiny/forcefield{
+	dir = 8
 	},
-/obj/effect/turf_decal/siding/dark,
-/obj/item/reagent_containers/condiment/mayonnaise{
-	pixel_x = 6;
-	pixel_y = 6
+/obj/machinery/door/poddoor/shutters{
+	id = "lizardshutters_garage";
+	dir = 8
 	},
-/obj/item/reagent_containers/condiment/donksauce{
-	pixel_x = 1;
-	pixel_y = 15
+/obj/machinery/door/poddoor{
+	id = "lizardshutters_garage_reinforcement"
 	},
-/obj/item/reagent_containers/condiment/bbqsauce{
-	pixel_y = 17;
-	pixel_x = 9
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
 	},
-/obj/item/reagent_containers/condiment/hotsauce{
-	pixel_y = 15;
-	pixel_x = -8
-	},
-/obj/item/reagent_containers/condiment/coldsauce{
-	pixel_x = -9;
-	pixel_y = 5
-	},
-/obj/item/food/bun,
-/obj/item/food/bun,
-/obj/item/food/bun,
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "lizardshutters_counter";
-	dir = 1
-	},
-/turf/open/floor/iron/textured_large,
 /area/ruin/thelizardsgas_lavaland)
 "mQ" = (
 /obj/structure/cable,
@@ -1041,8 +1100,16 @@
 /turf/open/floor/iron/textured_large,
 /area/ruin/thelizardsgas_lavaland)
 "no" = (
-/obj/machinery/door/window/brigdoor/left/directional/east,
-/turf/open/floor/asphalt/lavaland/outdoors,
+/obj/structure/railing{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 8
+	},
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/ruin/thelizardsgas_lavaland)
 "ns" = (
 /obj/machinery/door/window/left/directional/north{
@@ -1065,6 +1132,12 @@
 	req_access = list("lizard_gas")
 	},
 /turf/open/floor/iron/dark/smooth_corner,
+/area/ruin/thelizardsgas_lavaland)
+"nv" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plating,
 /area/ruin/thelizardsgas_lavaland)
 "od" = (
 /obj/structure/bonfire,
@@ -1222,10 +1295,15 @@
 /turf/open/floor/iron/smooth_large,
 /area/ruin/thelizardsgas_lavaland)
 "pU" = (
-/obj/machinery/light/directional/south,
-/obj/structure/sign/warning/chem_diamond/directional/south,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
 /obj/machinery/duct,
-/turf/open/floor/asphalt/lavaland/outdoors,
+/obj/item/paper{
+	name = "IMPORTANT NOTE!";
+	default_raw_text = "Hello traveller! If you are reading this and the Blastdoors/Shutters are currently active, that means we are <B>CLOSED!</B> Please do not disturb our Lizard Gas team members or their materials as they are currently Cyrosleeping inside.<BR><BR>-General Manager, Ra'Tahul Rekinov"
+	},
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/ruin/thelizardsgas_lavaland)
 "qc" = (
 /obj/machinery/power/smes/full{
@@ -1254,16 +1332,17 @@
 /turf/open/floor/carpet,
 /area/ruin/thelizardsgas_lavaland)
 "qD" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
-/obj/structure/sign/warning/no_smoking/directional/east,
-/turf/open/floor/asphalt/lavaland/outdoors,
+/obj/machinery/door/window/brigdoor/left/directional/west,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/ruin/thelizardsgas_lavaland)
 "qI" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/structure/cable,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating,
-/area/ruin/thelizardsgas_lavaland)
+/obj/structure/fence/corner{
+	dir = 8
+	},
+/turf/open/misc/asteroid/snow/icemoon,
+/area/icemoon/underground/unexplored)
 "qT" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/siding/wideplating/dark/corner{
@@ -1312,12 +1391,17 @@
 /turf/open/misc/asteroid/snow/icemoon,
 /area/icemoon/underground/unexplored)
 "sw" = (
-/obj/machinery/duct,
-/obj/machinery/atmospherics/components/unary/portables_connector/visible{
-	dir = 4
+/obj/effect/turf_decal/weather/snow,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 10
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
-/area/ruin/thelizardsgas_lavaland)
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 5
+	},
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
+/area/icemoon/underground/unexplored)
 "sx" = (
 /obj/structure/frame/machine/secured,
 /obj/structure/window/reinforced/tinted/spawner/directional/east{
@@ -1350,14 +1434,13 @@
 /turf/open/floor/iron/large,
 /area/ruin/thelizardsgas_lavaland)
 "sF" = (
-/obj/structure/railing{
-	dir = 10
+/obj/effect/turf_decal/arrows{
+	dir = 1
 	},
-/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
-/obj/structure/girder/reinforced,
-/obj/effect/turf_decal/weather/snow,
-/turf/open/floor/asphalt/lavaland/outdoors,
-/area/ruin/thelizardsgas_lavaland)
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
+/area/icemoon/underground/unexplored)
 "sG" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
 /turf/open/misc/asteroid/snow/icemoon,
@@ -1403,14 +1486,10 @@
 /turf/open/floor/plating,
 /area/ruin/thelizardsgas_lavaland)
 "sW" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
-/obj/machinery/duct,
-/obj/item/paper{
-	name = "IMPORTANT NOTE!";
-	default_raw_text = "Hello traveller! If you are reading this and the Blastdoors/Shutters are currently active, that means we are <B>CLOSED!</B> Please do not disturb our Lizard Gas team members or their materials as they are currently Cyrosleeping inside.<BR><BR>-General Manager, Ra'Tahul Rekinov"
-	},
-/turf/open/floor/asphalt/lavaland/outdoors,
-/area/ruin/thelizardsgas_lavaland)
+/obj/structure/cable,
+/obj/machinery/power/colony_wind_turbine,
+/turf/open/misc/asteroid/snow/icemoon,
+/area/icemoon/underground/unexplored)
 "sX" = (
 /obj/effect/turf_decal/siding/dark/corner{
 	dir = 4
@@ -1462,15 +1541,13 @@
 	},
 /area/ruin/thelizardsgas_lavaland)
 "uc" = (
-/obj/structure/railing{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
 /obj/effect/turf_decal/weather/snow/corner{
-	dir = 9
+	dir = 5
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
-/area/ruin/thelizardsgas_lavaland)
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
+/area/icemoon/underground/unexplored)
 "ug" = (
 /obj/effect/turf_decal/siding/thinplating_new/corner{
 	color = "#595959";
@@ -1522,6 +1599,20 @@
 /obj/structure/table/reinforced,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
 /obj/machinery/light/directional/north,
+/obj/item/boombox{
+	pixel_x = -3;
+	pixel_y = 12
+	},
+/obj/item/music_tape/robocop{
+	pixel_x = -6;
+	pixel_y = -2
+	},
+/obj/item/paper{
+	pixel_x = 8;
+	pixel_y = 0;
+	name = "Crew Morale Ambience Kit Note";
+	default_raw_text = "Good news folk, managed to secure you this nice boombox from Nanotrasen during our last bulk purchase of plasma, I had to convince upper management that this was a worthy purchase for 'morale' during extensively lonely shifts. Sadly, I only managed to secure this singular tape, I hope it doesn't get too repetitive!<BR><BR>-Supply Manager, Jasper 'Jas' Statham<BR><BR>P.S. If you want other tapes, ask your branch manager about them, not us!"
+	},
 /turf/open/floor/iron/textured_large,
 /area/ruin/thelizardsgas_lavaland)
 "uC" = (
@@ -1534,10 +1625,8 @@
 /turf/open/floor/plating,
 /area/ruin/thelizardsgas_lavaland)
 "uQ" = (
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 6
-	},
-/turf/open/floor/asphalt/lavaland/outdoors,
+/obj/item/stack/cable_coil/cut,
+/turf/open/misc/asteroid/snow/icemoon,
 /area/icemoon/underground/unexplored)
 "ve" = (
 /obj/effect/spawner/random/trash/food_packaging,
@@ -1566,18 +1655,15 @@
 /turf/open/floor/wood/parquet,
 /area/ruin/thelizardsgas_lavaland)
 "vN" = (
-/obj/structure/sign/warning/fire/directional/south,
-/obj/structure/reagent_dispensers/fueltank/large{
-	anchored = 1
-	},
 /obj/structure/railing{
-	dir = 8
+	dir = 10
 	},
-/obj/structure/railing{
-	dir = 4
+/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
+/obj/structure/girder/reinforced,
+/obj/effect/turf_decal/weather/snow,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
 	},
-/obj/machinery/light/dim/directional/north,
-/turf/open/floor/asphalt/lavaland/outdoors,
 /area/ruin/thelizardsgas_lavaland)
 "vP" = (
 /obj/effect/decal/cleanable/dirt/dust,
@@ -1637,10 +1723,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating,
 /area/ruin/thelizardsgas_lavaland)
-"xh" = (
-/obj/structure/sign/warning/fire/directional/north,
-/turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/underground/unexplored)
 "xx" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
@@ -1702,7 +1784,18 @@
 /turf/open/floor/iron/large,
 /area/ruin/thelizardsgas_lavaland)
 "xO" = (
-/turf/open/floor/asphalt/lavaland/outdoors,
+/obj/effect/turf_decal/weather/snow,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 5
+	},
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 10
+	},
+/obj/structure/mop_bucket,
+/obj/item/mop,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/icemoon/underground/unexplored)
 "xQ" = (
 /obj/structure/fence/door{
@@ -1749,14 +1842,12 @@
 	},
 /area/ruin/thelizardsgas_lavaland)
 "xZ" = (
-/obj/effect/turf_decal/arrows{
-	dir = 1
+/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
+/obj/structure/sign/warning/no_smoking/directional/east,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
 	},
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 10
-	},
-/turf/open/floor/asphalt/lavaland/outdoors,
-/area/icemoon/underground/unexplored)
+/area/ruin/thelizardsgas_lavaland)
 "yb" = (
 /obj/machinery/power/apc/auto_name/directional/west,
 /obj/effect/mapping_helpers/apc/cell_10k,
@@ -1801,42 +1892,41 @@
 	},
 /area/ruin/thelizardsgas_lavaland)
 "yO" = (
-/obj/item/stack/sheet/mineral/gold{
-	amount = 10
+/obj/effect/turf_decal/siding/dark{
+	dir = 8
 	},
-/obj/item/stack/sheet/mineral/uranium/five{
-	amount = 10
+/obj/effect/turf_decal/trimline/dark_green/filled/line{
+	dir = 8
 	},
-/obj/item/stack/sheet/mineral/titanium{
-	amount = 10;
-	pixel_x = -6;
-	pixel_y = -2
+/obj/effect/turf_decal/trimline/dark_green/filled/mid_joiner{
+	dir = 8
 	},
-/obj/item/stack/sheet/plastic{
-	amount = 20;
-	pixel_x = -6;
-	pixel_y = 1
+/obj/item/clothing/head/beret/science/rd{
+	desc = "A beret awarded to team members who have lasted a full year or more under the employment of the Lizard Gas brand! A pizza party is sure to be held on their anniversary.";
+	name = "Veteran Lizard Gas Beret"
 	},
-/obj/item/stack/sheet/mineral/silver{
-	amount = 15
+/obj/item/clothing/gloves/color/yellow,
+/obj/item/tank/internals/emergency_oxygen/double,
+/obj/item/clothing/mask/breath,
+/obj/item/gun/energy/recharge/kinetic_accelerator/glock,
+/obj/item/megaphone/cargo{
+	name = "manager's megaphone"
 	},
-/obj/item/stack/sheet/glass{
-	amount = 40
+/obj/item/cargo_teleporter,
+/obj/item/storage/box/nif_ghost_box/ghost_role,
+/obj/item/gps,
+/obj/item/card/id/faction_budget/lizgas,
+/obj/item/clothing/suit/hooded/wintercoat/science{
+	name = "Lizard's Gas winter coat"
 	},
-/obj/item/stack/sheet/iron/fifty{
-	pixel_x = 6;
-	pixel_y = -1
+/obj/structure/closet/secure_closet/wall/directional/west{
+	name = "Manager's Locker";
+	req_access = list("lizard_gas");
+	pixel_x = -27
 	},
-/obj/structure/closet/crate/secure/cargo{
-	desc = "A secure crate, supposedly containing raw resources.";
-	name = "lizard gas materials shipment"
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 8
 	},
-/obj/machinery/light/small/red/dim/directional/north,
-/obj/item/stack/sheet/mineral/wood/fifty{
-	pixel_x = 10;
-	pixel_y = 2
-	},
-/turf/open/floor/iron/dark/textured_large,
 /area/ruin/thelizardsgas_lavaland)
 "zg" = (
 /obj/machinery/smartfridge/food,
@@ -2101,58 +2191,19 @@
 /turf/open/misc/asteroid/snow/icemoon,
 /area/icemoon/underground/unexplored)
 "BW" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 1
-	},
-/turf/open/floor/asphalt/lavaland/outdoors,
-/area/ruin/thelizardsgas_lavaland)
+/obj/machinery/portable_atmospherics/canister,
+/turf/open/floor/plating/snowed/smoothed/icemoon,
+/area/icemoon/underground/unexplored)
 "BZ" = (
-/obj/structure/table/reinforced,
-/obj/structure/cable,
-/obj/effect/turf_decal/siding/dark,
-/obj/machinery/light/directional/west,
-/obj/structure/noticeboard/directional/west{
-	pixel_x = -32;
-	pixel_y = 5
+/obj/structure/railing{
+	dir = 9
 	},
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "lizardshutters_counter";
-	dir = 1
+/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
+/obj/structure/girder/reinforced,
+/obj/effect/turf_decal/weather/snow,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
 	},
-/obj/item/stack/spacecash/c20{
-	pixel_y = 3;
-	pixel_x = 3
-	},
-/obj/item/stack/spacecash/c10{
-	pixel_y = 9;
-	pixel_x = 1
-	},
-/obj/item/paper{
-	pixel_x = -5;
-	pixel_y = 7;
-	name = "Lizard's Gas Food Menu";
-	color = "#6D6D6D";
-	default_raw_text = "<table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center></center></font></th></tr><tr><th><font color=white size=8><center>Lizard's Gas®</center></font></th></tr><tr><th bgcolor=MediumOrchid><font color=white size=5><center><p>Food Menu</center></font></th></tr><tr><th><font color=white size=4><center></center></font></th></tr></table><hr><br>Welcome to your local Lizard's Gas Service Station! We offer plenty of services here, including food, drink, and medicine.<br>Below is our menu for the food we have available, please let us know what you'd like to buy!<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><i><b>№  Name & Price</b></i></font></th></tr></table><hr><br><b><u>COMBOS</u></b><br>• Engine Kickstarter: Five pastries¹, two snacks, and a drink - all for only 100 credits!<br>• Full Refuel: Main Course², two sides, one snack/pastry, and one drink, all for only 120 credits!<br><br><b><u>Burgers</u></b><br>01. Burger: 40 credits<br>02. Cheese Burger: 50 credits<br>03. Bacon Burger: 50 credits<br>04. Fish Burger: 60 credits<br>05. Chicken Burger: 60 credits<br>06. Crab Burger: 80 credits<br>07. Big Bite Burger: 90 credits<br>08. Big Blue Burger: 300 credits<br>09. Sloppy Moe: 80 credits<br>10. McRib: 70 credits<br>11. McGuffin: 70 credits<br>12. Rootburger: 50 credits<br>13. Chicken Rootwich: 60 credits<br>14. Fish Rootburger: 70 credits<br>15. Root-Guffin: 80 credits<br>16. Sssloppy Moe: 90 credits<br><br><b><u>Hotdogs & Sandwiches</u></b><br>17. Hotdog: 50 credits<br>18. Danish Hotdog: 60 credits<br>19. Sandwich: 60 credits<br>20. Grilled Cheese Sandwich: 50 credits<br>21. Philly Cheesesteak: 60 credits<br>22. BLT: 60 credits<br><br><b><u>Sides</u></b><br>23. Fries: 15 credits<br>24. Cheesy Fries: 20 credits<br>25. Izakaya Fries: 20 credits<br>26. Wild Duck Fries: 25 credits<br>27. Salt N' Chilli Fries: 20 credits<br>28. Poutine: 20 credits<br>29. Onion Rings: 15 credits<br>30. Chicken Nuggets (6): 40 credits<br>31. Fried Chicken: 20 credits<br>32. Nachos: 15 credits<br>33. Cheesy Nachos: 20 credits<br>34. Cuban Nachos: 25 credits<br>35. Garlic Bread: 20 credits<br><br><b><u>Salads</u></b><br>36. Antipasto Salad: 70 credits<br>37. Caesar Salad: 70 credits<br>38. Greek Salad Salad: 70 credits<br>39. Herb Salad: 50 credits<br>40. Kale Salad: 60 credits<br>41. Potato Salad: 60 credits<br>42. Valid Salad: 60 credits<br><br><b><u>Pastries & Dairies</u></b><br>43. Donuts (any): 30 credits<br>44. Jelly Donuts (any): 40 credits<br>45. Cornuto: 30 credits<br>46. Icecream Sandwich: 30 credits<br>47. Yoghurt: 30 credits<br><br><b><u>Others</u></b><br>48. Fish and Chips: 40 credits<br>49. Refried Beans: 50 credits<br>50. Mashed Potatoes: 50 credits<br>51. Sausage with Eggs: 30 credits<br>52. Omelette Du Fromage: 40 credits<br>53. Canned Tomatoes: 20 credits<br>54. Canned Beans: 20 credits<br>55. Canned Peaches: 20 credits<br>56. Canned Tuna: 20 credits<br><br><b><u>Hemophage Specials</u></b><br>57. Boat Noodles: 50 credits<br>58. Dinuguan: 80 credits<br>59. Blood Soup: 60 credits<br><br><b><u>CHAP Specials</u></b><br>60. CHAP: 50 credits<br>61. Chappy Patty: 70 credits<br>62. Chap Hash: 70 credits<br>63. Chapsilog: 70 credits<br><br><b><u>Snacks</u></b><br>64. Candy Bar: 20 credits<br>65. Sticko Biscuit (any): 25 credits<br>66. Chocolate Bar: 25 credits<br>67. Chips (any): 20 credits<br>68. Boritos (any): 20 credits<br><br>We can do takeaway, just ask!<br><br><hr><font color=DarkGrey size=1><i><b>¹Can also be any dairy product.</b></i></font><br><font color=DarkGrey size=1><i><b>²Items from the Burgers, Hotdogs/Sandwiches, Salads, Others, and CHAP Specials - excluding the Big Blue Burger.</b></i></font><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><center>How to ensure a pleasant visit</center></font></th></tr></table><hr><br>During your visit to Lizard's Gas, it is paramount to maintain a pleasant and civil environment, so please keep in mind the following:<br>• Be kind to the employees of Lizard's Gas! While they might be here to serve you, they are still people, and treat them as such.<br>• If you are still unsure what to order, please leave the line and re-queue once you do figure out your order. The time of the employees and other customers is valuable!<br>• Do not litter the service station,<br>• Not all items will always be available, we apologize!<br>• Please return any utensils after finishing your food.<br>• Don't forget to pay! Lizard's Gas has an active 24/7 surveillance camera system.<br>• Do not attempt to enter the staff only areas.<br>• Do not assault any other customer or employee, verbally or physically.<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center>Lizard's Gas®</center></font></th></tr></table>";
-	desc = "Strange, what is the menu of Lizard's Gas doing here?"
-	},
-/obj/item/paper{
-	pixel_x = 0;
-	pixel_y = 4;
-	name = "Lizard's Gas Drinks Menu";
-	color = "#4A8ED5";
-	default_raw_text = "<table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center></center></font></th></tr><tr><th><font color=white size=8><center>Lizard's Gas®</center></font></th></tr><tr><th bgcolor=MediumOrchid><font color=white size=5><center><p>Drinks Menu</center></font></th></tr><tr><th><font color=white size=4><center></center></font></th></tr></table><hr><br>Welcome to your local Lizard's Gas Service Station! We offer plenty of services here, including food, drink, and medicine.<br>Below is our menu for the drinks¹ we have available, please let us know what you'd like to buy!<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><i><b>№  Name & Price</b></i></font></th></tr></table><hr><br><b><u>Smoothies</u></b><br>01. Berry Blast: 20 credits<br>02. Strawberry Banana: 20 credits<br>03. Vanilla Dream: 20 credits<br>04. Funky Monkey Smoothie: 20 credits<br>05. Gibb Floats: 20 credits<br><br><b><u>Sodas</u></b><br>06. Space Cola: 15 credits<br>07. Dr. Gibb: 15 credits<br>08. Melon Soda: 15 credits<br>09. Pwr Game: 15 credits<br>10. SM Wind: 15 credits<br>11. Sol Dry: 15 credits<br>12. Soda Water: 10 credits<br><br><b><u>Non-carbonated</u></b><br>13. Coffee: 20 credits<br>14. Iced Coffee: 25 credits<br>15. Cafe Latte: 25 credits<br>16. Soy Latte: 25 credits<br>17. Tea: 10 credits<br>18. Iced Tea: 15 credits<br>19. Juices (any): 15 credits<br>20. Water: 5 credits<br><br><b><u>Alcoholic²</u></b><br>21. Space Beer: 30 credits<br>22. Vodka: 80 credits<br>23. Fernet: 120 credits<br><br>We can do takeaway, just ask!<br><br><hr><font color=DarkGrey size=1><i><b>¹All drinks can be upsized to large, at double price (Normal: 50u, Large: 100u).</b></i></font><br><font color=DarkGrey size=1><i><b>²The sale of alcohol requires an ID to be presented, alcohol won't be sold to those below the age of 21.</b></i></font><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><center>How to ensure a pleasant visit</center></font></th></tr></table><hr><br>During your visit to Lizard's Gas, it is paramount to maintain a pleasant and civil environment, so please keep in mind the following:<br>• Be kind to the employees of Lizard's Gas! While they might be here to serve you, they are still people, and treat them as such.<br>• If you are still unsure what to order, please leave the line and re-queue once you do figure out your order. The time of the employees and other customers is valuable!<br>• Do not litter the service station,<br>• Not all items will always be available, we apologize!<br>• Please return any utensils after finishing your food.<br>• Don't forget to pay! Lizard's Gas has an active 24/7 surveillance camera system.<br>• Do not attempt to enter the staff only areas.<br>• Do not assault any other customer or employee, verbally or physically.<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center>Lizard's Gas®</center></font></th></tr></table>";
-	desc = "Strange, what is the menu of Lizard's Gas doing here?"
-	},
-/obj/item/paper{
-	pixel_x = 5;
-	pixel_y = 1;
-	name = "Lizard's Gas Medical Menu";
-	color = "#C35D5B";
-	default_raw_text = "<table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center></center></font></th></tr><tr><th><font color=white size=8><center>Lizard's Gas®</center></font></th></tr><tr><th bgcolor=MediumOrchid><font color=white size=5><center><p>Medical Menu</center></font></th></tr><tr><th><font color=white size=4><center></center></font></th></tr></table><hr><br>Welcome to your local Lizard's Gas Service Station! We offer plenty of services here, including food, drink, and medicine.<br>Below is our menu for the medical options we have available, please let us know what you'd like to buy!<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><i><b>№  Name & Price</b></i></font></th></tr></table><hr><br><b><u>First Aid</u></b><br>01. Red Sun Balm: 25 credits<br>02. Ointment: 30 credits<br>03. Sealed Aseptic Gauze: 25 credits<br>04. Regenerative Mesh: 75 credits<br>05. Hemostatic Mesh: 50 credits<br>06. Bruise Pack: 50 credits<br>07. First Aid Bandages (Six Pack): 100 credits<br>08. Sutures: 50 credits<br>09. Hemostatic Sutures: 75 credits<br>10. Coagulant-F Packet: 50 credits<br>11. Rapid Coagulant Applicator: 100 credits<br>12. Medical Gauze: 20 credits<br>13. Bone Gel: 40 credits<br>14. Surgical Tape: 40 credits<br>15. Subdermal Splint Applicator: 100 credits<br><br><b><u>Medicines</u></b><br>16. Bruise Patch: 50 credits<br>17. Burn Patch: 50 credits<br>18. Synthflesh Patch: 150 credits<br>19. Amollin Painkiller: 20 credits<br>20. Iron Pill: 15 credits<br>21. Probital Pill: 40 credits<br>22. Epinephrine Pill: 40 credits<br>23. Convermol Pill: 40 credits<br>24. Multiver Pill: 40 credits<br>25. Potassium Iodide Pill: 30 credits<br>26. Insulin Pill: 30 credits<br>27. Psicodine Pill Pill: 50 credits<br>28. Ondansetron Pill: 50 credits<br>29. Sansufentanyl Pill: 50 credits<br>30. Mannitol Pill: 75 credits<br>31. Neurine Pill: 100 credits<br>32. Albuterol Canister: 150 credits<br><br><b><u>Autoinjectors</u></b><br>33. Occuisate Sensory Restoration Injector: 100 credits<br>34. Calopine Emergency Stabilizant Injector: 100 credits<br>35. Halobinin Soberant Injector: 100 credits<br>36. Synthetic Cleaner Autoinjector: 100 credits<br>37. Synthetic Smart-Solder Autoinjector: 100 credits<br><br><b><u>Bloodpacks¹</u></b><br>38. Regular Types: 50 credits<br>39. Universal (O-) Type: 75 credits<br><br><b><u>Synth Meds</u></b><br>40. Robotic Repair Patch: 25 credits<br>41. Robotic Repair Spray: 150 credits<br>42. Premium Robotic Repair Spray: 250 credits<br><br>Purchases above 300 credits come with a free frontier medical kit!<br><br><hr><font color=DarkGrey size=1><i><b>¹If unsure of your own blood type, please purchase O- blood or consult to a medical doctor first. Lizard's Gas® is not legally responsible to how the customer uses bloodpacks and/or medicines.</b></i></font><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><center>How to ensure a pleasant visit</center></font></th></tr></table><hr><br>During your visit to Lizard's Gas, it is paramount to maintain a pleasant and civil environment, so please keep in mind the following:<br>• Be kind to the employees of Lizard's Gas! While they might be here to serve you, they are still people, and treat them as such.<br>• If you are still unsure what to order, please leave the line and re-queue once you do figure out your order. The time of the employees and other customers is valuable!<br>• Do not litter the service station,<br>• Not all items will always be available, we apologize!<br>• Please return any utensils after finishing your food.<br>• Don't forget to pay! Lizard's Gas has an active 24/7 surveillance camera system.<br>• Do not attempt to enter the staff only areas.<br>• Do not assault any other customer or employee, verbally or physically.<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center>Lizard's Gas®</center></font></th></tr></table>";
-	desc = "Strange, what is the menu of Lizard's Gas doing here?"
-	},
-/turf/open/floor/iron/textured_large,
 /area/ruin/thelizardsgas_lavaland)
 "Cf" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2192,10 +2243,16 @@
 /turf/open/misc/asteroid/snow/icemoon,
 /area/icemoon/underground/unexplored)
 "Dj" = (
-/obj/structure/sign/warning/electric_shock/directional/south,
-/obj/machinery/light/small/directional/south,
-/turf/open/misc/asteroid/snow/icemoon,
-/area/ruin/thelizardsgas_lavaland)
+/obj/effect/turf_decal/arrows{
+	dir = 1
+	},
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 4
+	},
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
+/area/icemoon/underground/unexplored)
 "Dp" = (
 /obj/structure/closet/crate/trashcart,
 /obj/machinery/camera/autoname/directional/west{
@@ -2204,18 +2261,47 @@
 	c_tag = "Exterior - East"
 	},
 /obj/machinery/light/directional/west,
+/obj/effect/spawner/random/maintenance/four,
 /turf/open/misc/asteroid/snow/icemoon,
 /area/ruin/thelizardsgas_lavaland)
+"DI" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 10
+	},
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 5
+	},
+/obj/effect/turf_decal/weather/snow,
+/obj/structure/table,
+/obj/item/soap,
+/obj/item/reagent_containers/cup/bucket{
+	pixel_x = 7;
+	pixel_y = 15
+	},
+/obj/item/rag{
+	pixel_x = -6;
+	pixel_y = 18
+	},
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
+/area/icemoon/underground/unexplored)
 "DS" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/machinery/holopad,
 /turf/open/floor/wood/parquet,
 /area/ruin/thelizardsgas_lavaland)
 "DU" = (
+/obj/effect/turf_decal/weather/snow,
 /obj/effect/turf_decal/weather/snow/corner{
-	dir = 8
+	dir = 5
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 10
+	},
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/icemoon/underground/unexplored)
 "Ed" = (
 /obj/machinery/door/airlock/external/ruin{
@@ -2262,9 +2348,9 @@
 /area/ruin/thelizardsgas_lavaland)
 "Eo" = (
 /obj/machinery/duct,
-/obj/machinery/light/directional/north,
-/obj/structure/sign/warning/chem_diamond/directional/north,
-/turf/open/floor/asphalt/lavaland/outdoors,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/ruin/thelizardsgas_lavaland)
 "Eq" = (
 /obj/structure/table,
@@ -2290,15 +2376,11 @@
 /turf/open/floor/noslip,
 /area/ruin/thelizardsgas_lavaland)
 "Ey" = (
-/obj/structure/railing{
+/obj/structure/fence{
 	dir = 8
 	},
-/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 8
-	},
-/turf/open/floor/asphalt/lavaland/outdoors,
-/area/ruin/thelizardsgas_lavaland)
+/turf/open/misc/asteroid/snow/icemoon,
+/area/icemoon/underground/unexplored)
 "EA" = (
 /obj/structure/table,
 /obj/item/weldingtool/largetank{
@@ -2502,27 +2584,45 @@
 /turf/open/floor/iron/dark/textured_large,
 /area/ruin/thelizardsgas_lavaland)
 "Ho" = (
-/obj/structure/cable,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/item/clothing/mask/breath,
-/obj/item/pickaxe,
-/obj/item/storage/box/coffeepack/robusta,
-/obj/item/storage/box/coffeepack/robusta,
-/obj/item/gun/energy/recharge/kinetic_accelerator/glock,
-/obj/structure/sign/poster/fluff/lizards_gas_power/directional/north,
-/obj/item/gun/energy/recharge/kinetic_accelerator/glock,
-/obj/item/clothing/mask/breath,
-/obj/item/pickaxe,
-/obj/item/tank/internals/emergency_oxygen/double,
-/obj/item/tank/internals/emergency_oxygen/double,
-/obj/item/clothing/gloves/color/yellow,
-/obj/item/clothing/gloves/color/yellow,
-/obj/item/storage/box/nif_ghost_box/ghost_role,
-/obj/item/storage/box/nif_ghost_box/ghost_role,
-/obj/item/gps,
-/obj/item/gps,
-/obj/structure/closet/lizardgas,
-/turf/open/floor/iron/dark/smooth_large,
+/obj/item/stack/sheet/mineral/gold{
+	amount = 10
+	},
+/obj/item/stack/sheet/mineral/uranium/five{
+	amount = 10
+	},
+/obj/item/stack/sheet/mineral/titanium{
+	amount = 10;
+	pixel_x = -6;
+	pixel_y = -2
+	},
+/obj/item/stack/sheet/plastic{
+	amount = 20;
+	pixel_x = -6;
+	pixel_y = 1
+	},
+/obj/item/stack/sheet/mineral/silver{
+	amount = 15
+	},
+/obj/item/stack/sheet/glass{
+	amount = 40
+	},
+/obj/item/stack/sheet/iron/fifty{
+	pixel_x = 6;
+	pixel_y = -1
+	},
+/obj/structure/closet/crate/secure/cargo{
+	desc = "A secure crate, supposedly containing raw resources.";
+	name = "lizard gas materials shipment"
+	},
+/obj/machinery/light/small/red/dim/directional/north,
+/obj/item/stack/sheet/mineral/wood/fifty{
+	pixel_x = 10;
+	pixel_y = 2
+	},
+/obj/item/stack/ore/glass{
+	amount = 40
+	},
+/turf/open/floor/iron/dark/textured_large,
 /area/ruin/thelizardsgas_lavaland)
 "Hw" = (
 /obj/machinery/door/airlock/grunge{
@@ -2604,6 +2704,18 @@
 /obj/structure/closet/emcloset/wall/directional/north,
 /turf/open/floor/plating,
 /area/ruin/thelizardsgas_lavaland)
+"Iz" = (
+/obj/structure/railing{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 9
+	},
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
+/area/ruin/thelizardsgas_lavaland)
 "IB" = (
 /obj/machinery/door/airlock/external/ruin{
 	id_tag = "lizardgasbolt"
@@ -2650,14 +2762,12 @@
 	},
 /area/ruin/thelizardsgas_lavaland)
 "Jb" = (
-/obj/effect/turf_decal/weather/snow,
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 6
-	},
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 10
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/icemoon/underground/unexplored)
 "Jg" = (
 /obj/machinery/light/directional/south,
@@ -2863,6 +2973,8 @@
 	desc = "Holds six beers. Remember to have fun!"
 	},
 /obj/item/stack/sheet/mineral/diamond,
+/obj/item/music_tape/jazz,
+/obj/item/storage/box/music_tapes,
 /turf/open/floor/carpet/green,
 /area/ruin/thelizardsgas_lavaland)
 "Lc" = (
@@ -2881,15 +2993,28 @@
 /turf/open/floor/iron/smooth_large,
 /area/ruin/thelizardsgas_lavaland)
 "Ll" = (
-/obj/effect/turf_decal/weather/snow,
 /obj/effect/turf_decal/weather/snow/corner{
-	dir = 10
+	dir = 1
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/icemoon/underground/unexplored)
 "Lx" = (
-/obj/machinery/duct,
-/turf/open/floor/asphalt/lavaland/outdoors,
+/obj/structure/sign/warning/fire/directional/north,
+/obj/structure/reagent_dispensers/fueltank/large{
+	anchored = 1
+	},
+/obj/structure/railing{
+	dir = 8
+	},
+/obj/structure/railing{
+	dir = 4
+	},
+/obj/machinery/light/dim/directional/south,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/ruin/thelizardsgas_lavaland)
 "Lz" = (
 /obj/structure/fluff/big_chain{
@@ -2905,21 +3030,59 @@
 	},
 /area/ruin/thelizardsgas_lavaland)
 "LJ" = (
-/obj/structure/railing{
-	dir = 9
+/obj/structure/table/reinforced,
+/obj/structure/cable,
+/obj/effect/turf_decal/siding/dark,
+/obj/machinery/light/directional/west,
+/obj/machinery/door/poddoor/shutters/preopen{
+	id = "lizardshutters_counter";
+	dir = 1
 	},
-/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
-/obj/structure/girder/reinforced,
-/obj/effect/turf_decal/weather/snow,
-/turf/open/floor/asphalt/lavaland/outdoors,
+/obj/item/stack/spacecash/c20{
+	pixel_y = 3;
+	pixel_x = 3
+	},
+/obj/item/stack/spacecash/c10{
+	pixel_y = 9;
+	pixel_x = 1
+	},
+/obj/item/paper{
+	pixel_x = -5;
+	pixel_y = 7;
+	name = "Lizard's Gas Food Menu";
+	color = "#6D6D6D";
+	default_raw_text = "<table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center></center></font></th></tr><tr><th><font color=white size=8><center>Lizard's Gas®</center></font></th></tr><tr><th bgcolor=MediumOrchid><font color=white size=5><center><p>Food Menu</center></font></th></tr><tr><th><font color=white size=4><center></center></font></th></tr></table><hr><br>Welcome to your local Lizard's Gas Service Station! We offer plenty of services here, including food, drink, and medicine.<br>Below is our menu for the food we have available, please let us know what you'd like to buy!<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><i><b>№  Name & Price</b></i></font></th></tr></table><hr><br><b><u>COMBOS</u></b><br>• Engine Kickstarter: Five pastries¹, two snacks, and a drink - all for only 100 credits!<br>• Full Refuel: Main Course², two sides, one snack/pastry, and one drink, all for only 120 credits!<br><br><b><u>Burgers</u></b><br>01. Burger: 40 credits<br>02. Cheese Burger: 50 credits<br>03. Bacon Burger: 50 credits<br>04. Fish Burger: 60 credits<br>05. Chicken Burger: 60 credits<br>06. Crab Burger: 80 credits<br>07. Big Bite Burger: 90 credits<br>08. Big Blue Burger: 300 credits<br>09. Sloppy Moe: 80 credits<br>10. McRib: 70 credits<br>11. McGuffin: 70 credits<br>12. Rootburger: 50 credits<br>13. Chicken Rootwich: 60 credits<br>14. Fish Rootburger: 70 credits<br>15. Root-Guffin: 80 credits<br>16. Sssloppy Moe: 90 credits<br><br><b><u>Hotdogs & Sandwiches</u></b><br>17. Hotdog: 50 credits<br>18. Danish Hotdog: 60 credits<br>19. Sandwich: 60 credits<br>20. Grilled Cheese Sandwich: 50 credits<br>21. Philly Cheesesteak: 60 credits<br>22. BLT: 60 credits<br><br><b><u>Sides</u></b><br>23. Fries: 15 credits<br>24. Cheesy Fries: 20 credits<br>25. Izakaya Fries: 20 credits<br>26. Wild Duck Fries: 25 credits<br>27. Salt N' Chilli Fries: 20 credits<br>28. Poutine: 20 credits<br>29. Onion Rings: 15 credits<br>30. Chicken Nuggets (6): 40 credits<br>31. Fried Chicken: 20 credits<br>32. Nachos: 15 credits<br>33. Cheesy Nachos: 20 credits<br>34. Cuban Nachos: 25 credits<br>35. Garlic Bread: 20 credits<br><br><b><u>Salads</u></b><br>36. Antipasto Salad: 70 credits<br>37. Caesar Salad: 70 credits<br>38. Greek Salad Salad: 70 credits<br>39. Herb Salad: 50 credits<br>40. Kale Salad: 60 credits<br>41. Potato Salad: 60 credits<br>42. Valid Salad: 60 credits<br><br><b><u>Pastries & Dairies</u></b><br>43. Donuts (any): 30 credits<br>44. Jelly Donuts (any): 40 credits<br>45. Cornuto: 30 credits<br>46. Icecream Sandwich: 30 credits<br>47. Yoghurt: 30 credits<br><br><b><u>Others</u></b><br>48. Fish and Chips: 40 credits<br>49. Refried Beans: 50 credits<br>50. Mashed Potatoes: 50 credits<br>51. Sausage with Eggs: 30 credits<br>52. Omelette Du Fromage: 40 credits<br>53. Canned Tomatoes: 20 credits<br>54. Canned Beans: 20 credits<br>55. Canned Peaches: 20 credits<br>56. Canned Tuna: 20 credits<br><br><b><u>Hemophage Specials</u></b><br>57. Boat Noodles: 50 credits<br>58. Dinuguan: 80 credits<br>59. Blood Soup: 60 credits<br><br><b><u>CHAP Specials</u></b><br>60. CHAP: 50 credits<br>61. Chappy Patty: 70 credits<br>62. Chap Hash: 70 credits<br>63. Chapsilog: 70 credits<br><br><b><u>Snacks</u></b><br>64. Candy Bar: 20 credits<br>65. Sticko Biscuit (any): 25 credits<br>66. Chocolate Bar: 25 credits<br>67. Chips (any): 20 credits<br>68. Boritos (any): 20 credits<br><br>We can do takeaway, just ask!<br><br><hr><font color=DarkGrey size=1><i><b>¹Can also be any dairy product.</b></i></font><br><font color=DarkGrey size=1><i><b>²Items from the Burgers, Hotdogs/Sandwiches, Salads, Others, and CHAP Specials - excluding the Big Blue Burger.</b></i></font><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><center>How to ensure a pleasant visit</center></font></th></tr></table><hr><br>During your visit to Lizard's Gas, it is paramount to maintain a pleasant and civil environment, so please keep in mind the following:<br>• Be kind to the employees of Lizard's Gas! While they might be here to serve you, they are still people, and treat them as such.<br>• If you are still unsure what to order, please leave the line and re-queue once you do figure out your order. The time of the employees and other customers is valuable!<br>• Do not litter the service station,<br>• Not all items will always be available, we apologize!<br>• Please return any utensils after finishing your food.<br>• Don't forget to pay! Lizard's Gas has an active 24/7 surveillance camera system.<br>• Do not attempt to enter the staff only areas.<br>• Do not assault any other customer or employee, verbally or physically.<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center>Lizard's Gas®</center></font></th></tr></table>";
+	desc = "Strange, what is the menu of Lizard's Gas doing here?"
+	},
+/obj/item/paper{
+	pixel_x = 0;
+	pixel_y = 4;
+	name = "Lizard's Gas Drinks Menu";
+	color = "#4A8ED5";
+	default_raw_text = "<table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center></center></font></th></tr><tr><th><font color=white size=8><center>Lizard's Gas®</center></font></th></tr><tr><th bgcolor=MediumOrchid><font color=white size=5><center><p>Drinks Menu</center></font></th></tr><tr><th><font color=white size=4><center></center></font></th></tr></table><hr><br>Welcome to your local Lizard's Gas Service Station! We offer plenty of services here, including food, drink, and medicine.<br>Below is our menu for the drinks¹ we have available, please let us know what you'd like to buy!<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><i><b>№  Name & Price</b></i></font></th></tr></table><hr><br><b><u>Smoothies</u></b><br>01. Berry Blast: 20 credits<br>02. Strawberry Banana: 20 credits<br>03. Vanilla Dream: 20 credits<br>04. Funky Monkey Smoothie: 20 credits<br>05. Gibb Floats: 20 credits<br><br><b><u>Sodas</u></b><br>06. Space Cola: 15 credits<br>07. Dr. Gibb: 15 credits<br>08. Melon Soda: 15 credits<br>09. Pwr Game: 15 credits<br>10. SM Wind: 15 credits<br>11. Sol Dry: 15 credits<br>12. Soda Water: 10 credits<br><br><b><u>Non-carbonated</u></b><br>13. Coffee: 20 credits<br>14. Iced Coffee: 25 credits<br>15. Cafe Latte: 25 credits<br>16. Soy Latte: 25 credits<br>17. Tea: 10 credits<br>18. Iced Tea: 15 credits<br>19. Juices (any): 15 credits<br>20. Water: 5 credits<br><br><b><u>Alcoholic²</u></b><br>21. Space Beer: 30 credits<br>22. Vodka: 80 credits<br>23. Fernet: 120 credits<br><br>We can do takeaway, just ask!<br><br><hr><font color=DarkGrey size=1><i><b>¹All drinks can be upsized to large, at double price (Normal: 50u, Large: 100u).</b></i></font><br><font color=DarkGrey size=1><i><b>²The sale of alcohol requires an ID to be presented, alcohol won't be sold to those below the age of 21.</b></i></font><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><center>How to ensure a pleasant visit</center></font></th></tr></table><hr><br>During your visit to Lizard's Gas, it is paramount to maintain a pleasant and civil environment, so please keep in mind the following:<br>• Be kind to the employees of Lizard's Gas! While they might be here to serve you, they are still people, and treat them as such.<br>• If you are still unsure what to order, please leave the line and re-queue once you do figure out your order. The time of the employees and other customers is valuable!<br>• Do not litter the service station,<br>• Not all items will always be available, we apologize!<br>• Please return any utensils after finishing your food.<br>• Don't forget to pay! Lizard's Gas has an active 24/7 surveillance camera system.<br>• Do not attempt to enter the staff only areas.<br>• Do not assault any other customer or employee, verbally or physically.<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center>Lizard's Gas®</center></font></th></tr></table>";
+	desc = "Strange, what is the menu of Lizard's Gas doing here?"
+	},
+/obj/item/paper{
+	pixel_x = 5;
+	pixel_y = 1;
+	name = "Lizard's Gas Medical Menu";
+	color = "#C35D5B";
+	default_raw_text = "<table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center></center></font></th></tr><tr><th><font color=white size=8><center>Lizard's Gas®</center></font></th></tr><tr><th bgcolor=MediumOrchid><font color=white size=5><center><p>Medical Menu</center></font></th></tr><tr><th><font color=white size=4><center></center></font></th></tr></table><hr><br>Welcome to your local Lizard's Gas Service Station! We offer plenty of services here, including food, drink, and medicine.<br>Below is our menu for the medical options we have available, please let us know what you'd like to buy!<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><i><b>№  Name & Price</b></i></font></th></tr></table><hr><br><b><u>First Aid</u></b><br>01. Red Sun Balm: 25 credits<br>02. Ointment: 30 credits<br>03. Sealed Aseptic Gauze: 25 credits<br>04. Regenerative Mesh: 75 credits<br>05. Hemostatic Mesh: 50 credits<br>06. Bruise Pack: 50 credits<br>07. First Aid Bandages (Six Pack): 100 credits<br>08. Sutures: 50 credits<br>09. Hemostatic Sutures: 75 credits<br>10. Coagulant-F Packet: 50 credits<br>11. Rapid Coagulant Applicator: 100 credits<br>12. Medical Gauze: 20 credits<br>13. Bone Gel: 40 credits<br>14. Surgical Tape: 40 credits<br>15. Subdermal Splint Applicator: 100 credits<br><br><b><u>Medicines</u></b><br>16. Bruise Patch: 50 credits<br>17. Burn Patch: 50 credits<br>18. Synthflesh Patch: 150 credits<br>19. Amollin Painkiller: 20 credits<br>20. Iron Pill: 15 credits<br>21. Probital Pill: 40 credits<br>22. Epinephrine Pill: 40 credits<br>23. Convermol Pill: 40 credits<br>24. Multiver Pill: 40 credits<br>25. Potassium Iodide Pill: 30 credits<br>26. Insulin Pill: 30 credits<br>27. Psicodine Pill Pill: 50 credits<br>28. Ondansetron Pill: 50 credits<br>29. Sansufentanyl Pill: 50 credits<br>30. Mannitol Pill: 75 credits<br>31. Neurine Pill: 100 credits<br>32. Albuterol Canister: 150 credits<br><br><b><u>Autoinjectors</u></b><br>33. Occuisate Sensory Restoration Injector: 100 credits<br>34. Calopine Emergency Stabilizant Injector: 100 credits<br>35. Halobinin Soberant Injector: 100 credits<br>36. Synthetic Cleaner Autoinjector: 100 credits<br>37. Synthetic Smart-Solder Autoinjector: 100 credits<br><br><b><u>Bloodpacks¹</u></b><br>38. Regular Types: 50 credits<br>39. Universal (O-) Type: 75 credits<br><br><b><u>Synth Meds</u></b><br>40. Robotic Repair Patch: 25 credits<br>41. Robotic Repair Spray: 150 credits<br>42. Premium Robotic Repair Spray: 250 credits<br><br>Purchases above 300 credits come with a free frontier medical kit!<br><br><hr><font color=DarkGrey size=1><i><b>¹If unsure of your own blood type, please purchase O- blood or consult to a medical doctor first. Lizard's Gas® is not legally responsible to how the customer uses bloodpacks and/or medicines.</b></i></font><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=3><center>How to ensure a pleasant visit</center></font></th></tr></table><hr><br>During your visit to Lizard's Gas, it is paramount to maintain a pleasant and civil environment, so please keep in mind the following:<br>• Be kind to the employees of Lizard's Gas! While they might be here to serve you, they are still people, and treat them as such.<br>• If you are still unsure what to order, please leave the line and re-queue once you do figure out your order. The time of the employees and other customers is valuable!<br>• Do not litter the service station,<br>• Not all items will always be available, we apologize!<br>• Please return any utensils after finishing your food.<br>• Don't forget to pay! Lizard's Gas has an active 24/7 surveillance camera system.<br>• Do not attempt to enter the staff only areas.<br>• Do not assault any other customer or employee, verbally or physically.<br><br><hr><table width=100% bgcolor=DarkGreen><tr><th><font color=white size=10><center>Lizard's Gas®</center></font></th></tr></table>";
+	desc = "Strange, what is the menu of Lizard's Gas doing here?"
+	},
+/obj/structure/noticeboard/directional/west{
+	pixel_x = -32;
+	pixel_y = 5;
+	name = "Lizard's Gas Menu"
+	},
+/turf/open/floor/iron/textured_large,
 /area/ruin/thelizardsgas_lavaland)
 "LS" = (
-/obj/structure/sink/gasstation{
-	dir = 8;
-	pixel_x = 14
+/obj/structure/fence/corner{
+	dir = 1
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
-/area/ruin/thelizardsgas_lavaland)
+/turf/open/misc/asteroid/snow/icemoon,
+/area/icemoon/underground/unexplored)
 "LT" = (
 /obj/structure/sign/poster/contraband/tipper_cream_soda/directional/south,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -3054,18 +3217,13 @@
 /turf/open/floor/iron/smooth_large,
 /area/ruin/thelizardsgas_lavaland)
 "Nn" = (
-/obj/structure/fans/tiny/forcefield{
-	dir = 8
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 9
 	},
-/obj/machinery/door/poddoor/shutters/window{
-	dir = 8;
-	id = "lizardshutters_garage"
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
 	},
-/obj/machinery/door/poddoor{
-	id = "lizardshutters_garage_reinforcement"
-	},
-/turf/open/floor/asphalt/lavaland/outdoors,
-/area/ruin/thelizardsgas_lavaland)
+/area/icemoon/underground/unexplored)
 "No" = (
 /obj/effect/turf_decal/siding/thinplating_new/corner{
 	color = "#595959";
@@ -3191,21 +3349,19 @@
 	},
 /area/ruin/thelizardsgas_lavaland)
 "Oa" = (
-/obj/machinery/door/window/brigdoor/left/directional/west,
-/turf/open/floor/asphalt/lavaland/outdoors,
+/obj/machinery/door/window/brigdoor/left/directional/east,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/ruin/thelizardsgas_lavaland)
 "Op" = (
 /obj/structure/statue/snow/snowman,
 /turf/open/floor/plating/snowed/smoothed/icemoon,
 /area/icemoon/underground/unexplored)
 "Ov" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
-/obj/machinery/camera/autoname/directional/east{
-	network = list("lizardgas");
-	c_tag = "Exterior - West"
-	},
-/turf/open/floor/asphalt/lavaland/outdoors,
-/area/ruin/thelizardsgas_lavaland)
+/obj/structure/cable,
+/turf/open/misc/asteroid/snow/icemoon,
+/area/icemoon/underground/unexplored)
 "OA" = (
 /obj/structure/frame/machine/secured,
 /obj/structure/window/reinforced/tinted/spawner/directional/west{
@@ -3233,14 +3389,44 @@
 	},
 /area/ruin/thelizardsgas_lavaland)
 "OR" = (
-/obj/effect/turf_decal/weather/snow/corner,
-/turf/open/floor/asphalt/lavaland/outdoors,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 4
+	},
+/obj/effect/turf_decal/arrows{
+	dir = 1
+	},
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/icemoon/underground/unexplored)
 "Pa" = (
-/obj/machinery/atmospherics/components/tank/air/layer2{
-	name = "Purified Lavaland Air"
+/obj/structure/cable,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/item/clothing/mask/breath,
+/obj/item/pickaxe,
+/obj/item/storage/box/coffeepack/robusta,
+/obj/item/storage/box/coffeepack/robusta,
+/obj/item/gun/energy/recharge/kinetic_accelerator/glock,
+/obj/structure/sign/poster/fluff/lizards_gas_power/directional/north,
+/obj/item/gun/energy/recharge/kinetic_accelerator/glock,
+/obj/item/clothing/mask/breath,
+/obj/item/pickaxe,
+/obj/item/tank/internals/emergency_oxygen/double,
+/obj/item/tank/internals/emergency_oxygen/double,
+/obj/item/clothing/gloves/color/yellow,
+/obj/item/clothing/gloves/color/yellow,
+/obj/item/storage/box/nif_ghost_box/ghost_role,
+/obj/item/storage/box/nif_ghost_box/ghost_role,
+/obj/item/gps,
+/obj/item/gps,
+/obj/structure/closet/lizardgas,
+/obj/item/clothing/suit/hooded/wintercoat/science{
+	name = "Lizard's Gas winter coat"
 	},
-/turf/open/floor/plating,
+/obj/item/clothing/suit/hooded/wintercoat/science{
+	name = "Lizard's Gas winter coat"
+	},
+/turf/open/floor/iron/dark/smooth_large,
 /area/ruin/thelizardsgas_lavaland)
 "Pd" = (
 /obj/structure/fake_stairs/directional/east{
@@ -3355,14 +3541,14 @@
 /turf/open/floor/iron/textured_large,
 /area/ruin/thelizardsgas_lavaland)
 "Rv" = (
-/obj/structure/railing{
-	dir = 1
-	},
+/obj/structure/railing,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/hidden,
 /obj/effect/turf_decal/weather/snow/corner{
-	dir = 9
+	dir = 10
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/ruin/thelizardsgas_lavaland)
 "Rx" = (
 /obj/effect/turf_decal/siding/dark,
@@ -3520,6 +3706,53 @@
 	baseturfs = /turf/open/floor/plating/snowed/smoothed/icemoon
 	},
 /area/ruin/thelizardsgas_lavaland)
+"Ta" = (
+/obj/structure/table/reinforced,
+/obj/structure/window/reinforced/spawner/directional/east{
+	pixel_x = 3
+	},
+/obj/effect/turf_decal/siding/dark,
+/obj/item/reagent_containers/condiment/mayonnaise{
+	pixel_x = 6;
+	pixel_y = 6
+	},
+/obj/item/reagent_containers/condiment/donksauce{
+	pixel_x = 1;
+	pixel_y = 15
+	},
+/obj/item/reagent_containers/condiment/bbqsauce{
+	pixel_y = 17;
+	pixel_x = 9
+	},
+/obj/item/reagent_containers/condiment/hotsauce{
+	pixel_y = 17;
+	pixel_x = -7
+	},
+/obj/item/reagent_containers/condiment/coldsauce{
+	pixel_x = -13;
+	pixel_y = 17
+	},
+/obj/item/food/bun,
+/obj/item/food/bun,
+/obj/item/food/bun,
+/obj/machinery/door/poddoor/shutters/preopen{
+	id = "lizardshutters_counter";
+	dir = 1
+	},
+/obj/item/reagent_containers/condiment/mustard{
+	pixel_x = -10;
+	pixel_y = 6
+	},
+/turf/open/floor/iron/textured_large,
+/area/ruin/thelizardsgas_lavaland)
+"Tk" = (
+/obj/machinery/light/directional/south,
+/obj/structure/sign/warning/chem_diamond/directional/south,
+/obj/machinery/duct,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
+/area/ruin/thelizardsgas_lavaland)
 "Tu" = (
 /obj/structure/window/reinforced/spawner/directional/east,
 /obj/item/food/cheese/mozzarella{
@@ -3558,13 +3791,14 @@
 	},
 /area/ruin/thelizardsgas_lavaland)
 "TO" = (
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 9
+/obj/machinery/atmospherics/components/tank/air/layer2{
+	name = "Purified Lavaland Air"
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
-/area/icemoon/underground/unexplored)
+/turf/open/floor/plating,
+/area/ruin/thelizardsgas_lavaland)
 "TQ" = (
 /obj/structure/closet/crate/trashcart,
+/obj/effect/spawner/random/maintenance/four,
 /turf/open/misc/asteroid/snow/icemoon,
 /area/icemoon/underground/unexplored)
 "Ua" = (
@@ -3659,39 +3893,16 @@
 /turf/open/floor/iron/smooth_large,
 /area/ruin/thelizardsgas_lavaland)
 "UI" = (
-/obj/effect/turf_decal/siding/dark{
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 5
+	},
+/obj/effect/turf_decal/weather/snow/corner{
 	dir = 8
 	},
-/obj/effect/turf_decal/trimline/dark_green/filled/line{
-	dir = 8
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
 	},
-/obj/effect/turf_decal/trimline/dark_green/filled/mid_joiner{
-	dir = 8
-	},
-/obj/item/clothing/head/beret/science/rd{
-	desc = "A beret awarded to team members who have lasted a full year or more under the employment of the Lizard Gas brand! A pizza party is sure to be held on their anniversary.";
-	name = "Veteran Lizard Gas Beret"
-	},
-/obj/item/clothing/gloves/color/yellow,
-/obj/item/tank/internals/emergency_oxygen/double,
-/obj/item/clothing/mask/breath,
-/obj/item/gun/energy/recharge/kinetic_accelerator/glock,
-/obj/item/megaphone/cargo{
-	name = "manager's megaphone"
-	},
-/obj/item/cargo_teleporter,
-/obj/item/storage/box/nif_ghost_box/ghost_role,
-/obj/item/gps,
-/obj/item/card/id/faction_budget/lizgas,
-/obj/structure/closet/secure_closet/wall/directional/west{
-	name = "Manager's Locker";
-	req_access = list("lizard_gas");
-	pixel_x = -27
-	},
-/turf/open/floor/iron/dark/smooth_edge{
-	dir = 8
-	},
-/area/ruin/thelizardsgas_lavaland)
+/area/icemoon/underground/unexplored)
 "UL" = (
 /obj/structure/railing{
 	dir = 1;
@@ -3744,10 +3955,12 @@
 	},
 /area/ruin/thelizardsgas_lavaland)
 "Vq" = (
-/obj/machinery/portable_atmospherics/canister{
-	connected_port = 1
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 6
 	},
-/turf/open/misc/asteroid/snow/icemoon,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/icemoon/underground/unexplored)
 "Vr" = (
 /obj/item/trash/popcorn/caramel{
@@ -3779,9 +3992,12 @@
 /area/ruin/thelizardsgas_lavaland)
 "VR" = (
 /obj/effect/turf_decal/weather/snow/corner{
-	dir = 10
+	dir = 5
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
+/obj/effect/turf_decal/weather/snow/corner,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/icemoon/underground/unexplored)
 "VU" = (
 /obj/structure/window/reinforced/spawner/directional/east,
@@ -3840,6 +4056,17 @@
 "Wp" = (
 /turf/closed/wall,
 /area/ruin/thelizardsgas_lavaland)
+"WA" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 8
+	},
+/obj/effect/turf_decal/arrows{
+	dir = 1
+	},
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
+/area/icemoon/underground/unexplored)
 "WK" = (
 /obj/structure/closet/crate/bin,
 /obj/effect/spawner/random/trash/food_packaging,
@@ -3923,7 +4150,9 @@
 /obj/machinery/atmospherics/components/unary/portables_connector/visible{
 	dir = 8
 	},
-/turf/open/floor/asphalt/lavaland/outdoors,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
+	},
 /area/ruin/thelizardsgas_lavaland)
 "Yi" = (
 /obj/effect/turf_decal/siding/dark{
@@ -4081,18 +4310,11 @@
 /turf/open/floor/iron/dark/textured_large,
 /area/ruin/thelizardsgas_lavaland)
 "Zk" = (
-/obj/structure/fans/tiny/forcefield{
-	dir = 8
+/obj/effect/turf_decal/weather/snow/corner,
+/turf/open/floor/asphalt/lavaland/outdoors{
+	baseturfs = /turf/open/openspace/icemoon
 	},
-/obj/machinery/door/poddoor/shutters{
-	id = "lizardshutters_garage";
-	dir = 8
-	},
-/obj/machinery/door/poddoor{
-	id = "lizardshutters_garage_reinforcement"
-	},
-/turf/open/floor/asphalt/lavaland/outdoors,
-/area/ruin/thelizardsgas_lavaland)
+/area/icemoon/underground/unexplored)
 "ZO" = (
 /obj/structure/mop_bucket/janitorialcart{
 	dir = 8
@@ -4125,30 +4347,30 @@
 
 (1,1,1) = {"
 Gr
-Gr
-Gr
-Gr
+Bv
+qI
+Db
+Db
+Db
+Db
+Db
+Db
+Db
+Db
+LS
 Bv
 Bv
 Bv
 Bv
-Gr
-Gr
 Bv
 Bv
 Bv
-LJ
-uc
-Ey
-Ey
-Ey
-Ey
-Ey
-Ey
-di
-sF
 Bv
-Gr
+Bv
+Bv
+Bv
+Bv
+Bv
 Gr
 Gr
 Gr
@@ -4156,28 +4378,28 @@ Gr
 "}
 (2,1,1) = {"
 Gr
-Gr
-Gr
 Bv
+Fd
+DU
 Bv
+UI
+gP
+Jb
 Bv
+dn
+dx
+Ey
 Bv
+Vw
 Bv
+Vw
+Vw
 Bv
+Vw
 Bv
+Vw
+Vw
 Bv
-Bv
-Bv
-Rv
-Lx
-XZ
-Lx
-XZ
-XZ
-Lx
-XZ
-Lx
-jz
 Bv
 Bv
 Bv
@@ -4186,171 +4408,233 @@ Gr
 Gr
 "}
 (3,1,1) = {"
-Gr
-Gr
 Bv
-gP
+Bv
+Fd
+Nn
+Jb
 DU
 Ll
-Bv
+cN
 gP
-DU
-DU
-DU
-ll
-DU
-dC
-Lx
-LS
-no
-LS
-LS
-no
-LS
-Lx
-dC
-DU
-xZ
+Jb
+DI
+Fd
 Bv
-fr
+BZ
+lI
+no
+no
+no
+no
+no
+no
+di
+vN
+Vw
+Bv
+Bv
+Bv
 Gr
 Gr
 "}
 (4,1,1) = {"
-Gr
+Bv
+Bv
 lx
-Bv
+Ll
 kJ
-cK
+gP
+cN
+cN
+kJ
+Zk
 xO
-DU
-xO
-xO
-xO
-xO
-iE
-xO
-dC
-pU
-Wp
-vN
-Wp
-Wp
-fP
-Wp
+lx
+Vw
+Iz
 Eo
-dC
-xO
-iE
-VR
+XZ
+Eo
+XZ
+XZ
+Eo
+XZ
+Eo
+Rv
 Bv
-Gr
+Bv
+Vw
+Bv
+Bv
 Gr
 "}
 (5,1,1) = {"
-Gr
-Bv
+Nn
+WA
+gP
+Zk
+DU
+Ll
 cN
-Bv
-Bv
-kJ
-xO
-xO
-xO
-xO
-cK
+Zk
+DU
+Ll
+gP
 hV
-cK
-dC
-Lx
+gP
+dK
+Eo
 li
 Oa
 li
 li
 Oa
 li
-Lx
-dC
-cK
+Eo
+dK
+gP
 hV
-cK
+gP
 Jb
-Gr
-Gr
+Bv
+sw
 "}
 (6,1,1) = {"
-Gr
-Gr
-Bv
-Bv
+uc
+OR
 cN
-Bv
-dn
-xO
-xO
-uQ
-Bv
-PT
-Bv
-BW
-Lx
-sw
-Lx
-sw
-sw
-Lx
-sw
-Lx
+cN
+gP
+cN
+cN
+cN
+gP
+cN
+cN
+sF
+cN
 dK
+Tk
+Wp
+my
+Wp
+Wp
+Lx
+Wp
+hc
+dK
+cN
+sF
+cN
+cN
+Jb
+Bv
+"}
+(7,1,1) = {"
+Bv
+Bv
+uc
+kJ
+cN
+kJ
+cN
+cN
+cN
+cN
+kJ
+Dj
+kJ
+dK
+Eo
+dC
+qD
+dC
+dC
+qD
+dC
+Eo
+dK
+kJ
+Dj
+kJ
+kJ
+kJ
+jz
+"}
+(8,1,1) = {"
+Bv
+Bv
+Vw
+DU
+VR
+Bv
+Ll
+cN
+cN
+Vq
+Vw
+PT
+Vw
+fP
+Eo
+iE
+Eo
+iE
+iE
+Eo
+iE
+Eo
+fr
 BH
 cb
 Bv
+Vw
+Vw
 Bv
-Bv
-Gr
 "}
-(7,1,1) = {"
-Gr
-Gr
+(9,1,1) = {"
 Gr
 Bv
 Bv
-TO
-xO
-xO
-OR
+Bv
+Bv
+Nn
+cN
+cN
+Zk
 sp
 Bv
 Bv
 Op
-BW
-dC
-dC
-dC
-dC
-Ov
-qD
-dC
-sW
+fP
 dK
+dK
+dK
+dK
+cK
+xZ
+dK
+pU
+fr
 sG
 Bv
 Bv
 Bv
 Bv
-Bv
+Vw
 "}
-(8,1,1) = {"
-Gr
-Gr
+(10,1,1) = {"
+Bv
+Bv
 Vw
 Vw
-gP
-xO
-xO
-xO
-OR
-Vq
+Nn
+cN
+cN
+cN
+Zk
+BW
 Bv
 Bv
 sp
@@ -4371,16 +4655,16 @@ Bv
 Bv
 Bv
 "}
-(9,1,1) = {"
+(11,1,1) = {"
 Gr
 Bv
 Bv
 MW
-Zk
-Nn
-Zk
-Nn
-Zk
+mG
+ll
+mG
+ll
+mG
 MW
 MW
 MW
@@ -4400,9 +4684,9 @@ jp
 jp
 eV
 MW
-xh
+Vw
 "}
-(10,1,1) = {"
+(12,1,1) = {"
 Gr
 Vw
 MW
@@ -4416,7 +4700,7 @@ Kj
 Wp
 fY
 JS
-BZ
+LJ
 NB
 ve
 ma
@@ -4431,9 +4715,9 @@ HQ
 HQ
 AV
 lX
-Bv
+Vw
 "}
-(11,1,1) = {"
+(13,1,1) = {"
 Bv
 Bv
 MW
@@ -4464,7 +4748,7 @@ AV
 yq
 Bv
 "}
-(12,1,1) = {"
+(14,1,1) = {"
 Bv
 Vw
 MW
@@ -4495,7 +4779,7 @@ AV
 yq
 Bv
 "}
-(13,1,1) = {"
+(15,1,1) = {"
 Gr
 Vw
 MW
@@ -4524,13 +4808,13 @@ of
 of
 AV
 yq
-Bv
+Vw
 "}
-(14,1,1) = {"
+(16,1,1) = {"
 Gr
 Bv
 MW
-yO
+Ho
 Cf
 de
 SI
@@ -4557,7 +4841,7 @@ AV
 yq
 Bv
 "}
-(15,1,1) = {"
+(17,1,1) = {"
 Gr
 Vw
 MW
@@ -4571,7 +4855,7 @@ Gi
 Wp
 gg
 Vr
-mG
+Ta
 WQ
 AD
 oZ
@@ -4588,7 +4872,7 @@ AV
 px
 Bv
 "}
-(16,1,1) = {"
+(18,1,1) = {"
 Bv
 Bv
 MW
@@ -4617,9 +4901,9 @@ YP
 nf
 wy
 MW
-xh
+Vw
 "}
-(17,1,1) = {"
+(19,1,1) = {"
 Gr
 Bv
 Bv
@@ -4648,10 +4932,10 @@ Bv
 Bv
 Bv
 Bv
-Bv
+Vw
 "}
-(18,1,1) = {"
-Gr
+(20,1,1) = {"
+sW
 Vw
 MW
 MW
@@ -4681,11 +4965,11 @@ MW
 Bv
 Bv
 "}
-(19,1,1) = {"
-Gr
+(21,1,1) = {"
+uQ
 Vw
 MW
-Ho
+Pa
 Zi
 AT
 Mn
@@ -4710,10 +4994,10 @@ MW
 Sl
 kn
 Bv
-Gr
+Bv
 "}
-(20,1,1) = {"
-Gr
+(22,1,1) = {"
+sW
 BE
 MW
 MW
@@ -4741,11 +5025,11 @@ MW
 MW
 MW
 Bv
-Gr
+Vw
 "}
-(21,1,1) = {"
-Gr
-Bv
+(23,1,1) = {"
+Ov
+Ov
 gn
 lA
 MW
@@ -4772,11 +5056,11 @@ MW
 Bv
 Bv
 Bv
-Gr
+Bv
 "}
-(22,1,1) = {"
-Gr
-Dj
+(24,1,1) = {"
+sW
+mu
 MW
 lA
 Iq
@@ -4802,15 +5086,15 @@ TQ
 Fd
 Bv
 Bv
-Gr
-Gr
+Vw
+Vw
 "}
-(23,1,1) = {"
-Gr
-Gr
+(25,1,1) = {"
+uQ
+Bv
 MW
-Pa
-qI
+TO
+nv
 Pd
 mQ
 NF
@@ -4821,7 +5105,7 @@ vw
 gA
 ns
 IN
-UI
+yO
 xY
 MW
 Bg
@@ -4832,13 +5116,13 @@ Vw
 FA
 Fd
 Bv
-Gr
-Gr
-Gr
+Vw
+Vw
+Bv
 "}
-(24,1,1) = {"
-Gr
-Gr
+(26,1,1) = {"
+sW
+Vw
 MW
 MW
 sU
@@ -4862,15 +5146,15 @@ Vw
 Vw
 Vw
 FX
+Vw
+Vw
 Bv
-Gr
-Gr
-Gr
+Vw
 "}
-(25,1,1) = {"
+(27,1,1) = {"
 Gr
 Gr
-Gr
+Bv
 MW
 MW
 MW
@@ -4893,12 +5177,12 @@ Vw
 Vw
 xW
 Fd
-Gr
-Gr
-Gr
-Gr
+Bv
+Bv
+Vw
+Bv
 "}
-(26,1,1) = {"
+(28,1,1) = {"
 Gr
 Gr
 Gr
@@ -4924,12 +5208,12 @@ Db
 Db
 Db
 um
-Gr
-Gr
-Gr
+Bv
+Bv
+Bv
 Gr
 "}
-(27,1,1) = {"
+(29,1,1) = {"
 Gr
 Gr
 Gr
@@ -4949,13 +5233,13 @@ uC
 MW
 MW
 Bv
+Vw
 Bv
 Bv
-Gr
-Gr
-Gr
-Gr
-Gr
+Bv
+Bv
+Bv
+Bv
 Gr
 Gr
 Gr
