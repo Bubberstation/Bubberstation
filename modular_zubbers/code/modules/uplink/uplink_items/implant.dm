@@ -22,4 +22,4 @@
 	Aetherofusion is not responsable for any damages this may cause."
 	purchasable_from = UPLINK_NUKE_OPS
 	item = /obj/item/storage/box/syndie_kit/imp_hard_spear/max
-	cost = 25
+	cost = 30
