@@ -545,8 +545,8 @@
 	light_color = COLOR_TANGERINE_YELLOW
 	light_on = FALSE
 	name = "moonshine moth plush"
-	desc = "A burnt-smelling stuffed plush bearing the resemblance of a Berry Donk Pocket devouring, perpetually exhausted, twitchy Mothman.\
-	The plushie, much like the real deal, will also likely struggle to actually love you back when you give it affection."
+	desc = "A burnt-smelling stuffed plush bearing the resemblance of a Berry Donk Pocket devouring, perpetually exhausted, twitchy Mothman. \
+	The plushie, much like the real deal, will also likely struggle to actually love you back when you give it affection. Will never threaten to stab you, and in fact cannot speak."
 	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
 	lefthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_lefthand.dmi'
 	righthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_righthand.dmi'
@@ -588,7 +588,7 @@
 	light_color = COLOR_TANGERINE_YELLOW
 	light_on = FALSE
 	name = "stardust moth plush"
-	desc = "A plush bearing the resemblance of a certain Mothwoman, always open to lend an antenna for when you need someone to listen.\
+	desc = "A plush bearing the resemblance of a certain Mothwoman, always open to lend an antenna for when you need someone to listen. \
 	It appears to be covered in a glitter like substance that rubs off and gets everywhere. Keep away from sharp objects."
 	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
 	lefthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_lefthand.dmi'
