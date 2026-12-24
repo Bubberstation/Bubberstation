@@ -27,3 +27,9 @@ GLOBAL_LIST_INIT(traitor_objective_weights, list(
 
 /datum/objective/jailbreak
 	name = "help escape" // This was confusing, and it's not an actual jailbreak
+
+/datum/team/brother_team/forge_brother_objectives()
+	for(var/i = 1 to max(1, CONFIG_GET(number/brother_objectives_amount) + (brothers_left > 2)))
+		forge_single_objective()
+	if(!locate(/datum/objective/escape) in objectives)
+		add_objective(new /datum/objective/escape)
