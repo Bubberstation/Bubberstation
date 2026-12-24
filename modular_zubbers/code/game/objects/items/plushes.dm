@@ -561,6 +561,19 @@
 		'sound/items/weapons/egloves.ogg' = 1,
 		)
 
+/obj/item/toy/plush/hyutopi_plush/click_alt(mob/user)
+	hyuspear = !hyuspear
+	if(!hyuspear)
+		set_light_on(TRUE)
+		playsound(src, 'sound/items/weapons/saberon.ogg', 20, TRUE)
+		playsound(src, 'sound/effects/wounds/pierce1.ogg', 20, TRUE)
+		icon_state = "hyutopi-plush-spear"
+	else
+		set_light_on(FALSE)
+		playsound(src, 'sound/items/weapons/fwoosh.ogg', 20, TRUE)
+		icon_state = "hyutopi-plush"
+	return ..()
+
 ////Plushie by and for EmiAne, "Astra"
 /obj/item/toy/plush/astra_plush
 	var/astraspeared = TRUE
