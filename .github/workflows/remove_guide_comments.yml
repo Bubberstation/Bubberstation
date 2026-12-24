@@ -4,8 +4,6 @@ name: Remove guide comments
 on:
   pull_request:
     types: [opened]
-permissions:
-  pull-requests: write
 jobs:
   remove_guide_comments:
     runs-on: ubuntu-24.04
