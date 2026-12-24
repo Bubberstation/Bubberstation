@@ -30,6 +30,7 @@
 		TRAIT_LITERATE,
 		TRAIT_NOCRITDAMAGE,
 		TRAIT_ROBOTIC_DNA_ORGANS,
+		TRAIT_SYNTHETIC,
 		TRAIT_HOLOSYNTH,
 		TRAIT_RESISTHEAT,
 		TRAIT_RESISTCOLD,
@@ -86,9 +87,10 @@
 	var/obj/item/bodypart/chest/synth/holosynth/chest = species_holder.get_bodypart(BODY_ZONE_CHEST)
 	refresh_opacity(species_holder)
 	apply_holosynth_limb_text(species_holder)
-	if(chest)
+	if(istype(chest, /obj/item/bodypart/chest/synth/holosynth))
 		if(chest.glow)
 			species_holder.cut_overlay(chest.glow)
+			LAZYREMOVE(species_holder.update_overlays_on_z, chest.glow)
 		chest.glow = makeHologramHolosynth(species_holder)
 	var/datum/action/innate/holosynth_toggle_phase/phase_toggle = new(species_holder)
 	var/datum/action/innate/holosynth_toggle_passtable/table_toggle = new(species_holder)
@@ -104,7 +106,7 @@
 
 	if(!isdummy(species_holder))
 		var/obj/item/holosynth_pen/owner_projector = new /obj/item/holosynth_pen(get_turf(species_holder), species_holder)
-		if(chest)
+		if(istype(chest, /obj/item/bodypart/chest/synth/holosynth))
 			chest.owner_projector_ref = WEAKREF(owner_projector)
 		species_holder.put_in_hands(owner_projector)
 
@@ -114,13 +116,23 @@
 	MODIFY_PHYSIOLOGY(species_holder, BRUTE, 1 / HOLOSYNTH_BRUTEMULT)
 	MODIFY_PHYSIOLOGY(species_holder, BURN, 1 / HOLOSYNTH_BURNMULT)
 	species_holder.max_grab = GRAB_KILL
-	UnregisterSignal(species_holder, list(COMSIG_MOB_APPLY_DAMAGE, COMSIG_LIVING_SET_BODY_POSITION, COMSIG_LIVING_ELECTROCUTE_ACT))
+	UnregisterSignal(species_holder, list(
+		COMSIG_MOB_APPLY_DAMAGE,
+		COMSIG_LIVING_SET_BODY_POSITION,
+		COMSIG_LIVING_ELECTROCUTE_ACT,
+		COMSIG_HUMAN_CHARACTER_SETUP_FINISHED,
+	))
 	species_holder.remove_filter("HOLO: Color and Transparent")
 	target.remove_filter(HOLOSYNTH_SCANLINE_FILTER_ID)
+	if(GLOB.holo_scanline)
+		target.vis_contents -= GLOB.holo_scanline
 	var/obj/item/bodypart/chest/synth/holosynth/chest = species_holder.get_bodypart(BODY_ZONE_CHEST)
-	if(chest)
-		species_holder.cut_overlay(chest.glow)
-		chest.glow = null
+	if(istype(chest, /obj/item/bodypart/chest/synth/holosynth))
+		if(chest.glow)
+			species_holder.cut_overlay(chest.glow)
+			LAZYREMOVE(species_holder.update_overlays_on_z, chest.glow)
+			chest.glow = null
+		chest.scanline = null
 	for(var/datum/action/innate/holosynth_toggle_phase/phase_toggle in species_holder.actions)
 		qdel(phase_toggle)
 	for(var/datum/action/innate/holosynth_toggle_passtable/phase_toggle in species_holder.actions)
@@ -136,10 +148,10 @@
 	for(var/comp in comps_to_delete)
 		qdel(comp)
 
-	if(chest)
+	if(istype(chest, /obj/item/bodypart/chest/synth/holosynth))
 		var/obj/item/holosynth_pen/pen_to_unlink = chest.owner_projector_ref?.resolve()
 		if(pen_to_unlink)
-			pen_to_unlink.linked_mob_ref = null
+			pen_to_unlink.unlink_from_mob()
 		chest.owner_projector_ref = null
 
 /datum/species/synthetic/holosynth/get_species_lore()
@@ -279,8 +291,15 @@ GLOBAL_DATUM_INIT(holo_scanline, /obj/effect/abstract/holo_scanline, new)
 		return
 	if(isdummy(target))
 		return
+	if(!isholosynth(target))
+		return
 	target.remove_filter(HOLOSYNTH_SCANLINE_FILTER_ID)
+	var/obj/item/bodypart/chest/synth/holosynth/chest = target.get_bodypart(BODY_ZONE_CHEST)
 	if(!read_scanline(target))
+		if(GLOB.holo_scanline)
+			target.vis_contents -= GLOB.holo_scanline
+		if(istype(chest, /obj/item/bodypart/chest/synth/holosynth))
+			chest.scanline = null
 		return
 
 	// Adapted from makeHologram - We do it this roundabout way because apparently animated filter icons do not work properly atm.
@@ -293,6 +312,8 @@ GLOBAL_DATUM_INIT(holo_scanline, /obj/effect/abstract/holo_scanline, new)
 	// Now we add it as a filter, and overlay the appearance so the render source is always around
 	target.add_filter(HOLOSYNTH_SCANLINE_FILTER_ID, 2, alpha_mask_filter(render_source = scanline.render_target))
 	target.vis_contents += scanline
+	if(istype(chest, /obj/item/bodypart/chest/synth/holosynth))
+		chest.scanline = scanline
 
 /// Common disruption handler. Closes over a weakref instead of the mob directly to prevent harddels
 /datum/species/synthetic/holosynth/proc/on_mob_disrupted(mob/living/source)

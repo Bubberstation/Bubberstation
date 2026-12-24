@@ -5,10 +5,20 @@
 
 	TEST_ASSERT(isholosynth(holo), "set_species() did not produce a holosynth")
 	TEST_ASSERT(HAS_TRAIT(holo, TRAIT_HOLOSYNTH), "Holosynth is missing TRAIT_HOLOSYNTH")
+	TEST_ASSERT(HAS_TRAIT(holo, TRAIT_SYNTHETIC), "Holosynth is missing TRAIT_SYNTHETIC")
+	TEST_ASSERT(holo.mob_biotypes & MOB_ROBOTIC, "Holosynth is not marked as a robotic biotype")
+	TEST_ASSERT(HAS_TRAIT(holo, TRAIT_RESISTHEAT), "Holosynth is missing heat immunity")
+	TEST_ASSERT(HAS_TRAIT(holo, TRAIT_RESISTCOLD), "Holosynth is missing cold immunity")
+	TEST_ASSERT(HAS_TRAIT(holo, TRAIT_NOBREATH), "Holosynth is missing breath immunity")
 
 	var/datum/species/synthetic/holosynth/species = holo.dna.species
 	TEST_ASSERT(istype(species), "Species datum is not a holosynth")
 	TEST_ASSERT(length(species.get_default_mutant_bodyparts()), "Holosynth has no default mutant bodyparts")
+
+	holo.remove_filter("HOLO: Color and Transparent")
+	var/datum/preference/color/mutant/holosynth_color/color_pref = GLOB.preference_entries[/datum/preference/color/mutant/holosynth_color]
+	color_pref.apply_to_human(holo, COLOR_WHITE)
+	TEST_ASSERT_NOTNULL(holo.get_filter("HOLO: Color and Transparent"), "Setting holo_color to the default white did not refresh the opacity filter")
 
 	var/list/features = species.get_features()
 	TEST_ASSERT("holo_color" in features, "Holosynth color preference is not exposed")
@@ -23,9 +33,38 @@
 	TEST_ASSERT_NOTNULL(holo.GetComponent(/datum/component/holographic_nature), "Holosynth has no holographic nature")
 	TEST_ASSERT_NOTNULL(holo.GetComponent(/datum/component/leash), "Projector pen did not leash its holosynth")
 
+	var/turf/holo_turf = get_turf(holo)
+	holo.dropItemToGround(pen, force = TRUE)
+	holo.forceMove(pen)
+	TEST_ASSERT_EQUAL(holo.loc, pen, "Holosynth could not be stored in their projector pen")
+	TEST_ASSERT(holo.can_speak(), "Holosynth cannot speak while stored in the projector pen")
+	holo.forceMove(holo_turf)
+
+	var/obj/item/bodypart/chest/synth/holosynth/chest = holo.get_bodypart(BODY_ZONE_CHEST)
+	TEST_ASSERT(istype(chest), "Holosynth is missing its dedicated chest bodypart")
+	var/mutable_appearance/glow = chest.glow
+	TEST_ASSERT_NOTNULL(glow, "Holosynth chest is missing its emissive glow")
+	TEST_ASSERT(islist(holo.update_overlays_on_z) && (glow in holo.update_overlays_on_z), "Holosynth glow is not tracked for z-level updates")
+
+	species.refresh_scanline(holo)
+	TEST_ASSERT_NOTNULL(holo.get_filter(HOLOSYNTH_SCANLINE_FILTER_ID), "Enabling the scanline did not add its alpha mask filter")
+	TEST_ASSERT(islist(holo.vis_contents) && (GLOB.holo_scanline in holo.vis_contents), "Enabling the scanline did not provide its render source")
+	TEST_ASSERT_EQUAL(chest.scanline, GLOB.holo_scanline, "Holosynth chest did not retain the scanline render source")
+
 	holo.set_species(/datum/species/synthetic)
 
 	TEST_ASSERT(!HAS_TRAIT(holo, TRAIT_HOLOSYNTH), "TRAIT_HOLOSYNTH persisted after leaving the species")
 	TEST_ASSERT_NULL(holo.GetComponent(/datum/component/glass_passer/holosynth), "Glass passer persisted after leaving the species")
 	TEST_ASSERT_NULL(holo.GetComponent(/datum/component/holographic_nature), "Holographic nature persisted after leaving the species")
 	TEST_ASSERT_NULL(holo.GetComponent(/datum/component/leash), "Leash persisted after leaving the species")
+	TEST_ASSERT_NULL(holo.get_filter("HOLO: Color and Transparent"), "Color/opacity filter persisted after leaving the species")
+	TEST_ASSERT_NULL(holo.get_filter(HOLOSYNTH_SCANLINE_FILTER_ID), "Scanline filter persisted after leaving the species")
+	TEST_ASSERT(!islist(holo.vis_contents) || !(GLOB.holo_scanline in holo.vis_contents), "Scanline render source persisted after leaving the species")
+	TEST_ASSERT(!islist(holo.update_overlays_on_z) || !(glow in holo.update_overlays_on_z), "Emissive glow was left tracked for z-level updates after leaving the species")
+	TEST_ASSERT_NULL(pen.linked_mob_ref, "Pen still referenced the former holosynth after species loss")
+	TEST_ASSERT_NULL(pen.GetComponent(/datum/component/holoray_trail), "Holoray trail persisted after species loss")
+
+	// A scanline refresh queued by damage just before the species change must not
+	// re-add the mask after the mob is no longer a holosynth.
+	species.refresh_scanline(holo)
+	TEST_ASSERT_NULL(holo.get_filter(HOLOSYNTH_SCANLINE_FILTER_ID), "Stale holosynth species datum re-added the scanline after species loss")

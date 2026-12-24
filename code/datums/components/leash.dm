@@ -60,6 +60,7 @@
 	RegisterSignal(owner, COMSIG_QDELETING, PROC_REF(on_owner_qdel))
 
 	RegisterSignal(parent, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(on_parent_pre_move))
+	RegisterSignal(parent, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_parent_z_changed))
 	check_distance()
 
 	if (!ismovable(owner))
@@ -100,7 +101,8 @@
 		return NONE
 
 	var/turf/new_location_turf = get_turf(new_location)
-	if (get_dist(new_location_turf, owner) <= distance)
+	var/turf/owner_turf = get_turf(owner)
+	if (within_range(new_location_turf, owner_turf))
 		return NONE
 
 	if (ismob(source) && !silent)
@@ -108,11 +110,22 @@
 
 	return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
 
+/datum/component/leash/proc/on_parent_z_changed(datum/source)
+	SIGNAL_HANDLER
+	PRIVATE_PROC(TRUE)
+
+	// Pathfollowing handles its own distance checks after the final step.
+	if (performing_path_move)
+		return
+	check_distance()
+
 /datum/component/leash/proc/check_distance()
 	set waitfor = FALSE
 	PRIVATE_PROC(TRUE)
 
-	if (get_dist(parent, owner) <= distance)
+	var/turf/parent_turf = get_turf(parent)
+	var/turf/owner_turf = get_turf(owner)
+	if (within_range(parent_turf, owner_turf))
 		return
 
 	var/atom/movable/atom_parent = parent
@@ -155,11 +168,20 @@
 			performing_path_move = FALSE
 			return
 
-	if (get_dist(parent, owner) > distance)
+	var/turf/parent_turf = get_turf(parent)
+	var/turf/owner_turf = get_turf(owner)
+	if (parent_turf && owner_turf && !within_range(parent_turf, owner_turf))
 		force_teleport_back("incomplete path")
 
 	performing_path_move = FALSE
 	SEND_SIGNAL(parent, COMSIG_LEASH_PATH_COMPLETE)
+
+/// Different z-levels can be separate maps and pathfinding cannot cross them,
+/// so any z-level difference is treated as out of range.
+/datum/component/leash/proc/within_range(atom/a, atom/b)
+	if(isnull(a) || isnull(b) || a.z != b.z)
+		return FALSE
+	return get_dist(a, b) <= distance
 
 /datum/component/leash/proc/force_teleport_back(reason)
 	PRIVATE_PROC(TRUE)

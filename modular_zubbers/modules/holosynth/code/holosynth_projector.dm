@@ -106,7 +106,10 @@
 		holosynth_drop_unkept_items(linked_mob)
 		linked_mob.forceMove(src)
 	else
-		if(get_dist(linked_mob, src) <= HOLOSYNTH_RANGE)
+		var/turf/mob_turf = get_turf(linked_mob)
+		var/turf/pen_turf = get_turf(src)
+		// Different z-levels may be separate maps; pathfinding cannot cross them.
+		if(mob_turf && pen_turf && mob_turf.z == pen_turf.z && get_dist(mob_turf, pen_turf) <= HOLOSYNTH_RANGE)
 			linked_mob.forceMove(saved_loc || get_turf(src))
 			linked_mob.heal_and_revive()
 			new /obj/effect/temp_visual/guardian/phase(get_turf(linked_mob))
@@ -139,6 +142,24 @@
 	UnregisterSignal(source, list(COMSIG_LIVING_DEATH, COMSIG_QDELETING))
 	linked_mob_ref = null
 	qdel(src)
+
+/// Detaches this pen from a mob without triggering the destroy-pen dissolve.
+/// Used when the mob stops being a holosynth, so the inert pen must not follow
+/// the former mob's death or outlive it by being deleted with it.
+/obj/item/holosynth_pen/proc/unlink_from_mob()
+	var/mob/living/carbon/human/linked_mob = linked_mob_ref?.resolve()
+	if(linked_mob)
+		UnregisterSignal(linked_mob, list(COMSIG_LIVING_DEATH, COMSIG_QDELETING))
+		if(linked_mob.loc == src)
+			var/turf/deploy_loc = saved_loc_ref?.resolve() || get_turf(src)
+			if(deploy_loc)
+				linked_mob.forceMove(deploy_loc)
+	linked_mob_ref = null
+	saved_loc_ref = null
+
+	var/datum/component/holoray_trail/trail = GetComponent(/datum/component/holoray_trail)
+	if(trail)
+		qdel(trail)
 
 /obj/item/holosynth_pen/Destroy()
 	var/mob/living/carbon/human/linked_mob = linked_mob_ref?.resolve()

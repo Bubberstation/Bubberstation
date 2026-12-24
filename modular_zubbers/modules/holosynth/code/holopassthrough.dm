@@ -53,9 +53,12 @@
 		return
 	// Phasing past our leash would just rubber-band us back — bail up front instead of running the full do_after.
 	var/datum/component/leash/leash = owner.GetComponent(/datum/component/leash)
-	if(leash?.owner && get_dist(final_destination, leash.owner) > leash.distance)
-		ascarbon.balloon_alert(ascarbon, "too far!")
-		return
+	if(leash?.owner)
+		var/turf/leash_turf = get_turf(leash.owner)
+		// Separate z-levels may be entirely different maps, so count them as out of range.
+		if(!leash_turf || final_destination.z != leash_turf.z || get_dist(final_destination, leash_turf) > leash.distance)
+			ascarbon.balloon_alert(ascarbon, "too far!")
+			return
 
 	var/modified_pass_time = wumpee.fulltile ? (HOLOSYNTH_GLASS_FULLTILE_MULTIPLIER * pass_time) : pass_time
 
