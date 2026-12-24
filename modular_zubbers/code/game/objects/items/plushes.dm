@@ -566,7 +566,6 @@
 	if(!hyuspear)
 		set_light_on(TRUE)
 		playsound(src, 'sound/items/weapons/saberon.ogg', 20, TRUE)
-		playsound(src, 'sound/effects/wounds/pierce1.ogg', 20, TRUE)
 		icon_state = "hyutopi-plush-spear"
 	else
 		set_light_on(FALSE)
@@ -613,6 +612,7 @@
 		set_light_on(TRUE)
 		playsound(src, 'sound/items/weapons/bladeslice.ogg', 20, TRUE)
 		playsound(src, 'sound/mobs/humanoids/moth/scream_moth.ogg', 20, TRUE)
+		playsound(src, 'sound/effects/wounds/pierce1.ogg', 20, TRUE)
 		icon_state = "astra-plush-speared"
 	else
 		set_light_on(FALSE)
