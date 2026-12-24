@@ -196,8 +196,9 @@
 	item_flags = NEEDS_PERMIT | DROPDEL | ABSTRACT | NO_MAT_REDEMPTION | NO_BLOOD_ON_ITEM
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
 	light_system = OVERLAY_LIGHT
-	//light_outer_range = 3
-	light_power = 1
+	light_on = TRUE
+	light_range = 2.5
+	light_power = 1.4
 	max_charges = 1
 	var/spears_left = 5
 	ammo_type = /obj/item/ammo_casing/magic/hardlight_spear
@@ -275,10 +276,14 @@
 	wound_falloff_tile = -1
 	speed = 1.7
 	shrapnel_type = /obj/item/shrapnel/bullet/spear
-	//light_outer_range = 1
-	light_power = 1
+	light_system = OVERLAY_LIGHT
+	light_color = COLOR_TANGERINE_YELLOW
+	light_range = 1.5
+	light_power = 1.4
 	hitsound = 'sound/items/weapons/bladeslice.ogg'
 	hitsound_wall = 'sound/items/weapons/parry.ogg'
+	impact_effect_type = /obj/effect/temp_visual/impact_effect/energy
+	pass_flags = PASSTABLE
 	embed_type = /datum/embedding/hardlight_spear
 
 /datum/embedding/hardlight_spear

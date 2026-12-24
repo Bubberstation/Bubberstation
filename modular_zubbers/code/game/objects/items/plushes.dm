@@ -498,7 +498,7 @@
 //Plushie for / of MyrThel
 /obj/item/toy/plush/myrthel_plush
 	var/myrfire = TRUE
-	light_system = COMPLEX_LIGHT
+	light_system = OVERLAY_LIGHT
 	light_range = 2
 	light_power = 1.4
 	light_color = COLOR_LIGHT_ORANGE
@@ -534,7 +534,6 @@
 		set_light_on(FALSE)
 		playsound(src, 'sound/effects/wounds/sizzle2.ogg', 10, TRUE)
 		icon_state = "myrthel-plush"
-	update_light()
 	return ..()
 
 //Plushie for thebonezone66 by EmiAne of "Hyutopi Accrea"
@@ -564,9 +563,15 @@
 
 ////Plushie by and for EmiAne, "Astra"
 /obj/item/toy/plush/astra_plush
+	var/astraspeared = TRUE
+	light_system = OVERLAY_LIGHT
+	light_range = 1.5
+	light_power = 1.4
+	light_color = COLOR_TANGERINE_YELLOW
+	light_on = FALSE
 	name = "stardust moth plush"
 	desc = "A plush bearing the resemblance of a certain Mothwoman, always open to lend an antenna for when you need someone to listen.\
-	It appears to be covered in a glitter like substance that rubs off and gets everywhere."
+	It appears to be covered in a glitter like substance that rubs off and gets everywhere. Keep away from sharp objects."
 	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
 	lefthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_lefthand.dmi'
 	righthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_righthand.dmi'
@@ -589,6 +594,18 @@
 		SFX_DEFAULT_LIQUID_SLOSH = 1,
 		)
 
+/obj/item/toy/plush/astra_plush/click_alt(mob/user)
+	astraspeared = !astraspeared
+	if(!astraspeared)
+		set_light_on(TRUE)
+		playsound(src, 'sound/items/weapons/bladeslice.ogg', 20, TRUE)
+		playsound(src, 'sound/mobs/humanoids/moth/scream_moth.ogg', 20, TRUE)
+		icon_state = "astra-plush-speared"
+	else
+		set_light_on(FALSE)
+		playsound(src, 'sound/mobs/humanoids/moth/scream_moth.ogg', 20, TRUE)
+		icon_state = "astra-plush"
+	return ..()
 
 // Plushie coded and sprited by Mathilde.
 // Props to Seijan-Etroix for helping with the design!
