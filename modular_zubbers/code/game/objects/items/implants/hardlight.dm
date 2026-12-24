@@ -196,6 +196,7 @@
 	item_flags = NEEDS_PERMIT | DROPDEL | ABSTRACT | NO_MAT_REDEMPTION | NO_BLOOD_ON_ITEM
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
 	light_system = OVERLAY_LIGHT
+	light_color = COLOR_LIGHT_ORANGE
 	light_on = TRUE
 	light_range = 2.5
 	light_power = 1.4
@@ -277,7 +278,7 @@
 	speed = 1.7
 	shrapnel_type = /obj/item/shrapnel/bullet/spear
 	light_system = OVERLAY_LIGHT
-	light_color = COLOR_TANGERINE_YELLOW
+	light_color = COLOR_LIGHT_ORANGE
 	light_range = 1.5
 	light_power = 1.4
 	hitsound = 'sound/items/weapons/bladeslice.ogg'
