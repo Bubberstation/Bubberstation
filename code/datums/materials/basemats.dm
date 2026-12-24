@@ -729,7 +729,7 @@
 	color = "#E5DCD5"
 	mat_flags = MATERIAL_BASIC_RECIPES | MATERIAL_CLASS_ORGANIC
 	mat_properties = list(
-		// Sets MATERIAL_DENSITY to 1 to prevent Runtime/Division though 0 with the Smithing System
+		// BUBBER EDIT - ORG 0 to prevent runtimes with smithing system.
 		MATERIAL_DENSITY = 1,
 		MATERIAL_HARDNESS = 0,
 		MATERIAL_FLEXIBILITY = 8,
