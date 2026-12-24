@@ -4,6 +4,14 @@ Module ID: HOLOSYNTH
 
 Ported from NovaSector's `modular_nova/modules/holosynth` module (original code from Doppler, ported from OculisStation) and adapted to Bubber's synthetic species, mutant bodypart, preference and strip-menu APIs.
 
+## Credits
+
+- **Pink-MB** — original holosynth species concept and implementation in [DopplerShift PR #728](https://github.com/DopplerShift13/DopplerShift/pull/728).
+- **SynthTwo** — [IrisStation port of the species #778](https://github.com/IrisSS13/IrisStation/pull/778).
+- **Pockets-byte** — OculisStation death, blood and projector changes in [OculisStation PR #53](https://github.com/OculisStation/OculisStation/pull/53).
+- **Happyowl93**, **johndoe1995**, and **vinylspiders** — NovaSector port and fixes in [NovaSector PR #7148](https://github.com/NovaSector/NovaSector/pull/7148) and [PR #7391](https://github.com/NovaSector/NovaSector/pull/7391).
+- **amsy2** — NovaSector table phasing toggle in [PR #7720](https://github.com/NovaSector/NovaSector/pull/7720).
+
 ## Description
 
 Holosynths are synthetic humanoids made of semi-solid soft light. A holosynth is bound to a projector pen: straying too far from the pen, losing the pen, or destroying it disrupts the projection. They are immune to most environmental hazards but take greatly increased brute and burn damage, and they can phase through windows and climb through tables.
