@@ -538,6 +538,12 @@
 
 //Plushie for thebonezone66 by EmiAne of "Hyutopi Accrea"
 /obj/item/toy/plush/hyutopi_plush
+	var/hyuspear = TRUE
+	light_system = OVERLAY_LIGHT
+	light_range = 1.5
+	light_power = 1.4
+	light_color = COLOR_TANGERINE_YELLOW
+	light_on = FALSE
 	name = "moonshine moth plush"
 	desc = "A burnt-smelling stuffed plush bearing the resemblance of a Berry Donk Pocket devouring, perpetually exhausted, twitchy Mothman.\
 	The plushie, much like the real deal, will also likely struggle to actually love you back when you give it affection."
