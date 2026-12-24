@@ -44,6 +44,13 @@
 	else
 		var/obj/item/bodypart/new_limb = new path(augmented)
 		var/obj/item/bodypart/old_limb = augmented.get_bodypart(new_limb.body_zone)
+
+		if(supports_digitigrade == TRUE && old_limb.limb_id == BODYPART_ID_DIGITIGRADE && istype(new_limb, /obj/item/bodypart/leg))
+			var/obj/item/bodypart/leg/new_leg = new_limb
+			var/obj/item/bodypart/new_limb_digi = new new_leg.digitigrade_type(augmented)
+			qdel(new_limb)
+			new_limb = new_limb_digi
+
 		if(uses_robotic_styles && prefs.augment_limb_styles[slot])
 			var/datum/robotic_style/chosen_style = GLOB.robotic_styles_list[prefs.augment_limb_styles[slot]] // Shit's fucked. Start testing on spawn?
 			new_limb.current_style = prefs.augment_limb_styles[slot]
@@ -56,10 +63,6 @@
 				new_limb.set_icon_static(chosen_style.icon)
 			else
 				new_limb.set_icon_greyscale(chosen_style.icon)
-		if(supports_digitigrade == TRUE && old_limb.limb_id == BODYPART_ID_DIGITIGRADE)
-			new_limb.limb_id = BODYPART_ID_DIGITIGRADE
-			new_limb.base_limb_id = BODYPART_ID_DIGITIGRADE
-			new_limb.bodyshape = old_limb.bodyshape
 
 		new_limb.replace_limb(augmented)
 		qdel(old_limb)
