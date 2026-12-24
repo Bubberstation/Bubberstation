@@ -1467,6 +1467,61 @@
 		if(aux_zone)
 			aux.color = "[draw_color]"
 
+	// SKYRAT EDIT ADDITION BEGIN - MARKINGS CODE
+	var/override_color
+	var/atom/offset_spokesman = owner || src
+	if(is_husked)
+		override_color = "#888888"
+	if(!(bodypart_flags & BODYPART_PSEUDOPART) && (!(bodyshape & BODYSHAPE_TAUR)) && !isnull(owner))
+		for(var/key in markings)
+			var/datum/body_marking/body_marking = GLOB.body_markings[key]
+			if(!body_marking)
+				continue
+
+			var/render_limb_string = limb_id == "digitigrade" ? ("digitigrade_1_" + body_zone) : body_zone // I am not sure why there are _1 and _2 versions of digi, so, it's staying like this.
+
+			var/gender_modifier = ""
+			if(body_zone == BODY_ZONE_CHEST)
+				if(body_marking.gendered)
+					gender_modifier = is_dimorphic ? "_[limb_gender]" : "_m"
+
+			var/mutable_appearance/accessory_overlay
+			var/mutable_appearance/emissive
+			accessory_overlay = mutable_appearance(body_marking.icon, "[body_marking.icon_state]_[render_limb_string][gender_modifier]", -BODYPARTS_LAYER)
+			accessory_overlay.alpha = markings_alpha
+			if(markings[key][2])
+				emissive = emissive_appearance(accessory_overlay.icon, accessory_overlay.icon_state, offset_spokesman, layer = accessory_overlay.layer)
+			if(override_color)
+				accessory_overlay.color = override_color
+			else
+				accessory_overlay.color = markings[key][1]
+			.[accessory_overlay] = LIMB_OVERLAY_TEXTURED
+			if(emissive)
+				.[emissive] = LIMB_OVERLAY_META
+
+		if(aux_zone)
+			for(var/key in aux_zone_markings)
+				var/datum/body_marking/body_marking = GLOB.body_markings[key]
+				if(!body_marking) // Edge case prevention.
+					continue
+
+				var/render_limb_string = aux_zone
+
+				var/mutable_appearance/emissive
+				var/mutable_appearance/accessory_overlay
+				accessory_overlay = mutable_appearance(body_marking.icon, "[body_marking.icon_state]_[render_limb_string]", -aux_layer)
+				accessory_overlay.alpha = markings_alpha
+				if(aux_zone_markings[key][2])
+					emissive = emissive_appearance(accessory_overlay.icon, accessory_overlay.icon_state, offset_spokesman, layer = accessory_overlay.layer)
+				if(override_color)
+					accessory_overlay.color = override_color
+				else
+					accessory_overlay.color = aux_zone_markings[key][1]
+				.[accessory_overlay] = LIMB_OVERLAY_TEXTURED
+				if(emissive)
+					.[emissive] = LIMB_OVERLAY_META
+	// SKYRAT EDIT END - MARKINGS CODE END
+
 	// No need to handle leg layering if dropped, we only face south anyways
 	if(!dropped)
 		// Legs are a bit goofy in regards to layering, and we will need two images instead of one to fix that
