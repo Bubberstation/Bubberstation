@@ -44,3 +44,6 @@
 	initial_gas_mix = ICEMOON_DEFAULT_ATMOS
 	planetary_atmos = TRUE
 	temperature = ICEBOX_MIN_TEMPERATURE
+
+/turf/open/floor/plating/reinforced/icebox/darkfull
+	icon_state = "darkfull"

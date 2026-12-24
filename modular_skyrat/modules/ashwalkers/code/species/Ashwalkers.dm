@@ -71,35 +71,31 @@
 	current_stage++
 	// since we went up a stage, we need to update the evo_time for the next comparison
 	evo_time = world.time
-	var/datum/species/species_target = human_target.dna.species
 	switch(current_stage)
 		if(1)
 			ADD_TRAIT(human_target, TRAIT_ASHSTORM_IMMUNE, REF(src))
 			to_chat(human_target, span_notice("The biting wind seems to sting less..."))
 		if(2)
-			species_target.damage_modifier += 10
-			to_chat(human_target, span_notice("Your body seems to be sturdier..."))
-		if(3)
 			var/obj/item/bodypart/arm/left/left_arm = human_target.get_bodypart(BODY_ZONE_L_ARM)
 			if(left_arm)
-				left_arm.unarmed_damage_low += 5
-				left_arm.unarmed_damage_high += 5
+				left_arm.unarmed_damage_low += 15
+				left_arm.unarmed_damage_high += 15
 
 			var/obj/item/bodypart/arm/right/right_arm = human_target.get_bodypart(BODY_ZONE_R_ARM)
 			if(right_arm)
-				right_arm.unarmed_damage_low += 5
-				right_arm.unarmed_damage_high += 5
+				right_arm.unarmed_damage_low += 15
+				right_arm.unarmed_damage_high += 15
 
 			to_chat(human_target, span_notice("Your arms seem denser..."))
-		if(4)
+		if(3)
 			ADD_TRAIT(human_target, TRAIT_LAVA_IMMUNE, REF(src))
 			to_chat(human_target, span_notice("Your body feels hotter..."))
-		if(5)
+		if(4)
 			var/datum/action/cooldown/mob_cooldown/fire_breath/granted_action
 			granted_action = new(human_target)
 			granted_action.Grant(human_target)
 			to_chat(human_target, span_notice("Your throat feels larger..."))
-		if(6 to INFINITY)
+		if(5 to INFINITY)
 			to_chat(human_target, span_warning("You have already reached the pinnacle of your current body!"))
 
 
