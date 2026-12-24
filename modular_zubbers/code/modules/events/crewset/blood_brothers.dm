@@ -9,7 +9,7 @@
 	base_antags = 2
 	maximum_antags = 3 // Teams of 3 brothers are the highest
 
-	weight = 6
+	weight = 10
 	min_players = 4
 	tags = list(TAG_CREW_ANTAG)
 
