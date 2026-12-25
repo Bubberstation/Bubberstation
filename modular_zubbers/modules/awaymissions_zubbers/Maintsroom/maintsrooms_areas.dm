@@ -33,6 +33,14 @@
 	mood_bonus = 1
 	mood_message = "Things are far calmer here."
 
+/area/awaymission/caves/maintsroom/deeper/biome4
+	name = "Empty nothing"
+	icon_state = "awaycontent7"
+	ambience_index = AMBIENCE_GENERIC
+	sound_environment = SOUND_ENVIRONMENT_NONE
+	mood_bonus = 1
+	mood_message = "Things are far calmer here."
+
 /area/awaymission/caves/maintsroom/gaming_spatial
 	name = "Gamer den"
 	icon_state = "awaycontent8"
