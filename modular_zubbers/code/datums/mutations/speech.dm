@@ -14,7 +14,16 @@
 		"ni" = "nyi",
 		"no" = "nyo",
 		"nu" = "nyu"
-	)
+		"th" = "f",
+		"R" = "W",
+		"L" = "W",
+		"NA" = "NYA",
+		"NE" = "NYE",
+		"NI" = "NYE",
+		"NO" = "NYO",
+		"NU" = "NYU",
+		"TH" = "F",
+		)
 
 /datum/mutation/uwu/New(datum/mutation/copymut)
 	. = ..()
