@@ -13,8 +13,8 @@
 		"ne" = "nye",
 		"ni" = "nyi",
 		"no" = "nyo",
-		"nu" = "nyu"
-		"th" = "f",
+		"nu" = "nyu",
+		"thank" = "fank",
 		"R" = "W",
 		"L" = "W",
 		"NA" = "NYA",
@@ -22,7 +22,7 @@
 		"NI" = "NYE",
 		"NO" = "NYO",
 		"NU" = "NYU",
-		"TH" = "F",
+		"THANK" = "FANK"
 		)
 
 /datum/mutation/uwu/New(datum/mutation/copymut)
