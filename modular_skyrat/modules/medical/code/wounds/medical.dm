@@ -7,6 +7,11 @@
 	var/gauze_prefix = "gauze"
 	/// If it is at all possible for us to splint a limb.
 	var/can_splint = TRUE
+	var/mob/living/carbon/this_one
+
+/obj/item/stack/medical/wrap/Destroy()
+	. = ..()
+	astype(this_one, /mob/living/carbon)?.update_bandage_overlays()
 
 /obj/item/stack/medical/wrap/on_gauze_limb(mob/user, mob/living/patient, obj/item/bodypart/limb)
 	. = ..()
@@ -15,6 +20,7 @@
 /obj/item/stack/medical/wrap/update_wounds(datum/source, obj/item/bodypart/limb)
 	. = ..()
 	var/mob/living/carbon/previously_gauzed = limb.owner
+	this_one = previously_gauzed
 	if(!QDELETED(previously_gauzed))
 		previously_gauzed.update_bandage_overlays()
 
