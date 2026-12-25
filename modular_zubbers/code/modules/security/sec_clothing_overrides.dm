@@ -592,7 +592,7 @@
 
 /obj/item/clothing/shoes/jackboots/sec/Initialize(mapload)
 	. = ..()
-	AddComponent(/datum/component/squeak, list('modular_skyrat/master_files/sound/effects/footstep1.ogg' = 1, 'modular_skyrat/master_files/sound/effects/footstep2.ogg' = 1, 'modular_skyrat/master_files/sound/effects/footstep3.ogg' = 1), 100)
+	AddComponent(/datum/component/shoe_footstep, list('modular_skyrat/master_files/sound/effects/footstep1.ogg' = 1, 'modular_skyrat/master_files/sound/effects/footstep2.ogg' = 1, 'modular_skyrat/master_files/sound/effects/footstep3.ogg' = 1), 100)
 
 /*
 *	A bunch of re-overrides so that admins can keep using some redsec stuff; not all of them have this though!
