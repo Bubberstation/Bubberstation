@@ -15,6 +15,11 @@
 /datum/species/synthetic/holosynth
 	name = "Holosynth"
 	id = SPECIES_HOLOSYNTH
+	// The synthetic parent's temperature modifiers do not apply here: holosynths are
+	// already immune to heat and cold through their inherent traits. Leaving the parent
+	// values would also make the preference UI derive bogus Heat/Cold Vulnerability perks.
+	heatmod = 1
+	coldmod = 1
 	inherent_traits = list(
 		TRAIT_MUTANT_COLORS,
 		TRAIT_CAN_STRIP,

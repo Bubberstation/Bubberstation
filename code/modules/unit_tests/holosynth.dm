@@ -14,6 +14,12 @@
 	var/datum/species/synthetic/holosynth/species = holo.dna.species
 	TEST_ASSERT(istype(species), "Species datum is not a holosynth")
 	TEST_ASSERT(length(species.get_default_mutant_bodyparts()), "Holosynth has no default mutant bodyparts")
+	var/list/species_perks = species.get_species_perks()
+	var/list/negative_perk_names = list()
+	for(var/list/perk as anything in species_perks[SPECIES_NEGATIVE_PERK])
+		negative_perk_names += perk[SPECIES_PERK_NAME]
+	TEST_ASSERT(!("Heat Vulnerability" in negative_perk_names), "Holosynth should not advertise Heat Vulnerability")
+	TEST_ASSERT(!("Cold Vulnerability" in negative_perk_names), "Holosynth should not advertise Cold Vulnerability")
 
 	holo.remove_filter("HOLO: Color and Transparent")
 	var/datum/preference/color/mutant/holosynth_color/color_pref = GLOB.preference_entries[/datum/preference/color/mutant/holosynth_color]
