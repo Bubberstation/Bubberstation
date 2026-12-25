@@ -272,7 +272,7 @@
 
 /obj/effect/abstract/holo_scanline
 	name = "holosynth scanline effect"
-	icon = 'modular_zubbers/modules/holosynth/icons/scanline_mask.dmi'
+	icon = 'modular_zubbers/icons/effects/scanline_mask.dmi'
 	icon_state = "scanline"
 	appearance_flags = parent_type::appearance_flags | RESET_TRANSFORM
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT

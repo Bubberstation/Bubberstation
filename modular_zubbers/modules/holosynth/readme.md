@@ -61,7 +61,7 @@ Holosynths are synthetic humanoids made of semi-solid soft light. A holosynth is
 - `modular_zubbers/modules/holosynth/code/holopassthrough.dm` - glass phasing
 - `modular_zubbers/modules/holosynth/code/holosynth_passtable.dm` - table phasing
 - `modular_zubbers/modules/holosynth/code/holoray_trail.dm` - pen-to-mob ray
-- `modular_zubbers/modules/holosynth/icons/` - pen and scanline mask sprites
+- `modular_zubbers/icons/obj/holosynth_pen.dmi` and `modular_zubbers/icons/effects/scanline_mask.dmi` - pen and scanline mask sprites
 - `tgui/packages/tgui/interfaces/PreferencesMenu/preferences/features/character_preferences/bubbers/holosynth.tsx`
 - `code/modules/unit_tests/holosynth.dm` - smoke test for species setup, traits, prefs, pens and component cleanup
 

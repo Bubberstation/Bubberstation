@@ -12,8 +12,8 @@
 	name = "holosynth projector-magnet combo"
 	desc = "A complex mechanism that both projects the form of a hologram and manipulates its aerogel canvas. \
 		Miraculously, it also doubles as a pen."
-	icon = 'modular_zubbers/modules/holosynth/icons/holosynth_pen.dmi'
-	worn_icon = 'modular_zubbers/modules/holosynth/icons/holosynth_pen.dmi'
+	icon = 'modular_zubbers/icons/obj/holosynth_pen.dmi'
+	worn_icon = 'modular_zubbers/icons/obj/holosynth_pen.dmi'
 	icon_state = "holopen"
 	worn_icon_state = "w_holopen"
 	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_EARS
