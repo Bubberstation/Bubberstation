@@ -11,6 +11,7 @@ GLOBAL_LIST_EMPTY(all_vampires)
 	hud_icon = 'modular_zubbers/icons/mob/huds/vampire.dmi'
 	antag_hud_name = "vampire"
 	preview_outfit = /datum/outfit/vampire_outfit
+	desensitized_modifier = DESENSITIZED_THRESHOLD
 
 	hijack_speed = 0
 
@@ -65,6 +66,10 @@ GLOBAL_LIST_EMPTY(all_vampires)
 
 	/// Vassals under my control. Periodically remove the dead ones.
 	var/list/datum/antagonist/vassal/vassals = list()
+	/// The one vassal we've marked as our favorite, if any. It's also in `vassals`.
+	var/datum/antagonist/vassal/favorite_vassal
+	/// The vampire we hold in thrall, if any. Never more than one.
+	var/list/datum/antagonist/vampire_thrall/thralls = list()
 	/// Minds that already earned us a free rank from being bonded, so freeing and re-bonding one can't farm levels.
 	var/list/datum/weakref/ranked_vassal_minds = list()
 
@@ -100,6 +105,9 @@ GLOBAL_LIST_EMPTY(all_vampires)
 	var/atom/movable/screen/vampire/rank_counter/vamprank_display
 	/// Vampire humanity display HUD
 	var/atom/movable/screen/vampire/humanity_counter/humanity_display
+
+	/// The arrow each vassal and thrall sees pointing back at us. Key = their antag datum.
+	var/list/follower_arrows = list()
 
 	/// List of limbs we've applied modifications to.
 	var/list/affected_limbs = list(
@@ -182,11 +190,12 @@ GLOBAL_LIST_EMPTY(all_vampires)
 /datum/antagonist/vampire/apply_innate_effects(mob/living/mob_override)
 	. = ..()
 	var/mob/living/current_mob = mob_override || owner.current
-	RegisterSignals(current_mob, list(COMSIG_MOB_LOGIN, COMSIG_MOVABLE_Z_CHANGED), PROC_REF(on_login))
 	RegisterSignal(current_mob, COMSIG_LIVING_LIFE, PROC_REF(life_tick))
 	RegisterSignal(current_mob, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
+	RegisterSignal(current_mob, COMSIG_MOB_EXAMINING, PROC_REF(on_examining))
 	RegisterSignal(current_mob, COMSIG_ATOM_EXPOSE_REAGENTS, PROC_REF(after_expose_reagents))
 	RegisterSignal(current_mob, COMSIG_LIVING_DEATH, PROC_REF(on_death))
+	RegisterSignal(current_mob, COMSIG_MOVABLE_MOVED, PROC_REF(on_moved))
 	RegisterSignal(current_mob, COMSIG_HUMAN_ON_HANDLE_BLOOD, PROC_REF(handle_blood))
 	RegisterSignal(current_mob, COMSIG_MOB_UPDATE_SIGHT, PROC_REF(on_update_sight))
 	RegisterSignal(current_mob, COMSIG_SPECIES_GAIN, PROC_REF(on_species_gain))
@@ -216,7 +225,7 @@ GLOBAL_LIST_EMPTY(all_vampires)
 
 	ensure_brain_nonvital(current_mob)
 	setup_limbs(current_mob)
-	setup_tracker(current_mob)
+	refresh_follower_arrows()
 
 	MODIFY_PHYSIOLOGY(current_mob, STAMINA, VAMPIRE_INHERENT_STAMINA_RESIST)
 
@@ -237,12 +246,12 @@ GLOBAL_LIST_EMPTY(all_vampires)
 	. = ..()
 	var/mob/living/current_mob = mob_override || owner.current
 	UnregisterSignal(current_mob, list(
-		COMSIG_MOB_LOGIN,
-		COMSIG_MOVABLE_Z_CHANGED,
 		COMSIG_LIVING_LIFE,
 		COMSIG_ATOM_EXAMINE,
+		COMSIG_MOB_EXAMINING,
 		COMSIG_ATOM_EXPOSE_REAGENTS,
 		COMSIG_LIVING_DEATH,
+		COMSIG_MOVABLE_MOVED,
 		COMSIG_HUMAN_ON_HANDLE_BLOOD,
 		COMSIG_MOB_UPDATE_SIGHT,
 		COMSIG_SPECIES_GAIN,
@@ -258,7 +267,6 @@ GLOBAL_LIST_EMPTY(all_vampires)
 	handle_clown_mutation(current_mob, removing = FALSE)
 
 	cleanup_limbs(current_mob)
-	cleanup_tracker()
 
 	remove_hud_elements(current_mob)
 
@@ -325,20 +333,20 @@ GLOBAL_LIST_EMPTY(all_vampires)
 	if(should_forge_objectives)
 		forge_objectives()
 
+	ADD_TRAIT(owner, TRAIT_VAMPIRE_ALIGNED, REF(src)) // needs to be BEFORE parent call!!!!
 	. = ..()
-	ADD_TRAIT(owner, TRAIT_VAMPIRE_ALIGNED, REF(src))
 
 	var/datum/action/antag_info/info_button = info_button_ref?.resolve()
 	if(info_button)
+		info_button.name = "Vampire Guide"
 		info_button.background_icon = 'modular_zubbers/icons/mob/actions/actions_vampire.dmi'
 		info_button.background_icon_state = "vamp_power_off"
-		info_button.build_all_button_icons(UPDATE_BUTTON_BACKGROUND)
+		info_button.build_all_button_icons(UPDATE_BUTTON_NAME | UPDATE_BUTTON_BACKGROUND)
 
 	RegisterSignal(src, COMSIG_VAMPIRE_TRACK_HUMANITY_GAIN, PROC_REF(on_track_humanity_gain_signal))
-	RegisterSignals(owner, list(COMSIG_ANTAGONIST_GAINED, COMSIG_ANTAGONIST_REMOVED), PROC_REF(on_login))
 
 	for(var/recipe in list(
-		/datum/crafting_recipe/vassalrack,
+		/datum/crafting_recipe/ominous_rack,
 		/datum/crafting_recipe/candelabrum,
 		/datum/crafting_recipe/bloodthrone,
 		/datum/crafting_recipe/meatcoffin,
@@ -359,23 +367,22 @@ GLOBAL_LIST_EMPTY(all_vampires)
 #ifdef VAMPIRE_TESTING
 	var/turf/user_loc = get_turf(owner.current)
 	new /obj/structure/closet/crate/coffin(user_loc)
-	new /obj/structure/vampire/vassalrack(user_loc)
+	new /obj/structure/vampire/ominous_rack(user_loc)
 #endif
 
 /datum/antagonist/vampire/on_removal()
 	REMOVE_TRAIT(owner, TRAIT_VAMPIRE_ALIGNED, REF(src))
-	UnregisterSignal(owner, list(
-		COMSIG_ANTAGONIST_GAINED,
-		COMSIG_ANTAGONIST_REMOVED,
-	))
 
 	for(var/recipe in list(
-		/datum/crafting_recipe/vassalrack,
+		/datum/crafting_recipe/ominous_rack,
 		/datum/crafting_recipe/candelabrum,
 		/datum/crafting_recipe/bloodthrone,
 		/datum/crafting_recipe/meatcoffin,
 	))
 		owner.forget_crafting_recipe(recipe)
+
+	free_all_vassals()
+	owner.remove_antag_datum(/datum/antagonist/vampire_thrall)
 
 	clear_powers_and_stats()
 	GLOB.all_vampires -= src
@@ -408,17 +415,15 @@ GLOBAL_LIST_EMPTY(all_vampires)
 	old_body?.remove_traits(vampire_traits + always_traits, TRAIT_VAMPIRE)
 	new_body.add_traits(vampire_traits + always_traits, TRAIT_VAMPIRE)
 
-	addtimer(CALLBACK(src, TYPE_PROC_REF(/datum/antagonist, add_team_hud), new_body), 0.5 SECONDS, TIMER_OVERRIDE | TIMER_UNIQUE) //i don't trust this to not act weird
-
 /datum/antagonist/vampire/greet()
 	if(silent)
 		return
 	var/fullname = return_full_name()
 	var/list/msg = list()
 
-	msg += span_cult_large("You are a Vampire!\n")
-	msg += span_cult("Open the Vampire Information panel for information about your Powers, Clan, and more. \n\n\
-			You can also click on all of your hud meters for more information about them!")
+	msg += span_cult_large("You are a Vampire!")
+	msg += span_cult("Open the Vampire Guide for details on your clan, powers, and survival.\n\n\
+			Click the HUD meters on the left to inspect your vitae, rank, and humanity.")
 
 	to_chat(owner, boxed_message(msg.Join("\n")))
 	play_stinger()
@@ -428,7 +433,7 @@ GLOBAL_LIST_EMPTY(all_vampires)
 	antag_memory += "Although you were born a mortal, in undeath you earned the name <b>[fullname]</b>.<br>"
 
 /datum/antagonist/vampire/farewell()
-	to_chat(owner.current, span_userdanger("With a snap, your curse has ended. You are no longer a Vampire. You live once more!"))
+	to_chat(owner.current, span_userdanger("The curse breaks. Your heart stirs in your chest; you are no longer a vampire."))
 	// Refill with Blood so they don't instantly die.
 	if(!HAS_TRAIT(owner.current, TRAIT_NOBLOOD))
 		owner.current.set_blood_volume(max(owner.current.blood_volume, BLOOD_VOLUME_NORMAL))
@@ -448,6 +453,7 @@ GLOBAL_LIST_EMPTY(all_vampires)
 	return list(
 		"vassal_count" = count_vassals(),
 		"max_vassals" = max_vampire_vassals(),
+		"favorite_vassal" = favorite_vassal?.owner.name,
 	)
 
 /datum/antagonist/vampire/ui_static_data(mob/user)
@@ -511,6 +517,8 @@ GLOBAL_LIST_EMPTY(all_vampires)
 		for(var/datum/antagonist/vassal/vassal in vassals)
 			vassal_minds += vassal.owner
 		report += printplayerlist(vassal_minds)
+		if(favorite_vassal)
+			report += "[favorite_vassal.owner.name] was their favorite."
 
 	if(objectives_complete)
 		report += span_greentext(span_big("The [name] was successful!"))
@@ -622,39 +630,45 @@ GLOBAL_LIST_EMPTY(all_vampires)
 	if(!(locate(/datum/action/cooldown/vampire/gohome) in powers))
 		grant_power(new /datum/action/cooldown/vampire/gohome)
 
-	to_chat(owner, span_userdanger("You have claimed [claimed] as your place of immortal rest! Your haven is now [vampire_haven_area]."))
+	to_chat(owner, span_cult_bold("You claim \the [claimed] as your place of immortal rest. [vampire_haven_area] is now your haven."))
 	return TRUE
 
 /// Name shown on antag list
 /datum/antagonist/vampire/antag_listing_name()
 	return ..() + return_full_name()
 
-/datum/antagonist/vampire/add_team_hud(mob/target, antag_to_check)
+/datum/antagonist/vampire/add_team_hud(mob/target)
 	antag_hud_name = my_clan?.antag_hud_icon || initial(antag_hud_name)
-
 	QDEL_NULL(team_hud_ref)
-
-	var/datum/atom_hud/alternate_appearance/basic/has_antagonist/hud = target.add_alt_appearance(
-		/datum/atom_hud/alternate_appearance/basic/has_antagonist,
+	team_hud_ref = WEAKREF(target.add_alt_appearance(
+		/datum/atom_hud/alternate_appearance/basic/vampire,
 		"antag_team_hud_[REF(src)]",
 		hud_image_on(target),
-	)
-	team_hud_ref = WEAKREF(hud)
+		src,
+	))
 
-	var/list/mob/living/mob_list = list()
-	for(var/datum/antagonist/antag as anything in GLOB.antagonists)
-		if(!istype(antag, /datum/antagonist/vampire) && !istype(antag, /datum/antagonist/vassal))
-			continue
-		var/mob/living/current = antag.owner?.current
-		if(!QDELETED(current))
-			mob_list |= current
+/// Our mind and our vassals' minds.
+/datum/antagonist/vampire/proc/household_minds() as /list
+	. = list(owner)
+	for(var/datum/antagonist/vassal/vassal as anything in vassals)
+		. += vassal.owner
 
-	for (var/datum/atom_hud/alternate_appearance/basic/has_antagonist/antag_hud as anything in GLOB.has_antagonist_huds)
-		if(!(antag_hud.target in mob_list))
-			continue
-		antag_hud.show_to(target)
-		hud.show_to(antag_hud.target)
-
+/// Whether `viewer` is outside our household, but enslaved to someone in it or on an antag team with them.
+/datum/antagonist/vampire/proc/is_household_ally(mob/viewer)
+	var/datum/mind/viewer_mind = viewer?.mind
+	if(!viewer_mind)
+		return FALSE
+	var/list/datum/mind/household = household_minds()
+	if(viewer_mind in household)
+		return FALSE
+	var/mob/living/viewer_master = viewer_mind.enslaved_to?.resolve()
+	if(viewer_master?.mind in household)
+		return TRUE
+	for(var/datum/antagonist/viewer_antag as anything in viewer_mind.antag_datums)
+		var/datum/team/viewer_team = viewer_antag.get_team()
+		if(viewer_team && length(viewer_team.members & household))
+			return TRUE
+	return FALSE
 
 /**
  * Every vampire has 3 starting objective categories:
@@ -665,10 +679,15 @@ GLOBAL_LIST_EMPTY(all_vampires)
 /datum/antagonist/vampire/forge_objectives()
 	var/datum/objective/vampire/extra_objective
 
-	if(prob(80))
+	if(prob(20))
+		var/datum/objective/vampire/ego/department_vassal/department_objective = new
+		department_objective.owner = owner
+		if(department_objective.pick_department())
+			extra_objective = department_objective
+		else
+			qdel(department_objective)
+	if(!extra_objective)
 		extra_objective = new /datum/objective/vampire/ego/vassals
-	else
-		extra_objective = new /datum/objective/vampire/ego/department_vassal
 
 	extra_objective.owner = owner
 	objectives += extra_objective
@@ -717,7 +736,23 @@ GLOBAL_LIST_EMPTY(all_vampires)
 	var/text = "<img class='icon' src='\ref['modular_zubbers/icons/obj/antags/vampire/vampiric.dmi']?state=vampire'> "
 
 	if(IS_VASSAL(examiner) in vassals)
-		text += span_vampire_master("<EM>This is, [return_full_name()] your Master!</EM>")
+		text += span_vampire_master("<EM>This is [return_full_name()], your Master!</EM>")
+		examine_text += text
+		return
+
+	if(IS_VAMPIRE_THRALL(examiner) in thralls)
+		text += span_vampire_master("<EM>This is [return_full_name()], your regnant!</EM>")
+		examine_text += text
+		return
+
+	var/datum/antagonist/vampire_thrall/own_thrall_datum = IS_VAMPIRE_THRALL(owner.current)
+	if(own_thrall_datum && own_thrall_datum.regnant == IS_VAMPIRE(examiner))
+		text += span_cult("<EM>[return_full_name()], your thrall.</EM>")
+		examine_text += text
+		return
+
+	if(is_household_ally(examiner))
+		text += span_cult("<EM>This is [return_full_name()], whose household you're allied with.</EM>")
 		examine_text += text
 		return
 
@@ -725,8 +760,10 @@ GLOBAL_LIST_EMPTY(all_vampires)
 
 		if(my_clan)
 			text += span_cult("<EM>[return_full_name()], of the [my_clan].</EM>")
+		else if(examiner == owner.current)
+			text += span_cult("<EM>[return_full_name()], yet to claim a clan.</EM>")
 		else
-			text += span_cult("<EM>[return_full_name()], a disgusting caitiff thinblood.</EM>")
+			text += span_cult("<EM>[return_full_name()], a clanless caitiff.</EM>")
 
 		examine_text += text
 
@@ -740,6 +777,14 @@ GLOBAL_LIST_EMPTY(all_vampires)
 	body.set_stamina_loss(min(body.get_stamina_loss(), body.maxHealth - body.crit_threshold - 1))
 	body.remove_status_effect(/datum/status_effect/incapacitating/stamcrit)
 
+/datum/antagonist/vampire/proc/on_examining(mob/source, atom/target, list/examine_strings)
+	SIGNAL_HANDLER
+	if(!isliving(target))
+		return
+	var/mob/living/living_target = target
+	if(!HAS_MIND_TRAIT(living_target, TRAIT_VAMPIRE_ALIGNED) && is_household_ally(living_target))
+		examine_strings += span_cult("<EM>This is an ally of your household.</EM>")
+
 /// Low humanity shows on the skin, unless every body part is covered. Rock bottom shows from across the room.
 /datum/antagonist/vampire/proc/is_deathly_pale(mob/examiner)
 	if(humanity >= VAMPIRE_LOW_HUMANITY || !iscarbon(owner.current))
@@ -749,6 +794,15 @@ GLOBAL_LIST_EMPTY(all_vampires)
 	if((pale_body.get_all_covered_flags() & all_covered) == all_covered)
 		return FALSE
 	return humanity <= VAMPIRE_HUMANITY_MONSTROUS || get_dist(examiner, pale_body) <= 2
+
+/datum/antagonist/vampire/proc/on_moved(datum/source)
+	SIGNAL_HANDLER
+
+	var/mob/living/current = owner?.current
+	if(QDELETED(current))
+		return
+
+	refresh_follower_arrows()
 
 /datum/antagonist/vampire/proc/setup_limbs(mob/living/carbon/target)
 	if(!iscarbon(target))
@@ -813,14 +867,8 @@ GLOBAL_LIST_EMPTY(all_vampires)
 		return NONE
 	var/blood_volume = round(reagents[blood_reagent], 0.1)
 	if(blood_volume > 0)
-		adjust_blood_volume(blood_volume)
+		adjust_vitae(blood_volume)
 	return NONE
-
-/datum/antagonist/vampire/proc/on_login()
-	SIGNAL_HANDLER
-	var/mob/living/current = owner.current
-	if(!QDELETED(current))
-		addtimer(CALLBACK(src, TYPE_PROC_REF(/datum/antagonist, add_team_hud), current), 0.5 SECONDS, TIMER_OVERRIDE | TIMER_UNIQUE) //i don't trust this to not act weird
 
 /datum/antagonist/vampire/proc/on_update_sight(mob/user)
 	SIGNAL_HANDLER

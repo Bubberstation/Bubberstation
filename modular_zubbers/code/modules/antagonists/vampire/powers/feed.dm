@@ -7,22 +7,19 @@
 
 /datum/action/cooldown/vampire/targeted/feed
 	name = "Feed"
-	desc = "Feed blood off of a living creature."
+	desc = "Drain blood from a humanoid or mouse."
 	button_icon_state = "power_feed"
-	power_explanation = "Activate Feed and select a target to start draining their blood.\n\
-		You will begin to entrance them into accepting your advances.\n\
-		The time needed before you start feeding decreases the higher level you are.\n\
-		If you are feeding normally they will forget that they were ever fed off.\n\
-		Mice can be fed off if you are in desperate need of blood.\n\
-		<b>Feeding off of someone while you have them aggressively grabbed while in combat mode, will put them to sleep and make you feed faster</b>. \
-		This is very obvious and the radius in which you can be detected is much larger!\n\
-		<b>IMPORTANT:</b> Should you drain another vampire, you will absorb their power!"
+	power_explanation = "Activate Feed and click someone beside you to drink their blood.\n\
+		Feeding calmly entrances your prey first; when you release them, they forget the bite and who fed on them. It only works on someone who isn't fighting back: not on a target who is knocked down, stunned, or in your grip.\n\
+		In a pinch, you can also feed on mice, though their blood is meager. Blood from other kindred, other vampires' vassals, and changelings still restores your vitae, but does not count toward your next Rank. Your own vassals' blood counts, but only a little at a time: once a vassal's blood is spent, it takes a while before it helps you grow again.\n\
+		<b>Combat Feeding:</b> Aggressively grab someone in combat mode and use Feed to skip the entrance and bite right away. This briefly stuns them, leaves them fully aware of what happened, and is obvious to anyone nearby. It's a short, strong bite: an unrestrained victim shoves you off after you drink a good amount.\n\
+		<b>Diablerie:</b> Draining another vampire dry consumes their soul, granting you two-thirds of their Ranks at a steep cost to your humanity."
 	vampire_power_flags = BP_AM_TOGGLE | BP_AM_STATIC_COOLDOWN
 	vampire_check_flags = BP_CANT_USE_IN_TORPOR | BP_CANT_USE_WHILE_STAKED | BP_CAN_USE_HEARTLESS
 	special_flags = VAMPIRE_DEFAULT_POWER
 	cooldown_time = 1 SECONDS
 	target_range = 1
-	prefire_message = "Select a target."
+	prefire_message = "Select who to feed on."
 	power_activates_immediately = FALSE
 	ranged_mousepointer = 'modular_zubbers/icons/effects/mouse_pointers/vampire_feed.dmi'
 	/// Amount of blood taken, reset after each Feed. Used for logging.
@@ -44,21 +41,23 @@
 	COOLDOWN_DECLARE(release_grace)
 	/// Has the bite actually started, as opposed to still mesmerizing them?
 	var/currently_feeding = FALSE
+	/// Were we frenzied when we started feeding? Frenzied feeds don't give the victim regen.
+	var/started_frenzied = FALSE
 	/// Did we complete the thirster objective this drain?
 	/// We won't give a bad moodlet for dead bodies if so.
 	var/completing_thirster = FALSE
 
 /datum/action/cooldown/vampire/targeted/feed/get_power_explanation_extended()
 	. = list()
-	. += "Activate Feed and select a target to start draining their blood."
-	. += "You will begin to entrance them into accepting your advances. This takes [DisplayTimeText(FEED_MESMERIZE_TIME + get_feed_time())], or [DisplayTimeText(get_feed_time(feeding_on_vassal = TRUE))] on a vassal."
-	. += "The time needed before you start feeding decreases the higher level you are."
-	. += "If you are feeding normally they will forget that they were ever fed off."
-	. += "Mice can be fed off if you are in desperate need of blood."
-	. += "<b>Feeding off of someone while you have them aggressively grabbed while in combat mode, will stun them for [DisplayTimeText(get_combat_stun_time())] and make you feed faster</b>. \
-		This is very obvious and the radius in which you can be detected is much larger!"
+	. += "Activate Feed and click someone beside you to drink their blood."
+	. += "Feeding calmly entrances your prey first, which takes [DisplayTimeText(FEED_MESMERIZE_TIME + get_feed_time())], or [DisplayTimeText(get_feed_time(feeding_on_vassal = TRUE))] on a vassal. When you release them, they forget the bite and who fed on them. It only works on someone who isn't fighting back: not on a target who is knocked down, stunned, or in your grip."
 	if(vampiredatum_power)
-		. += "<b>IMPORTANT:</b> Should you drain another vampire, you will absorb their power!"
+		. += "In a pinch, you can also feed on mice, though their blood is meager. Blood from other kindred, other vampires' vassals, and changelings still restores your vitae, but does not count toward your next Rank. Your own vassals' blood counts, but only a little at a time: once a vassal's blood is spent, it takes a while before it helps you grow again."
+	else
+		. += "In a pinch, you can also feed on mice, though their blood is meager."
+	. += "<b>Combat Feeding:</b> Aggressively grab someone in combat mode and use Feed to skip the entrance and bite right away. This stuns them for [DisplayTimeText(get_combat_stun_time())], leaves them fully aware of what happened, and is obvious to anyone nearby. It's a short, strong bite: an unrestrained victim shoves you off after you drink a good amount."
+	if(vampiredatum_power)
+		. += "<b>Diablerie:</b> Draining another vampire dry consumes their soul, granting you two-thirds of their Ranks at a steep cost to your humanity."
 
 /datum/action/cooldown/vampire/targeted/feed/proc/get_feed_time(feeding_on_vassal = FALSE)
 	var/feed_time = (HAS_TRAIT(owner, TRAIT_FRENZY) ? FEED_FRENZY_TIME : clamp(round(FEED_DEFAULT_TIME / (1.25 * (level_current || 1))), 1, FEED_DEFAULT_TIME)) / 2
@@ -114,11 +113,11 @@
 			return TRUE
 	// Has to be human or a monkey
 	if(!ishuman(target))
-		owner.balloon_alert(owner, "cant feed off!")
+		owner.balloon_alert(owner, "can't feed on that!")
 		return FALSE
 	// Mindless and snobby?
 	if(!target.mind && vampiredatum_power?.my_clan?.blood_drink_type == VAMPIRE_DRINK_SNOBBY && !HAS_TRAIT(owner, TRAIT_FRENZY))
-		owner.balloon_alert(owner, "ew, no!")
+		owner.balloon_alert(owner, "beneath your taste!")
 		return FALSE
 	// Cannot be a curator
 	if(IS_VAMPIRE_HUNTER(target))
@@ -175,14 +174,29 @@
 	currently_feeding = FALSE
 	target_was_dead = feed_target.stat == DEAD
 	target_died = FALSE
+	started_frenzied = HAS_TRAIT(owner, TRAIT_FRENZY)
+
+	if(feed_target.client && vampiredatum_power?.my_clan && !vampiredatum_power.my_clan.blood_counts_toward_rank(feed_target))
+		to_chat(owner, span_warning(vampiredatum_power.my_clan.rank_blood_warning))
+
+	var/datum/antagonist/vassal/our_vassal = get_own_vassal(feed_target)
+	if(our_vassal && !our_vassal.rank_vitae_left && !COOLDOWN_FINISHED(our_vassal, rank_vitae_refill))
+		to_chat(owner, span_warning("[feed_target]'s blood is spent. It will sustain you, but it won't help you grow for another [DisplayTimeText(COOLDOWN_TIMELEFT(our_vassal, rank_vitae_refill), 60)]."))
 
 	if(!living_owner.combat_mode)
 
 		// Don't allow normal feed on vamps. It's too easy and feels unfair.
 		if(IS_VAMPIRE(feed_target))
-			owner.balloon_alert(owner, "too powerful, knock them out and combat feed on them!")
+			owner.balloon_alert(owner, "must combat feed on kindred!")
 			deactivate_power()
 			return
+
+		// shoved, lunged or grabbed mid-fight counts as a fight, so no free calm bite out of it
+		if(!IS_UNCONSCIOUS_OR_CRIT(feed_target) && !IS_VASSAL(feed_target) && !HAS_TRAIT(feed_target, TRAIT_RESTRAINED) && !feed_target.has_status_effect(/datum/status_effect/mesmerized))
+			if(feed_target.body_position != STANDING_UP || feed_target.IsStun() || feed_target.IsKnockdown() || feed_target.IsParalyzed() || (owner.pulling == feed_target && owner.grab_state >= GRAB_AGGRESSIVE))
+				owner.balloon_alert(owner, "they're fighting back, combat feed!")
+				deactivate_power()
+				return
 
 		var/feeding_on_vassal = !!IS_VASSAL(feed_target)
 		if(!feeding_on_vassal) // Vassals don't need all this shit.
@@ -268,12 +282,12 @@
 				animate(feed_target, 0.2 SECONDS, pixel_x = -8)
 
 		owner.visible_message(
-			span_notice("[owner] grabs [feed_target] tightly, biting into [feed_target.p_their()] neck!"),
+			span_notice("[owner] leans close to [feed_target]'s neck..."),
 			span_notice("You slip your fangs into [feed_target]'s neck."),
 			vision_distance = FEED_SILENT_NOTICE_RANGE, ignored_mobs = feed_target
 		)
 
-	else if(owner.pulling == feed_target && owner.grab_state == GRAB_AGGRESSIVE) // COMBAT FEED BELOW HERE!!!!!!!!!!
+	else if(owner.pulling == feed_target && owner.grab_state >= GRAB_AGGRESSIVE) // COMBAT FEED BELOW HERE!!!!!!!!!!
 
 		playsound(living_owner, 'modular_zubbers/sound/effects/vampires/drinkblood1.ogg', 50)
 
@@ -281,13 +295,13 @@
 		feed_target.set_jitter_if_lower(get_combat_stun_time())
 
 		owner.visible_message(
-			span_warning("[owner] closes [owner.p_their()] mouth around [feed_target]'s neck!"),
-			span_warning("You sink your fangs into [feed_target]'s neck."), ignored_mobs = feed_target
+			span_warning("[owner] seizes [feed_target] and sinks [owner.p_their()] fangs into [feed_target.p_their()] neck!"),
+			span_warning("You sink your fangs into [feed_target]'s neck!"), ignored_mobs = feed_target
 		)
 
 		to_chat(feed_target, span_bolddanger("[owner] seizes you with incredible strength, sinking [owner.p_their()] fangs into your neck!"), type = MESSAGE_TYPE_WARNING)
 
-		to_chat(owner, span_announce("* Vampire Tip: Combat feeding does not erase their memories!"))
+		to_chat(owner, span_warning("Combat feeding will not erase [feed_target]'s memory!"))
 
 		currently_feeding = TRUE
 		silent_feed = FALSE
@@ -299,7 +313,7 @@
 		// We check which turf is one step away from our target, in the direction of the angle of the bullet. Christ. We do this twice, for range.
 		var/target_turf = get_step_away(smacked.loc, owner, 2)
 
-		to_chat(owner, span_hypnophrase(span_big("eugh.. garlic...")))
+		to_chat(owner, span_userdanger(span_big("GARLIC! The stench burns your throat!")))
 
 		living_owner.Stun(5 SECONDS)
 		living_owner.set_dizzy_if_lower(1 SECONDS)
@@ -334,9 +348,14 @@
 	if(currently_feeding) // Check if we actually started successfully.
 		owner.add_traits(list(TRAIT_IMMOBILIZED, TRAIT_MUTE, TRAIT_HANDS_BLOCKED), REF(src))
 		feed_target.add_traits(list(TRAIT_IMMOBILIZED, TRAIT_MUTE, TRAIT_HANDS_BLOCKED), REF(src))
+		feed_target.remove_status_effect(/datum/status_effect/feed_regen)
 
 		// Normally removed traits are done. Now we give the victim a lil something to remember us by.
 		feed_target.apply_status_effect(/datum/status_effect/feed_marked)
+
+		if(vampiredatum_power && feed_target.mind?.has_antag_datum(/datum/antagonist/changeling))
+			to_chat(owner, span_warning("Something is wrong with [feed_target]'s blood: it tastes foul and false. It will sustain you, but it will not count toward your next Rank."))
+			owner.balloon_alert(owner, "false blood! no rank progress!")
 	else
 		owner.balloon_alert(owner, "combat feed requires aggressive grab!")
 		deactivate_power()
@@ -405,7 +424,9 @@
 		return
 
 	// Mood events
-	if(vampiredatum_power?.my_clan?.blood_drink_type == VAMPIRE_DRINK_SNOBBY && !feed_target.mind) // Snobby
+	if(feed_target.mind?.has_antag_datum(/datum/antagonist/changeling))
+		user.add_mood_event("drankblood", /datum/mood_event/drankblood_false)
+	else if(vampiredatum_power?.my_clan?.blood_drink_type == VAMPIRE_DRINK_SNOBBY && !feed_target.mind) // Snobby
 		user.add_mood_event("drankblood", /datum/mood_event/drankblood_bad)
 	else if(feed_target.stat == DEAD) // Dead
 		user.add_mood_event("drankblood", /datum/mood_event/drankblood_dead)
@@ -414,21 +435,21 @@
 
 	// Alert the vampire to the target's blood level
 	if(feed_target.get_blood_volume() <= BLOOD_VOLUME_BAD && warning_target_bloodvol > BLOOD_VOLUME_BAD)
-		owner.balloon_alert(owner, "your victim's blood is fatally low!")
+		owner.balloon_alert(owner, "victim's blood is fatally low!")
 		feed_fatal = TRUE
 	else if(feed_target.get_blood_volume() <= BLOOD_VOLUME_OKAY && warning_target_bloodvol > BLOOD_VOLUME_OKAY)
-		owner.balloon_alert(owner, "your victim's blood is dangerously low.")
+		owner.balloon_alert(owner, "victim's blood is dangerously low!")
 	else if(feed_target.get_blood_volume() <= BLOOD_VOLUME_SAFE && warning_target_bloodvol > BLOOD_VOLUME_SAFE)
-		owner.balloon_alert(owner, "your victim's blood is at an unsafe level.")
+		owner.balloon_alert(owner, "victim's blood is getting low!")
 	warning_target_bloodvol = feed_target.get_blood_volume()
 
 	// Check if full on blood
 	if(vampiredatum_power)
 		if(vampiredatum_power.current_vitae >= vampiredatum_power.max_vitae)
-			if(IS_VAMPIRE(feed_target))
-				owner.balloon_alert(owner, "we are full on blood, but we can continue feeding to absorb [feed_target.p_their()] power!")
+			if(IS_VAMPIRE(feed_target) && !is_own_thrall(feed_target))
+				owner.balloon_alert(owner, "you're full, keep drinking to diablerize!")
 			else
-				owner.balloon_alert(owner, "we are full on blood!")
+				owner.balloon_alert(owner, "you're full on blood!")
 	else if(max_blood_reached(feed_target))
 		owner.balloon_alert(owner, "full on blood!")
 		power_activated_sucessfully()
@@ -447,6 +468,10 @@
 
 	var/datum/antagonist/vampire/target_vampire = IS_VAMPIRE(feed_target)
 	if(target_vampire && target_vampire.current_vitae <= 50)
+		if(is_own_thrall(feed_target))
+			owner.balloon_alert(owner, "you can't diablerize your own thrall!")
+			power_activated_sucessfully()
+			return
 		if(vampiredatum_power)
 			diablerie(feed_target)
 		power_activated_sucessfully()
@@ -455,6 +480,14 @@
 	// Play heartbeat sound effect to vampire and target
 	owner.playsound_local(null, 'sound/effects/singlebeat.ogg', 40, TRUE)
 	feed_target.playsound_local(null, 'sound/effects/singlebeat.ogg', 40, TRUE)
+
+/datum/action/cooldown/vampire/targeted/feed/proc/is_own_thrall(mob/living/target)
+	var/datum/antagonist/vampire_thrall/thrall = IS_VAMPIRE_THRALL(target)
+	return thrall && thrall.regnant == vampiredatum_power
+
+/datum/action/cooldown/vampire/targeted/feed/proc/get_own_vassal(mob/living/target)
+	var/datum/antagonist/vassal/vassal = IS_VASSAL(target)
+	return vassal?.master == vampiredatum_power ? vassal : null
 
 /// We assume the target is a vampire.
 /datum/action/cooldown/vampire/targeted/feed/proc/diablerie(mob/living/poor_sap)
@@ -484,20 +517,23 @@
 			animate(owner, 0.2 SECONDS, pixel_x = owner.base_pixel_x, pixel_y = owner.base_pixel_y)
 			animate(feed_target, 0.2 SECONDS, pixel_x = feed_target.base_pixel_x, pixel_y = feed_target.base_pixel_y)
 
+			if(!started_frenzied && !HAS_TRAIT(owner, TRAIT_FRENZY))
+				feed_target.apply_status_effect(/datum/status_effect/feed_regen)
+
 			log_combat(owner, feed_target, "fed on blood [silent_feed ? "silently" : "aggressively"]", addition = "(and took [blood_taken] blood)")
 
 			to_chat(owner, span_notice("You slowly release [feed_target]."))
 
 			if(feed_target.stat != DEAD && silent_feed)
-				to_chat(owner, span_notice("<i>[feed_target.p_They()] look[feed_target.p_s()] dazed, and will not remember this.</i>"), type = MESSAGE_TYPE_INFO)
 				if(!IS_VASSAL(feed_target))
+					to_chat(owner, span_notice("<i>[feed_target.p_They()] look[feed_target.p_s()] dazed, and will not remember this.</i>"), type = MESSAGE_TYPE_INFO)
 					to_chat(feed_target, span_awe(span_reallybig("You wake from your trance. Everything is so... hazy... You don't remember the last few moments...")), type = MESSAGE_TYPE_INFO)
 					to_chat(feed_target, span_warning(" * You do not remember that you have been fed on, the identity of the person who just fed on you, or the fact that they are a vampire."), type = MESSAGE_TYPE_INFO)
 					to_chat(feed_target, span_notice(" * If you already knew this person was a vampire from before your current encounter with them, however, you retain memory of that."), type = MESSAGE_TYPE_INFO)
 				else
 					to_chat(feed_target, span_awe(span_reallybig("You wake from your trance. Everything is so... hazy...")), type = MESSAGE_TYPE_INFO)
 				if(feed_target.get_blood_volume() >= BLOOD_VOLUME_OKAY)
-					to_chat(feed_target, span_announce("You feel dizzy, but it will probably pass by itself!"), type = MESSAGE_TYPE_INFO)
+					to_chat(feed_target, span_notice("You feel dizzy, though it will probably pass on its own."), type = MESSAGE_TYPE_INFO)
 
 			if(!completing_thirster)
 				if(feed_target.stat == DEAD)
@@ -509,27 +545,11 @@
 					to_chat(owner, span_userdanger("No way will [feed_target.p_they()] survive that..."))
 					vampiredatum_power?.adjust_humanity(-1)
 
-/*
-		if(iscarbon(feed_target))
-			var/mob/living/carbon/carbon_target = feed_target
-			// More/less humanity adds/deducts bleedy.
-			switch(vampiredatum_power.humanity)
-				if(0 to 2)
-					carbon_target.bleed(BLEED_CRITICAL)
-				if(3 to 4)
-					carbon_target.bleed(BLEED_DEEP_WOUND)
-				if(5 to 6)
-					carbon_target.bleed(BLEED_CUT)
-				if(7 to 8)
-					carbon_target.bleed(BLEED_SURFACE)
-				if(9 to 10)
-					carbon_target.bleed(BLEED_SCRATCH)
-*/
-
 	currently_feeding = FALSE
 	feed_fatal = FALSE
 	target_was_dead = FALSE
 	target_died = FALSE
+	started_frenzied = FALSE
 	completing_thirster = FALSE
 
 	target_ref = null
@@ -545,18 +565,14 @@
 	if(feed_fatal)
 		feed_amount *= 1.5
 
-	// But, if we are in combat we want to get them some time to react.
-	if(!silent_feed)
-		feed_amount *= 0.3
-
 	var/blood_to_take = min(feed_amount * mult, target.get_blood_volume())
 
 	// Remove target's blood
 	target.adjust_blood_volume(-blood_to_take)
 
 	// Shift body temperature (toward target's temp, by volume taken)
-	// ((vamp_blood_volume * vamp_temp) + (target_blood_volume * target_temp)) / (vamp_blood_volume + blood_to_take)
-	// owner.bodytemperature = ((vampiredatum_power.current_vitae * owner.bodytemperature) + (blood_to_take * target.bodytemperature)) / (vampiredatum_power.current_vitae + blood_to_take)
+	if(blood_to_take > 0)
+		owner.adjust_bodytemperature(blood_to_take * (target.bodytemperature - owner.bodytemperature) / (get_vitae() + blood_to_take))
 
 	// Penalty for dead blood(at least it's still human, right?)
 	if(target.stat == DEAD)
@@ -575,15 +591,22 @@
 	var/vitae_absorbed = blood_to_take * FEED_VITAE_PER_BLOOD
 
 	/// Tracking of the vitae goal
-	if(vampiredatum_power && target.client && !HAS_MIND_TRAIT(target, TRAIT_VAMPIRE_ALIGNED) && !target.mind?.has_antag_datum(/datum/antagonist/changeling))
-		vampiredatum_power.vitae_goal_progress += vitae_absorbed
+	if(vampiredatum_power && target.client && !target.mind?.has_antag_datum(/datum/antagonist/changeling) && (!vampiredatum_power.my_clan || vampiredatum_power.my_clan.blood_counts_toward_rank(target)))
+		var/datum/antagonist/vassal/our_vassal = get_own_vassal(target)
+		if(our_vassal)
+			var/rank_vitae = our_vassal.take_rank_vitae(vitae_absorbed)
+			vampiredatum_power.vitae_goal_progress += rank_vitae
+			if(rank_vitae && !our_vassal.rank_vitae_left)
+				owner.balloon_alert(owner, "[target]'s blood is spent!")
+		else if(!HAS_MIND_TRAIT(target, TRAIT_VAMPIRE_ALIGNED))
+			vampiredatum_power.vitae_goal_progress += vitae_absorbed
 
 	absorb_blood(target, blood_to_take, vitae_absorbed)
 
 	// Diablerie takes vitae directly
 	var/datum/antagonist/vampire/vampire_target = IS_VAMPIRE(target)
 	if(vampire_target)
-		vampire_target.adjust_blood_volume(- (blood_to_take * FEED_VITAE_PER_BLOOD))
+		vampire_target.adjust_vitae(- (blood_to_take * FEED_VITAE_PER_BLOOD))
 
 	// Transfer the target's reagents into the vampire's blood
 	if(target.reagents?.total_volume)
@@ -597,7 +620,7 @@
 	blood_taken += blood_to_take
 
 	// If we are on combat feed, we only want it to take a bit and then stop. Except if they are not conscious or if they're restrained.
-	if(!silent_feed && blood_taken >= 60 && target.stat <= SOFT_CRIT && !HAS_TRAIT(target, TRAIT_RESTRAINED))
+	if(!silent_feed && blood_taken >= 100 && target.stat <= SOFT_CRIT && !HAS_TRAIT(target, TRAIT_RESTRAINED))
 
 		playsound(target, 'sound/items/weapons/cqchit2.ogg', 80)
 
@@ -605,20 +628,20 @@
 			span_warning("[target] struggles, pushing [owner] away!"),
 			span_warning("[target] manages to struggle free from your grip!"), ignored_mobs = target
 		)
+		to_chat(target, span_notice("You shove [owner] off and break free!"))
 
 		var/shove_dir = get_dir(target.loc, owner.loc)
 		var/turf/target_shove_turf = get_step(owner.loc, shove_dir)
 		owner.Move(target_shove_turf, shove_dir)
 
 		target.SetStun(0 SECONDS)
-		living_owner.Stun(1 SECONDS)
 
-		owner.balloon_alert(owner, "struggles free!")
+		owner.balloon_alert(owner, "[target] breaks free!")
 		deactivate_power()
 
 /datum/action/cooldown/vampire/targeted/feed/proc/absorb_blood(mob/living/target, blood_amount, vitae_amount)
 	if(vampiredatum_power)
-		vampiredatum_power.adjust_blood_volume(vitae_amount)
+		vampiredatum_power.adjust_vitae(vitae_amount)
 		return
 	var/mob/living/living_owner = owner
 	if(SEND_SIGNAL(living_owner, COMSIG_MOB_FEED_DRINK, target, blood_amount, blood_taken) & FEED_CANCEL_BLOOD_TRANSFER)
@@ -672,3 +695,27 @@
 	SIGNAL_HANDLER
 	if(isobserver(user) || (get_dist(user, owner) <= 3 && !user.is_nearsighted_currently()))
 		examine_list += span_warning("There are two strange punctures on [owner.p_their()] neck.")
+
+// Status effect given to (still living) mobs after a vampire feeds on them
+/datum/status_effect/feed_regen
+	id = "feed_regen"
+	duration = 1 MINUTES
+	status_type = STATUS_EFFECT_REFRESH
+	alert_type = null
+	processing_speed = STATUS_EFFECT_PRIORITY
+
+/datum/status_effect/feed_regen/on_apply()
+	if(owner.stat == DEAD || HAS_TRAIT(owner, TRAIT_NOBLOOD) || owner.get_blood_volume() > BLOOD_VOLUME_SAFE)
+		return FALSE
+	return TRUE
+
+/datum/status_effect/feed_regen/tick(seconds_between_ticks)
+	if(owner.stat == DEAD || owner.get_blood_volume() > BLOOD_VOLUME_SAFE)
+		qdel(src)
+		return
+	if(IS_UNCONSCIOUS_OR_CRIT(owner) || owner.get_oxy_loss() >= 40)
+		if(owner.health <= owner.crit_threshold)
+			owner.adjust_oxy_loss(-5 * seconds_between_ticks)
+		else
+			owner.adjust_oxy_loss(-2 * seconds_between_ticks)
+	owner.adjust_blood_volume(2 * seconds_between_ticks)

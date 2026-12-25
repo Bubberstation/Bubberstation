@@ -10,11 +10,11 @@
  */
 /datum/action/cooldown/vampire/gohome
 	name = "Vanishing Act"
-	desc = "As dawn aproaches, disperse into mist and return directly to your haven.<br><b>WARNING:</b> You will drop <b>ALL</b> of your possessions if observed by mortals."
+	desc = "Disperse into mist and return instantly to your claimed coffin.<br><b>WARNING:</b> If mortals see you vanish in the light, you will drop <b>ALL</b> of your possessions."
 	button_icon_state = "power_gohome"
-	power_explanation = "Activating Vanishing Act will, after a short delay, teleport you to your Claimed Coffin.\n\
-		Immediately after activating, lights around the user will begin to flicker.\n\
-		Once the user teleports to their coffin, in their place will be a Rat or Bat."
+	power_explanation = "Instantly teleports you inside your claimed coffin, flickering nearby lights and leaving a mouse or bat behind in a puff of smoke.\n\
+		Breaks you free of handcuffs.\n\
+		If you activate it in a lit area with mortal witnesses watching, you drop everything you are wearing and carrying."
 	vampire_power_flags = BP_AM_STATIC_COOLDOWN
 	vitaecost = 100
 	cooldown_time = 5 MINUTES
@@ -27,10 +27,7 @@
 	)
 
 /datum/action/cooldown/vampire/gohome/get_power_explanation_extended()
-	. = list()
-	. += "Activating Vanishing Act will teleport you to your Claimed Coffin."
-	. += "You will drop all of your belongings if a mortal sees you vanish from a lit place."
-	. += "Lights around where you stood will flicker, and in your place will be a Rat or Bat."
+	. = ..()
 	. += "It cannot be used if it would leave you with [vampiredatum_power ? vampiredatum_power.frenzy_threshold : FRENZY_THRESHOLD_ENTER] blood or less, as that would send you into a Frenzy."
 
 /datum/action/cooldown/vampire/gohome/can_use()
@@ -52,7 +49,7 @@
 		return FALSE
 
 	if((vampiredatum_power.current_vitae - vitaecost) <= vampiredatum_power.frenzy_threshold)
-		owner.balloon_alert(owner, "using this would send you into a frenzy!")
+		owner.balloon_alert(owner, "would trigger frenzy!")
 		return FALSE
 
 	if(!isturf(owner.loc))
@@ -73,7 +70,7 @@
 /datum/action/cooldown/vampire/gohome/proc/teleport_to_coffin(mob/living/carbon/user)
 	var/turf/current_turf = get_turf(owner)
 	// If we aren't in the dark, anyone watching us will cause us to drop out stuff
-	if(current_turf.get_lumcount() >= 0.2)
+	if(current_turf && current_turf.get_lumcount() >= 0.2)
 		for(var/mob/living/watcher in oviewers(world.view, get_turf(owner)) - owner)
 			if(vampiredatum_power.is_mortal_witness(watcher))
 				user.unequip_everything()

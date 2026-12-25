@@ -3,13 +3,14 @@
 	discipline_explanation = "Fortitude is a Discipline that grants Kindred unearthly toughness."
 	icon_state = "fortitude"
 
-	// Lists of abilities granted per level
-	level_1 = list(/datum/action/cooldown/vampire/fortitude)
-	level_2 = list(/datum/action/cooldown/vampire/fortitude/two)
-	level_3 = list(/datum/action/cooldown/vampire/fortitude/three)
-	level_4 = list(/datum/action/cooldown/vampire/fortitude/four)
-	level_5 = null
+	level_abilities = alist(
+		1 = list(/datum/action/cooldown/vampire/fortitude),
+		2 = list(/datum/action/cooldown/vampire/fortitude/two),
+		3 = list(/datum/action/cooldown/vampire/fortitude/three),
+		4 = list(/datum/action/cooldown/vampire/fortitude/four),
+	)
 	vassal_power = /datum/action/cooldown/vampire/fortitude
+	favorite_vassal_power = /datum/action/cooldown/vampire/fortitude/two
 
 /**
  *	FORTITUDE
@@ -22,13 +23,13 @@
 
 /datum/action/cooldown/vampire/fortitude
 	name = "Fortitude"
-	desc = "Withstand egregious physical wounds and walk away from attacks that would stun, pierce, and dismember lesser beings."
+	desc = "Harden your flesh against grievous wounds, shrugging off blows that would shatter a mortal."
 	button_icon_state = "power_fortitude"
-	power_explanation = "Grants increasing levels of brute and stamina resistance, as well as various immunities to physical harm.\n\
-						At level 1: Gain pierce resistance.\n\
-						At level 2: Gain push immunity.\n\
-						At level 3: Gain dismember resistance.\n\
-						At level 4: Gain complete stun immunity."
+	power_explanation = "Toggle to gain heavy brute resistance, moderate stamina resistance, and slight burn resistance, all scaling with level.\n\
+		At level 1: immunity to piercing and stakes.\n\
+		At level 2: immunity to shoves.\n\
+		At level 3: immunity to dismemberment.\n\
+		At level 4: complete stun immunity."
 	vampire_power_flags = BP_AM_TOGGLE | BP_AM_COSTLESS_UNCONSCIOUS
 	vampire_check_flags = BP_CANT_USE_IN_TORPOR | BP_CANT_USE_IN_FRENZY | BP_CANT_USE_WHILE_STAKED
 	check_flags = AB_CHECK_PHASED
@@ -57,7 +58,7 @@
 /datum/action/cooldown/vampire/fortitude/three
 	vitaecost = 30
 	constant_vitaecost = 3
-	resistance = 0.4
+	resistance = 0.6
 	pierce = TRUE
 	push = TRUE
 	dismember = TRUE
@@ -65,7 +66,7 @@
 /datum/action/cooldown/vampire/fortitude/four
 	vitaecost = 20
 	constant_vitaecost = 4
-	resistance = 0.3
+	resistance = 0.6
 	pierce = TRUE
 	push = TRUE
 	dismember = TRUE
@@ -76,19 +77,19 @@
 	. += "While active you take [get_resist_percent(resistance)]% less brute damage, [get_resist_percent(get_stamina_resist())]% less stamina damage and [get_resist_percent(get_burn_resist())]% less burn damage."
 	var/list/immunities = list()
 	if(pierce)
-		immunities += "piercing"
+		immunities += "piercing and stakes"
 	if(push)
-		immunities += "being pushed"
+		immunities += "shoves"
 	if(dismember)
 		immunities += "dismemberment"
 	if(stun)
 		immunities += "stuns"
 	if(length(immunities))
 		. += "You are also immune to [english_list(immunities)]."
-	. += "At level 1: Gain pierce resistance."
-	. += "At level 2: Gain push immunity."
-	. += "At level 3: Gain dismember resistance."
-	. += "At level 4: Gain complete stun immunity."
+	. += "At level 1: immunity to piercing and stakes."
+	. += "At level 2: immunity to shoves."
+	. += "At level 3: immunity to dismemberment."
+	. += "At level 4: complete stun immunity."
 
 /datum/action/cooldown/vampire/fortitude/proc/get_resist_percent(damage_mod)
 	return round((1 - damage_mod) * 100)
@@ -103,8 +104,8 @@
 
 /datum/action/cooldown/vampire/fortitude/activate_power()
 	. = ..()
-	owner.balloon_alert(owner, "fortitude turned on.")
-	to_chat(owner, span_notice("Your flesh has become as hard as steel!"))
+	owner.balloon_alert(owner, "fortitude active!")
+	to_chat(owner, span_notice("Your flesh hardens like cold iron!"))
 	owner.playsound_local(null, 'modular_zubbers/sound/effects/vampires/fortitude_on.ogg', 100, FALSE, pressure_affected = FALSE)
 
 	calculated_burn_resist = get_burn_resist()
@@ -137,7 +138,8 @@
 	// Remove Traits & Effects
 	REMOVE_TRAITS_IN(owner, REF(src))
 
-	owner.balloon_alert(owner, "fortitude turned off.")
+	owner.balloon_alert(owner, "fortitude ended!")
+	to_chat(owner, span_notice("Your hardened flesh softens once more."))
 	owner.playsound_local(null, 'modular_zubbers/sound/effects/vampires/fortitude_off.ogg', 100, FALSE, pressure_affected = FALSE)
 
 	return ..()

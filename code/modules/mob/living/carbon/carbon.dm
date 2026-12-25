@@ -205,8 +205,15 @@
 		breakouttime = cuffs.breakouttime
 	if(!cuff_break)
 		visible_message(span_warning("[src] attempts to remove [cuffs]!"))
-		to_chat(src, span_notice("You attempt to remove [cuffs]... (This will take around [DisplayTimeText(breakouttime)] and you need to stand still.)"))
-		if(do_after(src, breakouttime, target = src, timed_action_flags = IGNORE_HELD_ITEM, cog_icon = null, interaction_key = REF(cuffs) ))
+		// BUBBER EDIT CHANGE START - VAMPIRES
+		var/timed_action_flags = IGNORE_HELD_ITEM
+		var/stand_still_text = " and you need to stand still."
+		if(cuffs.breakout_while_moving)
+			timed_action_flags |= IGNORE_USER_LOC_CHANGE
+			stand_still_text = "."
+		to_chat(src, span_notice("You attempt to remove [cuffs]... (This will take around [DisplayTimeText(breakouttime)][stand_still_text])"))
+		if(do_after(src, breakouttime, target = src, timed_action_flags = timed_action_flags, cog_icon = null, interaction_key = REF(cuffs) ))
+		// BUBBER EDIT CHANGE END
 			. = clear_cuffs(cuffs, cuff_break)
 		else
 			to_chat(src, span_warning("You fail to remove [cuffs]!"))

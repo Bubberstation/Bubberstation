@@ -1,54 +1,51 @@
-#define LUNGE_TIME 3 SECONDS
-
 /datum/action/cooldown/vampire/targeted/lunge
 	name = "Predatory Lunge"
-	desc = "Spring at your target to grapple them without warning, or tear the dead's heart out. Attacks from concealment or the rear may even knock them down if strong enough."
+	desc = "Coil and spring at a distant target to grapple them, or rip a corpse open. Ambushing from behind or concealment knocks them flat."
 	button_icon_state = "power_lunge"
-	power_explanation = "Click any player to start spinning wildly and, after a short delay, lunge at them.\n\
-		You cannot lunge if you are already grabbing someone, or are being grabbed.\n\
-		If you lunge from behind or while nearly invisible, you will aggro-grab and knock the target down, scaling with your rank.\n\
-		If used on a dead body, you will tear their organs out.\n\
-		At level 4, you will instantly lunge, but are limited to tackling from only 6 tiles away."
+	power_explanation = "Click someone within 7 tiles to wind up and launch yourself at them.\n\
+		You cannot lunge while pulling anything or while aggressively grabbed.\n\
+		Striking from behind or while nearly invisible knocks the victim down and locks them in an aggressive grab, with knockdown scaling by level. Head-on, you only grab them.\n\
+		Lunging at a corpse rips open its chest.\n\
+		Higher levels lower the blood cost, cut cooldown from level 3 onward, and halve the windup at level 4."
 	vampire_power_flags = NONE
 	vampire_check_flags = BP_CANT_USE_IN_TORPOR | BP_CANT_USE_WHILE_STAKED | BP_CANT_USE_IN_FRENZY
-	vitaecost = 45
+	vitaecost = 60
 	cooldown_time = 10 SECONDS
 	power_activates_immediately = FALSE
 	ranged_mousepointer = 'modular_zubbers/icons/effects/mouse_pointers/vampire_lunge.dmi'
 
-	var/instant = FALSE
+	/// How long we spin before actually lunging. This is the tell, so never make it instant.
+	var/windup = 3 SECONDS
 	var/knockdown_bonus = 1
 
 /datum/action/cooldown/vampire/targeted/lunge/two
-	vitaecost = 60
+	vitaecost = 50
 	cooldown_time = 10 SECONDS
 	knockdown_bonus = 2
 
 /datum/action/cooldown/vampire/targeted/lunge/three
-	vitaecost = 75
+	vitaecost = 40
 	cooldown_time = 8 SECONDS
 	knockdown_bonus = 3
 
 /datum/action/cooldown/vampire/targeted/lunge/four
-	vitaecost = 90
+	vitaecost = 30
 	cooldown_time = 6 SECONDS
 	knockdown_bonus = 4
-	instant = TRUE
+	windup = 1.5 SECONDS
 
 /datum/action/cooldown/vampire/targeted/lunge/get_power_explanation_extended()
 	. = list()
-	if(instant)
-		. += "Click any player to instantly lunge at them."
-	else
-		. += "Click any player to start spinning wildly and, after [DisplayTimeText(LUNGE_TIME)], lunge at them."
-	. += "You cannot lunge if you are already grabbing someone, or are being grabbed."
-	. += "If you lunge from behind or while nearly invisible, you will aggro-grab and knock the target down for [DisplayTimeText(get_knockdown_time())], scaling with your rank."
-	. += "If used on a dead body, you will tear their organs out."
-	if(!instant)
-		. += "At level 4, you will instantly lunge, but are limited to tackling from only 6 tiles away."
+	. += "Click someone within 7 tiles to wind up for [DisplayTimeText(windup)] and launch yourself at them."
+	. += "You cannot lunge while pulling anything or while aggressively grabbed."
+	. += "Striking from behind or while nearly invisible knocks the victim down for [DisplayTimeText(get_knockdown_time())] and locks them in an aggressive grab. Head-on, you only grab them."
+	. += "Lunging at a corpse rips open its chest."
+	. += "Higher levels lower the blood cost, cut cooldown from level 3 onward, and halve the windup at level 4."
+	if(vampiredatum_power?.my_clan?.lunge_leaps)
+		. += "Click an empty spot within 4 tiles instead to leap there, clearing tables on the way, with no windup. You can't leap while restrained, buckled, or lying down."
 
 /datum/action/cooldown/vampire/targeted/lunge/proc/get_knockdown_time()
-	return (1 SECONDS) + knockdown_bonus * 5
+	return 1 SECONDS + knockdown_bonus * 0.5 SECONDS
 
 /datum/action/cooldown/vampire/targeted/lunge/can_use()
 	. = ..()
@@ -59,7 +56,7 @@
 		owner.balloon_alert(owner, "grabbed!")
 		return FALSE
 	if(owner.pulling)
-		owner.balloon_alert(owner, "grabbing someone!")
+		owner.balloon_alert(owner, "hands full!")
 		return FALSE
 	if(datum_flags & DF_ISPROCESSING)
 		owner.balloon_alert(owner, "already lunging!")
@@ -72,9 +69,8 @@
 	if(!.)
 		return FALSE
 
-	// Has to be alive
 	if(!isliving(target_atom))
-		return FALSE
+		return can_leap_to(get_turf(target_atom))
 	// Has to be on a turf
 	if(!isturf(target_atom.loc))
 		return FALSE
@@ -87,24 +83,55 @@
 		owner.balloon_alert(owner, "too far away!")
 		return FALSE
 
+/datum/action/cooldown/vampire/targeted/lunge/proc/can_leap_to(turf/target_turf)
+	if(!vampiredatum_power?.my_clan?.lunge_leaps || !isturf(target_turf) || target_turf == get_turf(owner))
+		return FALSE
+	var/mob/living/carbon/carbon_owner = owner
+	if(HAS_TRAIT(carbon_owner, TRAIT_RESTRAINED) || carbon_owner.legcuffed || carbon_owner.buckled || carbon_owner.body_position == LYING_DOWN)
+		carbon_owner.balloon_alert(carbon_owner, "can't leap like this!")
+		return FALSE
+	if(get_dist(carbon_owner, target_turf) > 4)
+		carbon_owner.balloon_alert(carbon_owner, "too far away!")
+		return FALSE
+	return TRUE
+
+/datum/action/cooldown/vampire/targeted/lunge/proc/leap_to(turf/target_turf)
+	var/mob/living/living_owner = owner
+	// floating so lava and chasms don't eat us mid-leap, same as jump boots
+	ADD_TRAIT(living_owner, TRAIT_MOVE_FLOATING, LEAPING_TRAIT)
+	ADD_TRAIT(living_owner, TRAIT_PASSTABLE, REF(src))
+	if(!living_owner.throw_at(target_turf, get_dist(living_owner, target_turf), 2, living_owner, spin = FALSE, gentle = TRUE, callback = CALLBACK(src, PROC_REF(land), living_owner)))
+		land(living_owner)
+		living_owner.balloon_alert(living_owner, "something stops you!")
+		deactivate_power()
+		return
+	playsound(living_owner, 'sound/effects/stealthoff.ogg', 50, TRUE)
+	living_owner.visible_message(
+		span_warning("[living_owner] bounds through the air!"),
+		span_notice("You bound through the air!"),
+	)
+	power_activated_sucessfully()
+
+/datum/action/cooldown/vampire/targeted/lunge/proc/land(mob/living/leaper)
+	REMOVE_TRAIT(leaper, TRAIT_MOVE_FLOATING, LEAPING_TRAIT)
+	REMOVE_TRAIT(leaper, TRAIT_PASSTABLE, REF(src))
+
 /datum/action/cooldown/vampire/targeted/lunge/fire_targeted_power(atom/target_atom, list/modifiers)
 	. = ..()
-	owner.face_atom(target_atom)
-	if(instant)
-		do_lunge(target_atom)
+	if(!isliving(target_atom))
+		leap_to(get_turf(target_atom))
 		return TRUE
-
+	owner.face_atom(target_atom)
 	prepare_target_lunge(target_atom)
 	return TRUE
 
 ///Starts processing the power and prepares the lunge by spinning, calls lunge at the end of it.
 /datum/action/cooldown/vampire/targeted/lunge/proc/prepare_target_lunge(atom/target_atom)
 	START_PROCESSING(SSprocessing, src)
-	owner.balloon_alert(owner, "lunge started!")
 
 	// Spin
 	owner.spin(8, 1)
-	owner.balloon_alert_to_viewers("spins wildly!", "you spin!")
+	owner.balloon_alert_to_viewers("coils to pounce!", "coiling to lunge...")
 	// Smoke
 	do_smoke(0, owner, owner.loc, smoke_type = /datum/effect_system/fluid_spread/smoke/transparent, effect_type = /obj/effect/particle_effect/fluid/smoke/transparent)
 	//animate them shake
@@ -117,7 +144,7 @@
 		animate(pixel_w = w_offset, pixel_z = z_offset, time = 0.1 SECONDS)
 
 	// Actually lunge now
-	if(!do_after(owner, LUNGE_TIME, timed_action_flags = (IGNORE_USER_LOC_CHANGE|IGNORE_TARGET_LOC_CHANGE), extra_checks = CALLBACK(src, PROC_REF(check_valid_target), target_atom)))
+	if(!do_after(owner, windup, timed_action_flags = (IGNORE_USER_LOC_CHANGE|IGNORE_TARGET_LOC_CHANGE), extra_checks = CALLBACK(src, PROC_REF(check_valid_target), target_atom)))
 		end_target_lunge()
 		return FALSE
 
@@ -155,7 +182,8 @@
 		return
 
 	var/mob/living/user = owner
-	var/mob/living/carbon/target = hit_atom
+	var/mob/living/target = hit_atom
+	var/mob/living/carbon/carbon_target = iscarbon(target) ? target : null
 
 	// Did I slip or get knocked unconscious?
 	if(user.body_position != STANDING_UP || user.incapacitated)
@@ -165,27 +193,29 @@
 		return
 
 	if(IS_VAMPIRE_HUNTER(target) || HAS_TRAIT(target, TRAIT_BRAWLING_KNOCKDOWN_BLOCKED))
-		owner.balloon_alert(owner, "pushed away!")
+		owner.balloon_alert(owner, "knockdown resisted!")
 		target.grabbedby(owner)
 		return
 
 	owner.balloon_alert(owner, "you lunge at [target]!")
 	if(target.stat == DEAD)
+		if(!carbon_target)
+			return
 		playsound(get_turf(target), 'sound/effects/splat.ogg', 40, TRUE)
 		owner.visible_message(
 			span_warning("[owner] tears into [target]'s chest!"),
 			span_warning("You tear into [target]'s chest!"),
 		)
-		var/obj/item/bodypart/chest/chest = target.get_bodypart(BODY_ZONE_CHEST)
+		var/obj/item/bodypart/chest/chest = carbon_target.get_bodypart(BODY_ZONE_CHEST)
 		chest?.dismember()
-	else
-		// Did we knock them down?
-		if(!is_source_facing_target(target, owner) || owner.alpha <= 40)
-			target.Knockdown(get_knockdown_time())
-			target.Paralyze(0.1)
+		return
 
-			target.drop_all_held_items()
-			target.grabbedby(owner)
-			target.grippedby(owner, instant = TRUE)
+	// head-on, they see you coming and you only get a hand on them
+	if(is_source_facing_target(target, owner) && owner.alpha > 40)
+		target.grabbedby(owner)
+		return
 
-#undef LUNGE_TIME
+	target.Knockdown(get_knockdown_time())
+	target.grabbedby(owner)
+	target.grippedby(owner, instant = TRUE)
+

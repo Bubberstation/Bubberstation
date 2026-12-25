@@ -7,7 +7,7 @@
 	if(!.)
 		return
 	var/datum/antagonist/vampire/vampiredatum = IS_VAMPIRE(src)
-	vampiredatum?.adjust_blood_volume(-.)
+	vampiredatum?.adjust_vitae(-.)
 
 /datum/brain_trauma/special/honorbound/check_visible_guilt(mob/living/attacked_mob)
 	. = ..()
@@ -55,7 +55,7 @@
 	var/datum/antagonist/vampire/vampire_datum = IS_VAMPIRE(target)
 	vampire_datum.disable_all_powers(forced = TRUE)
 	// they lose 25% of their current vitae too
-	vampire_datum.adjust_blood_volume(-vampire_datum.current_vitae * 0.25)
+	vampire_datum.adjust_vitae(-vampire_datum.current_vitae * 0.25)
 
 	// ensure they're not buckled to anything, you are NOT escaping this bullshit
 	user.buckled?.unbuckle_mob(user, force = TRUE)
@@ -87,3 +87,15 @@
 	icon = 'modular_zubbers/icons/effects/vampire_64x64.dmi'
 	icon_state = "sanguine_boom"
 	duration = 0.41 SECONDS
+
+// fake vampire rack for maint, it just makes pants lmao
+/obj/structure/destructible/cult/pants_altar/vampire
+	name = "ominous rack"
+	desc = "An iron frame fitted with heavy straps. Whatever it's for, you don't want to find out."
+	icon = 'modular_zubbers/icons/obj/antags/vampire/vamp_obj.dmi'
+	icon_state = "ominous_rack"
+	light_range = 0
+
+/obj/structure/destructible/cult/pants_altar/vampire/update_icon_state()
+	. = ..()
+	icon_state = initial(icon_state)

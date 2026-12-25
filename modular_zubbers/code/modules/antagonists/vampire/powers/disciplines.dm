@@ -7,15 +7,13 @@
 	///Icon for this Discipline
 	var/icon_state = "error"
 
-	// Lists of abilities granted per level. Set to null if unused.
-	var/list/level_1 = null	// Level 1
-	var/list/level_2 = null	// Level 2
-	var/list/level_3 = null	// Level 3
-	var/list/level_4 = null	// Level 4
-	var/list/level_5 = null	// Level 5
+	/// Powers granted at each level, keyed 1 to 5. A level missing from here can't be reached.
+	var/alist/level_abilities
 
 	/// The power a master can teach their vassal on the rack. Null means this one can't be taught.
 	var/datum/action/cooldown/vampire/vassal_power = null
+	/// What a favorite vassal learns instead of `vassal_power`, once we know this discipline at level 2.
+	var/datum/action/cooldown/vampire/favorite_vassal_power = null
 
 	// Backend shit
 	///What level the user has in this Discipline. In case we want to add persistant effects to having a discipline.
@@ -24,6 +22,12 @@
 	var/mob/living/carbon/human/owner
 	/// The owner's vampire datum
 	var/datum/antagonist/vampire/vampiredatum_discipline
+
+/// The power the rack can teach `vassal` from this discipline, if any.
+/datum/discipline/proc/vassal_power_for(datum/antagonist/vassal/vassal)
+	if(vassal.favorite && favorite_vassal_power && level >= 3)
+		return favorite_vassal_power
+	return vassal_power
 
 /datum/discipline/Destroy()
 	vampiredatum_discipline = null
@@ -48,31 +52,13 @@
 	if(what_level == "next")
 		what_level = level + 1
 
-	switch(what_level)
-		if(1)				// 0, null, do not change
-			return null
-		if(2)
-			return level_1
-		if(3)
-			return level_2
-		if(4)
-			return level_3
-		if(5)
-			return level_4
-		if(6)
-			return level_5
-		else
-			return null
+	return level_abilities[what_level - 1]
 
 /// Can't go over 5 even if you define more
-/datum/discipline/proc/level_up()
+/datum/discipline/proc/level_up(datum/antagonist/vampire/vampiredatum)
 	if(level >= 6)	// it's six cuz 1 is null, yadda yadda
 		level = 6
 		return FALSE
 	else
 		level++
 		return TRUE
-
-// For example, extra damage for potence.
-/datum/discipline/proc/apply_discipline_quirks(datum/antagonist/vampire/clan_owner)
-	return

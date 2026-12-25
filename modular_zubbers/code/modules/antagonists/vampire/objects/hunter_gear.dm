@@ -1,6 +1,6 @@
 /obj/item/clothing/suit/armor/vamphunter
 	name = "vampire hunter garb"
-	desc = "This worn outfit saw much use back in the day. Internal reinforcements help protect against bites and scratches."
+	desc = "A weathered longcoat stitched with hidden padding and pockets for stakes, garlic, and scripture. It has seen more than a few long nights."
 	allowed = list(
 		/obj/item/book/bible,
 		/obj/item/book/kindred,
@@ -30,7 +30,7 @@
 
 /obj/item/clothing/head/helmet/vamphunter_hat
 	name = "vampire hunter hat"
-	desc = "This hat saw much use back in the day."
+	desc = "A wide-brimmed leather hat scarred by rain, soot, and worse. Pull it low and keep your eyes out of theirs."
 	icon = 'modular_zubbers/icons/obj/antags/vampire/vamp_obj.dmi'
 	worn_icon = 'modular_zubbers/icons/mob/clothing/vampire_hunter.dmi'
 	icon_state = "monsterhunterhat"
@@ -57,7 +57,7 @@
 
 /obj/item/reagent_containers/cup/glass/bottle/garlic_extract
 	name = "flask of garlic extract"
-	desc = "A flask of concentrated, and sanctified garlic extract. Surely to ward off any vampires trying to bite you. Lucky for you, those don't exist... right?"
+	desc = "A flask of concentrated, sanctified garlic extract, brewed to turn away any vampire bold enough to bite you. Good thing those don't exist... right?"
 	icon = 'icons/obj/drinks/bottles.dmi'
 	icon_state = "holyflask"
 	inhand_icon_state = "holyflask"

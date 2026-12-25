@@ -14,7 +14,7 @@
 /// Modify description to add notice that this is aimed.
 /datum/action/cooldown/vampire/targeted/get_power_desc()
 	. = ..()
-	. += "<br><br><i>Targeted Power</i>"
+	. += "<br><br><i>Targeted Power.</i>"
 	if(target_range)
 		. += "<br><i>Range: [target_range]</i>"
 
@@ -35,7 +35,7 @@
 		return FALSE
 
 	if(prefire_message)
-		to_chat(owner, span_announce(prefire_message))
+		to_chat(owner, span_notice(prefire_message))
 
 	activate_power()
 
@@ -71,10 +71,14 @@
 	// No targeting yourself
 	if(target_atom == owner)
 		return FALSE
+	var/datum/antagonist/vampire_thrall/thrall = IS_VAMPIRE_THRALL(owner)
+	if(thrall?.holds_back_from(target_atom))
+		owner.balloon_alert(owner, "you can't bring yourself to!")
+		return FALSE
 	// Check if in range
 	if(target_range && !(target_atom in view(target_range, owner)))
 		if(target_range > 1)
-			owner.balloon_alert(owner, "out of range.")
+			owner.balloon_alert(owner, "out of range!")
 		return FALSE
 
 	return TRUE

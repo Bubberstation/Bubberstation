@@ -1,8 +1,7 @@
-import { Box, Collapsible, Section, Table } from 'tgui-core/components';
+import { Collapsible, Section, Table } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { sanitizeText } from '../sanitize';
 
 type Data = {
   clans: ClanInfo[];
@@ -22,22 +21,17 @@ export const KindredBook = (props) => {
         <Section title="Vampire Clans">
           <Table mb={2}>
             <Table.Row>
-              Written by generations of Curators, this holds all information we
-              the Curators know about the undead threat that looms the
-              station...
+              Compiled by generations of Curators, these notes hold everything
+              our order knows about the undead hunting the station.
             </Table.Row>
-            <Table.Row>So, what Clan are you interested in?</Table.Row>
+            <Table.Row>Which clan do you wish to consult?</Table.Row>
           </Table>
           <Table>
             <Table.Row>
               {clans.map((clan) => (
                 <Collapsible key={clan.name} title={clan.name}>
-                  <Table.Cell color="label">
-                    <Box
-                      dangerouslySetInnerHTML={{
-                        __html: sanitizeText(clan.desc || ''),
-                      }}
-                    />
+                  <Table.Cell color="label" style={{ whiteSpace: 'pre-wrap' }}>
+                    {clan.desc}
                   </Table.Cell>
                 </Collapsible>
               ))}

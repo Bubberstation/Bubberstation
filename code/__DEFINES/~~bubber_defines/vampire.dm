@@ -19,6 +19,12 @@
 #define DIABLERIE_DIVISOR 1.5
 /// Amount of vitae drunk from another player required to level up.
 #define VITAE_GOAL_STANDARD 250
+/// The most vitae a favorite vassal can hold.
+#define FAVORITE_VASSAL_VITAE_MAX 250
+/// Stamina damage multiplier for a favorite vassal. Vampires get 0.5.
+#define FAVORITE_VASSAL_STAMINA_RESIST 0.85
+/// How much vitae from one of their own vassals counts toward a vampire's next Rank before that vassal's blood is spent for a while.
+#define VASSAL_RANK_VITAE_CAP 125
 
 /// Default amount of damage the vampire's punch/kick damage increases with each level.
 #define VAMPIRE_UNARMED_DMG_INCREASE_ON_RANKUP 0.5
@@ -93,6 +99,8 @@
 
 /// This Power can be used while heartless
 #define BP_CAN_USE_HEARTLESS (1<<3)
+/// This Power CAN be used while silver cuffed
+#define BP_ALLOW_WHILE_SILVER_CUFFED (1<<4)
 
 /// This is a Default Power that all Vampires get.
 #define VAMPIRE_DEFAULT_POWER (1<<1)
@@ -105,8 +113,6 @@
 #define BP_AM_STATIC_COOLDOWN (1<<2)
 /// This Power doesn't cost bloot to run while unconscious
 #define BP_AM_COSTLESS_UNCONSCIOUS (1<<3)
-/// This Power has a cooldown that is more dynamic than a typical power
-#define BP_AM_VERY_DYNAMIC_COOLDOWN (1<<4)
 
 ///Called when a Vampire reaches Final Death.
 #define COMSIG_VAMPIRE_FINAL_DEATH "vampire_final_death"
@@ -150,6 +156,10 @@
 /// The user is "vampire aligned" - i.e a vampire or vassal.
 /// Basically just check for `HAS_MIND_TRAIT(user, TRAIT_VAMPIRE_ALIGNED)` instead of `IS_VAMPIRE(user) || IS_VASSAL(user)`
 #define TRAIT_VAMPIRE_ALIGNED "vampire_aligned"
+/// Entrancement works on this vampire-aligned mob, and it and Mesmerize last twice as long, unless the caster is in their household.
+#define TRAIT_VAMPIRE_OBEDIENT "vampire_obedient"
+/// Whoever this mob is grabbing has a harder time breaking free (Potence).
+#define TRAIT_VAMPIRE_GRIP "vampire_grip"
 
 // Trait sources
 /// Source trait for all vampire traits
@@ -162,7 +172,7 @@
 #define LANGUAGE_VASSAL "vassal"
 #define CAT_VAMPIRE "Vampire"
 #define DOAFTER_SOURCE_ARCHIVE_OF_THE_KINDRED "doafter_archive_of_the_kindred"
-#define DOAFTER_SOURCE_PERSUASION_RACK "doafter_persuasion_rack"
+#define DOAFTER_SOURCE_OMINOUS_RACK "doafter_ominous_rack"
 #define LOG_CATEGORY_UPLINK_VAMPIRE "uplink-vampire"
 #define POLL_IGNORE_VASSAL "vassal"
 
@@ -174,6 +184,7 @@
 #define IS_VAMPIRE(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/vampire))
 /// Checks if the given mob is a vassal
 #define IS_VASSAL(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/vassal))
+#define IS_VAMPIRE_THRALL(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/vampire_thrall))
 #define IS_CURATOR(mob) istype(mob?.mind?.assigned_role, /datum/job/curator)
 ///Whether a mob is a Monster Hunter
 #define IS_MONSTERHUNTER(mob) (FALSE)

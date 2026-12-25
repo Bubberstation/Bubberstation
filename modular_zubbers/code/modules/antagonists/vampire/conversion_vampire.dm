@@ -19,11 +19,11 @@
 	var/mob/living/living_vampire = owner.current
 
 	if(!my_clan)
-		living_vampire.balloon_alert(living_vampire, "enter a clan first.")
+		living_vampire.balloon_alert(living_vampire, "join a clan first!")
 		return FALSE
 
 	if(count_vassals() >= max_vampire_vassals())
-		living_vampire.balloon_alert(living_vampire, "too many vassals.")
+		living_vampire.balloon_alert(living_vampire, "too many vassals!")
 		return FALSE
 
 	// just gets us past checks, bc something *UNIQUE* happens if you try to vassalize a moonatic
@@ -32,24 +32,75 @@
 
 #ifndef VAMPIRE_TESTING
 	if(!conversion_target.ckey)
-		living_vampire.balloon_alert(living_vampire, "can't be vassalized.")
+		living_vampire.balloon_alert(living_vampire, "can't be vassalized!")
 		return FALSE
 #endif
 
 	if(!iscarbon(conversion_target) || !conversion_target.mind || HAS_TRAIT(conversion_target, TRAIT_MINDSHIELD) || HAS_MIND_TRAIT(conversion_target, TRAIT_UNCONVERTABLE) || is_blacklisted_antag(conversion_target))
-		living_vampire.balloon_alert(living_vampire, "can't be vassalized.")
+		living_vampire.balloon_alert(living_vampire, "can't be vassalized!")
 		return FALSE
 
 	var/datum/antagonist/vassal/vassaldatum = IS_VASSAL(conversion_target)
 	var/mob/living/vassal_master = conversion_target.mind.enslaved_to?.resolve()
+	if(vassaldatum?.master == src)
+		living_vampire.balloon_alert(living_vampire, "already your vassal!")
+		return FALSE
 	if(vassaldatum || (vassal_master && vassal_master != owner.current))
-		living_vampire.balloon_alert(living_vampire, "enslaved to someone else.")
+		living_vampire.balloon_alert(living_vampire, "bound to another!")
 		return FALSE
 
 	if(!ignore_concious_check && conversion_target.stat >= HARD_CRIT)
-		living_vampire.balloon_alert(living_vampire, "must be awake.")
+		living_vampire.balloon_alert(living_vampire, "too far gone!")
 		return FALSE
 
+	return TRUE
+
+/**
+ * Checks if another vampire can be bound as our thrall: not already bound, and we have no thrall of our own.
+ * Whether they get a say is up to Share Blood: only one in torpor or staked is bound by force.
+**/
+/datum/antagonist/vampire/proc/can_make_thrall(mob/living/conversion_target)
+	var/mob/living/living_vampire = owner.current
+	var/datum/antagonist/vampire/target_vampire = IS_VAMPIRE(conversion_target)
+	if(!target_vampire || target_vampire.final_death)
+		return FALSE
+
+	if(!my_clan)
+		living_vampire.balloon_alert(living_vampire, "join a clan first!")
+		return FALSE
+
+	if(IS_VAMPIRE_THRALL(living_vampire))
+		living_vampire.balloon_alert(living_vampire, "thralls can't take thralls!")
+		return FALSE
+
+	var/datum/antagonist/vampire_thrall/target_thrall = IS_VAMPIRE_THRALL(conversion_target)
+	if(target_thrall?.regnant == src)
+		living_vampire.balloon_alert(living_vampire, "already your thrall!")
+		return FALSE
+	if(target_thrall)
+		living_vampire.balloon_alert(living_vampire, "bound to another!")
+		return FALSE
+
+	if(length(thralls))
+		living_vampire.balloon_alert(living_vampire, "you already have a thrall!")
+		return FALSE
+
+#ifndef VAMPIRE_TESTING
+	if(!conversion_target.ckey && !conversion_target.get_ghost(ghosts_with_clients = TRUE))
+		living_vampire.balloon_alert(living_vampire, "can't be thralled!")
+		return FALSE
+#endif
+
+	return TRUE
+
+/datum/antagonist/vampire/proc/make_thrall(mob/living/conversion_target)
+	var/datum/antagonist/vampire_thrall/thrall = new(conversion_target.mind)
+	thrall.regnant = src
+	conversion_target.mind.add_antag_datum(thrall)
+	adjust_humanity(-1)
+
+	message_admins("[ADMIN_LOOKUPFLW(conversion_target)] has become a vampire thrall, and is enslaved to [ADMIN_LOOKUPFLW(owner.current)].")
+	log_admin("[key_name(conversion_target)] has become a vampire thrall, and is enslaved to [key_name(owner.current)].")
 	return TRUE
 
 /datum/antagonist/vampire/proc/make_vassal(mob/living/conversion_target)

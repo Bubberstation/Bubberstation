@@ -27,6 +27,7 @@ type VampireInformation = {
   powers: PowerInfo[];
   vassal_count: number;
   max_vassals: number;
+  favorite_vassal: string | null;
   objectives: Objective[];
   can_change_objective: BooleanLike;
 };
@@ -101,7 +102,13 @@ const VampireIntroduction = (props: {
   setTab: Dispatch<SetStateAction<InfoTab>>;
 }) => {
   const { data } = useBackend<VampireInformation>();
-  const { objectives, vassal_count, max_vassals, can_change_objective } = data;
+  const {
+    objectives,
+    vassal_count,
+    max_vassals,
+    favorite_vassal,
+    can_change_objective,
+  } = data;
   return (
     <Stack vertical fill>
       <Stack.Item grow maxHeight="220px">
@@ -128,6 +135,7 @@ const VampireIntroduction = (props: {
         >
           Vassals: {vassal_count} / {max_vassals}
         </Box>
+        {!!favorite_vassal && <Box mb={1}>Favorite: {favorite_vassal}</Box>}
       </Stack.Item>
       <Stack.Item textAlign="center">
         <Button
@@ -354,7 +362,7 @@ const VampireGuide = () => {
               </Box>
               . <b>However, you will not heal normally while it is active.</b>
               <Box mt={1} className="vamp-tip">
-                <b>Tip:</b> Too many bloodloss patients in medbay is just as
+                <b>Tip:</b> Too many blood loss patients in medbay is just as
                 suspicious as a bloodless corpse in the halls.
               </Box>
               <br />
@@ -362,10 +370,11 @@ const VampireGuide = () => {
                 Below 7
               </Box>
               <Box fontSize="13px" ml={1}>
-                • You lose the Blush of Life
+                • You lose Blush of Life
                 <br />• You look deathly pale to anyone close, unless every inch
                 of you is covered
-                <br />• Monster hunters and chaplains may treat you as fair game
+                <br />• Monster hunters, chaplains, and royalty may treat you as
+                fair game
                 <br />• At 2 or less you look deathly pale from across the room
                 and burn in the chapel
               </Box>
@@ -388,7 +397,7 @@ const VampireGuide = () => {
               </Box>{' '}
               when not all{' '}
               <Box inline className="vamp-kindred">
-                kindred
+                Kindred
               </Box>{' '}
               were human? Simple: tradition. Centuries-old vampires are slow to
               change their ways.
@@ -396,29 +405,31 @@ const VampireGuide = () => {
           )}
           {tab === GuideTab.Leveling && (
             <Box>
-              <Box fontSize="32px" className="vamp-beast" bold>
+              <Box fontSize="18px" className="vamp-beast" bold>
                 Leveling
               </Box>
-              <Box fontSize="16px" className="vamp-blood-dark" bold>
+              <br />
+              <Box fontSize="15px" className="vamp-blood-dark" bold>
                 Growing in Power
               </Box>
-              As a vampire, you grow stronger over time by meeting your feeding
-              requirements. Click your blood meter on the HUD to see your
-              current progress toward the next rank.
+              Drink enough blood from living, sentient prey to fill your vitae
+              goal, then sleep in a coffin to claim your next Rank. Click the
+              blood meter on your HUD to track your progress. Blood from other
+              kindred, other vampires' vassals, and changelings still restores
+              your vitae, but does not count toward your Rank. Your own vassals'
+              blood counts only a little at a time.
               <br />
-              If you have consumed enough vitae to meet your goal, you will gain
-              a Rank whenever you next sleep in a coffin. Each rank provides
-              significant benefits:
+              <br />
+              Each Rank deepens your curse:
               <Box fontSize="13px" ml={1}>
-                • Increased physical strength
-                <br />• Faster feeding rate
-                <br />• Higher blood capacity
-                <br />• Additional discipline points to unlock new powers
+                • Harder-hitting fists
+                <br />• Faster regeneration
+                <br />• A larger vitae pool
+                <br />• A discipline point to unlock or upgrade powers
               </Box>
               <br />
-              In addition, you also passively gain a few ranks over time, and
-              will gain one rank whenever you vassalize a mortal into your
-              servant.
+              You also gain a few Ranks passively as the shift wears on, plus a
+              Rank the first time you turn each mortal into a vassal.
             </Box>
           )}
           {tab === GuideTab.Vitae && (
@@ -430,21 +441,19 @@ const VampireGuide = () => {
               <Box inline className="vamp-blood">
                 Vitae
               </Box>{' '}
-              is the lifeblood that sustains every vampire. The{' '}
+              is the blood that keeps your dead body moving. The{' '}
               <Box inline className="vamp-beast">
                 Beast
               </Box>{' '}
-              within you demands constant feeding, and ignoring this need is not
-              an option. When your blood reserves reach zero, you will
-              experience blurred vision, impaired healing, and far worse
-              consequences.
+              inside you never stops demanding it: let your reserves run dry and
+              your healing stalls, your hands shake, and worse soon follows.
               <br />
               <br />
-              Your current rank determines how much{' '}
+              Your Rank sets how much{' '}
               <Box inline className="vamp-blood">
                 vitae
               </Box>{' '}
-              you can store and utilize at any given time.
+              you can hold at once.
               <br />
               <br />
               <Box bold>
@@ -455,47 +464,45 @@ const VampireGuide = () => {
                 :
               </Box>
               <Box fontSize="13px">
-                • Crewmembers
+                • Crew
                 <br />• Monkeys
                 <br />• Mice
-                <br />• Bloodbags
+                <br />• Blood bags
               </Box>
               <Box mt={1} className="vamp-tip">
-                <b>Tip:</b> Feed from crew regularly. Mice and monkeys will not
-                sustain you in the long run.
+                <b>Tip:</b> Feed from the crew regularly. Mice and monkeys will
+                not keep you going for long.
               </Box>
               <br />
               <Box fontSize="16px" className="vamp-beast" bold>
                 Frenzy
               </Box>
-              When your{' '}
+              If your{' '}
               <Box inline className="vamp-blood">
                 vitae
               </Box>{' '}
-              is completely depleted, you lose control and enter a state known
-              as{' '}
+              drops below 25 (75 for a Brujah), you lose control and fall into a{' '}
               <Box inline className="vamp-beast">
-                frenzy
+                Frenzy
               </Box>
-              . In this feral state, the{' '}
+              . The{' '}
               <Box inline className="vamp-beast">
                 Beast
               </Box>{' '}
-              takes over and compels you to attack the nearest mortal without
-              hesitation.
+              takes the wheel: your grabs turn aggressive on contact, and only
+              Feed and Trespass will answer you (a Brujah also keeps Brash and
+              Predatory Lunge).
               <br />
               <br />
-              While in{' '}
+              You are terrifying in a{' '}
               <Box inline className="vamp-beast">
-                frenzy
+                Frenzy
               </Box>
-              , you gain the ability to grab victims instantly, making you
-              extremely dangerous but also highly conspicuous. The only way to
-              regain control of yourself is to feed until you have enough{' '}
+              , and impossible to miss. The only way out is to drink until your{' '}
               <Box inline className="vamp-blood">
                 vitae
               </Box>{' '}
-              to suppress the{' '}
+              climbs high enough to quiet the{' '}
               <Box inline className="vamp-beast">
                 Beast
               </Box>
@@ -503,15 +510,14 @@ const VampireGuide = () => {
               <br />
               <br />
               <Box fontSize="16px" className="vamp-arcane" bold>
-                Powers & Vitae
+                Powers &amp; Vitae
               </Box>
-              All of your vampiric powers require{' '}
+              Every discipline power drinks from your{' '}
               <Box inline className="vamp-blood">
                 vitae
-              </Box>{' '}
-              to use. Some abilities drain blood continuously while they remain
-              active, while others have an upfront cost when activated. Check
-              the Powers tab for specific costs and details on each ability.
+              </Box>
+              . Some charge upfront, others drain continuously while toggled on.
+              Check the Powers tab for exact costs and cooldowns.
             </Box>
           )}
           {tab === GuideTab.Combat && (
@@ -520,8 +526,8 @@ const VampireGuide = () => {
                 Combat
               </Box>
               <br />
-              As a vampire, you have significant advantages in combat, but also
-              critical weaknesses that can be exploited.
+              Undeath makes you hard to put down, but the wrong tools will end
+              you fast.
               <br />
               <br />
               <Box fontSize="15px" className="vamp-haven" bold>
@@ -529,43 +535,44 @@ const VampireGuide = () => {
               </Box>
               <Box fontSize="13px">
                 <b>Enhanced Senses:</b> Night vision and thermal vision let you
-                track prey in complete darkness.
+                track prey in pitch darkness.
                 <br />
                 <br />
-                <b>Undead Physiology:</b> No need to breathe, sleep, or eat. You
-                are immune to disease. Fatal wounds put you into{' '}
+                <b>Undead Physiology:</b> No need to breathe, sleep, or eat, and
+                immune to disease. Fatal wounds drop you into{' '}
                 <Box inline className="vamp-beast">
                   Torpor
                 </Box>{' '}
-                instead of killing you. You will rise again if you have{' '}
+                instead of killing you outright: as long as you have{' '}
                 <Box inline className="vamp-blood">
                   vitae
                 </Box>{' '}
-                and are not staked.
+                and no stake in your chest, you will rise again.
                 <br />
                 <br />
                 <b>Resilience:</b> Immune to cold, radiation, and toxins.
-                Critical injuries do not knock you down.
+                Critical injuries will not knock you flat.
                 <br />
                 <br />
-                <b>Supernatural Strength:</b> Your fists deal devastating
-                damage, scaling with your rank.
+                <b>Supernatural Strength:</b> Your bare fists hit harder with
+                every Rank you earn.
               </Box>
               <br />
               <Box fontSize="15px" className="vamp-blood" bold>
                 Weaknesses
               </Box>
               <Box fontSize="13px">
-                <b>Stakes:</b> Paralyze you, disable powers, halt healing, and
-                prevent revival from{' '}
+                <b>Stakes:</b> Lock out your powers while embedded, and bring
+                instant Final Death if driven into you while unconscious, dead,
+                or in{' '}
                 <Box inline className="vamp-beast">
                   Torpor
                 </Box>
                 .
                 <br />
                 <br />
-                <b>Fire and Lasers:</b> Deal devastating damage. Fortitude
-                offers minimal protection.
+                <b>Fire and Lasers:</b> Tear through undead flesh. Even
+                Fortitude barely blunts them.
                 <br />
                 <br />
                 <b>Losing your humanity:</b> Below 7 you look deathly pale, and
@@ -582,9 +589,9 @@ const VampireGuide = () => {
               <Box inline className="vamp-haven">
                 haven
               </Box>{' '}
-              is a location you have claimed as your own, where you can rest in
-              your coffin and perform certain vampiric rituals. Some vampires
-              find them useful. Many more have been caught because of them.
+              is a room you have claimed as your own, anchoring your coffin and
+              vampiric structures. Useful if you plan to build; fatal if someone
+              stumbles onto it.
               <br />
               <br />
               <Box bold>
@@ -595,11 +602,11 @@ const VampireGuide = () => {
                 ?
               </Box>
               <Box fontSize="13px">
-                Honestly? Probably not. A{' '}
+                Honestly? Probably not. You only need a{' '}
                 <Box inline className="vamp-haven">
                   haven
                 </Box>{' '}
-                is only necessary if you want to use vampiric structures.
+                if you want to secure vampiric structures or use Vanishing Act.
               </Box>
               <br />
               <Box bold>
@@ -609,13 +616,11 @@ const VampireGuide = () => {
                 </Box>
               </Box>
               <Box fontSize="13px">
-                If you still want one: acquire a coffin from the Chapel or craft
-                one via the Furniture category. Find somewhere{' '}
-                <i>truly hidden</i>, place the coffin, and rest inside to claim
-                the area. Once claimed, you can anchor vampiric structures like
-                the{' '}
+                Grab a coffin from the Chapel or craft one under Furniture. Haul
+                it somewhere <i>truly hidden</i> and close yourself inside to
+                claim the room. Once claimed, you can secure structures like the{' '}
                 <Box inline className="vamp-kindred">
-                  Vassalization Rack
+                  Ominous Rack
                 </Box>{' '}
                 or{' '}
                 <Box inline className="vamp-blood-dark">
@@ -637,11 +642,11 @@ const VampireGuide = () => {
                 Structures
               </Box>
               <Box fontSize="13px" className="vamp-arcane">
-                These can be built via the Vampire crafting tab.
+                Crafted from the Vampire crafting tab and secured in your haven.
               </Box>
               <br />
               <Box className="vamp-kindred" bold>
-                Vassalization Rack
+                Ominous Rack
               </Box>
               <Box fontSize="13px">
                 Holds a victim still so you can share your blood with them.
@@ -649,9 +654,10 @@ const VampireGuide = () => {
                 <Box inline className="vamp-kindred">
                   vassals
                 </Box>{' '}
-                and click the rack to teach them a lesser version of one of your
-                disciplines: Auspex, Celerity, Fortitude or Obfuscate. A vassal
-                knows one taught power at a time, and teaching costs{' '}
+                and click the rack to teach them a lesser version of a
+                discipline you know at level 2 or higher. A vassal can hold one
+                taught power at a time, so a new lesson replaces the old one.
+                You can also name one vassal your favorite here. Each costs{' '}
                 <Box inline className="vamp-blood">
                   150 blood
                 </Box>
@@ -669,25 +675,25 @@ const VampireGuide = () => {
                 Candelabrum
               </Box>
               <Box fontSize="13px">
-                A vampiric candelabra that radiates an unsettling aura. Any
-                mortal who gazes upon its{' '}
+                A cold-burning candelabrum whose pale{' '}
                 <Box inline className="vamp-beast">
                   flame
                 </Box>{' '}
-                will find their sanity slowly draining away.
+                plagues mortals in sight with hallucinations and dread. Kindred,
+                vassals, and hunters are unaffected.
               </Box>
               <br />
               <Box className="vamp-blood-dark" bold>
                 Blood Throne
               </Box>
               <Box fontSize="13px">
-                When you sit upon a Blood Throne, your words are broadcast
-                telepathically to all{' '}
+                Speak aloud while seated on a Blood Throne to broadcast your
+                words telepathically to all{' '}
                 <Box inline className="vamp-kindred">
-                  kindred
+                  Kindred
                 </Box>{' '}
-                on the station. Other vampires will need their own throne if
-                they wish to respond.
+                on the station and to your own vassals. Other vampires need
+                their own throne to answer back.
               </Box>
             </Box>
           )}
@@ -700,10 +706,9 @@ const VampireGuide = () => {
               <Box inline className="vamp-kindred">
                 Vassals
               </Box>{' '}
-              are mortals who have been rendered addicted to your vitae, binding
-              them to your will. They serve as your eyes, ears, and hands among
-              the living, carrying out your commands while you remain hidden in
-              the shadows.
+              are mortals hooked on your vitae and bound to your will. They act
+              as your eyes, ears, and hands in the light while you stay out of
+              sight.
               <br />
               <br />
               <Box bold>Creating Vassals</Box>
@@ -713,16 +718,17 @@ const VampireGuide = () => {
                   Share Blood
                 </Box>{' '}
                 on someone next to you who is held: aggressively grabbed by you,
-                restrained, buckled, or unconscious. Each drink takes 5 seconds,
-                and drinks keep coming as long as they stay held.
+                restrained, buckled, or unconscious. Each drink takes 5 seconds
+                and costs 30 blood, continuing as long as they stay held.
                 <Box ml={1}>
                   • One drink: they crave more. Nothing else happens yet.
                   <br />• Two drinks: they can no longer bring themselves to
-                  attack you, but they can still run, talk, and call for help.
-                  <br />• Three drinks: they become your vassal, and you gain a
-                  rank.
+                  attack you, though they can still run, talk, and call for
+                  help.
+                  <br />• Three drinks: they become your vassal, and you earn a
+                  Rank.
                 </Box>
-                A bond you never finish fades after 15 minutes.
+                An unfinished bond fades after 15 minutes.
               </Box>
               <br />
               <Box bold>Their Blood</Box>
@@ -732,31 +738,49 @@ const VampireGuide = () => {
                   blood
                 </Box>
                 , which drains out of them over about 25 minutes. Use Share
-                Blood on your own vassal to refill it in one drink. They don't
-                need to be held for that.
+                Blood on your own vassal to refill it in one drink; they
+                don&apos;t need to be held for that.
               </Box>
               <br />
               <Box bold>Limitations</Box>
               <Box fontSize="13px">
-                Crewmembers protected by{' '}
+                Crew protected by{' '}
                 <Box inline className="vamp-arcane">
                   mindshields
                 </Box>{' '}
-                cannot be bonded at all, and getting one breaks a half-finished
-                bond. Those with strong existing loyalties must accept your
-                third drink. Those who serve{' '}
+                cannot be bonded at all, and implanting one snaps a
+                half-finished bond. Targets with other strong loyalties get a
+                choice on the third drink. Servants of{' '}
                 <Box inline className="vamp-kindred">
                   eldritch powers
                 </Box>{' '}
-                are completely immune and can never be turned.
+                can never be turned.
                 <br />
                 <br />
-                Once someone has become your vassal, the only way to free them
-                is through implantation of a{' '}
+                Once someone is your vassal, only a{' '}
                 <Box inline className="vamp-arcane">
                   mindshield
+                </Box>{' '}
+                implant can break the bond.
+              </Box>
+              <br />
+              <Box bold>Thralls</Box>
+              <Box fontSize="13px">
+                Share Blood also works on another vampire, binding them as your{' '}
+                <Box inline className="vamp-kindred">
+                  thrall
                 </Box>
-                .
+                . One in torpor or with a stake in their chest has to be held,
+                and gets no choice. Any other vampire has to agree, and does not
+                need to be held. Tremere need only two drinks. You can only have
+                one thrall, a thrall cannot take thralls of its own, and binding
+                one costs you humanity.
+                <br />
+                <br />A thrall keeps its clan and powers, but cannot hurt you or
+                use a power on you. After ten minutes out of your sight it can
+                fight the bond for a minute. Your Final Death frees it.
+                Mindshields do nothing. You cannot diablerize your own thrall.
+                Other vampires still can.
               </Box>
             </Box>
           )}
@@ -869,7 +893,7 @@ const ClanSection = () => {
             </Box>
           </Stack.Item>
           <Stack.Item>
-            To determine your clan, utilize the clan selection ability.
+            Use your Select Clan ability to claim your lineage.
           </Stack.Item>
         </Stack>
       </Section>
@@ -897,10 +921,9 @@ const ClanSection = () => {
                 You are part of the <b>{ClanInfo.name}!</b>
               </Box>
             </Stack.Item>
-            <Box
-              fontSize="16px"
-              dangerouslySetInnerHTML={{ __html: ClanInfo.description }}
-            />
+            <Box fontSize="16px" style={{ whiteSpace: 'pre-wrap' }}>
+              {ClanInfo.description}
+            </Box>
           </Stack.Item>
         </Stack>
       ))}

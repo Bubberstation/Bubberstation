@@ -2,9 +2,9 @@
 	name = "Trespass"
 	desc = "Become mist and advance two tiles in one direction. Useful for skipping past doors and barricades."
 	button_icon_state = "power_tres"
-	power_explanation = "Click anywhere from 1-2 tiles away from you to teleport.\n\
-		This power goes through all obstacles except Walls.\n\
-		Higher levels decrease the sound played from using the Power, and increase the speed of the transition."
+	power_explanation = "Click in any direction to dissolve into mist and pass 2 tiles that way, slipping straight through airlocks, windows, and barricades.\n\
+		Solid walls in your path or at your destination block the jump.\n\
+		Higher levels speed up the transition and quiet your departure, at a higher blood cost."
 	vampire_power_flags = BP_AM_TOGGLE
 	vampire_check_flags = BP_CANT_USE_IN_TORPOR | BP_CANT_USE_WHILE_STAKED
 	vitaecost = 30
@@ -29,11 +29,11 @@
 
 /datum/action/cooldown/vampire/targeted/trespass/get_power_explanation_extended()
 	. = list()
-	. += "Click anywhere from 1-2 tiles away from you to teleport."
-	. += "This power goes through all obstacles except Walls."
+	. += "Click in any direction to dissolve into mist and pass 2 tiles that way, slipping straight through airlocks, windows, and barricades."
+	. += "Solid walls in your path or at your destination block the jump."
 	. += "You are mist for [DisplayTimeText(get_mist_delay())], and take another [DisplayTimeText(get_mist_delay() / 2)] to gather yourself after reforming."
 	. += "The departure is heard at [get_sound_strength()]% volume."
-	. += "Higher levels decrease the sound played from using the Power, and increase the speed of the transition."
+	. += "Higher levels speed up the transition and quiet your departure, at a higher blood cost."
 
 /datum/action/cooldown/vampire/targeted/trespass/proc/get_mist_delay()
 	return max(5, 20 - level_current * 2.5) // Level up and do this faster.
@@ -71,7 +71,7 @@
 		// Walls block trespass
 		if(iswallturf(starting_turf))
 			var/wallwarning = (i == 1) ? "in the way" : "at your destination"
-			owner.balloon_alert(owner, "there is a wall [wallwarning].")
+			owner.balloon_alert(owner, "wall [wallwarning]!")
 			return FALSE
 
 	target_turf = starting_turf
@@ -85,7 +85,7 @@
 
 	user.visible_message(
 		span_warning("[user]'s form dissipates into a cloud of mist!"),
-		span_notice("You disspiate into formless mist."),
+		span_notice("You dissipate into formless mist."),
 	)
 	// Effect Origin
 	playsound(get_turf(owner), 'sound/effects/magic/summon_karp.ogg', vol = get_sound_strength(), vary = TRUE)

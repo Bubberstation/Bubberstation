@@ -5,9 +5,11 @@
 	description = "wtf you shouldn't be seeing this outside of testing"
 	default_humanity = 10
 	joinable_clan = TRUE
+	lunge_leaps = TRUE
 	discipline_types = list(
 		/datum/discipline/auspex/malkavian,
 		/datum/discipline/celerity,
+		/datum/discipline/dementation,
 		/datum/discipline/dominate,
 		/datum/discipline/fortitude,
 		/datum/discipline/obtenebration,
@@ -16,7 +18,7 @@
 		/datum/discipline/thaumaturgy,
 	)
 
-/datum/vampire_clan/debug/New(datum/antagonist/vampire/owner_datum)
+/datum/vampire_clan/debug/on_join()
 	. = ..()
 	vampiredatum.vampire_level_unspent = 35
 #endif

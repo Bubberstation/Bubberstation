@@ -2,12 +2,11 @@
 	name = "Mask of a Thousand Faces"
 	desc = "Disguise yourself in the illusion of another identity."
 	button_icon_state = "power_mask_of_a_thousand_faces"
-	power_explanation = "Activating Mask of a Thousand Faces will shroud you in smoke and forge you a new identity.\n\
-		Your name and appearance will be completely randomized, deactivating the ability will restore you to your former self.\n\
-		Be warned, for this power will not hide the ID you are wearing, which can make it rather obvious that you are not who you claim.\n\
-		Do not expect your temporary identity to hold up to much scrutiny. It's best to not stay in the same face for too long, and avoid being arrested."
+	power_explanation = "Toggle to shroud yourself in smoke and wear a completely randomized name and face. Deactivating restores your true appearance.\n\
+		This will not alter the ID you carry, which can quickly give you away if anyone looks closely.\n\
+		Don't count on a borrowed face to hold up under arrest or scrutiny."
 	vampire_power_flags = BP_AM_TOGGLE
-	vampire_check_flags = BP_CANT_USE_IN_FRENZY | BP_CANT_USE_WHILE_STAKED
+	vampire_check_flags = BP_CANT_USE_IN_FRENZY | BP_CANT_USE_WHILE_STAKED | BP_ALLOW_WHILE_SILVER_CUFFED
 	vitaecost = 100
 	constant_vitaecost = 4
 	cooldown_time = 10 SECONDS
@@ -25,7 +24,7 @@
 	. = ..()
 	cast_effect() // POOF
 	mask_user()
-	owner.balloon_alert(owner, "mask turned on.")
+	owner.balloon_alert(owner, "mask active!")
 
 /datum/action/cooldown/vampire/mask_of_a_thousand_faces/proc/mask_user()
 	if(!ishuman(owner))
@@ -40,14 +39,14 @@
 	if(prev_disfigured)
 		REMOVE_TRAIT(user, TRAIT_DISFIGURED, null)
 
-	to_chat(owner, span_warning("You mystify the air around your person. Your identity is now altered."))
+	to_chat(owner, span_notice("Smoke curls around you as your features shift into a borrowed face."))
 
 /datum/action/cooldown/vampire/mask_of_a_thousand_faces/deactivate_power()
 	. = ..()
 	if(!ishuman(owner) || !original_dna)
 		return
 	var/mob/living/carbon/human/user = owner
-	to_chat(user, span_notice("You return to your old form."))
+	to_chat(user, span_notice("The illusion slips away, returning your true face."))
 	original_dna.copy_dna(user.dna, COPY_DNA_SE|COPY_DNA_SPECIES|COPY_DNA_MUTATIONS)
 	user.real_name = original_name
 	restore_clothing_prefs(user, original_clothing_prefs)
@@ -62,7 +61,7 @@
 	original_clothing_prefs = null
 
 	cast_effect() // POOF
-	owner.balloon_alert(owner, "mask turned off.")
+	owner.balloon_alert(owner, "mask ended!")
 
 /datum/action/cooldown/vampire/mask_of_a_thousand_faces/proc/backup_clothing_prefs(mob/living/carbon/human/user)
 	return list(

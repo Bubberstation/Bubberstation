@@ -1,23 +1,30 @@
 /datum/vampire_clan/malkavian
 	name = CLAN_MALKAVIAN
-	description = "Malkavians are the brood of Malkav and one of the great vampiric clans. They are deranged vampires, afflicted with the insanity of their Antediluvian progenitor.<br><br>\
-		Members of the clan have assumed the roles of seers and oracles among Kindred and kine, eerie figures bound by strange compulsions and the ability to perceive what others cannot.<br><br>\
-		They are also notorious pranksters whose 'jokes' range from silly to sadistic. Against all odds, however, the children of Malkav are among the oldest surviving vampiric lineages."
+	description = "Malkavians are the brood of Malkav and one of the great vampiric clans. They are deranged vampires, afflicted with the insanity of their Antediluvian progenitor.\n\n\
+		Members of the clan have assumed the roles of seers and oracles among Kindred and kine, eerie figures bound by strange compulsions and the ability to perceive what others cannot.\n\n\
+		They are also notorious pranksters whose 'jokes' range from silly to sadistic. Against all odds, however, the children of Malkav are among the oldest surviving vampiric lineages.\n\n\
+		A Malkavian sees through walls, suffers permanent hallucinations, and can step through Phobetor tears. Their prophecies burst out at random, and only Blush of Life keeps them quiet."
 	join_icon_state = "malkavian"
 	joinable_clan = TRUE
 	default_humanity = 8
-	join_description = "Completely insane. You gain constant hallucinations, become a prophet with unintelligable rambling, and gain insights better left unknown. You can also travel through Phobetor tears, rifts through spacetime only you can travel through."
+	join_description = "Shattered seers plagued by visions and fractured speech, privy to truths no sane mind can bear. They slip through Phobetor tears, rifts in space only they can see, and their sight pierces walls. Their prophecies spill out unbidden, unless Blush of Life holds their tongue."
 	discipline_types = list(
 		/datum/discipline/auspex/malkavian,
 		/datum/discipline/obfuscate,
-		/datum/discipline/dominate,
+		/datum/discipline/dementation,
 	)
 
 	/// The prob chance of a malkavian spouting a revelation.
 	var/max_madness_chance = 10
 	var/min_madness_chance = 5
+	/// The fear our favorite vassal was given, kept so we only cure that one and not a phobia they chose themselves.
+	var/datum/brain_trauma/mild/phobia/favorite_phobia
 
-/datum/vampire_clan/malkavian/New(datum/antagonist/vampire/owner_datum)
+/datum/vampire_clan/malkavian/Destroy(force)
+	favorite_phobia = null
+	return ..()
+
+/datum/vampire_clan/malkavian/on_join()
 	. = ..()
 	vampiredatum.owner.current.playsound_local(get_turf(vampiredatum.owner.current), 'sound/music/antag/creepalert.ogg', 80, FALSE, pressure_affected = FALSE, use_reverb = FALSE)
 	to_chat(vampiredatum.owner.current, span_hypnophrase("Welcome, childe of Malkav..."))
@@ -39,6 +46,14 @@
 
 	REMOVE_TRAIT(body, TRAIT_XRAY_VISION, TRAIT_VAMPIRE)
 	body.update_sight()
+
+/datum/vampire_clan/malkavian/apply_favorite_effects(mob/living/body)
+	if(iscarbon(body))
+		var/mob/living/carbon/carbon_body = body
+		favorite_phobia = carbon_body.gain_trauma(/datum/brain_trauma/mild/phobia, TRAUMA_RESILIENCE_ABSOLUTE)
+
+/datum/vampire_clan/malkavian/remove_favorite_effects(mob/living/body)
+	QDEL_NULL(favorite_phobia)
 
 /datum/vampire_clan/malkavian/handle_clan_life()
 	. = ..()

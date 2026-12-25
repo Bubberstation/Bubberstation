@@ -5,12 +5,12 @@
  */
 /datum/action/cooldown/vampire/targeted/summon
 	name = "Summon"
-	desc = "Compel a mortal to approach you against their will."
+	desc = "Compel a mortal to approach you, or to leave you alone, against their will."
 	button_icon_state = "power_summon"
-	power_explanation = "Click any player to summon them towards you.\n\
-		Your target will be unable to act and will be compelled to walk towards you.\n\
-		The effect ends when they reach you, after a duration, or if line of sight is broken.\n\
-		They must be able to see you to be affected."
+	power_explanation = "Click a conscious mortal within 10 tiles to compel them to walk steadily toward you for up to 30 seconds.\n\
+		Right-click instead to send them away: they walk away from you for 5 seconds. It works on a target in combat mode, so it can peel someone off you mid-fight.\n\
+		Compelled victims are muted, pacified, and unable to steer their own steps. Targets in combat mode are on guard and resist being pulled.\n\
+		A pull breaks if line of sight is lost, and briefly freezes them in place once they reach you."
 	vampire_power_flags = NONE
 	vampire_check_flags = BP_CANT_USE_IN_TORPOR | BP_CANT_USE_IN_FRENZY | BP_CANT_USE_WHILE_STAKED
 	vitaecost = 100
@@ -22,6 +22,12 @@
 
 	/// Maximum duration of the summon effect
 	var/summon_duration = 30 SECONDS
+	/// Set by the last click: right-click pushes the target away instead of pulling them in.
+	var/send_away = FALSE
+
+/datum/action/cooldown/vampire/targeted/summon/InterceptClickOn(mob/living/clicker, params, atom/target)
+	send_away = !!LAZYACCESS(params2list(params), RIGHT_CLICK)
+	return ..()
 
 /datum/action/cooldown/vampire/targeted/summon/check_valid_target(atom/target_atom)
 	. = ..()
@@ -33,32 +39,32 @@
 	var/mob/living/carbon/carbon_target = target_atom
 
 	if(!carbon_target.mind)
-		owner.balloon_alert(owner, "[carbon_target] is mindless.")
+		owner.balloon_alert(owner, "[carbon_target] is mindless!")
 		return FALSE
 
 	if(HAS_MIND_TRAIT(carbon_target, TRAIT_VAMPIRE_ALIGNED) || IS_CURATOR(carbon_target) || HAS_MIND_TRAIT(carbon_target, TRAIT_UNCONVERTABLE))
-		owner.balloon_alert(owner, "immune to your presence.")
+		owner.balloon_alert(owner, "immune to your presence!")
 		return FALSE
 
 	if(HAS_SILICON_ACCESS(carbon_target))
-		owner.balloon_alert(owner, "[carbon_target] is immune.")
+		owner.balloon_alert(owner, "[carbon_target] is immune!")
 		return FALSE
 
 	if(IS_UNCONSCIOUS_OR_CRIT(carbon_target))
-		owner.balloon_alert(owner, "[carbon_target] is not [(carbon_target.stat == DEAD || HAS_TRAIT(carbon_target, TRAIT_FAKEDEATH)) ? "alive" : "conscious"].")
+		owner.balloon_alert(owner, "[carbon_target] is not [(carbon_target.stat == DEAD || HAS_TRAIT(carbon_target, TRAIT_FAKEDEATH)) ? "alive" : "conscious"]!")
 		return FALSE
 
 	if(carbon_target.is_blind())
-		owner.balloon_alert(owner, "[carbon_target] is blind.")
+		owner.balloon_alert(owner, "[carbon_target] is blind!")
 		return FALSE
 
 	if(carbon_target.has_status_effect(/datum/status_effect/summoned))
-		owner.balloon_alert(owner, "[carbon_target] is already being summoned.")
+		owner.balloon_alert(owner, "already being summoned!")
 		return FALSE
 
 	// TODO: use some different criteria here that's less easy to cheese.
-	if(carbon_target.combat_mode)
-		owner.balloon_alert(owner, "[carbon_target] is on guard.")
+	if(!send_away && carbon_target.combat_mode)
+		owner.balloon_alert(owner, "[carbon_target] is on guard!")
 		return FALSE
 
 	return TRUE
@@ -67,11 +73,16 @@
 	. = ..()
 	var/mob/living/carbon/carbon_target = target_atom
 
-	carbon_target.apply_status_effect(/datum/status_effect/summoned, summon_duration, owner)
-
-	owner.balloon_alert(owner, "summoning [carbon_target]")
-	to_chat(carbon_target, span_awe("An irresistible compulsion draws you towards [owner]..."), type = MESSAGE_TYPE_WARNING)
-	to_chat(owner, span_notice("You beckon [carbon_target] towards you."), type = MESSAGE_TYPE_INFO)
+	if(send_away)
+		carbon_target.apply_status_effect(/datum/status_effect/summoned, 5 SECONDS, owner, TRUE)
+		owner.balloon_alert(owner, "sending [carbon_target] away...")
+		to_chat(carbon_target, span_awe("An irresistible compulsion drives you away from [owner]..."), type = MESSAGE_TYPE_WARNING)
+		to_chat(owner, span_notice("You dismiss [carbon_target] from your presence."), type = MESSAGE_TYPE_INFO)
+	else
+		carbon_target.apply_status_effect(/datum/status_effect/summoned, summon_duration, owner)
+		owner.balloon_alert(owner, "summoning [carbon_target]...")
+		to_chat(carbon_target, span_awe("An irresistible compulsion draws you towards [owner]..."), type = MESSAGE_TYPE_WARNING)
+		to_chat(owner, span_notice("You beckon [carbon_target] towards you."), type = MESSAGE_TYPE_INFO)
 
 	carbon_target.playsound_local(null, 'modular_zubbers/sound/effects/vampires/mesmerize.ogg', 70, FALSE, pressure_affected = FALSE)
 
@@ -88,12 +99,16 @@
 	/// The move loop handling our movement
 	var/datum/move_loop/move_loop
 	/// How long between each step (slow, staggering movement)
-	var/step_delay = 1.5 SECONDS
+	var/step_delay = 0.75 SECONDS
+	var/ended_custom = FALSE
+	/// Walks the owner away from the vampire instead of toward them.
+	var/send_away = FALSE
 
-/datum/status_effect/summoned/on_creation(mob/living/new_owner, set_duration, mob/living/vampire)
+/datum/status_effect/summoned/on_creation(mob/living/new_owner, set_duration, mob/living/vampire, send_away = FALSE)
 	if(IS_FINITE(set_duration))
 		duration = set_duration
 	source_vampire = vampire
+	src.send_away = send_away
 	return ..()
 
 /datum/status_effect/summoned/Destroy()
@@ -104,14 +119,14 @@
 /datum/status_effect/summoned/on_apply()
 	if(!iscarbon(owner))
 		return FALSE
-	ADD_TRAIT(owner, TRAIT_MUTE, TRAIT_STATUS_EFFECT(id))
+	owner.add_traits(list(TRAIT_MUTE, TRAIT_PACIFISM), TRAIT_STATUS_EFFECT(id))
 	RegisterSignal(owner, COMSIG_MOB_CLIENT_PRE_MOVE, PROC_REF(block_player_move))
 	owner.add_client_colour(/datum/client_colour/glass_colour/pink, TRAIT_STATUS_EFFECT(id))
 	start_movement()
 	return TRUE
 
 /datum/status_effect/summoned/on_remove()
-	REMOVE_TRAIT(owner, TRAIT_MUTE, TRAIT_STATUS_EFFECT(id))
+	owner.remove_traits(list(TRAIT_MUTE, TRAIT_PACIFISM), TRAIT_STATUS_EFFECT(id))
 	UnregisterSignal(owner, COMSIG_MOB_CLIENT_PRE_MOVE)
 
 	owner.remove_client_colour(TRAIT_STATUS_EFFECT(id))
@@ -124,7 +139,8 @@
 	// Stop any residual movement
 	GLOB.move_manager.stop_looping(owner)
 
-	to_chat(owner, span_awe("The compulsion fades and you regain control of yourself."))
+	if(!ended_custom)
+		to_chat(owner, span_awe("The compulsion fades and you regain control of yourself."))
 
 /datum/status_effect/summoned/tick(seconds_between_ticks)
 	// Check if vampire is still valid
@@ -132,23 +148,26 @@
 		qdel(src)
 		return
 
-	// Check if we've reached the vampire (adjacent)
-	if(owner.Adjacent(source_vampire))
-		to_chat(owner, span_awe("You have arrived before [source_vampire]..."))
-		to_chat(source_vampire, span_notice("[owner] has arrived before you."))
-		// Brief stun when arriving so we don't look weird with the movespeed
-		owner.Immobilize(2 SECONDS)
-		qdel(src)
-		return
+	if(!send_away)
+		// Check if we've reached the vampire (adjacent)
+		if(owner.Adjacent(source_vampire))
+			ended_custom = TRUE
+			to_chat(owner, span_awe("You have arrived before [source_vampire]..."))
+			to_chat(source_vampire, span_notice("[owner] has arrived before you."))
+			// Brief stun when arriving so we don't look weird with the movespeed
+			owner.Immobilize(2 SECONDS)
+			qdel(src)
+			return
 
-	// Check line of sight - if broken, end the effect
-	if(!CAN_SEE_RANGED(source_vampire, owner, 10))
-		to_chat(owner, span_awe("You lose sight of your summoner and the compulsion breaks."))
-		qdel(src)
-		return
+		// Check line of sight - if broken, end the effect
+		if(!CAN_SEE_RANGED(source_vampire, owner, 10))
+			ended_custom = TRUE
+			to_chat(owner, span_awe("You lose sight of your summoner and the compulsion breaks."))
+			qdel(src)
+			return
 
-	// Make sure we're facing the vampire
-	owner.face_atom(source_vampire)
+		// Make sure we're facing the vampire
+		owner.face_atom(source_vampire)
 
 	// Restart movement if it stopped for some reason (blocked by obstacle, etc)
 	if(!move_loop)
@@ -171,7 +190,10 @@
 		qdel(move_loop)
 	if(QDELETED(source_vampire) || QDELETED(owner))
 		return
-	move_loop = GLOB.move_manager.home_onto(owner, source_vampire, step_delay, timeout = INFINITY)
+	if(send_away)
+		move_loop = GLOB.move_manager.move_away(owner, source_vampire, 10, step_delay, timeout = INFINITY)
+	else
+		move_loop = GLOB.move_manager.home_onto(owner, source_vampire, step_delay, timeout = INFINITY)
 	if(move_loop)
 		RegisterSignal(move_loop, COMSIG_QDELETING, PROC_REF(on_move_loop_deleted))
 

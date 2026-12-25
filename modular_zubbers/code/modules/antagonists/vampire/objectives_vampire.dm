@@ -50,7 +50,6 @@
 	)
 
 /datum/objective/vampire/ego/department_vassal/New()
-	target_department = pick(possible_departments)
 	target_amount = 1
 	return ..()
 
@@ -58,33 +57,47 @@
 	explanation_text = "[initial(explanation_text)] Convert a crew member from the [target_department] department into your vassal."
 	return ..()
 
-/datum/objective/vampire/ego/department_vassal/proc/get_vassal_occupations()
-	var/datum/antagonist/vampire/vampire_datum = owner.has_antag_datum(/datum/antagonist/vampire)
-	if(!length(vampire_datum?.vassals))
+/// Picks a department with at least 2 living crew we could actually vassalize. Returns FALSE if none qualify.
+/datum/objective/vampire/ego/department_vassal/proc/pick_department()
+	var/list/candidates_per_department = list()
+	for(var/mob/living/carbon/crew in GLOB.alive_player_list)
+		var/datum/job/crew_job = crew.mind?.assigned_role
+		if(!crew_job || crew.mind == owner)
+			continue
+		if(HAS_TRAIT(crew, TRAIT_MINDSHIELD) || HAS_MIND_TRAIT(crew, TRAIT_UNCONVERTABLE))
+			continue
+		for(var/department, department_flag in possible_departments)
+			if(crew_job.departments_bitflags & department_flag)
+				candidates_per_department[department]++
+
+	var/list/viable_departments = list()
+	for(var/department, candidate_amt in candidates_per_department)
+		if(candidate_amt >= 2)
+			viable_departments += department
+	if(!length(viable_departments))
 		return FALSE
 
+	target_department = pick(viable_departments)
+	update_explanation_text()
+	return TRUE
+
+/datum/objective/vampire/ego/department_vassal/proc/get_vassal_occupations()
+	var/datum/antagonist/vampire/vampire_datum = owner.has_antag_datum(/datum/antagonist/vampire)
 	var/list/all_vassal_jobs = list()
-	for(var/datum/antagonist/vassal/vassal_datum in vampire_datum.vassals)
-		if(!vassal_datum.owner)
-			continue
-
+	for(var/datum/antagonist/vassal/vassal_datum in vampire_datum?.vassals)
 		var/datum/mind/vassal_mind = vassal_datum.owner
-
-		// Mind Assigned
-		if(vassal_mind.assigned_role)
-			all_vassal_jobs += vassal_mind.assigned_role
-			continue
-		// Mob Assigned
-		if(vassal_mind.current?.job)
-			all_vassal_jobs += SSjob.get_job(vassal_mind.current.job)
-			continue
-		// PDA Assigned
-		if(ishuman(vassal_mind.current))
-			var/mob/living/carbon/human/human_vassal = vassal_mind.current
-			all_vassal_jobs += SSjob.get_job(human_vassal.get_assignment())
-			continue
-
+		if(vassal_mind)
+			all_vassal_jobs += get_id_job(vassal_mind.current) || vassal_mind.assigned_role
 	return all_vassal_jobs
+
+/// The job on the vassal's own ID card. A job change at the HoP only touches the card, the mind keeps the job they joined as.
+/datum/objective/vampire/ego/department_vassal/proc/get_id_job(mob/living/vassal)
+	if(!isliving(vassal))
+		return null
+	var/obj/item/card/id/id_card = vassal.get_idcard(hand_first = FALSE)
+	if(id_card?.registered_name != vassal.real_name)
+		return null
+	return astype(id_card.trim, /datum/id_trim/job)?.job
 
 /datum/objective/vampire/ego/department_vassal/check_completion()
 	var/list/vassal_jobs = get_vassal_occupations()
@@ -105,7 +118,7 @@
 
 /datum/objective/vampire/ego/bigplaces/update_explanation_text()
 	. = ..()
-	explanation_text = "[initial(explanation_text)] Rise in power or prey on enough mortals to rank up as much as possible. You must reach at least rank 8 by the end of the shift!"
+	explanation_text = "[initial(explanation_text)] Feed and grow your strength until you reach at least Rank 8 by the end of the shift."
 
 // WIN CONDITIONS?
 /datum/objective/vampire/ego/bigplaces/check_completion()
@@ -125,7 +138,7 @@
 
 /datum/objective/vampire/hedonism
 	name = "Hunger"
-	explanation_text = "You crave depravity, to sate your thirst on the mortals:"
+	explanation_text = "You crave depravity, to indulge your thirst on the mortals:"
 
 
 //////////////////////////////////////////////////     Gourmand
@@ -140,7 +153,7 @@
 
 /datum/objective/vampire/hedonism/gourmand/update_explanation_text()
 	. = ..()
-	explanation_text = "[initial(explanation_text)] Consume at least [target_amount] units of blood to sate your ravenous thirst."
+	explanation_text = "[initial(explanation_text)] Consume at least [target_amount] units of blood."
 
 /datum/objective/vampire/hedonism/gourmand/check_completion()
 	var/datum/antagonist/vampire/vampiredatum = owner.has_antag_datum(/datum/antagonist/vampire)
@@ -168,15 +181,23 @@
 
 /datum/objective/survive/vampire
 	name = "Endure"
-	explanation_text = "Avoid final death at all costs."
+	explanation_text = "Avoid Final Death at all costs."
 
 /**
  * Vassal
  */
 /datum/objective/vampire/vassal
-	name = "assist master"
-	explanation_text = "You crave the blood of your sire! Obey and protect them at all costs!"
+	name = "Serve Master"
+	explanation_text = "You crave the blood of your master! Obey and protect them at all costs!"
 
 /datum/objective/vampire/vassal/check_completion()
 	var/datum/antagonist/vassal/vassal_datum = owner.has_antag_datum(/datum/antagonist/vassal)
 	return vassal_datum.master?.owner?.current?.stat != DEAD
+
+/datum/objective/vampire/thrall
+	name = "Serve Regnant"
+	explanation_text = "Your regnant holds your blood. Obey and protect them, until the bond is broken."
+
+/datum/objective/vampire/thrall/check_completion()
+	var/datum/antagonist/vampire_thrall/thrall_datum = owner.has_antag_datum(/datum/antagonist/vampire_thrall)
+	return thrall_datum?.regnant?.owner?.current?.stat != DEAD

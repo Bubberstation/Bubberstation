@@ -8,6 +8,7 @@
 	antag_hud_name = "vassal"
 	stinger_sound = 'sound/effects/magic/mutate.ogg'
 	hijack_speed = 0
+	desensitized_modifier = DESENSITIZED_THRESHOLD
 
 	/// The Master Vampire's antag datum.
 	var/datum/antagonist/vampire/master
@@ -15,38 +16,57 @@
 	var/datum/team/vampire/vampire_team
 	/// List of Powers, like Vampires.
 	var/list/datum/action/powers = list()
-
 	/// How much time has been spent away from their master, used for moodlets.
 	var/time_away_from_master = 0
 	var/last_life_tick = 0
 
 	/// The master's blood in us. Every vassal power spends it, and only the master can refill it.
 	var/vitae = VASSAL_VITAE_MAX
+	/// The most vitae we can hold.
+	var/max_vitae = VASSAL_VITAE_MAX
+	/// Whether we're our master's favorite.
+	var/favorite = FALSE
+	/// When each power we've been taught was last used, by type, so swapping one out and back doesn't reset its cooldown.
+	var/list/taught_power_cooldowns = list()
 	/// Vitae display HUD
 	var/atom/movable/screen/vampire/vassal_vitae/vitae_display
 	/// The one power our master taught us on the rack, if any.
 	var/datum/action/cooldown/vampire/taught_power
+	/// The `vassal2` mark that vampires and vassals outside our master's household see on us.
+	var/datum/weakref/outsider_hud_ref
+	/// How much more of our blood counts toward our master's next Rank before it's spent.
+	var/rank_vitae_left = VASSAL_RANK_VITAE_CAP
+	/// Once our blood is spent, it counts toward Rank again when this finishes.
+	COOLDOWN_DECLARE(rank_vitae_refill)
+
+/datum/antagonist/vassal/Destroy()
+	if(master?.favorite_vassal == src)
+		master.favorite_vassal = null
+	QDEL_NULL(outsider_hud_ref)
+	return ..()
 
 /datum/antagonist/vassal/antag_panel_data()
-	return "Master : [master.owner.name]"
+	return "Master: [master.owner.name]"
 
 /datum/antagonist/vassal/apply_innate_effects(mob/living/mob_override)
 	. = ..()
 	var/mob/living/current_mob = mob_override || owner.current
 
 	RegisterSignal(current_mob, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
-	RegisterSignals(current_mob, list(COMSIG_MOB_LOGIN, COMSIG_MOVABLE_Z_CHANGED), PROC_REF(on_login))
+	RegisterSignal(current_mob, COMSIG_MOB_EXAMINING, PROC_REF(on_examining))
 	RegisterSignal(current_mob, COMSIG_MOB_UPDATE_SIGHT, PROC_REF(on_update_sight))
 	RegisterSignal(current_mob, COMSIG_LIVING_LIFE, PROC_REF(on_life))
 	RegisterSignal(current_mob, COMSIG_MOVABLE_HEAR, PROC_REF(handle_hearing))
+	RegisterSignal(current_mob, COMSIG_MOVABLE_MOVED, PROC_REF(on_moved))
 
 	current_mob.update_sight()
 
 	// HUD
 	add_team_hud(current_mob)
+	if(favorite)
+		apply_favorite_effects(current_mob)
 
-	// Tracking
-	setup_monitor(current_mob)
+	master.point_arrow(src, current_mob)
 	current_mob.grant_language(/datum/language/vampiric, source = LANGUAGE_VASSAL)
 
 	current_mob.add_faction(FACTION_VAMPIRE)
@@ -64,22 +84,23 @@
 
 	UnregisterSignal(current_mob, list(
 		COMSIG_ATOM_EXAMINE,
-		COMSIG_MOB_LOGIN,
-		COMSIG_MOVABLE_Z_CHANGED,
+		COMSIG_MOB_EXAMINING,
 		COMSIG_MOB_UPDATE_SIGHT,
 		COMSIG_LIVING_LIFE,
 		COMSIG_MOVABLE_HEAR,
+		COMSIG_MOVABLE_MOVED,
 		COMSIG_MOB_HUD_CREATED,
 	))
 	current_mob.update_sight()
 	current_mob.clear_mood_event("vassal")
+	if(favorite)
+		remove_favorite_effects(current_mob)
 
 	if(current_mob.hud_used && vitae_display)
 		current_mob.hud_used.remove_screen_object(vitae_display)
 	QDEL_NULL(vitae_display)
 
-	// Tracking
-	current_mob.remove_status_effect(/datum/status_effect/agent_pinpointer/vassal_edition)
+	master.clear_arrow(src, current_mob)
 	current_mob.remove_language(/datum/language/vampiric, source = LANGUAGE_VASSAL)
 
 	// Remove traits
@@ -87,18 +108,18 @@
 	current_mob.remove_faction(FACTION_VAMPIRE)
 
 /datum/antagonist/vassal/on_gain()
-	. = ..()
+	ADD_TRAIT(owner, TRAIT_VAMPIRE_ALIGNED, REF(src))
 	if(!master)
 		owner.remove_antag_datum(src)
 		CRASH("[owner.current] was vassilized without a master!")
 
-	ADD_TRAIT(owner, TRAIT_VAMPIRE_ALIGNED, REF(src))
+	master.vassals |= src
+	. = ..()
 
 	vampire_team = master.vampire_team
 	vampire_team.add_member(owner)
 
 	// Enslave them to their Master
-	master.vassals |= src
 	owner.enslave_mind_to_creator(master.owner.current)
 	owner.current.log_message("has been vassalized by [master.owner.name]!", LOG_ATTACK, color="#960000")
 	owner.current.remove_status_effect(/datum/status_effect/blood_bond)
@@ -106,13 +127,15 @@
 	// Give powers
 	grant_power(new /datum/action/cooldown/vampire/recuperate)
 	grant_power(new /datum/action/cooldown/vampire/distress)
-	grant_power(new /datum/action/cooldown/vampire/targeted/brawn)
+	grant_power(new /datum/action/cooldown/vampire/brawn)
 
 	// Give objectives
 	forge_objectives()
 
 /datum/antagonist/vassal/on_removal()
 	REMOVE_TRAIT(owner, TRAIT_VAMPIRE_ALIGNED, REF(src))
+	if(master?.favorite_vassal == src)
+		master.favorite_vassal = null
 
 	// Free them from their Master
 	if(master)
@@ -136,7 +159,6 @@
 				power.deactivate_power()
 			power.Remove(old_body)
 		power.Grant(new_body)
-	addtimer(CALLBACK(src, TYPE_PROC_REF(/datum/antagonist, add_team_hud), new_body), 0.5 SECONDS, TIMER_OVERRIDE | TIMER_UNIQUE) //i don't trust this to not act weird
 
 /datum/antagonist/vassal/greet()
 	var/mob/living/living_vassal = owner.current
@@ -145,8 +167,8 @@
 	// Alert vassal
 	var/list/msg = list()
 	msg += span_cult_large("You are now the mortal servant of [master.owner.name], a Vampire!")
-	msg += span_cult("You are not required to obey any other Vampire, for only [master.owner.name] is your master. The laws of Nanotrasen do not apply to you now; only your Master's word must be obeyed.")
-	msg += span_cult("Your powers run on your master's blood, which slowly drains away. Only [master.owner.name] can refill it, by sharing [living_master.p_their()] blood with you again.")
+	msg += span_cult("Only [master.owner.name] is your master; you owe no obedience to any other vampire. The laws of Nanotrasen mean nothing now, only your master's word.")
+	msg += span_cult("Your powers run on your master's blood, which slowly drains away. Only [master.owner.name] can refill it by sharing [living_master.p_their()] blood with you again.")
 	to_chat(living_vassal, boxed_message(msg.Join("\n")))
 
 	play_stinger()
@@ -155,7 +177,7 @@
 	antag_memory += "Your powers spend your master's blood. It drains on its own, and only your master can refill it.<br>"
 
 	// Alert master
-	to_chat(living_master, span_userdanger("[living_vassal] has become addicted to your immortal blood. [living_vassal.p_They()] [living_vassal.p_are()] now your undying servant"))
+	to_chat(living_master, span_cult_bold("[living_vassal] has succumbed to your blood. [living_vassal.p_They()] [living_vassal.p_are()] now your devoted servant."))
 	living_master.playsound_local(null, 'sound/effects/magic/mutate.ogg', 100, FALSE, pressure_affected = FALSE)
 
 /datum/antagonist/vassal/farewell()
@@ -163,9 +185,9 @@
 		return
 
 	owner.current.visible_message(
-		span_deconversion_message("[owner.current]'s eyes dart feverishly from side to side, and then stop. [owner.current.p_They()] seem[owner.current.p_s()] calm, \
-			like [owner.current.p_they()] [owner.current.p_have()] regained some lost part of [owner.current.p_them()]self."),
-		span_deconversion_message("With a snap, you are no longer enslaved to [master.owner]! You breathe in heavily, having regained your free will, albeit the memories of your time serving them feel like a vague fever dream...")
+		span_deconversion_message("[owner.current]'s eyes dart feverishly from side to side, then go still. [owner.current.p_They()] seem[owner.current.p_s()] calm, \
+			as though [owner.current.p_they()] [owner.current.p_have()] reclaimed some lost piece of [owner.current.p_them()]self."),
+		span_deconversion_message("The haze snaps away. You are no longer bound to [master.owner]! You draw a ragged breath as your free will rushes back, though your time in [master.owner.current ? master.owner.current.p_their() : "their"] service feels like a half-remembered fever dream...")
 	)
 	owner.current.playsound_local(null, 'sound/effects/magic/mutate.ogg', 100, FALSE, pressure_affected = FALSE)
 
@@ -173,17 +195,17 @@
 	if(master.owner)
 		to_chat(master.owner, span_cult_bold("You feel the bond with your vassal [owner.name] has somehow been broken!"))
 
+/datum/antagonist/vassal/pre_mindshield(mob/implanter, mob/living/mob_override)
+	if(!favorite)
+		return ..()
+	owner.current.log_message("resisted a mindshield from [key_name(implanter)] as a favorite vassal", LOG_ATTACK, color="#960000")
+	return COMPONENT_MINDSHIELD_RESISTED
+
 /datum/antagonist/vassal/on_mindshield(mob/implanter, mob/living/mob_override)
 	var/mob/living/target = mob_override || owner.current
 	target.log_message("has been deconverted from Vassalization by [key_name(implanter)]!", LOG_ATTACK, color="#960000")
 	owner.remove_antag_datum(/datum/antagonist/vassal)
 	return COMPONENT_MINDSHIELD_DECONVERTED
-
-/datum/antagonist/vassal/proc/on_login()
-	SIGNAL_HANDLER
-	var/mob/living/current = owner.current
-	if(!QDELETED(current))
-		addtimer(CALLBACK(src, TYPE_PROC_REF(/datum/antagonist, add_team_hud), current), 0.5 SECONDS, TIMER_OVERRIDE | TIMER_UNIQUE) //i don't trust this to not act weird
 
 /datum/antagonist/vassal/admin_add(datum/mind/new_owner, mob/admin)
 	var/list/datum/mind/possible_vampires = list()
@@ -218,49 +240,51 @@
 
 /datum/antagonist/vassal/add_team_hud(mob/target, antag_to_check)
 	QDEL_NULL(team_hud_ref)
-
-	var/datum/atom_hud/alternate_appearance/basic/has_antagonist/hud = target.add_alt_appearance(
-		/datum/atom_hud/alternate_appearance/basic/has_antagonist,
+	QDEL_NULL(outsider_hud_ref)
+	team_hud_ref = WEAKREF(target.add_alt_appearance(
+		/datum/atom_hud/alternate_appearance/basic/vampire/vassal,
 		"antag_team_hud_[REF(src)]",
 		hud_image_on(target),
-	)
-	team_hud_ref = WEAKREF(hud)
+		master,
+		TRUE,
+	))
+	var/image/outsider_image = hud_image_on(target)
+	outsider_image.icon_state = "vassal2"
+	outsider_hud_ref = WEAKREF(target.add_alt_appearance(
+		/datum/atom_hud/alternate_appearance/basic/vampire/vassal,
+		"vassal_outsider_hud_[REF(src)]",
+		outsider_image,
+		master,
+		FALSE,
+	))
 
-	var/list/mob/living/mob_list = list()
-	for(var/datum/antagonist/antag as anything in GLOB.antagonists)
-		if(!istype(antag, /datum/antagonist/vampire) && !istype(antag, /datum/antagonist/vassal))
-			continue
-		var/mob/living/current = antag.owner?.current
-		if(!QDELETED(current))
-			mob_list |= current
-
-	for (var/datum/atom_hud/alternate_appearance/basic/has_antagonist/antag_hud as anything in GLOB.has_antagonist_huds)
-		if(!(antag_hud.target in mob_list))
-			continue
-		antag_hud.show_to(target)
-		hud.show_to(antag_hud.target)
-
-/datum/antagonist/vassal/proc/setup_monitor(mob/living/target)
-	if(QDELETED(target))
-		return
-	target.remove_status_effect(/datum/status_effect/agent_pinpointer/vassal_edition)
-	if(QDELETED(master?.owner?.current))
-		return
-
-	target.apply_status_effect(/datum/status_effect/agent_pinpointer/vassal_edition)
+/datum/antagonist/vassal/proc/on_moved(mob/living/source)
+	SIGNAL_HANDLER
+	master.point_arrow(src, source)
 
 /datum/antagonist/vassal/proc/on_examine(datum/source, mob/examiner, list/examine_text)
 	SIGNAL_HANDLER
 
-	var/text = "<img class='icon' src='\ref['modular_zubbers/icons/obj/antags/vampire/vampiric.dmi']?state=vassal'> "
+	var/text = "<img class='icon' src='\ref['icons/obj/antags/vampire/vampiric.dmi']?state=vassal'> "
 
 	var/datum/antagonist/vampire/vampiredatum = IS_VAMPIRE(examiner)
 	if(src in vampiredatum?.vassals)
-		text += span_cult("<EM>This is your vassal!</EM>")
+		text += span_cult("<EM>This is your [favorite ? "favorite " : ""]vassal!</EM>")
 		examine_text += text
-	else if(vampiredatum || (master && master.humanity < VAMPIRE_LOW_HUMANITY && IS_VAMPIRE_HUNTER(examiner)) || IS_VASSAL(examiner))
-		text += span_cult("<EM>This is [master.return_full_name()]'s vassal</EM>")
+	else if(master.is_household_ally(examiner))
+		text += span_cult("<EM>This is a vassal of [master.return_full_name()], whose household you're allied with.</EM>")
 		examine_text += text
+	else if(HAS_MIND_TRAIT(examiner, TRAIT_VAMPIRE_ALIGNED) || (master.humanity < VAMPIRE_LOW_HUMANITY && IS_VAMPIRE_HUNTER(examiner)))
+		text += span_cult("<EM>This is [master.return_full_name()]'s vassal.</EM>")
+		examine_text += text
+
+/datum/antagonist/vassal/proc/on_examining(mob/source, atom/target, list/examine_strings)
+	SIGNAL_HANDLER
+	if(!isliving(target))
+		return
+	var/mob/living/living_target = target
+	if(!HAS_MIND_TRAIT(living_target, TRAIT_VAMPIRE_ALIGNED) && master.is_household_ally(living_target))
+		examine_strings += span_cult("<EM>This is an ally of your household.</EM>")
 
 // Vassals get night vision, so they can at least somewhat be useful to their masters in dark areas without revealing themselves with a flashlight or something.
 // The night vision is weaker than true night vision like a vampire has, but it's still better than mesons.
@@ -284,13 +308,57 @@
 /// Swaps out whatever the rack taught us last time.
 /datum/antagonist/vassal/proc/teach_power(power_type)
 	if(taught_power)
+		taught_power_cooldowns[taught_power.type] = taught_power.next_use_time
 		remove_power(taught_power)
 	taught_power = new power_type
+	taught_power.next_use_time = max(taught_power.next_use_time, taught_power_cooldowns[power_type])
 	grant_power(taught_power)
 
-/datum/antagonist/vassal/proc/adjust_vitae(amount)
-	vitae = clamp(vitae + amount, 0, VASSAL_VITAE_MAX)
+/// Makes us our master's favorite.
+/datum/antagonist/vassal/proc/make_favorite()
+	favorite = TRUE
+	master.favorite_vassal = src
+	max_vitae = FAVORITE_VASSAL_VITAE_MAX
+	antag_hud_name = "vassal6"
+	var/mob/living/body = owner.current
+	add_team_hud(body)
+	apply_favorite_effects(body)
 	update_hud()
+	to_chat(body, span_cult_large("[master.owner.name] has made you [master.owner.current.p_their()] favorite. Your blood runs deeper, and so does the master's hold on you."))
+	to_chat(master.owner.current, span_cult_bold("[body] is now your favorite vassal."))
+	body.log_message("has been made [master.owner.name]'s favorite vassal", LOG_ATTACK, color="#960000")
+
+/// Everything the favorite status puts on a body, so it moves with us when we change bodies.
+/datum/antagonist/vassal/proc/apply_favorite_effects(mob/living/body)
+	MODIFY_PHYSIOLOGY(body, STAMINA, FAVORITE_VASSAL_STAMINA_RESIST)
+	master.my_clan?.apply_favorite_effects(body)
+	update_withdrawal(body)
+
+/datum/antagonist/vassal/proc/remove_favorite_effects(mob/living/body)
+	MODIFY_PHYSIOLOGY(body, STAMINA, (1 / FAVORITE_VASSAL_STAMINA_RESIST))
+	master.my_clan?.remove_favorite_effects(body)
+	body.remove_status_effect(/datum/status_effect/vitae_withdrawal)
+
+/datum/antagonist/vassal/proc/update_withdrawal(mob/living/body)
+	if(vitae <= 0)
+		body.apply_status_effect(/datum/status_effect/vitae_withdrawal)
+	else
+		body.remove_status_effect(/datum/status_effect/vitae_withdrawal)
+
+/datum/antagonist/vassal/proc/adjust_vitae(amount)
+	vitae = clamp(vitae + amount, 0, max_vitae)
+	update_hud()
+	if(favorite && !QDELETED(owner.current))
+		update_withdrawal(owner.current)
+
+/// Spends up to `amount` of our Rank allowance, returning how much of it counts.
+/datum/antagonist/vassal/proc/take_rank_vitae(amount)
+	if(!rank_vitae_left && COOLDOWN_FINISHED(src, rank_vitae_refill))
+		rank_vitae_left = VASSAL_RANK_VITAE_CAP
+	. = min(amount, rank_vitae_left)
+	rank_vitae_left -= .
+	if(. && !rank_vitae_left)
+		COOLDOWN_START(src, rank_vitae_refill, 15 MINUTES)
 
 /datum/antagonist/vassal/proc/on_hud_created(datum/source)
 	SIGNAL_HANDLER
@@ -299,27 +367,33 @@
 	vassal_hud.add_screen_object(vitae_display, null, HUD_GROUP_INFO)
 	vassal_hud.show_hud(vassal_hud.hud_version)
 	UnregisterSignal(owner.current, COMSIG_MOB_HUD_CREATED)
+	master.point_arrow(src, owner.current)
 	update_hud()
 
 /datum/antagonist/vassal/proc/on_life(datum/source, seconds_per_tick, times_fired)
 	SIGNAL_HANDLER
 	var/mob/living/current = owner.current
-	if(QDELETED(current) || IS_UNCONSCIOUS_OR_CRIT(current))
+	master.point_arrow(src, current)
+	if(QDELETED(current) || current.stat == DEAD)
 		return
-	// a full pool runs dry in 25 minutes
-	adjust_vitae(-VASSAL_VITAE_MAX / (25 MINUTES / (1 SECONDS)) * seconds_per_tick)
+	// a full pool runs dry in 25 minutes, asleep or not
+	var/drain_mult = (favorite && master.my_clan?.favorite_drain_mult(current)) || 1
+	adjust_vitae(-VASSAL_VITAE_MAX / (25 MINUTES / (1 SECONDS)) * seconds_per_tick * drain_mult)
+	if(IS_UNCONSCIOUS_OR_CRIT(current))
+		return
 	var/mob/living/master_body = master.owner.current
 	if(QDELETED(master_body))
 		return
 	time_away_from_master += (world.time - last_life_tick)
 	last_life_tick = world.time
+	var/loneliness_mult = (favorite && master.my_clan?.favorite_loneliness_mult) || 1
 	if(CAN_THEY_SEE(master_body, current))
 		time_away_from_master = 0
 		current.add_mood_event("vassal", /datum/mood_event/vassal_happy)
-	else if(time_away_from_master >= 25 MINUTES)
+	else if(time_away_from_master >= 25 MINUTES * loneliness_mult)
 		current.add_mood_event("vassal", /datum/mood_event/vassal_away_severe)
 		current.set_jitter_if_lower(5 SECONDS)
-	else if(time_away_from_master >= 5 MINUTES)
+	else if(time_away_from_master >= 5 MINUTES * loneliness_mult)
 		current.add_mood_event("vassal", /datum/mood_event/vassal_away)
 	else
 		current.clear_mood_event("vassal")

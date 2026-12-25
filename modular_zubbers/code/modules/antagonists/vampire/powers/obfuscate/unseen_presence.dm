@@ -2,8 +2,9 @@
 	name = "Unseen Presence"
 	desc = "Blend into the shadows and become invisible to the artificial eye."
 	button_icon_state = "power_unseen_presence"
-	power_explanation = "Activate this Power and you will turn nearly invisible, scaling with your rank.\n\
-		Additionally, while Unseen Presence is active, you are completely invisible to silicons."
+	power_explanation = "Toggle to fade nearly out of sight, hide your identity, and become completely invisible to silicons and cameras.\n\
+		You move noticeably slower while veiled, and falling unconscious breaks the cloak.\n\
+		Higher levels make you harder to spot and resist Auspex."
 	vampire_power_flags = BP_AM_TOGGLE
 	check_flags = AB_CHECK_CONSCIOUS|AB_CHECK_PHASED
 	vampire_check_flags = BP_CANT_USE_IN_TORPOR | BP_CANT_USE_WHILE_STAKED | BP_CANT_USE_IN_FRENZY
@@ -32,9 +33,9 @@
 
 /datum/action/cooldown/vampire/unseen_presence/get_power_explanation_extended()
 	. = list()
-	. += "Activate this Power and you will turn nearly invisible, leaving you only [round(unseen_alpha / 255 * 100, 0.1)]% visible. This scales with your rank."
-	. += "Additionally, while Unseen Presence is active, you are completely invisible to silicons."
-	. += "You move slower while it is active, and it fails if you fall unconscious."
+	. += "Toggle to fade until you are only [round(unseen_alpha / 255 * 100, 0.1)]% visible, hide your identity, and become completely invisible to silicons and cameras."
+	. += "You move noticeably slower while veiled, and falling unconscious breaks the cloak."
+	. += "Higher levels make you harder to spot and resist Auspex."
 
 /datum/action/cooldown/vampire/unseen_presence/activate_power()
 	. = ..()
@@ -42,7 +43,7 @@
 	ADD_TRAIT(user, TRAIT_UNKNOWN_APPEARANCE, REF(src))
 	user.add_movespeed_modifier(/datum/movespeed_modifier/unseen_presence)
 	user.AddElement(/datum/element/digitalcamo)
-	user.balloon_alert(user, "unseen presence turned on.")
+	user.balloon_alert(user, "unseen presence active!")
 	animate(user, alpha = unseen_alpha, time = 1 SECONDS)
 	apply_wibbly_filters(user)
 
@@ -52,7 +53,7 @@
 		return FALSE
 
 	if(IS_UNCONSCIOUS_OR_CRIT(owner))
-		to_chat(owner, span_warning("Your Unseen Presence failed because you fell unconcious!"))
+		to_chat(owner, span_warning("Your Unseen Presence shatters as you fall unconscious!"))
 		return FALSE
 	return TRUE
 
@@ -64,7 +65,7 @@
 	REMOVE_TRAIT(user, TRAIT_UNKNOWN_APPEARANCE, REF(src))
 	user.RemoveElement(/datum/element/digitalcamo)
 	user.remove_movespeed_modifier(/datum/movespeed_modifier/unseen_presence)
-	user.balloon_alert(user, "unseen presence turned off.")
+	user.balloon_alert(user, "unseen presence ended!")
 	return ..()
 
 /datum/movespeed_modifier/unseen_presence

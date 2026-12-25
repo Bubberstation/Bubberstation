@@ -8,7 +8,7 @@
 	/// The name of the clan we're in.
 	var/name = "Caitiff"
 	/// Description of what the clan is, given when joining and through your antag UI.
-	var/description = "Vile thinblooded mongrel. Choose a clan or die like the freak you are."
+	var/description = "A clanless caitiff, drifting without lineage or patron. Claim a clan before the night claims you."
 	/// Description shown when trying to join the clan.
 	var/join_description
 	/// Disciplines every member of this clan starts with.
@@ -30,9 +30,27 @@
 	/// Unique antag HUD icon of this clan, if any.
 	var/antag_hud_icon
 
+	/// How many drinks of another vampire's blood it takes to make a member of this clan their thrall.
+	var/drinks_to_thrall = 3
+
+	/// Multiplier on every humanity gain and loss.
+	var/humanity_change_mult = 1
+
+	/// Shown when feeding on a player whose blood doesn't count toward rank.
+	var/rank_blood_warning = "This blood will sustain you, but it will not help you grow."
+
+	/// Multiplier on how long a favorite vassal can be away from us before it starts to hurt.
+	var/favorite_loneliness_mult = 1
+
+	/// Which powers still answer in a frenzy, as shown in the frenzy chat message.
+	var/frenzy_powers_text = "Feed and Trespass"
+
+	/// Whether Predatory Lunge can also leap to an empty spot, instead of only lunging at people.
+	var/lunge_leaps = FALSE
+
 /**
  * Starting Humanity score, some clans are closer to the beast, some closer to humanity.
- * We start out at null and set it in new because we want a fall back to the global default if none is set.
+ * Clans that leave this null use the global default when a vampire joins.
  * 10 	Saintly			Toreador
  * 9 	Compassionate	Ventrue
  * 8 	Caring			Malkavian, Brujah
@@ -49,9 +67,16 @@
 
 /datum/vampire_clan/New(datum/antagonist/vampire/owner_datum)
 	. = ..()
+	if(!owner_datum)
+		return
+
 	vampiredatum = owner_datum
 	RegisterSignal(vampiredatum, COMSIG_VAMPIRE_ENTERS_FRENZY, PROC_REF(on_enter_frenzy))
 	RegisterSignal(vampiredatum, COMSIG_VAMPIRE_EXITS_FRENZY, PROC_REF(on_exit_frenzy))
+	on_join()
+
+/// Run clan effects only when a vampire joins. Menu previews have no owner.
+/datum/vampire_clan/proc/on_join()
 	// Apply clan-specific default humanity; fall back to the global default only if none was set.
 	if(isnull(default_humanity))
 		default_humanity = VAMPIRE_DEFAULT_HUMANITY
@@ -63,16 +88,13 @@
 		vampiredatum.grant_power(new /datum/action/cooldown/vampire/blush_of_life)
 
 	vampiredatum.owner.current.playsound_local(get_turf(vampiredatum.owner.current), 'modular_zubbers/sound/effects/vampires/VampireAlert.ogg', 80, FALSE, pressure_affected = FALSE, use_reverb = FALSE)
-	to_chat(vampiredatum.owner.current, span_narsiesmall("I remember now. I belong with the [name]..."))
+	to_chat(vampiredatum.owner.current, span_cult_large("You remember now. Your blood belongs to the [name]..."))
 
 	vampiredatum.update_static_data_for_all_viewers()
 
 	log_vampire_power("[key_name(vampiredatum.owner.current)] has joined the [name].")
 
 /datum/vampire_clan/proc/on_apply()
-	for(var/datum/discipline/disciple as anything in vampiredatum.owned_disciplines)
-		disciple.apply_discipline_quirks(vampiredatum)
-
 	for(var/datum/action/cooldown/vampire/clanselect/clanselect in vampiredatum.powers)
 		vampiredatum.remove_power(clanselect)
 
@@ -112,6 +134,29 @@
  */
 /datum/vampire_clan/proc/on_exit_torpor()
 	return
+
+/// Whether this clan's members can still use `power` in a frenzy. Those cost nothing until vitae climbs back to 250.
+/datum/vampire_clan/proc/usable_in_frenzy(datum/action/cooldown/vampire/power)
+	return FALSE
+
+/// Whether blood from `target` counts toward this clan's rank progress.
+/datum/vampire_clan/proc/blood_counts_toward_rank(mob/living/target)
+	return TRUE
+
+/// What level a vassal's Brawn burst hits at. Most clans don't lend their vassals any extra strength.
+/datum/vampire_clan/proc/vassal_brawn_level()
+	return 1
+
+/// What a favorite vassal puts up with from this clan's blood. Called on every body the favorite wears.
+/datum/vampire_clan/proc/apply_favorite_effects(mob/living/body)
+	return
+
+/datum/vampire_clan/proc/remove_favorite_effects(mob/living/body)
+	return
+
+/// How many times faster a favorite vassal's vitae drains right now.
+/datum/vampire_clan/proc/favorite_drain_mult(mob/living/body)
+	return 1
 
 /// Extra lines this clan sees when it reads someone's aura closely with Heightened Senses.
 /datum/vampire_clan/proc/auspex_read_extras(mob/living/target, list/lines)
@@ -201,7 +246,7 @@
 				saved_cooldowns[power_old.name] = power_old.next_use_time
 
 		// increment level
-		chosen_discipline.level_up()
+		chosen_discipline.level_up(vampiredatum)
 
 		// add all current powers (of the new level)
 		for(var/power_type in chosen_discipline.get_abilities_with_level("current"))
@@ -214,7 +259,10 @@
 				power_new.StartCooldownSelf(vampiredatum.mind_lockout_end - world.time)
 
 		living_vampire.balloon_alert(living_vampire, "learned [discipline_response] level [chosen_discipline.level - 1]!")
-		to_chat(living_vampire, span_notice("You have learned how to use [discipline_response]!"))
+		if(chosen_discipline.level <= 2)
+			to_chat(living_vampire, span_notice("You awaken the first secrets of [discipline_response]."))
+		else
+			to_chat(living_vampire, span_notice("Your mastery of [discipline_response] deepens to level [chosen_discipline.level - 1]."))
 
 	finalize_spend_rank()
 
@@ -236,7 +284,5 @@
 	vampiredatum.vampire_level_unspent--
 
 	// Flavor
-	to_chat(vampiredatum.owner.current, span_notice("You are now a rank [vampiredatum.vampire_level] Vampire. \
-		Your feed rate, regen rate, and maximum blood capacity have all increased! \n\
-		* Your existing powers have all ranked up as well!"))
+	to_chat(vampiredatum.owner.current, span_notice("You are now a Rank [vampiredatum.vampire_level] vampire. Your regeneration rate and maximum vitae have increased."))
 	vampiredatum.update_hud()

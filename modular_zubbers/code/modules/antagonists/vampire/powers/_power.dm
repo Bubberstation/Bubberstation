@@ -17,7 +17,7 @@
 	check_flags = AB_CHECK_INCAPACITATED|AB_CHECK_CONSCIOUS|AB_CHECK_PHASED
 
 	/// A sort of tutorial text found in the Antagonist tab.
-	power_explanation = "Use this power to do... something"
+	power_explanation = "Use this power to do... something."
 	/// The owner's vampire datum
 	var/datum/antagonist/vampire/vampiredatum_power
 	/// The owner's vassal datum, when a vassal has this power instead
@@ -112,13 +112,17 @@
 		if(feedback)
 			to_chat(owner, span_warning("Not while you're in Torpor."))
 		return FALSE
-	if((vampire_check_flags & BP_CANT_USE_IN_FRENZY) && HAS_TRAIT(owner, TRAIT_FRENZY))
+	if((vampire_check_flags & BP_CANT_USE_IN_FRENZY) && HAS_TRAIT(owner, TRAIT_FRENZY) && !vampiredatum_power?.my_clan?.usable_in_frenzy(src))
 		if(feedback)
 			to_chat(owner, span_warning("You cannot use powers while in a Frenzy!"))
 		return FALSE
 	if((vampire_check_flags & BP_CANT_USE_WHILE_STAKED) && vampiredatum_power?.check_if_staked())
 		if(feedback)
 			to_chat(owner, span_warning("You have a stake in your chest! Your powers are useless."))
+		return FALSE
+	if(!(vampire_check_flags & BP_ALLOW_WHILE_SILVER_CUFFED) && owner.has_status_effect(/datum/status_effect/silver_cuffed))
+		if(feedback)
+			owner.balloon_alert(owner, "blocked by silver cuffs!")
 		return FALSE
 	return TRUE
 
@@ -145,15 +149,15 @@
 	if(level_current > 1)
 		new_desc += "<br><br><b>LEVEL:</b> [level_current]"
 	if(vitaecost > 0)
-		new_desc += "<br><br><b>COST:</b> [vitaecost] Blood"
+		new_desc += "<br><br><b>COST:</b> <i>[vitaecost] Blood.</i>"
 	if(constant_vitaecost > 0)
-		new_desc += "<br><br><b>CONSTANT COST:</b><i> [constant_vitaecost / VAMPIRE_LIFE_TICK_SECONDS] Blood per second.</i>"
+		new_desc += "<br><br><b>CONSTANT COST:</b> <i>[constant_vitaecost / VAMPIRE_LIFE_TICK_SECONDS] Blood per second.</i>"
 	if(vampire_power_flags & BP_AM_SINGLEUSE)
-		new_desc += "<br><br><b>SINGLE USE:</b><i> Can only be used once per night.</i>"
+		new_desc += "<br><br><b>SINGLE USE:</b> <i>Consumed on use.</i>"
 	if(costs_double_in_light)
-		new_desc += "<br><br><b>LIGHT:</b><i> Costs double while you stand in bright light.</i>"
+		new_desc += "<br><br><b>LIGHT:</b> <i>Costs double while you stand in bright light.</i>"
 	if(shared_cooldown & VAMPIRE_SHARED_COOLDOWN_MIND)
-		new_desc += "<br><br><b>SHARED COOLDOWN:</b><i> Using this locks your other disabling powers for [DisplayTimeText(shared_cooldown_time)].</i>"
+		new_desc += "<br><br><b>SHARED COOLDOWN:</b> <i>Using this locks your other disabling powers for [DisplayTimeText(shared_cooldown_time)].</i>"
 	return new_desc
 
 /datum/action/cooldown/vampire/proc/get_power_desc_extended()
@@ -197,7 +201,7 @@
 	if(amount <= 0)
 		return
 	if(vampiredatum_power)
-		vampiredatum_power.adjust_blood_volume(-amount)
+		vampiredatum_power.adjust_vitae(-amount)
 		return
 	if(vassaldatum_power)
 		vassaldatum_power.adjust_vitae(-amount)
@@ -219,15 +223,24 @@
 		return base_cost * 2
 	return base_cost
 
-/datum/action/cooldown/vampire/proc/can_pay_cost()
+/// Frenzy waives costs, except for a clan's frenzy powers once the vampire has fed back up to 250 vitae.
+/datum/action/cooldown/vampire/proc/free_in_frenzy()
+	if(!HAS_TRAIT(owner, TRAIT_FRENZY))
+		return FALSE
+	if(vampiredatum_power?.my_clan?.usable_in_frenzy(src))
+		return vampiredatum_power.current_vitae < 250
+	return TRUE
+
+/// Can we afford `cost` (before the light tax)? Defaults to the power's own activation cost.
+/datum/action/cooldown/vampire/proc/can_pay_cost(cost = vitaecost)
 	if(QDELETED(owner))
 		return FALSE
 
 	// Have enough blood? Vampires in a Frenzy don't need to pay them
-	if(HAS_TRAIT(owner, TRAIT_FRENZY))
+	if(free_in_frenzy())
 		return TRUE
-	if(get_vitae() < get_vitaecost(vitaecost))
-		owner.balloon_alert(owner, "not enough blood.")
+	if(get_vitae() < get_vitaecost(cost))
+		owner.balloon_alert(owner, "not enough blood!")
 		return FALSE
 
 	return TRUE
@@ -244,11 +257,12 @@
 		return FALSE
 	return TRUE
 
-/datum/action/cooldown/vampire/proc/pay_cost()
+/// Spends `cost` (before the light tax). Defaults to the power's own activation cost.
+/datum/action/cooldown/vampire/proc/pay_cost(cost = vitaecost)
 	// Vampires in a Frenzy don't have enough Blood to pay it, so just don't.
-	if(HAS_TRAIT(owner, TRAIT_FRENZY))
+	if(free_in_frenzy())
 		return
-	spend_vitae(get_vitaecost(vitaecost))
+	spend_vitae(get_vitaecost(cost))
 
 /datum/action/cooldown/vampire/proc/activate_power()
 	currently_active = TRUE
@@ -300,6 +314,8 @@
 /// Checks to make sure this power can stay active
 /datum/action/cooldown/vampire/proc/continue_active()
 	if(QDELETED(owner))
+		return FALSE
+	if (!(vampire_check_flags & BP_ALLOW_WHILE_SILVER_CUFFED) && owner.has_status_effect(/datum/status_effect/silver_cuffed))
 		return FALSE
 	if(get_vitae() < get_tick_cost())
 		return FALSE

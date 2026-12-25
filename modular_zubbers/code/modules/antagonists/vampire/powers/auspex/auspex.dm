@@ -19,30 +19,72 @@
 /datum/discipline/auspex
 	name = "Auspex"
 	discipline_explanation = "Auspex is a Discipline of supernatural perception. Sharpened senses, auras laid bare, the memories clinging to objects, and voices sent straight into another mind.\n\
-		The malkavians especially have a bond with it, being seers at heart."
+		The Malkavians especially have a bond with it, being seers at heart."
 	icon_state = "auspex"
 
-	// Lists of abilities granted per level
-	level_1 = list(/datum/action/cooldown/vampire/auspex)
-	level_2 = list(/datum/action/cooldown/vampire/auspex/two)
-	level_3 = list(/datum/action/cooldown/vampire/auspex/three, /datum/action/cooldown/vampire/targeted/spirits_touch)
-	level_4 = list(/datum/action/cooldown/vampire/auspex/four, /datum/action/cooldown/vampire/targeted/spirits_touch, /datum/action/cooldown/vampire/telepathy)
-	level_5 = list(/datum/action/cooldown/vampire/auspex/four, /datum/action/cooldown/vampire/targeted/spirits_touch, /datum/action/cooldown/vampire/telepathy, /datum/action/cooldown/vampire/psychic_projection)
+	level_abilities = alist(
+		1 = list(/datum/action/cooldown/vampire/auspex),
+		2 = list(/datum/action/cooldown/vampire/auspex/two),
+		3 = list(/datum/action/cooldown/vampire/auspex/three, /datum/action/cooldown/vampire/targeted/spirits_touch),
+		4 = list(
+			/datum/action/cooldown/vampire/auspex/four,
+			/datum/action/cooldown/vampire/targeted/spirits_touch,
+			/datum/action/cooldown/vampire/telepathy,
+		),
+		5 = list(
+			/datum/action/cooldown/vampire/auspex/four,
+			/datum/action/cooldown/vampire/targeted/spirits_touch,
+			/datum/action/cooldown/vampire/telepathy,
+			/datum/action/cooldown/vampire/psychic_projection,
+		),
+	)
 	vassal_power = /datum/action/cooldown/vampire/auspex
+	favorite_vassal_power = /datum/action/cooldown/vampire/auspex/two
 
 /datum/discipline/auspex/toreador
-	level_4 = list(/datum/action/cooldown/vampire/auspex/four, /datum/action/cooldown/vampire/targeted/spirits_touch, /datum/action/cooldown/vampire/telepathy, /datum/action/cooldown/vampire/targeted/soul_painting)
-	level_5 = list(/datum/action/cooldown/vampire/auspex/four, /datum/action/cooldown/vampire/targeted/spirits_touch, /datum/action/cooldown/vampire/telepathy, /datum/action/cooldown/vampire/targeted/soul_painting, /datum/action/cooldown/vampire/psychic_projection)
+	level_abilities = alist(
+		1 = list(/datum/action/cooldown/vampire/auspex),
+		2 = list(/datum/action/cooldown/vampire/auspex/two),
+		3 = list(/datum/action/cooldown/vampire/auspex/three, /datum/action/cooldown/vampire/targeted/spirits_touch),
+		4 = list(
+			/datum/action/cooldown/vampire/auspex/four,
+			/datum/action/cooldown/vampire/targeted/spirits_touch,
+			/datum/action/cooldown/vampire/telepathy,
+			/datum/action/cooldown/vampire/targeted/soul_painting,
+		),
+		5 = list(
+			/datum/action/cooldown/vampire/auspex/four,
+			/datum/action/cooldown/vampire/targeted/spirits_touch,
+			/datum/action/cooldown/vampire/telepathy,
+			/datum/action/cooldown/vampire/targeted/soul_painting,
+			/datum/action/cooldown/vampire/psychic_projection,
+		),
+	)
 
 /datum/discipline/auspex/malkavian
-	level_5 = list(/datum/action/cooldown/vampire/auspex/four, /datum/action/cooldown/vampire/targeted/spirits_touch, /datum/action/cooldown/vampire/telepathy, /datum/action/cooldown/vampire/astral_projection)
+	level_abilities = alist(
+		1 = list(/datum/action/cooldown/vampire/auspex),
+		2 = list(/datum/action/cooldown/vampire/auspex/two),
+		3 = list(/datum/action/cooldown/vampire/auspex/three, /datum/action/cooldown/vampire/targeted/spirits_touch),
+		4 = list(
+			/datum/action/cooldown/vampire/auspex/four,
+			/datum/action/cooldown/vampire/targeted/spirits_touch,
+			/datum/action/cooldown/vampire/telepathy,
+		),
+		5 = list(
+			/datum/action/cooldown/vampire/auspex/four,
+			/datum/action/cooldown/vampire/targeted/spirits_touch,
+			/datum/action/cooldown/vampire/telepathy,
+			/datum/action/cooldown/vampire/astral_projection,
+		),
+	)
 
 /datum/action/cooldown/vampire/auspex
 	name = "Heightened Senses"
 	desc = "Sharpen your senses far past mortal limits. Pick which ones when you activate it."
 	button_icon_state = "power_auspex"
-	power_explanation = "Activate to pick which senses to sharpen. Each one has a cost.\n\
-		- Vision: you see further, and see further ahead when you stand still. Your eyes get more sensitive to flashes.\n\
+	power_explanation = "Activate to pick which senses to sharpen.\n\
+		- Vision: you see farther, and your sight stretches ahead when you stand still. Your eyes grow sensitive to flashes.\n\
 		- Hearing: you hear better, and catch radio chatter from headsets and intercoms within 3 tiles. Loud noises hurt more.\n\
 		- Smell: you can remember a scent and track it.\n\
 		- Taste: you can tell what chemicals are in things.\n\
@@ -300,11 +342,16 @@
 		lines += span_cult_large("Black veins of stolen souls run through [target.p_their()] aura. A diablerist!")
 	if(target.has_status_effect(/datum/status_effect/frenzy))
 		lines += span_warning("[target.p_Their()] aura ripples and thrashes, barely held together.")
-	if(target.has_status_effect(/datum/status_effect/blood_bond) && !IS_VASSAL(target))
+	if(target.has_status_effect(/datum/status_effect/blood_bond) && !IS_VASSAL(target) && !IS_VAMPIRE_THRALL(target))
 		lines += span_warning("Fresh vampire blood moves through [target.p_them()].")
 	vampiredatum_power?.my_clan?.auspex_read_extras(target, lines)
 	if(!length(lines))
-		lines += span_notice("An ordinary, living aura.")
+		if(target_vampire)
+			lines += span_notice("A cold, quiet undead aura.")
+		else if(issilicon(target))
+			lines += span_notice("A dim, sterile pulse beneath metal.")
+		else
+			lines += span_notice("An ordinary, living aura.")
 	examine_list += span_notice("<i>You look deep into [target]'s aura...</i>")
 	examine_list += lines
 

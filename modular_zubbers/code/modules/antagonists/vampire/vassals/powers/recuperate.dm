@@ -6,11 +6,11 @@
 /// Used by vassals
 /datum/action/cooldown/vampire/recuperate
 	name = "Sanguine Recuperation"
-	desc = "Slowly heals you overtime using your master's blood, in exchange for some effort."
+	desc = "Burn your master's blood and your own stamina to mend wounds over time."
 	button_icon_state = "power_recup"
-	power_explanation = "Activating this Power will begin to heal your wounds.\n\
-		You will heal Brute and Toxin damage at the cost of your Stamina and your master's blood.\n\
-		If you aren't a bloodless race, you will additionally heal Burn damage."
+	power_explanation = "Toggle to slowly mend brute damage, toxins, and bleeding at the cost of stamina and your master's blood.\n\
+		Species with blood also heal burn damage.\n\
+		You jitter while it is active, and becoming incapacitated ends it."
 	vampire_power_flags = BP_AM_TOGGLE
 	vampire_check_flags = NONE
 	special_flags = NONE
@@ -19,19 +19,19 @@
 
 /datum/action/cooldown/vampire/recuperate/get_power_explanation_extended()
 	. = list()
-	. += "Activating this Power will begin to heal your wounds."
+	. += "Toggle to slowly mend brute damage, toxins, and bleeding at the cost of stamina and your master's blood."
 	. += "Every second you will heal [RECUPERATE_BRUTE_HEAL / VAMPIRE_LIFE_TICK_SECONDS] Brute and [RECUPERATE_TOX_HEAL / VAMPIRE_LIFE_TICK_SECONDS] Toxin damage and slow your bleeding, \
 		at the cost of [get_stamina_cost() / VAMPIRE_LIFE_TICK_SECONDS] Stamina and [constant_vitaecost / VAMPIRE_LIFE_TICK_SECONDS] of your master's blood."
-	. += "If you aren't a bloodless race, you will additionally heal [RECUPERATE_BURN_HEAL / VAMPIRE_LIFE_TICK_SECONDS] Burn damage."
-	. += "It will not exhaust you completely, but it ends if you are incapacitated."
+	. += "Species with blood also heal [RECUPERATE_BURN_HEAL / VAMPIRE_LIFE_TICK_SECONDS] Burn damage."
+	. += "You jitter while it is active, and becoming incapacitated ends it. It will not exhaust you completely."
 
 /datum/action/cooldown/vampire/recuperate/proc/get_stamina_cost()
 	return constant_vitaecost * 1.1
 
 /datum/action/cooldown/vampire/recuperate/activate_power()
 	. = ..()
-	to_chat(owner, span_notice("Your muscles clench as your master's immortal blood mixes with your own, knitting your wounds."))
-	owner.balloon_alert(owner, "recuperate turned on.")
+	to_chat(owner, span_notice("Your muscles clench as your master's vitae courses through you, knitting your wounds."))
+	owner.balloon_alert(owner, "recuperation active!")
 
 /datum/action/cooldown/vampire/recuperate/use_power(mob/living/source, seconds_per_tick)
 	. = ..()
@@ -73,13 +73,13 @@
 		return FALSE
 	var/mob/living/living_owner = owner
 	if(INCAPACITATED_IGNORING(living_owner, INCAPABLE_RESTRAINTS))
-		owner.balloon_alert(owner, "too exhausted...")
+		owner.balloon_alert(owner, "incapacitated!")
 		return FALSE
 	return TRUE
 
 /datum/action/cooldown/vampire/recuperate/deactivate_power()
 	if(!QDELETED(owner))
-		owner.balloon_alert(owner, "recuperate turned off.")
+		owner.balloon_alert(owner, "recuperation ended!")
 	return ..()
 
 #undef RECUPERATE_BRUTE_HEAL

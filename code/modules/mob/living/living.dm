@@ -1258,6 +1258,11 @@ GAME_VERB_PROC(/mob/living, mob_sleep, "Sleep", "IC") // BUBBER EDIT - Make slee
 			effective_grab_state += grabbing_bodypart.unarmed_grab_state_bonus
 			escape_chance += grabbing_bodypart.unarmed_grab_escape_chance_bonus
 
+	// BUBBER EDIT ADDITION START - VAMPIRES
+	if(HAS_TRAIT(pulledby, TRAIT_VAMPIRE_GRIP))
+		escape_chance -= 15
+	// BUBBER EDIT ADDITION END
+
 	//We only resist our grab state if we are currently in a grab equal to or greater than GRAB_AGGRESSIVE (1). Otherwise, break out immediately!
 	if(effective_grab_state >= GRAB_AGGRESSIVE)
 		// see defines/combat.dm, this should be baseline 60%

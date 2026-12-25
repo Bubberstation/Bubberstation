@@ -1,12 +1,14 @@
 /datum/vampire_clan/tremere
 	name = CLAN_TREMERE
-	description = "In the (comparatively) little time since their founding, the Tremere have made incredible inroads within vampiric society and are arguably the most powerful clan in the modern nights.<br><br>\
-		This is due in no small part to their strict hierarchy, secretive nature, and mastery of Thaumaturgy, all of which elicit suspicion, fear, and respect from other Cainites.<br><br>\
-		The Tremere stand as a pillar of the Camarilla and are one of its main defenders, despite the fact that they exist almost as a subsect."
+	description = "In the comparatively little time since their founding, the Tremere have made incredible inroads within vampiric society and are arguably the most powerful clan in the modern nights.\n\n\
+		This is due in no small part to their strict hierarchy, secretive nature, and mastery of Thaumaturgy, all of which elicit suspicion, fear, and respect from other Kindred.\n\n\
+		The Tremere stand as a pillar of the Camarilla and are one of its main defenders, despite existing almost as a subsect."
 	join_icon_state = "tremere"
 	default_humanity = 7
 	joinable_clan = TRUE
-	join_description = "With a powerful ancestry of wizards and magicians, the Tremere wield the secret art of blood magic, which they guard with utmost care."
+	join_description = "Born from an order of mortal warlocks, the Tremere wield the closely guarded art of Thaumaturgy, bending blood itself into sorcery. Their blood is easy to bind, and two drinks from another vampire make a Tremere a thrall."
+	drinks_to_thrall = 2
+	favorite_loneliness_mult = 0.4
 	discipline_types = list(
 		/datum/discipline/dominate,
 		/datum/discipline/auspex,

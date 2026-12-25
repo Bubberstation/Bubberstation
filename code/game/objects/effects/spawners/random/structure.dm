@@ -26,6 +26,7 @@
 		/obj/structure/closet/crate/decorations = 15,
 		/obj/effect/decal/remains/human/smokey/maintenance = 7,
 		/obj/structure/destructible/cult/pants_altar = 1,
+		/obj/structure/destructible/cult/pants_altar/vampire = 1, // BUBBER EDIT ADDITION - VAMPIRES
 	)
 
 /obj/effect/spawner/random/structure/crate_abandoned
