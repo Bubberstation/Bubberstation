@@ -826,7 +826,7 @@ Potential future ideas:
 	attachment_slot = NONE
 
 /obj/item/clothing/accessory/miniskirt
-	name = "attachable recolourable miniskirt"
+	name = "recolourable clip-on miniskirt"
 	desc = "This skirt is quite small, even by skirt standards. It has fasteners to clip onto your clothing."
 	icon = 'icons/map_icons/clothing/under/dress.dmi'
 	icon_state = "/obj/item/clothing/under/dress/miniskirt"
