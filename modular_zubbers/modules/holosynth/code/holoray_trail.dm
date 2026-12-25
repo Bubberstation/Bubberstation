@@ -14,6 +14,13 @@
 		QDEL_NULL(glow)
 	add_overlay(emissive_appearance(icon, icon_state, src, alpha = alpha))
 
+/// The -32,-32 pixel offset centers the 96x96 ray sprite on its turf. Shuttle rotation would
+/// rotate that offset like a directional offset and shift the ray by up to two tiles, while the
+/// ray's transform is already recomputed from its endpoints' post-rotation world positions.
+/obj/effect/overlay/holoray/holosynth/shuttleRotate(rotation, params)
+	params &= ~ROTATE_OFFSET
+	return ..()
+
 /// Renders a holopad-style holoray from the parent item to a linked mob.
 /// The ray follows the pen, the linked mob, and any non-linked mob carrying the pen.
 /// Right-click while held toggles the trail; examine shows the current state.

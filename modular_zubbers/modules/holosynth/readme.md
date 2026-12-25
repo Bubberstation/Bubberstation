@@ -29,7 +29,7 @@ Holosynths are synthetic humanoids made of semi-solid soft light. A holosynth is
   - `/obj/item/holosynth_pen`: belt/ear-slot pen with a `GPS` component tagged `HOLOSIGNAL`, `tool_renaming`, a custom `strippable` element for Ctrl+Shift stripping the sealed holosynth, and a `transforming` component toggled via attack-self/secondary action.
   - On creation for a living holosynth, the pen links to its mob with a weakref, leashes the mob at range 9, and adds a `/datum/component/holoray_trail` tinted with the holosynth's color.
   - While transformed ("active"), the mob is sealed inside the pen. Its equipped items are dropped except ID, pockets and jumpsuit; the pen saves the mob's turf as the deployment point. Other players can ctrl-click the pen to set a new saved turf, or Ctrl+Shift-click it to open the mob's strip menu (rooted at the pen's turf).
-  - Transforming back places the mob on the saved turf and calls `heal_and_revive()`. If the mob is beyond 9 tiles from the pen, the pen refuses and resets the saved turf to the pen's. Transforming when you are the linked mob is blocked.
+  - Transforming back places the mob on the saved turf and calls `heal_and_revive()`. Targeting a turf beyond 9 tiles (or on another z-level) is refused, and a deactivation whose saved turf has become out of range is blocked before the toggle and resets the saved turf to the pen's. Transforming when you are the linked mob is blocked.
   - On linked-mob death, items are dropped and the mob is moved into the pen. On destruction, the holosynth receives the `holosynth_dissolving` status effect: a five-second alpha-fade with wibbly filters, then a gib. Deletion of the linked mob qdels the pen.
   - `/datum/component/aura_healing/holosynth`: 1-tile aura around the pen that heals brute/burn/simple damage, clots blood, heals selected organs and slowly resolves holosynth wounds (see below). Requires no line of sight; only affects `TRAIT_HOLOSYNTH`.
 
@@ -46,7 +46,7 @@ Holosynths are synthetic humanoids made of semi-solid soft light. A holosynth is
   - `holosynth_toggle_passtable` action toggles `TRAIT_PASSTABLE` + `TRAIT_IGNORE_ELEVATION` and applies a 1.5x multiplicative slowdown while active. The glass table `check_break()` core path also skips shattering for a holosynth with `TRAIT_PASSTABLE`, so they can cross glass tables without breaking them.
 
 - **Holoray (`code/holoray_trail.dm`)**
-  - `/obj/effect/overlay/holoray/holosynth` replaces the base render-step glow with an emissive appearance (the base 96x96 glow has a phantom offset). The `holoray_trail` component tracks the pen's carrier, linked mob movement and qdels on linked-mob deletion; right-click while held toggles; examine shows the state.
+  - `/obj/effect/overlay/holoray/holosynth` replaces the base render-step glow with an emissive appearance (the base 96x96 glow has a phantom offset). It also keeps the ray's centering pixel offset out of shuttle-rotation handling, so the beam stays aligned after the shuttle turns. The `holoray_trail` component tracks the pen's carrier, linked mob movement and qdels on linked-mob deletion; right-click while held toggles; examine shows the state.
 
 - **Preferences and UI**
   - `holosynth_prefs.dm` defines `holo_color`, `holo_transparency` and `holo_scanline` preferences, all gated only on the holosynth trait.

@@ -40,6 +40,26 @@
 	TEST_ASSERT(holo.can_speak(), "Holosynth cannot speak while stored in the projector pen")
 	holo.forceMove(holo_turf)
 
+	// A far-away saved target must not let a recalled holosynth escape its pen's range.
+	var/turf/pen_turf = get_turf(pen)
+	var/turf/far_turf = locate(1, 1, run_loc_floor_bottom_left.z)
+	TEST_ASSERT_NOTNULL(far_turf, "Test map has no turf at the far corner")
+	TEST_ASSERT(get_dist(pen_turf, far_turf) > 9, "The far test turf is inside holosynth leash range")
+	pen.saved_loc_ref = WEAKREF(far_turf)
+	holo.forceMove(pen)
+	pen.on_transform(pen, holo, FALSE)
+	TEST_ASSERT_EQUAL(get_turf(holo), pen_turf, "Out-of-range deployment should have been refused")
+	TEST_ASSERT_EQUAL(pen.saved_loc_ref?.resolve(), pen_turf, "Refused deployment should reset the saved turf to the pen's")
+	holo.forceMove(holo_turf)
+	pen.saved_loc_ref = WEAKREF(holo_turf)
+
+	// Shuttle rotation must not rotate the holoray's centered sprite offset out of place.
+	var/obj/effect/overlay/holoray/holosynth/test_ray = allocate(__IMPLIED_TYPE__)
+	test_ray.shuttleRotate(90, ALL)
+	TEST_ASSERT_EQUAL(test_ray.pixel_x, -32, "Shuttle rotation shifted the holoray's pixel_x")
+	TEST_ASSERT_EQUAL(test_ray.pixel_y, -32, "Shuttle rotation shifted the holoray's pixel_y")
+	qdel(test_ray)
+
 	var/obj/item/bodypart/chest/synth/holosynth/chest = holo.get_bodypart(BODY_ZONE_CHEST)
 	TEST_ASSERT(istype(chest), "Holosynth is missing its dedicated chest bodypart")
 	var/mutable_appearance/glow = chest.glow

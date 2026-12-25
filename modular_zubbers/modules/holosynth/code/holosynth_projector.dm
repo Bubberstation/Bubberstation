@@ -95,6 +95,7 @@
 	var/mob/living/carbon/human/linked_mob = linked_mob_ref?.resolve()
 	var/turf/saved_loc = saved_loc_ref?.resolve()
 	if(QDELETED(saved_loc))
+		saved_loc = null
 		saved_loc_ref = null
 
 	if(isnull(linked_mob))
@@ -106,16 +107,18 @@
 		holosynth_drop_unkept_items(linked_mob)
 		linked_mob.forceMove(src)
 	else
-		var/turf/mob_turf = get_turf(linked_mob)
 		var/turf/pen_turf = get_turf(src)
-		// Different z-levels may be separate maps; pathfinding cannot cross them.
-		if(mob_turf && pen_turf && mob_turf.z == pen_turf.z && get_dist(mob_turf, pen_turf) <= HOLOSYNTH_RANGE)
-			linked_mob.forceMove(saved_loc || get_turf(src))
+		// While sealed the mob is on the pen's turf, so validating the mob's current turf would
+		// always pass. Validate the turf it will actually be deployed to instead, including z
+		// because different z-levels may be separate maps.
+		var/turf/deploy_turf = saved_loc || pen_turf
+		if(is_in_projection_range(deploy_turf, pen_turf))
+			linked_mob.forceMove(deploy_turf)
 			linked_mob.heal_and_revive()
 			new /obj/effect/temp_visual/guardian/phase(get_turf(linked_mob))
 		else
 			balloon_alert(user, "too far!")
-			saved_loc_ref = WEAKREF(get_turf(linked_mob))
+			saved_loc_ref = pen_turf ? WEAKREF(pen_turf) : null
 
 	return COMPONENT_NO_DEFAULT_MESSAGE
 
@@ -224,6 +227,12 @@
 		return NONE
 	return try_set_saved_loc(interacting_with, user)
 
+/// Whether a deployment target is on the pen's z-level and within the holosynth projection range.
+/obj/item/holosynth_pen/proc/is_in_projection_range(turf/target_turf, turf/pen_turf)
+	if(isnull(target_turf) || isnull(pen_turf) || target_turf.z != pen_turf.z)
+		return FALSE
+	return get_dist(target_turf, pen_turf) <= HOLOSYNTH_RANGE
+
 /// Validates targeting conditions and pins the pen's saved location to the target's turf.
 /obj/item/holosynth_pen/proc/try_set_saved_loc(atom/target, mob/living/user)
 	var/mob/living/carbon/human/linked_mob = linked_mob_ref?.resolve()
@@ -235,7 +244,11 @@
 	if(target.density)
 		balloon_alert(user, "solid object!")
 		return ITEM_INTERACT_FAILURE
-	saved_loc_ref = WEAKREF(get_turf(target))
+	var/turf/target_turf = get_turf(target)
+	if(!is_in_projection_range(target_turf, get_turf(src)))
+		balloon_alert(user, "too far!")
+		return ITEM_INTERACT_FAILURE
+	saved_loc_ref = WEAKREF(target_turf)
 	balloon_alert(user, "location targeted")
 	playsound(src, 'sound/items/pen_click.ogg', 30, TRUE, -3)
 	return ITEM_INTERACT_SUCCESS
@@ -267,6 +280,16 @@
 	if(user == linked_mob)
 		balloon_alert(user, "can't modify yourself!")
 		return COMPONENT_BLOCK_TRANSFORM
+
+	// `active` is the current state: toggling it now would deploy the stored mob. Refuse that
+	// toggle before the transforming component flips state if the saved target is out of range.
+	if(active)
+		var/turf/pen_turf = get_turf(src)
+		var/turf/deploy_turf = saved_loc_ref?.resolve() || pen_turf
+		if(!is_in_projection_range(deploy_turf, pen_turf))
+			balloon_alert(user, "too far!")
+			saved_loc_ref = pen_turf ? WEAKREF(pen_turf) : null
+			return COMPONENT_BLOCK_TRANSFORM
 
 // The death effect
 /atom/movable/screen/alert/status_effect/holosynth_death_alert
