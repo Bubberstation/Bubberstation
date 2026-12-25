@@ -25,6 +25,8 @@
 #define TAG_NPC_ANTAG "npc_antag"
 /// When the event is considered chaotic by a completely non-biased coder.
 #define TAG_CHAOTIC "chaotic"
+/// "If this event happens for real, are command staff incentivized to instantly set red alert?"
+#define TAG_RED_ALERT_THREAT "red_alert_threat"
 /// Events that are somehow magical in nature
 #define TAG_MAGIC "magic"
 /// When the event impacts the overmap
