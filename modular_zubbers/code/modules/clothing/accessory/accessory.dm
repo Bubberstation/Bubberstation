@@ -812,7 +812,7 @@ Potential future ideas:
 	greyscale_colors = "#ffff66#0099ff"
 
 /obj/item/clothing/accessory/lone_skirt
-	name = "attachable recolourable skirt"
+	name = "recolourable clip-on skirt"
 	desc = "Just a skirt! Fits as a suit."
 	icon = 'icons/map_icons/clothing/under/dress.dmi'
 	icon_state = "/obj/item/clothing/under/dress/skirt/skyrat/lone_skirt"
