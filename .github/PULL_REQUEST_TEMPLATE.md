@@ -14,14 +14,6 @@
 ## Proof Of Testing
 
 <!-- Compile and run your code locally. Make sure it works. This is the place to show off your changes! We are not responsible for testing your features. -->
-<details>
-<summary>Screenshots/Videos</summary>
-
-</details>
-
-## AI Disclosure
-
-<!-- If you used generative AI for the making of your PR please disclose how and where it was used. If you did not, feel free to ignore this section or just write you did not. -->
 
 ## Changelog
 
