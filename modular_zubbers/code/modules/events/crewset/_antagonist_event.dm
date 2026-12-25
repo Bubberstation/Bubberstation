@@ -144,6 +144,11 @@
 		log_game("[cast_control.name] failed to find any candidates!")
 		return
 
+	if(do_prompt && possible_candidates.len < cast_control.get_minimum_candidates()) // This won't run if there aren't enough candidates when prompts are off
+		message_admins(span_yellowteamradio("Not enough players accepted the [cast_control.name] prompt."))
+		log_game("Not enough players accepted the [cast_control.name] antagonist prompt.")
+		return
+
 	for(var/i in 1 to antag_count)
 		if(!length(possible_candidates)) //All out of options.
 			break

@@ -1,6 +1,7 @@
 /datum/objective/gimmick
 	name = "Dastardly Act"
 	explanation_text = "Be dastardly as hell!"
+	no_failure = TRUE
 	var/list/gimmick_list
 
 /datum/objective/gimmick/New()
@@ -30,7 +31,3 @@
 		)
 
 	explanation_text = pick(gimmick_list)
-
-/datum/objective/gimmick/check_completion()
-	return TRUE
-
