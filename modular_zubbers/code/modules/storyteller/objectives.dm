@@ -28,7 +28,7 @@
 		var/datum/team/team_datum = traitor_datum
 		team_datum.add_objective(our_objective, TRUE)
 		if(isnull(our_objective.target))
-			our_objective.owner = null
+			team_datum.remove_objective(our_objective)
 			QDEL_NULL(our_objective)
 			var/datum/objective/gimmick/gimmick_objective = new()
 			team_datum.add_objective(gimmick_objective, FALSE)

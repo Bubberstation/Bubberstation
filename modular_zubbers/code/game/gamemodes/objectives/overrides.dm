@@ -18,3 +18,9 @@ GLOBAL_LIST_INIT(traitor_objective_weights, list(
 
 /datum/objective/jailbreak
 	name = "help escape" // This was confusing, and it's not an actual jailbreak
+
+/datum/team/proc/remove_objective(datum/objective/team_objective)
+	for(var/datum/mind/mind in members)
+		for(var/datum/antagonist/totty in mind.antag_datums)
+			totty.objectives -= team_objective
+	objectives -= team_objective
