@@ -47,7 +47,7 @@ As of our recent split from Skyrat, a lot of codedocs/modularization guides need
 
 **3. Usage of Code Generation Tools**
 
-- We do not allow generative AI for code, comments, or documentation.
+- We do not allow generative AI for code, assets, comments, or documentation.
 - AI generation to complete PR bodies, Bug reports, PR comments, or PR reviews is forbidden. Don't have an AI write your pull requests.
 
 **4. The Licensing is Non-negotiable**
