@@ -16,6 +16,11 @@
 	cost = 1
 	path = /obj/item/organ/cyberimp/brain/wound_scanner
 
+/datum/augment_item/implant/brain/comms_signing
+	name = "Signing Digitizer"
+	cost = 1
+	path = /obj/item/organ/cyberimp/brain/comms_signing
+
 //CHEST IMPLANTS
 /datum/augment_item/implant/chest
 	slot = AUGMENT_SLOT_CHEST_IMPLANT
