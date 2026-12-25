@@ -73,6 +73,7 @@ Holosynths are synthetic humanoids made of semi-solid soft light. A holosynth is
 - `code/_globalvars/traits/_traits.dm` + `code/_globalvars/traits/admin_tooling.dm` - register the trait
 - `code/__HELPERS/~skyrat_helpers/is_helpers.dm` - `isholosynth()` macro
 - `code/game/objects/structures/tables_racks.dm` - glass table shatter exemption for a passing-through holosynth
+- `code/datums/components/leash.dm` - z-level-aware range checks and re-checking range when a leashed mob changes z-level
 - `code/modules/mob/living/carbon/human/_species.dm` - no-op `preview_icon_after_effects()` hook
 - `code/modules/client/preferences/middleware/species.dm` - invoke the preview post-processing hook
 - `modular_zubbers/code/modules/examine_tgui/examine_tgui.dm` - hide the scanline filter while snapshotting the examine preview, then refresh it

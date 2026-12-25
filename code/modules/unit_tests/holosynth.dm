@@ -20,6 +20,8 @@
 		negative_perk_names += perk[SPECIES_PERK_NAME]
 	TEST_ASSERT(!("Heat Vulnerability" in negative_perk_names), "Holosynth should not advertise Heat Vulnerability")
 	TEST_ASSERT(!("Cold Vulnerability" in negative_perk_names), "Holosynth should not advertise Cold Vulnerability")
+	TEST_ASSERT("Brutal Weakness" in negative_perk_names, "Holosynth should advertise its 3x brute damage weakness")
+	TEST_ASSERT("Burn Weakness" in negative_perk_names, "Holosynth should advertise its 5x burn damage weakness")
 
 	holo.remove_filter("HOLO: Color and Transparent")
 	var/datum/preference/color/mutant/holosynth_color/color_pref = GLOB.preference_entries[/datum/preference/color/mutant/holosynth_color]

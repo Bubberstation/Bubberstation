@@ -274,6 +274,7 @@
 
 #define BLOODSUCKER_RESTRICTED_SPECIES list( \
 	/datum/species/synthetic, \
+	/datum/species/synthetic/holosynth, \
 	/datum/species/plasmaman, \
 	/datum/species/shadow/nightmare, \
 	/datum/species/abductor, \

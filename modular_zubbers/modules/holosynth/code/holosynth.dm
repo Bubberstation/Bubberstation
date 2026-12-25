@@ -4,12 +4,7 @@
 #define HOLOSYNTH_BURNMULT 5
 /// Minimum holosynth opacity (0-1). Matches the pref's 60% floor.
 #define HOLOSYNTH_OPACITY_FLOOR 0.6
-/// Visual cycle length of the scanline animation — how long it takes a stripe to traverse the
-/// mob. Doubles as the periodic-refresh interval, so the boundary lands at a cycle endpoint
-/// (visually seamless). Anything that disrupts the animation between refreshes is healed within
-/// at most one full cycle.
-#define HOLOSYNTH_SCANLINE_CYCLE (2 SECONDS)
-/// identified signals that we can recover from faster
+/// Delay before refreshing a scanline disrupted by damage, standing up, lying down, or electrocution.
 #define HOLOSYNTH_SCANLINE_QUICK_REFRESH (0.5 SECONDS)
 
 /datum/species/synthetic/holosynth
@@ -212,6 +207,22 @@
 	))
 	return perks
 
+/datum/species/synthetic/holosynth/create_pref_damage_perks()
+	var/list/perks = ..()
+	perks += list(list(
+		SPECIES_PERK_TYPE = SPECIES_NEGATIVE_PERK,
+		SPECIES_PERK_ICON = FA_ICON_BAND_AID,
+		SPECIES_PERK_NAME = "Brutal Weakness",
+		SPECIES_PERK_DESC = "Holosynths take 3x incoming brute damage.",
+	))
+	perks += list(list(
+		SPECIES_PERK_TYPE = SPECIES_NEGATIVE_PERK,
+		SPECIES_PERK_ICON = FA_ICON_BURN,
+		SPECIES_PERK_NAME = "Burn Weakness",
+		SPECIES_PERK_DESC = "Holosynths take 5x incoming burn damage.",
+	))
+	return perks
+
 /datum/species/synthetic/holosynth/get_species_description()
 	return list("Holosynths are a subtype of machines; they're made of soft-light, only semi-solid and dependant on a projection device.")
 
@@ -400,5 +411,4 @@ GAME_VERB_PROC(/mob/living/carbon/human, holosynth_toggle_scanline, "Toggle Holo
 #undef HOLOSYNTH_BRUTEMULT
 #undef HOLOSYNTH_BURNMULT
 #undef HOLOSYNTH_OPACITY_FLOOR
-#undef HOLOSYNTH_SCANLINE_CYCLE
 #undef HOLOSYNTH_SCANLINE_QUICK_REFRESH
