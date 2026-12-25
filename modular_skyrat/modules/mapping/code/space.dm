@@ -78,12 +78,14 @@
 	name = "Space-Ruin Luna"
 	description = "Please note for ethical concerns all experimentation regarding writing artificial intelligence units to beleive they are A, A fictional character and B, human have been suspended. Have a pleasant shift."
 
+/* //Disabled, moved to modular_zubbers/code/datums/ruins/space.dm instead for a more modular trader spawn.
 /datum/map_template/ruin/space/skyrat/blackmarket
 	id = "blackmarket"
 	suffix = "blackmarket.dmm"
 	name = "Space-Ruin Black Market"
 	description = "Market's open."
 	always_place = TRUE
+*/
 
 /datum/map_template/ruin/space/skyrat/shuttle8532
 	id = "shuttle8532"
