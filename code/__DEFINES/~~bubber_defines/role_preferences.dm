@@ -21,3 +21,14 @@
 #define ROLE_CHANGELING_ZOMBIE "Changeling Zombie"
 #define ROLE_WIRE_PRIEST "Wire Priest"
 #define ROLE_INFECTED_SYNTHETIC "Hacked Synthetic"
+
+// Traders
+#define ROLE_TRADER_BLACKMARKET "Blackmarket Dealer"
+#define ROLE_TRADER_CYBERSUN "Cybersun Arms Dealer"
+#define ROLE_TRADER_DONKCO "DonkCo Employee"
+#define ROLE_TRADER_VITEZSTVI "Vitezstvi Merchant"
+#define ROLE_TRADER_SOL "Sol Defense Arms Dealer"
+#define ROLE_TRADER_NAKAMURA "Nakamura Engineering Merchant"
+#define ROLE_TRADER_DEFOREST "DeForest Merchant"
+#define ROLE_TRADER_TECH "Tech Dealer"
+#define ROLE_TRADER_HYDROPON "Hydro-Pon Crew"
