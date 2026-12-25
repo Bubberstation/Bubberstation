@@ -9,8 +9,6 @@
 	circuit = /obj/item/circuitboard/machine/changeling_discombobulator
 	active_power_usage = BASE_MACHINE_ACTIVE_CONSUMPTION * 3
 
-	//bioscrambler that we are using to de-ling the lings
-	//var/obj/item/assembly/signaler/anomaly/bioscrambler/bioscrambler
 	var/delay_to_de_ling = 5 SECONDS
 
 /obj/machinery/changeling_discombobulator/Initialize(mapload)
@@ -19,7 +17,6 @@
 
 /obj/machinery/changeling_discombobulator/examine(mob/user)
 	. = ..()
-	//. += span_warning("[src] requires a bioscrambler anomaly to function!")
 
 /obj/machinery/changeling_discombobulator/add_context(atom/source, list/context, obj/item/held_item, mob/user)
 	context[SCREENTIP_CONTEXT_LMB] = "[state_open ? "Close" : "Open"] machine"
@@ -34,51 +31,21 @@
 
 /obj/machinery/changeling_discombobulator/update_overlays()
 	. = ..()
-	//if(!isnull(bioscrambler))
 	. += "bioscrambler_overlay"
 
 /obj/machinery/changeling_discombobulator/interact(mob/user)
 	. = ..()
-	/*if(isnull(bioscrambler))
-		to_chat(user,span_warning("[src] requires a bioscrambler anomaly core to function."))
-		return*/
 	playsound(src, 'sound/machines/click.ogg', 50)
 	toggle_open()
 
 /obj/machinery/changeling_discombobulator/proc/toggle_open(mob/user)
 	state_open ? close_machine() : open_machine()
 
-/*
-/obj/machinery/changeling_discombobulator/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
-	if(!istype(tool,/obj/item/assembly/signaler/anomaly/bioscrambler))
-		return NONE
-	if(!isnull(bioscrambler))
-		to_chat(user,span_notice("There's already a bioscrambler inside."))
-		return ITEM_INTERACT_BLOCKING
-	if(!user.transferItemToLoc(tool, src))
-		return ITEM_INTERACT_BLOCKING
-	bioscrambler = tool
-	to_chat(user,span_notice("You insert the bioscrambler core."))
-	update_appearance()
-4	return ITEM_INTERACT_SUCCESS*/
-
 /obj/machinery/changeling_discombobulator/close_machine(atom/movable/target, density_to_set = TRUE)
 	. = ..()
 	if(occupant)
 		say("Preparing anti-Changeling radio-biotic pulse; ETA 8 seconds.")
 		addtimer(CALLBACK(src, TYPE_PROC_REF(/obj/machinery/changeling_discombobulator, try_de_lingify)), 8 SECONDS)
-
-/*
-/obj/machinery/changeling_discombobulator/dump_contents()
-	. = ..()
-	bioscrambler = null
-	update_appearance()
-
-/obj/machinery/changeling_discombobulator/dump_inventory_contents(list/subset = null)
-	// Don't drop the bioscrambler, it's directly inserted into the machine.
-	// dump_contents() will drop everything including the skillchip as an alternative to this.
-	return ..(contents - bioscrambler)
-*/
 
 /obj/machinery/changeling_discombobulator/proc/try_de_lingify()
 	if(isnull(occupant))
