@@ -827,7 +827,7 @@ Potential future ideas:
 
 /obj/item/clothing/accessory/miniskirt
 	name = "attachable recolourable miniskirt"
-	desc = "This skirt is quite small, even by skirt standards. Fits as a suit."
+	desc = "This skirt is quite small, even by skirt standards. It has fasteners to clip onto your clothing."
 	icon = 'icons/map_icons/clothing/under/dress.dmi'
 	icon_state = "/obj/item/clothing/under/dress/miniskirt"
 	post_init_icon_state = "miniskirt"
