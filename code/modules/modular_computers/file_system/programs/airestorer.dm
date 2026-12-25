@@ -80,7 +80,7 @@
 			to_chat(user, span_warning("There is no card in \the [computer.name]."))
 		return FALSE
 
-	if(restoring && !forced)
+	if(restoring && !forced && computer.moffson_scan.active)
 		if(user)
 			to_chat(user, span_warning("Safeties prevent you from removing the card until reconstruction is complete..."))
 		return FALSE
