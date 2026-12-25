@@ -33,11 +33,11 @@
 	item_path = /obj/item/clothing/accessory/lewdapron
 
 /datum/loadout_item/accessory/lone_skirt
-	name = "Attachable Recolourable Skirt"
+	name = "Recolourable Clip-On Skirt"
 	item_path = /obj/item/clothing/accessory/lone_skirt
 
 /datum/loadout_item/accessory/miniskirt
-	name = "Attachable Recolourable Miniskirt"
+	name = "Recolourable Clip-On Miniskirt"
 	item_path = /obj/item/clothing/accessory/miniskirt
 
 //No red armband for obvious reasons.
