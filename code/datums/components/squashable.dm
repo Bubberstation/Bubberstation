@@ -13,6 +13,7 @@
 		COMSIG_ATOM_ENTERED = PROC_REF(on_entered),
 	)
 	COOLDOWN_DECLARE(squish_cooldown) // BUBBER EDIT
+	COOLDOWN_DECLARE(knockdown_cooldown) // BUBBER EDIT
 
 
 /datum/component/squashable/Initialize(squash_chance, squash_damage, squash_flags, squash_callback)
@@ -37,6 +38,35 @@
 	on_squash_callback = null
 	return ..()
 
+/// BUBBER EDIT - MICRO BALANCE BEGIN
+
+/datum/component/squashable/proc/can_cross_crush(atom/movable/crossing_movable, mob/living/victim)
+	if(istype(crossing_movable, /obj)) // items are stepped over, not stomped
+		return FALSE
+	if(!isliving(crossing_movable))
+		return FALSE
+	var/mob/living/crosser = crossing_movable
+	if(crosser == victim)
+		return FALSE
+	// Bots bump, they do not stomp
+	if(isbot(crosser))
+		return FALSE
+	// Careful stepping is a choice, so treat it as one
+	if(HAS_TRAIT(crosser, TRAIT_PACIFISM) || crosser.move_intent == MOVE_INTENT_WALK || HAS_TRAIT(crosser, TRAIT_LIGHT_STEP))
+		return FALSE
+	// Jaunting revenants, ghosts and anything else phased out of our plane
+	if(crosser.incorporeal_move)
+		return FALSE
+	// Intangible and pass-mob things cannot lean on us
+	if(!crosser.density || (crosser.pass_flags & PASSMOB))
+		return FALSE
+	// Flying, floating, ceiling clingers: nothing to stand on us with
+	if(crosser.movement_type & MOVETYPES_NOT_TOUCHING_GROUND)
+		return FALSE
+	// The same bar the squish branch always used: only something bigger than a critter counts
+	return crosser.mob_size > MOB_SIZE_SMALL
+/// BUBBER EDIT - MICRO BALANCE END
+
 ///Handles the squashing of the mob
 /datum/component/squashable/proc/on_entered(turf/source_turf, atom/movable/crossing_movable)
 	SIGNAL_HANDLER
@@ -51,13 +81,13 @@
 		return
 
 	if((squash_flags & SQUASHED_SHOULD_BE_DOWN) && parent_as_living.body_position != LYING_DOWN)
-		//BUBBER EDIT - Light step/walk/bots dont knock down
-		if(isliving(crossing_movable))
-			var/mob/living/crossing_mob = crossing_movable
-			if((crossing_mob.move_intent == MOVE_INTENT_WALK) || HAS_TRAIT(crossing_mob, TRAIT_LIGHT_STEP) || isbot(crossing_mob))
-				return
-		//BUBBER EDIT END
-		parent_as_living.Knockdown(1 SECONDS) // BUBBER EDIT - MICRO BALANCE
+		// BUBBER EDIT - MICRO
+		if(!can_cross_crush(crossing_movable, parent_as_living))
+			return
+		if(COOLDOWN_FINISHED(src, knockdown_cooldown))
+			COOLDOWN_START(src, knockdown_cooldown, SQUASHED_KNOCKDOWN_COOLDOWN)
+			parent_as_living.Knockdown(SQUASHED_KNOCKDOWN_TIME)
+		// BUBBER EDIT END
 		return
 
 	var/should_squash = ((squash_flags & SQUASHED_ALWAYS_IF_DEAD) && parent_as_living.stat == DEAD) || prob(squash_chance)
@@ -67,16 +97,16 @@
 			return //Everything worked, we're done!
 	if(isliving(crossing_movable))
 		var/mob/living/crossing_mob = crossing_movable
-		if(crossing_mob.mob_size > MOB_SIZE_SMALL && !(crossing_mob.movement_type & MOVETYPES_NOT_TOUCHING_GROUND))
-			if(HAS_TRAIT(crossing_mob, TRAIT_PACIFISM) || (crossing_mob.move_intent == MOVE_INTENT_WALK) || HAS_TRAIT(crossing_mob, TRAIT_LIGHT_STEP)) // BUBBER EDIT
+		if(!can_cross_crush(crossing_mob, parent_as_living)) // BUBBER EDIT - MICRO QUIRK CHECKS
+			if(HAS_TRAIT(crossing_mob, TRAIT_PACIFISM) || (crossing_mob.move_intent == MOVE_INTENT_WALK) || HAS_TRAIT(crossing_mob, TRAIT_LIGHT_STEP))
 				crossing_mob.visible_message(span_notice("[crossing_mob] carefully steps over [parent_as_living]."), span_notice("You carefully step over [parent_as_living] to avoid hurting [parent_as_living.p_them()].")) //BUBBER EDIT - Added pronouns
-				return
-			if(should_squash)
-				crossing_mob.visible_message(span_notice("[crossing_mob] squashed [parent_as_living]."), span_notice("You squashed [parent_as_living]."))
-				Squish(parent_as_living)
-				playsound(parent_as_living, 'sound/effects/blob/attackblob.ogg', 50, TRUE) // BUBBER EDIT
-			else
-				parent_as_living.visible_message(span_notice("[parent_as_living] avoids getting crushed."))
+			return
+		if(should_squash)
+			crossing_mob.visible_message(span_notice("[crossing_mob] squashed [parent_as_living]."), span_notice("You squashed [parent_as_living]."))
+			Squish(parent_as_living)
+			playsound(parent_as_living, 'sound/effects/blob/attackblob.ogg', 50, TRUE) // BUBBER EDIT
+		else
+			parent_as_living.visible_message(span_notice("[parent_as_living] avoids getting crushed."))
 	else if(isstructure(crossing_movable))
 		if(should_squash)
 			crossing_movable.visible_message(span_notice("[parent_as_living] is crushed under [crossing_movable]."))
