@@ -63,3 +63,13 @@
 /datum/sprite_accessory/tails/mammal/seikret/alt
 	name = "seikret (Alt)"
 	icon_state = "seikret_alt"
+
+/datum/sprite_accessory/tails/mammal/wagging/khanivore
+	name = "Khanivore (Large) (Wags)"
+	icon_state = "khanivore"
+	icon = 'modular_zubbers/icons/customization/tails64x32.dmi'
+	flags_for_organ = SPRITE_ACCESSORY_WAG_ABLE
+	dimension_x = 64
+	dimension_y = 32
+	center = TRUE
+	color_src = USE_MATRIXED_COLORS
