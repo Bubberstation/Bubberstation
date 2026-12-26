@@ -36,3 +36,19 @@
 		icon_state = start_icon
 
 
+
+
+
+//==============================================
+//===== MAGAZINE VARIANTS BELOW ================
+//==============================================
+
+/obj/item/magazine/playboy
+	name = "Gamegirl Magazine"
+	desc = "A magazine featuring erotic photography and various articles covering topics from sex and relationships to politics and culture"
+	icon_state = "gamegirl"
+
+/obj/item/magazine/hentai
+	name = "Curves Magazine"
+	desc = "A magazine of illustrated pornography and erotic works, ranging from narrative comics to pinups. It also contains articles surrounding art and featuring great drawing advice."
+	icon_state = "curves"
