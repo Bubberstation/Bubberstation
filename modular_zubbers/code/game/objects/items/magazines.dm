@@ -22,6 +22,11 @@
 	update_icon_state()
 	page_description = tgui_input_text(user, "The page contains...", "What is on the page you opened?", "a completely blank page...", MAX_MESSAGE_LEN, TRUE, FALSE, 0)
 
+/obj/item/magazine/click_alt(mob/user)
+	. = ..()
+	attack_self(user)
+	return CLICK_ACTION_SUCCESS
+
 /obj/item/magazine/examine(mob/user)
 	. = ..()
 	if(opened)
