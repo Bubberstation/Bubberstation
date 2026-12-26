@@ -427,6 +427,8 @@
 	var/species_icon_path = "modular_zubbers/icons/mob/clothing/modsuit/mod_modules_[mod.wearer.dna.species.id].dmi"
 	if(fexists(species_icon_path))
 		overlay_icon_file = file(species_icon_path)
+	else
+		overlay_icon_file = 'icons/mob/clothing/modsuit/mod_modules.dmi'
 
 	. = handle_module_icon(standing, used_overlay)
 	// BUBBER EDIT END
