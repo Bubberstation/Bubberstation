@@ -304,7 +304,7 @@
 	icon_state = "zombie"
 	affected_bodyparts = HEAD | CHEST | ARM_LEFT | ARM_RIGHT | HAND_LEFT | HAND_RIGHT | LEG_RIGHT | LEG_LEFT
 
-/datum/body_marking/secondary/splurt/khanivore
+/datum/body_marking/bubber/khanivore
 	name = "Khanivore"
 	icon_state = "khanivore"
 	affected_bodyparts = CHEST | HAND_LEFT | HAND_RIGHT
