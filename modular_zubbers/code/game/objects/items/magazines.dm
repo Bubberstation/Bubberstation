@@ -50,5 +50,5 @@
 
 /obj/item/magazine/hentai
 	name = "Curves Magazine"
-	desc = "A magazine of illustrated pornography and erotic works, ranging from narrative comics to pinups. It also contains articles surrounding art and featuring great drawing advice."
+	desc = "A magazine of illustrated pornography and erotic works, ranging from narrative comics to pinups. It also contains articles covering art and featuring great drawing advice."
 	icon_state = "curves"
