@@ -780,7 +780,6 @@
 	treat_text_short = "Apply bandaging and solder."
 	examine_desc = "has an internal fluid leak"
 	occur_text = "is cut open, leaking internal fluid out of a gash in their shell"
-	attack_trigger_message = "gashing open the plating, leaking internal fluid"
 	sound_effect = 'sound/effects/wounds/blood1.ogg'
 	severity = WOUND_SEVERITY_MODERATE
 	initial_flow = 0.75
@@ -796,7 +795,6 @@
 /datum/wound/slash/flesh/synth/moderate/update_descriptions()
 	if(!limb.can_bleed())
 		occur_text = "is cut open"
-		attack_trigger_message = "gashing open the plating"
 
 /datum/wound_pregen_data/flesh_slash/synth/abrasion
 	abstract = FALSE
@@ -811,8 +809,7 @@
 		Follow up with internal fluid replacements."
 	treat_text_short = "Apply bandaging, sealant agents, or cauterization."
 	examine_desc = "has a severe internal fluid leak"
-	occur_text = "is ripped open, internals spurting internal fluid"
-	attack_trigger_message = "ripping open the plating, internal fluid spurting"
+	occur_text = "is ripped open, internals spurting fluid"
 	sound_effect = 'sound/effects/wounds/blood2.ogg'
 	severity = WOUND_SEVERITY_SEVERE
 	initial_flow = 1.75
@@ -836,7 +833,6 @@
 /datum/wound/slash/flesh/synth/severe/update_descriptions()
 	if(!limb.can_bleed())
 		occur_text = "is ripped open"
-		attack_trigger_message = "ripping open the plating"
 
 /datum/wound/slash/flesh/synth/critical
 	name = "Severely Torn Exterior Plating"
@@ -847,7 +843,6 @@
 	treat_text_short = "Apply bandaging, soldering, sealant agents, or cauterization."
 	examine_desc = "is carved down to the frame, spraying internal fluid wildly"
 	occur_text = "is torn open, spraying internal fluid wildly"
-	attack_trigger_message = "tearing the plating apart, spraying internal fluid wildly"
 	sound_effect = 'sound/effects/wounds/blood3.ogg'
 	severity = WOUND_SEVERITY_CRITICAL
 	initial_flow = 2.75
@@ -866,7 +861,6 @@
 /datum/wound/slash/flesh/synth/critical/update_descriptions()
 	if (!limb.can_bleed())
 		occur_text = "is torn open"
-		attack_trigger_message = "tearing the plating apart"
 
 /datum/wound_pregen_data/flesh_slash/synth/avulsion
 	abstract = FALSE
