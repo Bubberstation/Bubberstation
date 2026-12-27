@@ -179,6 +179,38 @@
 	name = "Noble Dragon-Shark Plushie"
 	item_path = /obj/item/toy/plush/myra
 
+/datum/loadout_item/toys/plush/vully
+	name = "Scarred Cyan Fox Plushie"
+	item_path = /obj/item/toy/plush/vully
+
+/datum/loadout_item/toys/plush/kare
+	name = "Evil Engineer Cabbit Plushie"
+	item_path = /obj/item/toy/plush/kare
+
+/datum/loadout_item/toys/plush/caelo
+	name = "Off-duty Doctor Moth Plushie"
+	item_path = /obj/item/toy/plush/caelo
+
+/datum/loadout_item/toys/plush/musky
+	name = "Smelly Ripped Plush"
+	item_path = /obj/item/toy/plush/musky
+
+/datum/loadout_item/toys/plush/vanilla
+	name = "Devious Orange Cat Plushie"
+	item_path = /obj/item/toy/plush/vanilla
+
+/datum/loadout_item/toys/plush/katja
+	name = "Dreamy Shrimp Girl Plushie"
+	item_path = /obj/item/toy/plush/katja
+
+/datum/loadout_item/toys/plush/aurora
+	name = "Big Bunnygirl Plushie"
+	item_path = /obj/item/toy/plush/aurora
+
+/datum/loadout_item/toys/plush/trinket
+	name = "Thingamajig Plush"
+	item_path = /obj/item/toy/plush/trinket
+
 /*
 *	SEX TOYS AND OTHER STUFF THAT NEEDS PREFS TO USE (otherwise fails to render on the character preview)
 */
