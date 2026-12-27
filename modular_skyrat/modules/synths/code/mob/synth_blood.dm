@@ -1,25 +1,24 @@
-/// Synth_blood is a replacement for handle_blood() specifically for synths, mainly to replace the random bleeding alerts
-/// but also to actually handle their low blood downsides, namly heating up - most of this
-/// code is copied from handle_blood() but slightly changed, with a lot of the organic stuff removed, like blood regen
-/// and oxyloss.
+/**
+ * Synth low blood handling, from COMSIG_HUMAN_ON_HANDLE_BLOOD.
+ *
+ * handle_blood() still does the bleeding, bleed alerts and bleed stacks. This replaces the parts that don't fit synths:
+ * synths don't turn charge into blood, so they need internal fluid replacement (or welding fuel) to recover it,
+ * and low blood overheats them instead of suffocating them.
+ */
 /datum/species/synthetic/proc/synth_blood(mob/living/carbon/human/synth, seconds_per_tick)
 	SIGNAL_HANDLER
 
+	// Bloodless synths (holosynths, highlanders) have no blood to run low on
+	if(!CAN_HAVE_BLOOD(synth))
+		return NONE
+	// Blood worms handle their host's blood themselves
+	if(HAS_TRAIT(synth, TRAIT_BLOOD_WORM_HOST))
+		return NONE
+
+	. = HANDLE_BLOOD_NO_NUTRITION_DRAIN | HANDLE_BLOOD_NO_OXYLOSS
+
 	if(synth.stat == DEAD)
-		return HANDLE_BLOOD_HANDLED
-
-	if(synth.bodytemperature < BLOOD_STOP_TEMP || HAS_TRAIT_NOT_FROM(synth, TRAIT_FAKEDEATH, QUIRK_TRAIT))
 		return
-
-	var/bleed_rate = synth.get_bleed_rate()
-
-	if(bleed_rate)
-		synth.bleed(bleed_rate * seconds_per_tick)
-		synth.bleed_warn(bleed_rate)
-
-	for (var/obj/item/bodypart/bodypart as anything in synth.get_bodyparts())
-		if (bodypart.generic_bleedstacks)
-			bodypart.adjustBleedStacks(-1, 0)
 
 	// Takes into account modifiers like saline-glucose solution in the blood
 	var/modified_blood_volume = synth.get_blood_volume(apply_modifiers = TRUE)
@@ -85,5 +84,3 @@
 			if(!HAS_TRAIT(synth, TRAIT_NODEATH))
 				synth.investigate_log("has died of bloodloss.", INVESTIGATE_DEATHS)
 				synth.death()
-
-	return HANDLE_BLOOD_HANDLED

@@ -120,6 +120,8 @@ GLOBAL_LIST_INIT(bio_state_anatomy, list(
 #define WOUND_SERIES_WIRE_SLASH_ELECTRICAL_DAMAGE "wound_series_metal_slash_electrical_damage_basic"
 #define WOUND_SERIES_WIRE_PIERCE_ELECTRICAL_DAMAGE "wound_series_metal_pierce_electrical_damage_basic"
 // SKYRAT EDIT ADDITION END
+/// Synth bleeding wounds, see robotic_slash.dm
+#define WOUND_SERIES_SYNTH_BLEED "wound_series_synth_bleed" //BUBBER ADDITION - synth bleeding
 
 //Bubbers Edit addition begin - permanent limp quirk
 #define WOUND_SERIES_PERM_LIMP_BASIC "b_wound_series_perm_limp"
@@ -205,6 +207,7 @@ GLOBAL_LIST_INIT(wounding_types_to_series, list(
 		WOUND_SERIES_FLESH_SLASH_BLEED,
 		WOUND_SERIES_MUSCLE_DAMAGE, // SKYRAT EDIT ADDITION - MUSCLE WOUNDS
 		WOUND_SERIES_WIRE_SLASH_ELECTRICAL_DAMAGE, // SKYRAT EDIT ADDITION - SYNTH WOUNDS
+		WOUND_SERIES_SYNTH_BLEED, // BUBBER EDIT ADDITION - Synth bleeding
 
 	),
 	WOUND_BURN = list(

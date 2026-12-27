@@ -640,22 +640,21 @@
 	wound_path_to_generate = /datum/wound/electrical_damage/slash/critical
 	threshold_minimum = 100
 
-// Synth bleeding
-
-
 /*
-	bleeding wounds wounds
+	Synth bleeding wounds
 */
-
 
 /datum/wound_pregen_data/flesh_slash/synth
 	required_wounding_type = (WOUND_SLASH)
-	required_limb_biostate = BIO_ROBOTIC
+	/// Only robotic limbs that carry fluid, so standard robotic prosthetics don't get leaks.
+	required_limb_biostate = (BIO_ROBOTIC|BIO_BLOODED)
+	/// Skip limbs that can't bleed right now, e.g. a synth limb on an organic owner (see synthetic_bleeding_only).
+	ignore_cannot_bleed = FALSE
 	wound_series = WOUND_SERIES_SYNTH_BLEED
-	weight = 25	//they're synths. still less likely to bleed
+	weight = 25 // they're synths. still less likely to bleed
 
 /datum/wound/slash/flesh/synth
-	name = "Small fluid Leak"
+	name = "Small Fluid Leak"
 	treatable_tools = list(TOOL_WELDER, TOOL_CAUTERY)
 	default_scar_file = METAL_SCAR_FILE
 	initial_flow = 0.5
@@ -676,22 +675,11 @@
 			to_chat(user, span_warning("You need a lit welder in your other hand."))
 			return
 		tool_solder(tool, tool2, user)
-	else if(tool.tool_behaviour == TOOL_CAUTERY || tool.get_temperature() >= FIRE_MINIMUM_TEMPERATURE_TO_EXIST)
-		tool_cauterize(tool, user)
+	else if(tool.tool_behaviour == TOOL_WELDER || tool.tool_behaviour == TOOL_CAUTERY || tool.get_temperature() >= FIRE_MINIMUM_TEMPERATURE_TO_EXIST)
+		tool_cauterize(tool, user) // welders are checked first, so an unlit one says it has to be on instead of doing nothing
 
-/*/datum/wound/slash/flesh/synth/adjust_blood_flow(adjust_by, minimum)
-	if(blood_flow > WOUND_MAX_BLOODFLOW)
-		blood_flow = WOUND_MAX_BLOODFLOW
-	if(blood_flow < minimum_flow && !QDELETED(src))
-		if(demotes_to)
-			replace_wound(new demotes_to)
-		else
-			to_chat(victim, span_green("The [get_blood_noun()] leak on your [limb.plaintext_zone] has [!limb.can_bleed() ? "been repaired" : "stopped bleeding"]!"))
-			qdel(src)
-*/
 /datum/wound/slash/flesh/synth/on_xadone(power)
-	return
-	// synths don't process many chemicals
+	return // synths don't process many chemicals
 
 /datum/wound/slash/flesh/synth/on_synthflesh(reac_volume)
 	adjust_blood_flow(-0.050 * reac_volume) // this actually kinda makes sense
@@ -713,6 +701,10 @@
 
 /// If someone is using either a cautery tool or something with heat to cauterize this cut
 /datum/wound/slash/flesh/synth/tool_cauterize(obj/item/I, mob/user)
+	var/is_welder = (I.tool_behaviour == TOOL_WELDER)
+	if(is_welder && !I.tool_start_check(user, amount = 1)) // welder is off or out of fuel
+		return
+
 	var/improv_penalty_mult = (I.tool_behaviour == TOOL_CAUTERY ? 1 : 1.25) // 25% longer and less effective if you don't use a real cautery
 	var/self_penalty_mult = (user == victim ? 1.5 : 1) // 50% longer and less effective if you do it to yourself
 
@@ -726,7 +718,10 @@
 
 	playsound(user, 'sound/items/handling/surgery/cautery1.ogg', 75, TRUE)
 
-	if(!do_after(user, treatment_delay, target = victim, extra_checks = CALLBACK(src, PROC_REF(still_exists))))
+	if(is_welder) // welders burn fuel like any other welding job
+		if(!I.use_tool(victim, user, treatment_delay, amount = 1, volume = 50, extra_checks = CALLBACK(src, PROC_REF(still_exists))))
+			return
+	else if(!do_after(user, treatment_delay, target = victim, extra_checks = CALLBACK(src, PROC_REF(still_exists))))
 		return
 
 	playsound(user, 'sound/items/handling/surgery/cautery2.ogg', 75, TRUE)
@@ -745,8 +740,6 @@
 
 	else if(demotes_to)
 		to_chat(user, span_green("You successfully lower the severity of [user == victim_stored ? "your" : "[victim_stored]'s"] [get_blood_noun()] leaks."))
-
-
 
 /// If someone is using either a welder tool or something with welding ability to cauterize this cut - I made this take metal rods
 /datum/wound/slash/flesh/synth/proc/tool_solder(obj/item/stack/rods/rods, obj/item/welder, mob/user)
@@ -776,7 +769,6 @@
 	else if(demotes_to)
 		to_chat(user, span_green("You successfully lower the severity of [user == victim_stored ? "your" : "[victim_stored]'s"] [get_blood_noun()] leaks."))
 
-
 /datum/wound/slash/flesh/synth/get_limb_examine_description()
 	return span_warning("The limb appears to be leaking [get_blood_noun()].")
 
@@ -788,6 +780,7 @@
 	treat_text_short = "Apply bandaging and solder."
 	examine_desc = "has an internal fluid leak"
 	occur_text = "is cut open, leaking internal fluid out of a gash in their shell"
+	attack_trigger_message = "gashing open the plating, leaking internal fluid"
 	sound_effect = 'sound/effects/wounds/blood1.ogg'
 	severity = WOUND_SEVERITY_MODERATE
 	initial_flow = 0.75
@@ -803,6 +796,7 @@
 /datum/wound/slash/flesh/synth/moderate/update_descriptions()
 	if(!limb.can_bleed())
 		occur_text = "is cut open"
+		attack_trigger_message = "gashing open the plating"
 
 /datum/wound_pregen_data/flesh_slash/synth/abrasion
 	abstract = FALSE
@@ -818,6 +812,7 @@
 	treat_text_short = "Apply bandaging, sealant agents, or cauterization."
 	examine_desc = "has a severe internal fluid leak"
 	occur_text = "is ripped open, internals spurting internal fluid"
+	attack_trigger_message = "ripping open the plating, internal fluid spurting"
 	sound_effect = 'sound/effects/wounds/blood2.ogg'
 	severity = WOUND_SEVERITY_SEVERE
 	initial_flow = 1.75
@@ -827,7 +822,8 @@
 	demotes_to = /datum/wound/slash/flesh/synth/moderate
 	status_effect_type = /datum/status_effect/wound/slash/flesh/severe
 	scar_keyword = "slashsevere"
-	surgery_states = SURGERY_SKIN_CUT | SURGERY_VESSELS_UNCLAMPED
+	// Robotic surgery has no vessel clamping: unscrewing the shell is SKIN_CUT, so that's all a torn shell counts as
+	surgery_states = SURGERY_SKIN_CUT
 
 	simple_treat_text = "<b>Bandaging</b> the wound is essential, and will reduce internal fluid loss. Afterwards, the wound can be soldered shut, preferably while the patient is resting and/or grasping their wound."
 	homemade_treat_text = "Bed sheets can be ripped up to make <b>makeshift gauze</b>. <b>A cautery</b> can be applied directly to stem the flow. Resting and grabbing your wound will also reduce bleeding."
@@ -840,6 +836,7 @@
 /datum/wound/slash/flesh/synth/severe/update_descriptions()
 	if(!limb.can_bleed())
 		occur_text = "is ripped open"
+		attack_trigger_message = "ripping open the plating"
 
 /datum/wound/slash/flesh/synth/critical
 	name = "Severely Torn Exterior Plating"
@@ -850,6 +847,7 @@
 	treat_text_short = "Apply bandaging, soldering, sealant agents, or cauterization."
 	examine_desc = "is carved down to the frame, spraying internal fluid wildly"
 	occur_text = "is torn open, spraying internal fluid wildly"
+	attack_trigger_message = "tearing the plating apart, spraying internal fluid wildly"
 	sound_effect = 'sound/effects/wounds/blood3.ogg'
 	severity = WOUND_SEVERITY_CRITICAL
 	initial_flow = 2.75
@@ -859,7 +857,8 @@
 	demotes_to = /datum/wound/slash/flesh/synth/severe
 	status_effect_type = /datum/status_effect/wound/slash/flesh/critical
 	scar_keyword = "slashcritical"
-	surgery_states = SURGERY_SKIN_OPEN | SURGERY_VESSELS_UNCLAMPED
+	// Same states as opening the hatch in robotic surgery
+	surgery_states = SURGERY_SKIN_OPEN | SURGERY_VESSELS_CLAMPED
 	wound_flags = (ACCEPTS_GAUZE | MANGLES_EXTERIOR | CAN_BE_GRASPED)
 	simple_treat_text = "<b>Bandaging</b> the wound is of utmost importance, as is seeking direct robotics attention - <b>Death</b> will ensue if treatment is delayed whatsoever, with lack of <b>internal fluid</b> killing the patient, thus <b>internal fluid replacement</b> is always recommended after treatment. This wound will not seal itself."
 	homemade_treat_text = "Bed sheets can be ripped up to make <b>makeshift gauze</b>. Any source of heat can be used to solder the wound shut. Dropping to the ground and grabbing your wound will reduce internal fluid flow."
@@ -867,40 +866,12 @@
 /datum/wound/slash/flesh/synth/critical/update_descriptions()
 	if (!limb.can_bleed())
 		occur_text = "is torn open"
+		attack_trigger_message = "tearing the plating apart"
 
 /datum/wound_pregen_data/flesh_slash/synth/avulsion
 	abstract = FALSE
-
 	wound_path_to_generate = /datum/wound/slash/flesh/synth/critical
 	threshold_minimum = 80
-
-/datum/wound/slash/flesh/synth/moderate/many_cuts
-	name = "Numerous Small Slashes"
-	desc = "Patient's exterior shell has numerous small slashes and cuts, generating moderate internal fluid loss."
-	examine_desc = "has a ton of small cuts"
-	occur_text = "is cut numerous times, leaving many small slashes."
-
-/datum/wound_pregen_data/flesh_slash/synth/abrasion/cuts
-	abstract = FALSE
-	can_be_randomly_generated = FALSE
-
-	wound_path_to_generate = /datum/wound/slash/flesh/synth/moderate/many_cuts
-
-// Subtype for cleave (heretic spell)
-/datum/wound/slash/flesh/synth/critical/cleave
-	name = "Grievous Exterior Plating Rupture"
-	examine_desc = "is ruptured, spraying internal fluid wildly"
-	clot_rate = 0.00
-
-/datum/wound/slash/flesh/synth/critical/cleave/update_descriptions()
-	if(!limb.can_bleed())
-		occur_text = "is ruptured"
-
-/datum/wound_pregen_data/flesh_slash/synth/avulsion/clear
-	abstract = FALSE
-	can_be_randomly_generated = FALSE
-
-	wound_path_to_generate = /datum/wound/slash/flesh/synth/critical/cleave
 
 
 #undef ELECTRICAL_DAMAGE_ON_STASIS_MULT
