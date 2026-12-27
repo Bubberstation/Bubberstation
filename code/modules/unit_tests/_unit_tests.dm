@@ -384,6 +384,7 @@
 #include "~skyrat\proteans.dm"
 #include "~zubbers\antag_prompt_timing.dm"
 #include "~zubbers\vitezstvi_turret_flags.dm"
+#include "~zubbers\synth_bleeding.dm"
 // SKYRAT EDIT END
 // END_INCLUDE
 #ifdef REFERENCE_TRACKING_DEBUG //Don't try and parse this file if ref tracking isn't turned on. IE: don't parse ref tracking please mr linter
