@@ -1229,10 +1229,10 @@
 
 /obj/item/toy/plush/trinket/click_alt(mob/user)
 	if(icon_state == "trinket")
-		balloon_alert(user, "The plushie begins to sparkle!")
+		balloon_alert(user, "the plushie begins to sparkle!")
 		icon_state = "trinket_sparkle"
 		.=..()
 	else
-		balloon_alert(user, "The plushie stops sparkling.")
+		balloon_alert(user, "the plushie stops sparkling.")
 		icon_state = "trinket"
 		.=..()
