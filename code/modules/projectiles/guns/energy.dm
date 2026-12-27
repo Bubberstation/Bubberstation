@@ -274,8 +274,7 @@
 
 /obj/item/gun/energy/update_overlays()
 	. = ..()
-
-	//SKYRAT EDIT
+	//SKYRAT EDIT BEGIN
 	if(!automatic_charge_overlays || !cell)
 		return
 	//SKYRAT EDIT END
