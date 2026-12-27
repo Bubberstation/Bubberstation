@@ -1225,7 +1225,7 @@
 	icon_state = "trinket"
 	attack_verb_simple = list("hiss","mar","hug")
 	attack_verb_continuous = list("hisses","mars","hugs")
-	squeak_override = list('modular_zubbers/sound/emotes/sound_voice_marr.ogg' = 1)
+	squeak_override = list('modular_zubbers/sound/emotes/sound_voice_mar.ogg' = 1)
 
 /obj/item/toy/plush/trinket/click_alt(mob/user)
 	if(icon_state == "trinket")
