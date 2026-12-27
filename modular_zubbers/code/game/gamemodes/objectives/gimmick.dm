@@ -31,3 +31,6 @@
 		)
 
 	explanation_text = pick(gimmick_list)
+
+/datum/objective/gimmick/check_completion()
+	return TRUE
