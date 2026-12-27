@@ -64,12 +64,13 @@
 
 //Base Nodes
 /datum/techweb_node/atmos/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/vox_gas_filter,
 	)
-	return ..()
 
 /datum/techweb_node/construction/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/polarizer,
 		/datum/design/rcd_loaded,
@@ -79,34 +80,34 @@
 		/datum/design/magboots,
 		/datum/design/board/flatpacker,
 	)
-	return ..()
 
 /datum/techweb_node/office_equip/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/board/gbp_machine,
 		/datum/design/plastic_hair_tie,
 		/datum/design/umbrella,
 	)
-	return ..()
 
 /datum/techweb_node/augmentation/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/affection_module,
 		/datum/design/borg_upgrade_artistic,
 	)
-	return ..()
 
 /datum/techweb_node/medbay_equip/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/hospital_gown,
 		/datum/design/breath_machine,
 		/datum/design/smartdartgun,
 	)
-	return ..()
 
 /////////////////////////Biotech/////////////////////////
 
 /datum/techweb_node/medbay_equip_adv/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/monkey_helmet,
 		/datum/design/medicell/brute2,
@@ -118,21 +119,21 @@
 		/datum/design/medicell/utility/body,
 		/datum/design/medicell/utility/clot,
 	)
-	return ..()
 
 /////////////////////////EMP tech/////////////////////////
 
 /datum/techweb_node/energy_manipulation/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/medicell/utility/gown,
 		/datum/design/medicell/utility/bed,
 		/datum/design/tray_goggles_prescription,
 	)
-	return ..()
 
 ////////////////////////Computer tech////////////////////////
 
 /datum/techweb_node/hud/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/health_hud_prescription,
 		/datum/design/security_hud_prescription,
@@ -165,71 +166,71 @@
 		/datum/design/cyberimp_diagnostic_hud,
 		/datum/design/cyberimp_security_hud,
 	)
-	return ..()
 
 ////////////////////////Medical////////////////////////
 
 /datum/techweb_node/medbay_equip/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/board/self_actualization_device,
 	)
-	return ..()
 
 /datum/techweb_node/cyber/cyber_organs/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/cybernetic_tongue,
 		/datum/design/cybernetic_tongue/lizard,
 	)
-	return ..()
 
 /datum/techweb_node/chem_synthesis/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/plumbing_eng,
 	)
-	return ..()
 
 // Modularly removes x-ray and thermals from here, it's in adv_vision instead
 /datum/techweb_node/cyber/cyber_organs_adv/New()
+	. = ..()
 	unlocked_designs -= list(
 		/datum/design/cyberimp_thermals,
 		/datum/design/cyberimp_xray,
 		/datum/design/cyberimp_thermals/moth,
 		/datum/design/cyberimp_xray/moth,
 	)
-	return ..()
 
 ////////////////////////Tools////////////////////////
 
 /datum/techweb_node/hydroponics/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/medicell/utility/salve,
 	)
-	return ..()
 
 /datum/techweb_node/sec_equip/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/nifsoft_remover,
 	)
-	return ..()
 
 /////////////////////////weaponry tech/////////////////////////
 
 
 /datum/techweb_node/electric_weapons/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/medigun_speedkit,
 	)
-	return ..()
 
 /////////////////////////engineering tech/////////////////////////
 
 /datum/techweb_node/fusion/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/engine_goggles_prescription,
 	)
-	return ..()
 
 /datum/techweb_node/exp_tools/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/board/cell_charger_multi,
 		/datum/design/board/megacell_charger,
@@ -243,48 +244,47 @@
 		/datum/design/magboots,
 		/datum/design/board/flatpacker,
 	)
-	return ..()
 
 /datum/techweb_node/mining/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/mesons_prescription,
 	)
-	return ..()
 
 /////////////////////////robotics tech/////////////////////////
 /datum/techweb_node/robotics/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/borg_snack_dispenser,
 		/datum/design/mini_soulcatcher,
 	)
-	return ..()
 
 /datum/techweb_node/passive_implants/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/soulcatcher_device,
 		/datum/design/rsd_interface,
 	)
-	return ..()
 
 /datum/techweb_node/borg_utility/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/borg_upgrade_clamp,
 		/datum/design/borg_upgrade_cargo_tele,
 		/datum/design/borg_upgrade_forging,
 	)
-	return ..()
 
 /datum/techweb_node/borg_engi/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/advanced_materials
 	)
-	return ..()
 
 /datum/techweb_node/borg_medical/New()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/borg_upgrade_surgicaltools,
 	)
 	unlocked_designs -= list(
 		/datum/design/borg_upgrade_pinpointer,
 	)
-	return ..()

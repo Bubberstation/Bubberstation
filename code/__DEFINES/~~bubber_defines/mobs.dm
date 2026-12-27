@@ -36,9 +36,6 @@
 #define BUTT_SPRITE_VOX "vox"
 #define BUTT_SPRITE_VULP "vulp"
 
-#define BLOOD_TYPE_COPPER "CU"
-#define BLOOD_TYPE_NANITE_SLURRY "NS"
-
 #define AI_HOLOGRAM_MOTHROACH "Mothroach"
 #define	AI_HOLOGRAM_STOAT "Stoat"
 #define	AI_HOLOGRAM_BEE "Bee"
@@ -68,3 +65,7 @@
 
 ///Checks if a mob is in crit specifically
 #define IS_CRITICAL(mob) (mob.stat >= SOFT_CRIT && mob.stat != DEAD)
+
+#define SQUASHED_KNOCKDOWN_TIME (1 SECONDS)
+
+#define SQUASHED_KNOCKDOWN_COOLDOWN (4 SECONDS)

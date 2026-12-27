@@ -920,8 +920,10 @@ GLOBAL_LIST_INIT(holiday_mail, list())
 	for(var/mob/living/basic/pet/dog/corgi/ian/Ian in GLOB.mob_living_list)
 		Ian.place_on_head(new /obj/item/clothing/head/helmet/space/santahat(Ian))
 
+/* // BUBBER EDIT REMOVAL - START - No orderable presents
 	var/datum/supply_pack/pack = SSshuttle.supply_packs[/datum/supply_pack/costumes_toys/christmas]
 	pack.order_flags |= ORDER_SPECIAL_ENABLED
+*/ // BUBBER EDIT REMOVAL - END
 
 /datum/holiday/boxing
 	name = "Boxing Day"

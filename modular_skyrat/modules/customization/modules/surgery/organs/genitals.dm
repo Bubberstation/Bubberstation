@@ -1,6 +1,7 @@
 /obj/item/organ/genital
 	color = "#fcccb3"
-	organ_flags = ORGAN_ORGANIC | ORGAN_UNREMOVABLE | ORGAN_EXTERNAL
+	organ_flags = ORGAN_ORGANIC | ORGAN_EXTERNAL | ORGAN_GENITAL
+	drop_when_organ_spilling = FALSE
 	///Size value of the genital, needs to be translated to proper lengths/diameters/cups
 	var/genital_size = 1
 	///Sprite name of the genital, it's what shows up on character creation
@@ -145,7 +146,6 @@
 	slot = ORGAN_SLOT_PENIS
 	mutantpart_key = ORGAN_SLOT_PENIS
 	mutantpart_info = list(MUTANT_INDEX_NAME = "Human", MUTANT_INDEX_COLOR_LIST = list("#FFEEBB"))
-	drop_when_organ_spilling = FALSE
 	var/girth = 9
 	var/sheath = SHEATH_NONE
 	bodypart_overlay = /datum/bodypart_overlay/mutant/genital/penis
@@ -305,7 +305,7 @@
 	slot = ORGAN_SLOT_TESTICLES
 	aroused = AROUSAL_CANT
 	genital_location = GROIN
-	drop_when_organ_spilling = FALSE
+
 	bodypart_overlay = /datum/bodypart_overlay/mutant/genital/testicles
 
 /datum/bodypart_overlay/mutant/genital/testicles
@@ -377,7 +377,6 @@
 	zone = BODY_ZONE_PRECISE_GROIN
 	slot = ORGAN_SLOT_VAGINA
 	genital_location = GROIN
-	drop_when_organ_spilling = FALSE
 	bodypart_overlay = /datum/bodypart_overlay/mutant/genital/vagina
 
 /datum/bodypart_overlay/mutant/genital/vagina
@@ -427,7 +426,6 @@
 	visibility_preference = GENITAL_SKIP_VISIBILITY
 	aroused = AROUSAL_CANT
 	genital_location = GROIN
-	drop_when_organ_spilling = FALSE
 	bodypart_overlay = /datum/bodypart_overlay/mutant/genital/womb
 
 /datum/bodypart_overlay/mutant/genital/womb
@@ -448,7 +446,6 @@
 	zone = BODY_ZONE_PRECISE_GROIN
 	slot = ORGAN_SLOT_ANUS
 	genital_location = GROIN
-	drop_when_organ_spilling = FALSE
 	bodypart_overlay = /datum/bodypart_overlay/mutant/genital/anus
 
 /datum/bodypart_overlay/mutant/genital/anus
@@ -478,7 +475,6 @@
 	zone = BODY_ZONE_CHEST
 	slot = ORGAN_SLOT_BREASTS
 	genital_location = CHEST
-	drop_when_organ_spilling = FALSE
 	var/lactates = FALSE
 	bodypart_overlay = /datum/bodypart_overlay/mutant/genital/breasts
 
@@ -568,7 +564,6 @@
 	desc = "You see a pair of asscheeks."
 	icon = 'modular_skyrat/master_files/icons/obj/genitals/butt.dmi'
 	icon_state = "butt"
-	drop_when_organ_spilling = FALSE
 	slot = ORGAN_SLOT_BUTT
 	zone = BODY_ZONE_PRECISE_GROIN
 	bodypart_overlay = /datum/bodypart_overlay/mutant/genital/butt
@@ -661,7 +656,6 @@
 	desc = "You see a belly on their midsection."
 	icon = null //apparently theres no organ sprite?
 	icon_state = null
-	drop_when_organ_spilling = FALSE
 	slot = ORGAN_SLOT_BELLY
 	zone = BODY_ZONE_CHEST
 	bodypart_overlay = /datum/bodypart_overlay/mutant/genital/belly

@@ -47,10 +47,12 @@
 #define ORGAN_UNUSABLE (1<<16)
 /// Used for organs that aren't really real organs, but holders for stuff and whatnot
 #define ORGAN_FAKE (1<<17)
-/// BUBBER EDIT ADDITION START
+/// BUBBER EDIT ADDITION START - We're running out of bits here
 #define ORGAN_NANOMACHINE (1<<18)
 /// Synthetic organ granted by a species (for use for organ replacements between species)
 #define ORGAN_SYNTHETIC_FROM_SPECIES (1<<19)
+/// Organ is a genital, so it can only be surgeried but nothing else
+#define ORGAN_GENITAL (1<<20)
 ///BUBBER EDIT ADDITION END
 /// Organ flags that correspond to bodytypes
 #define ORGAN_TYPE_FLAGS (ORGAN_ORGANIC | ORGAN_ROBOTIC | ORGAN_MINERAL | ORGAN_GHOST)
