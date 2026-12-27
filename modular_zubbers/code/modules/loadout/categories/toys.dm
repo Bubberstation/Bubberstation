@@ -208,7 +208,7 @@
 	item_path = /obj/item/toy/plush/aurora
 
 /datum/loadout_item/toys/plush/trinket
-	name = "Thingamajig Plush"
+	name = "Thrifty Shadekin Plushie"
 	item_path = /obj/item/toy/plush/trinket
 
 /*
