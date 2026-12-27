@@ -147,7 +147,7 @@
 				UNSEALED_MESSAGE = LUSTWISH_GAUNTLET_UNSEAL,
 				SEALED_MESSAGE = LUSTWISH_GAUNTLET_SEAL,
 			),
-			/obj/item/clothing/shoes/mod = list(
+			/obj/item/clothing/shoes/mod/heels = list(
 				UNSEALED_CLOTHING = THICKMATERIAL,
 				SEALED_CLOTHING = STOPSPRESSUREDAMAGE,
 				CAN_OVERSLOT = TRUE,
@@ -156,6 +156,10 @@
 			),
 		),
 	)
+
+/// Overrides the footstep sounds since it's hardcoded.
+/obj/item/clothing/shoes/mod/heels/update_footstep_sounds()
+	AddComponent(/datum/component/shoe_footstep, list('modular_zubbers/sound/effects/footstep/highheel1.ogg', 'modular_zubbers/sound/effects/footstep/highheel2.ogg', 'modular_zubbers/sound/effects/footstep/highheel3.ogg', 'modular_zubbers/sound/effects/footstep/highheel4.ogg'), volume = 70)
 
 #undef LUSTWISH_HELMET_SEAL
 #undef LUSTWISH_HELMET_UNSEAL
