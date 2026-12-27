@@ -135,6 +135,8 @@
 				/obj/item/condom_pack = 20,
 				/obj/item/serviette_pack = 10,
 				/obj/item/fancy_pillow = 32,
+				/obj/item/magazine/playboy = 12,
+				/obj/item/magazine/curves = 12,
 
 				//chems
 				/obj/item/reagent_containers/applicator/pill/crocin = 20,
