@@ -1219,12 +1219,12 @@
 	squeak_override = list('modular_zubbers/code/modules/emotes/sound/voice/prbt.ogg' = 1)
 
 /obj/item/toy/plush/trinket
-	name = "\improper Thingamajig Plushie"
+	name = "\improper Thrifty Shadekin Plushie"
 	desc = "A neat plushie ! Seeing her makes you want to give her lots of gifts."
 	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
 	icon_state = "trinket"
-	attack_verb_simple = list("hiss","scratch","hug")
-	attack_verb_continuous = list("hisses","scratches","hugs")
+	attack_verb_simple = list("hiss","mar","hug")
+	attack_verb_continuous = list("hisses","mars","hugs")
 	squeak_override = list('modular_zubbers/code/modules/emotes/sound/voice/prbt.ogg' = 1)
 
 /obj/item/toy/plush/trinket/click_alt(mob/user)
