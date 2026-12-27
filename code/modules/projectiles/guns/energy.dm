@@ -296,7 +296,7 @@
 	if(shot_type_fluff_overlay)
 		. += "[icon_state]_[initial(shot.select_name)]_extra"
 
-	//BUBBER EDIT
+	//BUBBER EDIT BEGIN
 	if(shaded_charge == SHADED_CHARGE_MODE_LABELED) // support a third shaded_charge state
 		. += "[icon_state]_[initial(shot.select_name)]_charge[ratio]"
 		return
