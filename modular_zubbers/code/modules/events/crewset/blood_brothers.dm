@@ -23,3 +23,11 @@
 	if(isnull(bb_team))
 		bb_team = new()
 	antag_mind.add_antag_datum(antag_datum, bb_team)
+
+/datum/round_event/antagonist/team/blood_brother/start()
+	. = ..()
+	// This bypasses some funky setter code we do not want, and disables converts
+	bb_team.brothers_left = 0
+	bb_team.set_brothers_left(0)
+	if(length(bb_team.members <= 1))
+		stack_trace("Blood brothers initialized with less than 2 members.")
