@@ -2147,6 +2147,11 @@ GLOBAL_LIST_EMPTY(fire_appearances)
 	if(HAS_TRAIT(src, TRAIT_TRUE_NIGHT_VISION))
 		lighting_cutoff = max(lighting_cutoff, LIGHTING_CUTOFF_HIGH)
 
+	//BUBBER ADDITION BEGIN THIS MAY NOT EVEN BE NEEDED, ITS THE ONLY QUIRK THAT SOMEHOW DOESNT WORK
+	if(HAS_TRAIT(src, TRAIT_NIGHT_VISION))
+		lighting_cutoff = max(lighting_cutoff, LIGHTING_CUTOFF_MEDIUM)
+	//BUBBER ADDITION END
+
 	if(HAS_TRAIT(src, TRAIT_ECHOLOCATOR))
 		new_sight |= SEE_MOBS|SEE_TURFS
 		lighting_cutoff = max(lighting_cutoff, LIGHTING_CUTOFF_FULLBRIGHT)
