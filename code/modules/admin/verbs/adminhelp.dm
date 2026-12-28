@@ -96,6 +96,10 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	SHOULD_CALL_PARENT(TRUE)
 	SHOULD_NOT_SLEEP(TRUE)
 	var/list/L = list()
+	//BUBBER EDIT BEGIN - PLAYER REQUESTS
+	var/cnt = GLOB.requests.requests_by_id.len //total requests, not just # of ckeys
+	L[++L.len] = list("***Requests:", "[GLOB.requests.reqstatclick.update("[cnt]")]", null, REF(GLOB.requests.reqstatclick))
+	//BUBBER EDIT END
 	var/num_disconnected = 0
 	L[++L.len] = list("Active Tickets:", "[astatclick.update("[active_tickets.len]")]", null, REF(astatclick))
 	astatclick.update("[active_tickets.len]")

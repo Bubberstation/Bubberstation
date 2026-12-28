@@ -24,9 +24,12 @@ GLOBAL_DATUM_INIT(requests, /datum/request_manager, new)
 	var/list/requests = list()
 	/// List where requests can be accessed by ID
 	var/list/requests_by_id = list()
+	//BUBBER EDIT ADDITION - tix button super cursed
+	var/obj/effect/statclick/requests/reqstatclick = new(null, "Requests")
 
 /datum/request_manager/Destroy(force)
 	QDEL_LIST(requests)
+	QDEL_NULL(reqstatclick) //BUBBER EDIT
 	return ..()
 
 /**
@@ -281,3 +284,12 @@ GLOBAL_DATUM_INIT(requests, /datum/request_manager, new)
 #undef REQUEST_NUKE
 #undef REQUEST_FAX
 #undef REQUEST_INTERNET_SOUND
+
+
+//BUBBER EDIT ADDITION - request manager
+/obj/effect/statclick/requests
+/obj/effect/statclick/requests/Click()
+	var/client/C = usr.client
+	if(!C?.holder)
+		return
+	GLOB.requests.ui_interact(usr)
