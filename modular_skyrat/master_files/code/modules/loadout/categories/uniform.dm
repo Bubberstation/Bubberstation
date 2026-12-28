@@ -821,6 +821,18 @@
 /datum/loadout_item/uniform/formal/trek_next_medsci
 	name = "Trekkie TNG Medsci Uniform"
 	item_path = /obj/item/clothing/under/trek/medsci/next
+	
+/datum/loadout_item/uniform/formal/trek_voy_command
+	name = "Trekkie VOY Command Uniform"
+	item_path = /obj/item/clothing/under/trek/command/voy
+
+/datum/loadout_item/uniform/formal/trek_voy_engsec
+	name = "Trekkie VOY Engsec Uniform"
+	item_path = /obj/item/clothing/under/trek/engsec/voy
+
+/datum/loadout_item/uniform/formal/trek_voy_medsci
+	name = "Trekkie VOY Medsci Uniform"
+	item_path = /obj/item/clothing/under/trek/medsci/voy
 
 /datum/loadout_item/uniform/formal/trek_ent_command
 	name = "Trekkie ENT Command Uniform"
