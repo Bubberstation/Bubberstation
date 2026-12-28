@@ -97,7 +97,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	SHOULD_NOT_SLEEP(TRUE)
 	var/list/L = list()
 	//BUBBER EDIT BEGIN - PLAYER REQUESTS
-	var/cnt = GLOB.requests.requests_by_id.len //total requests, not just # of ckeys
+	var/cnt = LAZYLEN(GLOB.requests.requests_by_id) // cause requests_by_id actually has them
 	L[++L.len] = list("***Requests:", "[GLOB.requests.reqstatclick.update("[cnt]")]", null, REF(GLOB.requests.reqstatclick))
 	//BUBBER EDIT END
 	var/num_disconnected = 0
