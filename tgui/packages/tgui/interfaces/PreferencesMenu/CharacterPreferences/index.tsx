@@ -146,7 +146,7 @@ export function CharacterPreferenceWindow(props) {
               }}
               fontSize="13px"
               icon="copy"
-              tooltip="Duplicate Current Character (Experimental)" //Delete this comment about being experimental before merge
+              tooltip="Duplicate Current Character"
               tooltipPosition="top"
             />
             {/* BUBBER EDIT ADDITION END */}
