@@ -19,7 +19,7 @@
 	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_EARS
 	w_class = WEIGHT_CLASS_TINY
 	/// The ink color used when writing with this pen
-	var/colour = BLOOD_COLOR_HOLOGEL
+	var/colour = COLOR_HOLOSYNTH_HOLOGEL
 	/// The font used when writing with this pen
 	var/font = FOUNTAIN_PEN_FONT
 	damtype = BURN
@@ -70,7 +70,7 @@
 		organ_healing = list(ORGAN_SLOT_BRAIN = 1, ORGAN_SLOT_HEART = 0.5, ORGAN_SLOT_EARS = 1, ORGAN_SLOT_EYES = 1, ORGAN_SLOT_TONGUE = 1.5),\
 		requires_visibility = FALSE,\
 		limit_to_trait = TRAIT_HOLOSYNTH,\
-		healing_color = BLOOD_COLOR_HOLOGEL,\
+		healing_color = COLOR_HOLOSYNTH_HOLOGEL,\
 	)
 
 /obj/item/holosynth_pen/proc/create_transform_component()

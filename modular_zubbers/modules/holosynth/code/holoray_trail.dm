@@ -77,7 +77,7 @@
 
 /// Ensures the ray exists + points from the parent's turf to the linked mob's turf, or tears it down if it shouldn't exist.
 /datum/component/holoray_trail/proc/refresh_ray()
-	var/atom/movable/host = parent
+	var/atom/movable/host = parent // the pen if used in holosynth context
 	var/mob/living/linked_mob = linked_mob_ref?.resolve()
 	var/turf/host_turf = get_turf(host)
 	var/turf/mob_turf = get_turf(linked_mob)
@@ -90,6 +90,9 @@
 			holoray.color = ray_color
 	else if(holoray.loc != host_turf)
 		holoray.abstract_move(host_turf)
+
+	// draw
+	// see also code\game\machinery\hologram.dm: /obj/machinery/holopad/proc/update_holoray
 	var/distx = mob_turf.x - holoray.x
 	var/disty = mob_turf.y - holoray.y
 	var/newangle
