@@ -40,15 +40,15 @@
 
 /obj/effect/sunbeam/Initialize(mapload, atom/target, movement_cooldown_override, obliteration_cooldown_override, obliteration_range_fire_override, obliteration_range_flatten_override, scale_x = SUNBEAM_DEFAULT_SCALE_X, scale_y = SUNBEAM_DEFAULT_SCALE_Y)
 	. = ..()
-	if(target)
+	if(!isnull(target))
 		target_atom = target
-	if(movement_cooldown_override)
+	if(!isnull(movement_cooldown_override))
 		movement_cooldown = movement_cooldown_override
-	if(obliteration_cooldown_override)
+	if(!isnull(obliteration_cooldown_override))
 		obliteration_cooldown = obliteration_cooldown_override
-	if(obliteration_range_fire_override)
+	if(!isnull(obliteration_range_fire_override))
 		obliteration_range_fire = obliteration_range_fire_override
-	if(obliteration_range_flatten_override)
+	if(!isnull(obliteration_range_flatten_override))
 		obliteration_range_flatten = obliteration_range_flatten_override
 
 	START_PROCESSING(SSfastprocess, src)
@@ -93,7 +93,7 @@
 			turf_to_incinerate.Melt()
 		for(var/mob/living/mob_to_husk in circle_range(src, obliteration_range_fire))
 			mob_to_husk.apply_damage(300, BURN)
-			mob_to_husk.throw_at(pick(orange(15)), spin = TRUE, diagonals_first = FALSE, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE)
+			mob_to_husk.throw_at(pick(orange(15, mob_to_husk)), spin = TRUE, diagonals_first = FALSE, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE)
 
 	if(obliteration_range_flatten)
 		for(var/atom/atom_to_obliterate in circle_range(src, obliteration_range_flatten))
@@ -114,7 +114,6 @@
 			if(isliving(atom_to_obliterate))
 				var/mob/living/mob_to_obliterate = atom_to_obliterate
 				mob_to_obliterate.apply_damage(300, BURN)
-				mob_to_obliterate.add_traits(TRAIT_HUSK, BURN)
 				continue
 
 	COOLDOWN_START(src, oblirerate_cooldown, obliteration_cooldown)
