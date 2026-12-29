@@ -13,3 +13,9 @@
 
 /datum/quirk/equipping/entombed
 	species_blacklist = list(SPECIES_LYCAN, SPECIES_PROTEAN, SPECIES_LIZARD_ASH, SPECIES_FELINE_PRIMITIVE)
+
+/datum/quirk/item_quirk/allergic
+	species_blacklist = list(SPECIES_PROTEAN, SPECIES_SYNTH)
+
+/datum/quirk/item_quirk/food_allergic
+	species_blacklist = list(SPECIES_PROTEAN, SPECIES_SYNTH)
