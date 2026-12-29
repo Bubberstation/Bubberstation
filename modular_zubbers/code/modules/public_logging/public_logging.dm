@@ -4,7 +4,7 @@ GLOBAL_VAR(master_public_log_file)
 
 
 /proc/log_public_file(redacted_log_text, no_regex_needed)
-	if(fexists(GLOB.master_public_log_file) && !isnull(redacted_log_text))
+	if(rustg_file_exists(GLOB.master_public_log_file) && !isnull(redacted_log_text))
 		if(no_regex_needed)
 			rustg_log_write(GLOB.master_public_log_file, "\[[time2text(world.timeofday)]\] : [redacted_log_text]\n", "false")
 			return
