@@ -11,6 +11,8 @@
 #define ACCESS_FACTION_CREW "faction_crew"
 #define ACCESS_FACTION_COMMAND "faction_command"
 
+#define ACCESS_TRADERS "traders"
+
 
 
 /// Lizard Gas access, due to the intention of the role interact with station roles and even other ghost roles.
