@@ -19,8 +19,8 @@
 #define SYNTH_HEAVY_BURN_MSG "smoldering"
 
 /obj/item/bodypart
-	/// If TRUE, this limb can only bleed while its owner is synthetic (TRAIT_SYNTHETIC).
-	/// Synth limbs carry a synth's own fluids, so an organic owner shouldn't bleed their blood out through one.
+
+	///this var locks bleeding to "TRAIT_SYNTHETIC," usually restricted to synths unless something has changed
 	var/synthetic_bleeding_only = FALSE
 
 // Synth bois!

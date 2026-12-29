@@ -1822,7 +1822,7 @@
 /obj/item/bodypart/proc/can_bleed()
 	SHOULD_BE_PURE(TRUE)
 
-	// BUBBER EDIT ADDITION START - Synth bleeding: synth limbs don't bleed an organic owner's blood
+	// BUBBER EDIT ADDITION START - Synth bleeding: synthetic circulation only works when the limb's owner is actually synthetic
 	if(synthetic_bleeding_only && owner && !HAS_TRAIT(owner, TRAIT_SYNTHETIC))
 		return FALSE
 	// BUBBER EDIT ADDITION END

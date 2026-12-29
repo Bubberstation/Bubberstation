@@ -646,10 +646,8 @@
 
 /datum/wound_pregen_data/flesh_slash/synth
 	required_wounding_type = (WOUND_SLASH)
-	/// Only robotic limbs that carry fluid, so standard robotic prosthetics don't get leaks.
-	required_limb_biostate = (BIO_ROBOTIC|BIO_BLOODED)
-	/// Skip limbs that can't bleed right now, e.g. a synth limb on an organic owner (see synthetic_bleeding_only).
-	ignore_cannot_bleed = FALSE
+	required_limb_biostate = (BIO_ROBOTIC|BIO_BLOODED) // has to be a synth's limb
+	ignore_cannot_bleed = FALSE /// synth bleeding wounds are very specfically to make synths capable of bleeding, so let's not put them on prosthetic limbs for example
 	wound_series = WOUND_SERIES_SYNTH_BLEED
 	weight = 25 // they're synths. still less likely to bleed
 
@@ -676,7 +674,7 @@
 			return
 		tool_solder(tool, tool2, user)
 	else if(tool.tool_behaviour == TOOL_WELDER || tool.tool_behaviour == TOOL_CAUTERY || tool.get_temperature() >= FIRE_MINIMUM_TEMPERATURE_TO_EXIST)
-		tool_cauterize(tool, user) // welders are checked first, so an unlit one says it has to be on instead of doing nothing
+		tool_cauterize(tool, user)
 
 /datum/wound/slash/flesh/synth/on_xadone(power)
 	return // synths don't process many chemicals
@@ -718,7 +716,7 @@
 
 	playsound(user, 'sound/items/handling/surgery/cautery1.ogg', 75, TRUE)
 
-	if(is_welder) // welders burn fuel like any other welding job
+	if(is_welder) // welders use fuel
 		if(!I.use_tool(victim, user, treatment_delay, amount = 1, volume = 50, extra_checks = CALLBACK(src, PROC_REF(still_exists))))
 			return
 	else if(!do_after(user, treatment_delay, target = victim, extra_checks = CALLBACK(src, PROC_REF(still_exists))))
@@ -819,7 +817,6 @@
 	demotes_to = /datum/wound/slash/flesh/synth/moderate
 	status_effect_type = /datum/status_effect/wound/slash/flesh/severe
 	scar_keyword = "slashsevere"
-	// Robotic surgery has no vessel clamping: unscrewing the shell is SKIN_CUT, so that's all a torn shell counts as
 	surgery_states = SURGERY_SKIN_CUT
 
 	simple_treat_text = "<b>Bandaging</b> the wound is essential, and will reduce internal fluid loss. Afterwards, the wound can be soldered shut, preferably while the patient is resting and/or grasping their wound."
@@ -852,7 +849,7 @@
 	demotes_to = /datum/wound/slash/flesh/synth/severe
 	status_effect_type = /datum/status_effect/wound/slash/flesh/critical
 	scar_keyword = "slashcritical"
-	// Same states as opening the hatch in robotic surgery
+	// if your arm is completely torn open, there probably isn't a hatch to open anymore
 	surgery_states = SURGERY_SKIN_OPEN | SURGERY_VESSELS_CLAMPED
 	wound_flags = (ACCEPTS_GAUZE | MANGLES_EXTERIOR | CAN_BE_GRASPED)
 	simple_treat_text = "<b>Bandaging</b> the wound is of utmost importance, as is seeking direct robotics attention - <b>Death</b> will ensue if treatment is delayed whatsoever, with lack of <b>internal fluid</b> killing the patient, thus <b>internal fluid replacement</b> is always recommended after treatment. This wound will not seal itself."

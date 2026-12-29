@@ -1,17 +1,17 @@
 /**
- * Synth low blood handling, from COMSIG_HUMAN_ON_HANDLE_BLOOD.
- *
- * handle_blood() still does the bleeding, bleed alerts and bleed stacks. This replaces the parts that don't fit synths:
- * synths don't turn charge into blood, so they need internal fluid replacement (or welding fuel) to recover it,
- * and low blood overheats them instead of suffocating them.
+* Synth_blood is a replacement for handle_blood() specifically for synths, mainly to replace the random bleeding alerts
+* but also to actually handle their low blood downsides, namly heating up - most of this
+* code is copied from handle_blood() but slightly changed, with a lot of the organic stuff removed, like blood regen
+* and oxyloss.
+
  */
 /datum/species/synthetic/proc/synth_blood(mob/living/carbon/human/synth, seconds_per_tick)
 	SIGNAL_HANDLER
 
-	// Bloodless synths (holosynths, highlanders) have no blood to run low on
+	//bloodless synths
 	if(!CAN_HAVE_BLOOD(synth))
 		return NONE
-	// Blood worms handle their host's blood themselves
+	//blood-worm infected
 	if(HAS_TRAIT(synth, TRAIT_BLOOD_WORM_HOST))
 		return NONE
 
