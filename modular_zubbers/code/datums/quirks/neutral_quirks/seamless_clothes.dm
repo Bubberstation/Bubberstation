@@ -26,6 +26,13 @@
 	if(shoes.greyscale_config)
 		shoes.greyscale_colors = quirk_holder.client.prefs.read_preference(/datum/preference/color/seamless_shoe_color)
 		shoes.update_greyscale()
+
+	var/footstep_component = shoes.GetComponent(/datum/component/shoe_footstep)
+	if(footstep_component)
+		qdel(footstep_component)
+	if(quirk_holder.client.prefs.read_preference(/datum/preference/toggle/heel_sounds))
+		shoes.AddComponent(/datum/component/shoe_footstep, list('modular_zubbers/sound/effects/footstep/highheel1.ogg', 'modular_zubbers/sound/effects/footstep/highheel2.ogg', 'modular_zubbers/sound/effects/footstep/highheel3.ogg', 'modular_zubbers/sound/effects/footstep/highheel4.ogg'), volume = 70)
+
 	shoes.resistance_flags = ACID_PROOF | FIRE_PROOF
 	ADD_TRAIT(shoes, TRAIT_NODROP, CLOTHING_TRAIT)
 	RegisterSignal(shoes, COMSIG_ITEM_DROPPED, PROC_REF(remove_quirk))
@@ -46,7 +53,8 @@
 	associated_typepath = /datum/quirk/equipping/seamless_clothes
 	customization_options = list(
 		/datum/preference/choiced/seamless_heel_type,
-		/datum/preference/color/seamless_shoe_color
+		/datum/preference/color/seamless_shoe_color,
+		/datum/preference/toggle/heel_sounds
 	)
 
 /datum/preference/choiced/seamless_heel_type
@@ -69,7 +77,7 @@
 	return /datum/quirk/equipping/seamless_clothes::name in preferences.all_quirks
 
 /datum/preference/choiced/seamless_heel_type/apply_to_human(mob/living/carbon/human/target, value)
-	return
+	return FALSE
 
 /datum/preference/color/seamless_shoe_color
 	savefile_key = "seamless_shoe_color"
@@ -80,4 +88,12 @@
 	return "#e7e7e7"
 
 /datum/preference/color/seamless_shoe_color/apply_to_human(mob/living/carbon/human/target, value)
-	return
+	return FALSE
+
+/datum/preference/toggle/heel_sounds
+	savefile_key = "seamless_heel_sounds"
+	savefile_identifier = PREFERENCE_CHARACTER
+	category = PREFERENCE_CATEGORY_MANUALLY_RENDERED
+
+/datum/preference/toggle/heel_sounds/apply_to_human(mob/living/carbon/human/target, value, datum/preferences/preferences)
+	return FALSE
