@@ -286,10 +286,13 @@ GLOBAL_DATUM_INIT(requests, /datum/request_manager, new)
 #undef REQUEST_INTERNET_SOUND
 
 
-//BUBBER EDIT ADDITION - request manager
+//BUBBER EDIT BEGIN - add request manager
 /obj/effect/statclick/requests
+	name = "Request manager"
+
 /obj/effect/statclick/requests/Click()
 	var/client/C = usr.client
 	if(!C?.holder)
 		return
 	GLOB.requests.ui_interact(usr)
+// BUBBER EDIT END
