@@ -278,6 +278,11 @@
 	if(!IS_UNCONSCIOUS(living_target))
 		to_chat(owner, span_warning("No way you're eating that while it's still kicking! It should at least be unconscious first."))
 		return
+	// BUBBER EDIT START
+	if(HAS_TRAIT(living_target, TRAIT_HUSK))
+		to_chat(owner, span_warning("That isn't edible!"))
+		return
+	// BUBBER EDIT END
 	burrow_and_devour(owner, living_target)
 
 /datum/action/cooldown/mob_cooldown/devour/proc/burrow_and_devour(mob/living/devourer, mob/living/target)
@@ -304,4 +309,7 @@
 	devourer.fully_heal()
 	playsound(devourer, 'sound/effects/splat.ogg', 50, TRUE)
 	//to be received on death
-	target.forceMove(devourer)
+	// BUBBER EDIT BEGIN
+	//target.forceMove(devourer)
+	target.become_husk(BURN)
+	// BUBBER EDIT END

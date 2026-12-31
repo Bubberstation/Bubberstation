@@ -63,9 +63,11 @@
 	return
 
 /mob/living/basic/mining/legion_brood/melee_attack(mob/living/target, list/modifiers, ignore_cooldown)
+	/* BUBBER EDIT BEGIN
 	if (ishuman(target) && IS_UNCONSCIOUS(target))
 		infest(target)
 		return
+	BUBBER EDIT END */
 
 	var/mob/living/mob_creator = created_by?.resolve()
 	if(isnull(mob_creator))
