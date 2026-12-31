@@ -199,10 +199,6 @@
 	name = "Devious Orange Cat Plushie"
 	item_path = /obj/item/toy/plush/vanilla
 
-/datum/loadout_item/toys/plush/katja
-	name = "Dreamy Shrimp Girl Plushie"
-	item_path = /obj/item/toy/plush/katja
-
 /datum/loadout_item/toys/plush/aurora
 	name = "Big Bunnygirl Plushie"
 	item_path = /obj/item/toy/plush/aurora

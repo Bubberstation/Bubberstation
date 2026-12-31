@@ -1200,14 +1200,6 @@
 	attack_verb_continuous = list("slashes","hisses!","hugs")
 	squeak_override = list('modular_zubbers/sound/emotes/yowl2.ogg' = 1)
 
-/obj/item/toy/plush/katja
-	name = "\improper Dreamy Shrimp Girl Plushie"
-	desc = "A nice plushie ! Seeing her makes you realize how shrimple life is."
-	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
-	icon_state = "katja"
-	attack_verb_simple = list("slash","hiss!","hug")
-	attack_verb_continuous = list("slashes","hisses!","hugs")
-	squeak_override = list('modular_zubbers/sound/emotes/yowl2.ogg' = 1)
 
 /obj/item/toy/plush/aurora
 	name = "\improper Big Bunnygirl Plushie"

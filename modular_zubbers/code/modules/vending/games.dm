@@ -114,7 +114,6 @@
 				/obj/item/toy/plush/caelo = 3,
 				/obj/item/toy/plush/musky = 3,
 				/obj/item/toy/plush/vanilla = 3,
-				/obj/item/toy/plush/katja = 3,
 				/obj/item/toy/plush/aurora = 3,
 				/obj/item/toy/plush/trinket = 3,
 			),
