@@ -278,14 +278,6 @@ GLOBAL_DATUM_INIT(requests, /datum/request_manager, new)
 	data["fax_autoprinting"] = GLOB.fax_autoprinting
 	return data
 
-#undef REQUEST_PRAYER
-#undef REQUEST_CENTCOM
-#undef REQUEST_SYNDICATE
-#undef REQUEST_NUKE
-#undef REQUEST_FAX
-#undef REQUEST_INTERNET_SOUND
-
-
 //BUBBER EDIT BEGIN - add request manager
 /obj/effect/statclick/requests
 	name = "Request manager"
@@ -296,3 +288,10 @@ GLOBAL_DATUM_INIT(requests, /datum/request_manager, new)
 		return
 	GLOB.requests.ui_interact(usr)
 // BUBBER EDIT END
+
+#undef REQUEST_PRAYER
+#undef REQUEST_CENTCOM
+#undef REQUEST_SYNDICATE
+#undef REQUEST_NUKE
+#undef REQUEST_FAX
+#undef REQUEST_INTERNET_SOUND
