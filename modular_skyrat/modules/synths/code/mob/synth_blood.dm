@@ -36,8 +36,8 @@
 				synth.inflate_gib()
 		// Too much blood
 		if(BLOOD_VOLUME_MAXIMUM to BLOOD_VOLUME_EXCESS)
-			if(SPT_PROB(5, seconds_per_tick))
 			synth.hardcrit_threshold = HEALTH_THRESHOLD_FULLCRIT
+			if(SPT_PROB(5, seconds_per_tick))
 				to_chat(synth, span_warning("You feel terribly bloated and cold."))
 				synth.adjust_bodytemperature(-40 * determined_mod * seconds_per_tick)
 		// Low blood but not a big deal in the immediate
