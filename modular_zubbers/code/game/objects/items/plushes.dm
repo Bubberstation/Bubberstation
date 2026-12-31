@@ -1175,7 +1175,7 @@
 
 /obj/item/toy/plush/caelo
 	name = "\improper Off-Duty Doctor Moth Plushie"
-	desc = "An awesome plushie ! Seeing him makes you feel safe on station."
+	desc = "An awesome plushie! Seeing him makes you feel safe on station."
 	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
 	icon_state = "caelo"
 	attack_verb_simple = list("squeak","blows a kiss at!","hug")
