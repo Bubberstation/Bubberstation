@@ -1539,6 +1539,9 @@
 /area/station/hallway/primary/central/fore)
 "atr" = (
 /obj/structure/window/reinforced/spawner/directional/north,
+/obj/structure/bed/pod{
+	dir = 1
+	},
 /turf/open/floor/engine,
 /area/station/science/xenobiology)
 "atu" = (
@@ -2702,6 +2705,9 @@
 /area/station/commons/storage/art)
 "aGq" = (
 /obj/structure/window/reinforced/spawner/directional/south,
+/obj/structure/toilet{
+	dir = 4
+	},
 /turf/open/floor/engine,
 /area/station/science/xenobiology)
 "aGw" = (
@@ -12878,6 +12884,11 @@
 	},
 /turf/open/floor/plating,
 /area/station/maintenance/department/crew_quarters/dorms)
+"dmx" = (
+/obj/structure/window/reinforced/spawner/directional/south,
+/obj/structure/bed/pod,
+/turf/open/floor/engine,
+/area/station/science/xenobiology)
 "dmy" = (
 /obj/structure/cable,
 /obj/machinery/power/apc/auto_name/directional/south,
@@ -54588,6 +54599,13 @@
 "nTV" = (
 /turf/closed/wall,
 /area/station/service/kitchen/abandoned)
+"nTW" = (
+/obj/structure/window/reinforced/spawner/directional/north,
+/obj/structure/toilet{
+	dir = 8
+	},
+/turf/open/floor/engine,
+/area/station/science/xenobiology)
 "nUc" = (
 /obj/machinery/door/airlock/maintenance,
 /obj/effect/mapping_helpers/airlock/autoname,
@@ -63904,6 +63922,13 @@
 /obj/structure/cable,
 /turf/open/floor/catwalk_floor/iron_smooth,
 /area/station/maintenance/department/engine/lower)
+"qhH" = (
+/obj/effect/spawner/structure/window/reinforced,
+/obj/structure/bed/pod{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/station/science/xenobiology)
 "qhN" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/trimline/yellow/warning{
@@ -274057,7 +274082,7 @@ iPb
 ntQ
 dxn
 aaP
-aGq
+dmx
 qch
 qch
 qch
@@ -274073,7 +274098,7 @@ ivw
 qch
 qch
 qch
-atr
+nTW
 xob
 uIL
 uIL
@@ -275085,7 +275110,7 @@ ohf
 ntQ
 dxn
 aaP
-aGq
+dmx
 qch
 qch
 qch
@@ -275101,7 +275126,7 @@ esm
 qch
 qch
 qch
-atr
+nTW
 xob
 fAm
 iPK
@@ -275358,7 +275383,7 @@ lui
 gPs
 gPs
 gPs
-gPs
+qhH
 yiB
 hTb
 vWI
@@ -276113,7 +276138,7 @@ inW
 iTr
 qcW
 aaP
-aGq
+dmx
 qch
 gIy
 qch
@@ -276129,7 +276154,7 @@ gfS
 qch
 gIy
 qch
-atr
+nTW
 xob
 sCC
 owD
