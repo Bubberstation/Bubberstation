@@ -82,8 +82,12 @@
 
 	log_combat(user, target, "used a Legion Tumour on", src, "as they are in crit, this will turn them into a Legion.")
 	target.visible_message(span_boldwarning("[user] splatters [target] with [src]... and it springs into horrible life!"))
-	var/mob/living/basic/mining/legion_brood/skull = new(target.loc)
-	skull.melee_attack(target)
+	// BUBBER EDIT BEGIN - Skulls don't turn you into a legion so this needs to be changed
+	// var/mob/living/basic/mining/legion_brood/skull = new(target.loc)
+	// skull.melee_attack(target)
+	Insert(target)
+	infest()
+	// BUBBER EDIT END
 	return TRUE
 
 /obj/item/organ/legion_tumour/on_life(seconds_per_tick)
