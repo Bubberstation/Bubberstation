@@ -63,7 +63,7 @@
 
 	qdel(GetComponent(/datum/component/butchering))
 
-
+	poppy_light_overlay.pixel_y = -16
 
 /mob/living/basic/pet/poppy/death()
 	lose_area_sensitivity(INNATE_TRAIT)

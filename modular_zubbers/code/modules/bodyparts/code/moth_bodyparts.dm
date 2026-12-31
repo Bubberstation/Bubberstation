@@ -116,7 +116,7 @@
 	plaintext_zone = "right chest-arm"
 
 /obj/item/bodypart/arm/right/moth/inner/Initialize(mapload)
-	name = "left chest-arm"
+	name = "right chest-arm"
 	held_hand_offset = new (
 		attached_part = src,
 		feature_key = OFFSET_HELD,
