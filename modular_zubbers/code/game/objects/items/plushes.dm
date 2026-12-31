@@ -1212,7 +1212,7 @@
 
 /obj/item/toy/plush/trinket
 	name = "\improper Thrifty Shadekin Plushie"
-	desc = "A neat plushie ! Seeing her makes you want to give her lots of gifts."
+	desc = "A neat plushie! Seeing her makes you want to give her lots of gifts."
 	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
 	icon_state = "trinket"
 	attack_verb_simple = list("hiss","mar","hug")
