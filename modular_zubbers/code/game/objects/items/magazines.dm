@@ -41,12 +41,7 @@
 		icon_state = start_icon
 
 
-
-
-
-//==============================================
-//===== MAGAZINE VARIANTS BELOW ================
-//==============================================
+//MAGAZINE VARIANTS BELOW
 
 /obj/item/magazine/playboy
 	name = "Gamegirl Magazine"
