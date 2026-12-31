@@ -3,6 +3,15 @@
 		You can only phase in and out when you are on a space or misc turf. Has a short windup period before activating."
 	drafting_tier = 0 // cosmic main path knowledge
 
+/datum/action/cooldown/spell/jaunt/space_crawl
+	cooldown_time = 30 SECONDS
+
+/datum/action/cooldown/spell/jaunt/space_crawl/StartCooldown(override_cooldown_time, override_melee_cooldown_time)
+	if(!is_jaunting(owner))
+		return ..()
+	else
+		return
+
 /datum/action/cooldown/spell/jaunt/space_crawl/before_cast(atom/cast_on)
 	. = ..()
 

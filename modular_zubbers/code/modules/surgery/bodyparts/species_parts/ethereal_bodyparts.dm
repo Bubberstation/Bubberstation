@@ -12,6 +12,7 @@
 /obj/item/bodypart/leg/left/ethereal/digitigrade
 	icon_greyscale = 'modular_zubbers/icons/mob/human/species/ethereal/bodyparts.dmi'
 	limb_id = BODYPART_ID_DIGITIGRADE
+	base_limb_id = SPECIES_ETHEREAL
 	bodyshape = parent_type::bodyshape | BODYSHAPE_DIGITIGRADE
 	footprint_sprite = FOOTPRINT_SPRITE_CLAWS
 	footstep_type = FOOTSTEP_MOB_CLAW
@@ -20,6 +21,7 @@
 /obj/item/bodypart/leg/right/ethereal/digitigrade
 	icon_greyscale = 'modular_zubbers/icons/mob/human/species/ethereal/bodyparts.dmi'
 	limb_id = BODYPART_ID_DIGITIGRADE
+	base_limb_id = SPECIES_ETHEREAL
 	bodyshape = parent_type::bodyshape | BODYSHAPE_DIGITIGRADE
 	footprint_sprite = FOOTPRINT_SPRITE_CLAWS
 	footstep_type = FOOTSTEP_MOB_CLAW
