@@ -11,7 +11,7 @@
 	bodypart_effects = list(/datum/status_effect/grouped/bodypart_effect/ethereal_glow)
 
 /obj/item/bodypart/chest/ethereal
-	icon_greyscale = 'modular_zubbers/icons/mob/human/ethereal_bodyparts.dmi' // BUBBER EDIT - Use alt torso sprites
+	icon_greyscale = 'modular_zubbers/icons/mob/human/species/ethereal/bodyparts.dmi' // BUBBER EDIT - Use alt torso sprites
 	limb_id = SPECIES_ETHEREAL
 	is_dimorphic = TRUE // BUBBER EDIT - Allow gendered torsos
 	dmg_overlay_type = null

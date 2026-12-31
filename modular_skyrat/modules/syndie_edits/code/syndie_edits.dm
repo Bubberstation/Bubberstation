@@ -215,3 +215,23 @@
 	energy = 40
 	bomb = 25
 	acid = 45
+
+/obj/item/clothing/suit/hooded/wintercoat/skyrat/syndicate/loadoutfriendly
+	name = "suspicious winter coat"
+	armor_type = /datum/armor/wintercoat_syndicate/loadoutfriendly
+	hoodtype = /obj/item/clothing/head/hooded/winterhood/skyrat/syndicate/loadoutfriendly
+	desc = "A suspicious black and red coat. It seems thinner than it should be."
+
+/datum/armor/wintercoat_syndicate/loadoutfriendly
+	melee = 0
+	bullet = 0
+	laser = 0
+	energy = 0
+	bomb = 0
+	acid = 0
+	bio = 10
+
+/obj/item/clothing/head/hooded/winterhood/skyrat/syndicate/loadoutfriendly
+	name = "suspicious winter hood"
+	armor_type = /datum/armor/wintercoat_syndicate/loadoutfriendly
+	desc = "A suspicious black hood. It seems thinner than it should be."

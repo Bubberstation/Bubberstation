@@ -10,11 +10,26 @@
 		"r" = "w",
 		"l" = "w",
 		"na" = "nya",
+		"Na" = "Nya",
 		"ne" = "nye",
+		"Ne" = "Nye",
 		"ni" = "nyi",
+		"Ni" = "Nyi",
 		"no" = "nyo",
-		"nu" = "nyu"
-	)
+		"No" = "Nyo",
+		"nu" = "nyu",
+		"Nu" = "Nyu",
+		"thank" = "fank",
+		"Thank" = "Fank",
+		"R" = "W",
+		"L" = "W",
+		"NA" = "NYA",
+		"NE" = "NYE",
+		"NI" = "NYE",
+		"NO" = "NYO",
+		"NU" = "NYU",
+		"THANK" = "FANK"
+		)
 
 /datum/mutation/uwu/New(datum/mutation/copymut)
 	. = ..()

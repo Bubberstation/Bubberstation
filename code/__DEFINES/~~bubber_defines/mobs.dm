@@ -65,3 +65,7 @@
 
 ///Checks if a mob is in crit specifically
 #define IS_CRITICAL(mob) (mob.stat >= SOFT_CRIT && mob.stat != DEAD)
+
+#define SQUASHED_KNOCKDOWN_TIME (1 SECONDS)
+
+#define SQUASHED_KNOCKDOWN_COOLDOWN (4 SECONDS)
