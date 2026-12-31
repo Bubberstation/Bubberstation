@@ -1193,7 +1193,7 @@
 
 /obj/item/toy/plush/vanilla
 	name = "\improper Devious Orange Cat Plushie"
-	desc = "A jolly plushie ! Seeing her makes you both happy and very scared for your life."
+	desc = "A jolly plushie! Seeing her makes you both happy and very scared for your life."
 	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
 	icon_state = "vanilla"
 	attack_verb_simple = list("slash","hiss!","hug")
