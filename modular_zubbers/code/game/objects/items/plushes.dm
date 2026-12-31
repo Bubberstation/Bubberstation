@@ -1223,8 +1223,7 @@
 	if(icon_state == "trinket")
 		balloon_alert(user, "the plushie begins to sparkle!")
 		icon_state = "trinket_sparkle"
-		.=..()
 	else
 		balloon_alert(user, "the plushie stops sparkling.")
 		icon_state = "trinket"
-		.=..()
+	return ..()
