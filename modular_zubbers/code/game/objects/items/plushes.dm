@@ -1156,7 +1156,7 @@
 
 /obj/item/toy/plush/vully
 	name = "\improper Scarred Cyan Fox Plushie"
-	desc = "A cute plushie ! Seeing him makes you want to snuggle him and fix all of his problems."
+	desc = "A cute plushie! Seeing him makes you want to snuggle him and fix all of his problems."
 	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
 	icon_state = "vully"
 	attack_verb_simple = list("slash","geckers!","snuggles")
