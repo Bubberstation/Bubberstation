@@ -37,11 +37,13 @@
 		// Too much blood
 		if(BLOOD_VOLUME_MAXIMUM to BLOOD_VOLUME_EXCESS)
 			if(SPT_PROB(5, seconds_per_tick))
+			synth.hardcrit_threshold = HEALTH_THRESHOLD_FULLCRIT
 				to_chat(synth, span_warning("You feel terribly bloated and cold."))
 				synth.adjust_bodytemperature(-40 * determined_mod * seconds_per_tick)
 		// Low blood but not a big deal in the immediate
 		if(BLOOD_VOLUME_OKAY to BLOOD_VOLUME_SAFE)
 			synth.adjust_bodytemperature(1 * determined_mod)
+			synth.hardcrit_threshold = HEALTH_THRESHOLD_FULLCRIT
 			if(SPT_PROB(2.5, seconds_per_tick))
 				synth.set_eye_blur_if_lower(2 SECONDS * determined_mod)
 				if(prob(50))
@@ -53,6 +55,7 @@
 		// Pretty low blood, getting dangerous!
 		if(BLOOD_VOLUME_RISKY to BLOOD_VOLUME_OKAY)
 			synth.adjust_bodytemperature(8 * determined_mod)
+			synth.hardcrit_threshold = HEALTH_THRESHOLD_FULLCRIT
 			if(SPT_PROB(5, seconds_per_tick))
 				synth.set_eye_blur_if_lower(2 SECONDS * determined_mod)
 				synth.set_dizzy_if_lower(2 SECONDS * determined_mod)
@@ -65,6 +68,7 @@
 		// Very low blood, danger!!
 		if(BLOOD_VOLUME_BAD to BLOOD_VOLUME_RISKY)
 			synth.adjust_bodytemperature(13 * determined_mod)
+			synth.hardcrit_threshold = HEALTH_THRESHOLD_FULLCRIT
 			if(SPT_PROB(5, seconds_per_tick))
 				synth.set_eye_blur_if_lower(4 SECONDS * determined_mod)
 				synth.set_dizzy_if_lower(4 SECONDS * determined_mod)
@@ -82,5 +86,6 @@
 		// Instantly die upon this threshold
 		if(-INFINITY to BLOOD_VOLUME_SURVIVE)
 			if(!HAS_TRAIT(synth, TRAIT_NODEATH))
-				synth.investigate_log("has died of bloodloss.", INVESTIGATE_DEATHS)
-				synth.death()
+				synth.investigate_log("has entered crit from bloodloss.", INVESTIGATE_DEATHS)
+				//synth.death()
+				synth.hardcrit_threshold = 100
