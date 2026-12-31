@@ -1540,6 +1540,9 @@
 /area/station/hallway/primary/central/fore)
 "atr" = (
 /obj/structure/window/reinforced/spawner/directional/north,
+/obj/structure/bed/pod{
+	dir = 1
+	},
 /turf/open/floor/engine,
 /area/station/science/xenobiology)
 "atu" = (
@@ -2709,6 +2712,9 @@
 /area/station/commons/storage/art)
 "aGq" = (
 /obj/structure/window/reinforced/spawner/directional/south,
+/obj/structure/toilet{
+	dir = 4
+	},
 /turf/open/floor/engine,
 /area/station/science/xenobiology)
 "aGw" = (
@@ -9153,6 +9159,13 @@
 	},
 /turf/open/floor/iron/white,
 /area/station/medical/medbay/central)
+"cpf" = (
+/obj/structure/window/reinforced/spawner/directional/north,
+/obj/structure/toilet{
+	dir = 8
+	},
+/turf/open/floor/engine,
+/area/station/science/xenobiology)
 "cpp" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -19931,11 +19944,9 @@
 /turf/open/floor/carpet,
 /area/station/service/theater)
 "fcV" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/structure/bed/pod{
-	dir = 1
-	},
-/turf/open/floor/plating,
+/obj/structure/window/reinforced/spawner/directional/south,
+/obj/structure/bed/pod,
+/turf/open/floor/engine,
 /area/station/science/xenobiology)
 "fcX" = (
 /obj/effect/spawner/random/trash/moisture_trap,
@@ -274233,7 +274244,7 @@ iPb
 ntQ
 dxn
 aaP
-aGq
+fcV
 qch
 qch
 qch
@@ -274249,7 +274260,7 @@ ivw
 qch
 qch
 qch
-atr
+cpf
 xob
 uIL
 uIL
@@ -275261,7 +275272,7 @@ ohf
 ntQ
 dxn
 aaP
-aGq
+fcV
 qch
 qch
 qch
@@ -275277,7 +275288,7 @@ esm
 qch
 qch
 qch
-atr
+cpf
 xob
 fAm
 iPK
@@ -275534,7 +275545,7 @@ lui
 gPs
 gPs
 gPs
-fcV
+gPs
 yiB
 hTb
 vWI
@@ -276289,7 +276300,7 @@ inW
 iTr
 qcW
 aaP
-aGq
+fcV
 qch
 gIy
 qch
@@ -276305,7 +276316,7 @@ gfS
 qch
 gIy
 qch
-atr
+cpf
 xob
 sCC
 owD
