@@ -1203,7 +1203,7 @@
 
 /obj/item/toy/plush/aurora
 	name = "\improper Big Bunnygirl Plushie"
-	desc = "A large plushie ! Seeing her makes you feel quite flustered."
+	desc = "A large plushie! Seeing her makes you feel quite flustered."
 	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
 	icon_state = "aurora"
 	attack_verb_simple = list("prbts!","paw","hug")
