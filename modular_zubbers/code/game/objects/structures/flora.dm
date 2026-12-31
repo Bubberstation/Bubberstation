@@ -30,3 +30,11 @@
 
 	var/obj/item/G = new gift_type(src)
 	user.put_in_hands(G)
+
+/obj/structure/flora/tree/pod
+	icon = 'modular_zubbers/icons/obj/fluff/flora/podtree.dmi'
+	desc = "A peculiar looking tree. It looks almost like a podperson you may find working on the station."
+	icon_state = "harold"
+	harvest_amount_low = 4
+	harvest_amount_high = 12
+	flora_flags = FLORA_WOODEN
