@@ -1153,3 +1153,77 @@
 	attack_verb_continuous = list("attacks", "lays down the law to", "prbts!")
 	squeak_override = list('modular_zubbers/code/modules/emotes/sound/voice/prbt.ogg' = 1)
 	gender = FEMALE
+
+/obj/item/toy/plush/vully
+	name = "\improper Scarred Cyan Fox Plushie"
+	desc = "A cute plushie! Seeing him makes you want to snuggle him and fix all of his problems."
+	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
+	icon_state = "vully"
+	attack_verb_simple = list("slash","geckers!","snuggles")
+	attack_verb_continuous = list("slashes","geckers!","snuggles")
+	squeak_override = list('modular_zubbers/code/modules/emotes/sound/voice/fox_purr.ogg' = 1)
+	gender = MALE
+
+/obj/item/toy/plush/kare
+	name = "\improper Evil Engineer Cabbit Plushie"
+	desc = "A lovely plushie ! Seeing them makes you think: 'I can fix them!'."
+	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
+	icon_state = "kare"
+	attack_verb_simple = list("jumps at","squeaks!","hug")
+	attack_verb_continuous = list("jumps at","squeaks!","hugs")
+	squeak_override = list('modular_zubbers/sound/misc/squeakle.ogg' = 1)
+
+/obj/item/toy/plush/caelo
+	name = "\improper Off-Duty Doctor Moth Plushie"
+	desc = "An awesome plushie! Seeing him makes you feel safe on station."
+	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
+	icon_state = "caelo"
+	attack_verb_simple = list("squeak","blows a kiss at!","hug")
+	attack_verb_continuous = list("squeaks","blows a kiss at!","hugs")
+	squeak_override = list('modular_zubbers/sound/emotes/mothsqueak.ogg' = 1)
+
+/obj/item/toy/plush/musky
+	name = "\improper Smelly Ripped Plushie"
+	desc = "A wretched plushie... Seeing them makes you gag."
+	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
+	icon_state = "musky"
+	attack_verb_simple = list("squeak","hiss!","hug")
+	attack_verb_continuous = list("squeaks","hisses!","hugs")
+	squeak_override = list('modular_zubbers/sound/misc/squeakle.ogg' = 1)
+
+/obj/item/toy/plush/vanilla
+	name = "\improper Devious Orange Cat Plushie"
+	desc = "A jolly plushie! Seeing her makes you both happy and very scared for your life."
+	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
+	icon_state = "vanilla"
+	attack_verb_simple = list("slash","hiss!","hug")
+	attack_verb_continuous = list("slashes","hisses!","hugs")
+	squeak_override = list('modular_zubbers/sound/emotes/yowl2.ogg' = 1)
+
+
+/obj/item/toy/plush/aurora
+	name = "\improper Big Bunnygirl Plushie"
+	desc = "A large plushie! Seeing her makes you feel quite flustered."
+	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
+	icon_state = "aurora"
+	attack_verb_simple = list("prbts!","paw","hug")
+	attack_verb_continuous = list("prbts!","paws","hugs")
+	squeak_override = list('modular_zubbers/code/modules/emotes/sound/voice/prbt.ogg' = 1)
+
+/obj/item/toy/plush/trinket
+	name = "\improper Thrifty Shadekin Plushie"
+	desc = "A neat plushie! Seeing her makes you want to give her lots of gifts."
+	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
+	icon_state = "trinket"
+	attack_verb_simple = list("hiss","mar","hug")
+	attack_verb_continuous = list("hisses","mars","hugs")
+	squeak_override = list('modular_zubbers/sound/emotes/sound_voice_mar.ogg' = 1)
+
+/obj/item/toy/plush/trinket/click_alt(mob/user)
+	if(icon_state == "trinket")
+		balloon_alert(user, "the plushie begins to sparkle!")
+		icon_state = "trinket_sparkle"
+	else
+		balloon_alert(user, "the plushie stops sparkling.")
+		icon_state = "trinket"
+	return ..()

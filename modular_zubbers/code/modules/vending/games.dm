@@ -109,6 +109,13 @@
 				/obj/item/toy/plush/tangerine = 3,
 				/obj/item/toy/plush/blue_synth = 3,
 				/obj/item/toy/plush/myra = 3,
+				/obj/item/toy/plush/vully = 3,
+				/obj/item/toy/plush/kare = 3,
+				/obj/item/toy/plush/caelo = 3,
+				/obj/item/toy/plush/musky = 3,
+				/obj/item/toy/plush/vanilla = 3,
+				/obj/item/toy/plush/aurora = 3,
+				/obj/item/toy/plush/trinket = 3,
 			),
 		),
 		list(
