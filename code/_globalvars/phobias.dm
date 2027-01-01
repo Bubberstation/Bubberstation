@@ -25,6 +25,8 @@ GLOBAL_LIST_INIT(phobia_types, list(
 	"strangers" = "Xenophobia",
 	"the supernatural" = "Phasmophobia",
 	"mouse traps" = "Cleithrophobia", // BUBBER ADDITION
+	"pest control" = "Antientomophobia", // BUBBER ADDITION
+	"*Her* cult" = "Nar'Siphobia", //BUBBER ADDITION
 ))
 
 GLOBAL_LIST_INIT(phobia_regexes, list(
@@ -52,6 +54,8 @@ GLOBAL_LIST_INIT(phobia_regexes, list(
 	"strangers" = construct_phobia_regex("strangers"),
 	"the supernatural" = construct_phobia_regex("the supernatural"),
 	"mouse traps" = construct_phobia_regex("mouse traps"), // BUBBER ADDITION
+	"pest control" = construct_phobia_regex("pest control"), // BUBBER ADDITION
+	"*Her* cult" = construct_phobia_regex("*Her* cult"), //BUBBER ADDITION
 ))
 
 GLOBAL_LIST_INIT(phobia_mobs, list(
@@ -126,6 +130,10 @@ GLOBAL_LIST_INIT(phobia_mobs, list(
 		/mob/living/basic/zombie,
 		/mob/living/basic/bot/mulebot/paranormal,
 		/mob/living/basic/voidwalker,
+	)),
+	"*Her* cult" = typecacheof(list(
+		/mob/living/basic/construct,
+		/mob/living/basic/shade,
 	)),
 ))
 
@@ -540,6 +548,24 @@ GLOBAL_LIST_INIT(phobia_objs, list(
 	"mouse traps" = typecacheof(list(
 		/obj/item/assembly/mousetrap,
 	)),
+	"pest control" = typecacheof(list(
+		/obj/item/melee/flyswatter,
+		/obj/item/reagent_containers/spray/pestspray,
+		/obj/item/reagent_containers/cup/bottle/killer/pestkiller,
+	)),
+	"*Her* cult" = typecacheof(list(
+		/obj/effect/rune,
+		/obj/item/clothing/suit/hooded/cultrobes,
+		/obj/item/melee/cultblade,
+		/obj/item/restraints/legcuffs/bola/cult,
+		/obj/item/soulstone,
+		/obj/item/stack/sheet/runed_metal,
+		/obj/item/tome,
+		/obj/machinery/door/airlock/cult,
+		/obj/narsie,
+		/obj/structure/destructible/cult,
+		/obj/item/toy/plush/narplush,
+	)),
 	// BUBBER ADDITION END
 ))
 
@@ -564,6 +590,12 @@ GLOBAL_LIST_INIT(phobia_turfs, list(
 		/turf/closed/wall/mineral/cult,
 		/turf/open/floor/cult,
 	)),
+	//BUBBER ADDITION START
+	"*Her* cult" = typecacheof(list(
+		/turf/closed/wall/mineral/cult,
+		/turf/open/floor/cult,
+	)),
+	//BUBBER ADDITION END
 ))
 
 GLOBAL_LIST_INIT(phobia_species, list(
