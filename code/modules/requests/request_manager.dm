@@ -24,9 +24,12 @@ GLOBAL_DATUM_INIT(requests, /datum/request_manager, new)
 	var/list/requests = list()
 	/// List where requests can be accessed by ID
 	var/list/requests_by_id = list()
+	//BUBBER EDIT ADDITION - tix button super cursed
+	var/obj/effect/statclick/requests/reqstatclick = new(null, "Requests")
 
 /datum/request_manager/Destroy(force)
 	QDEL_LIST(requests)
+	QDEL_NULL(reqstatclick) //BUBBER EDIT
 	return ..()
 
 /**
@@ -274,6 +277,17 @@ GLOBAL_DATUM_INIT(requests, /datum/request_manager, new)
 			))
 	data["fax_autoprinting"] = GLOB.fax_autoprinting
 	return data
+
+//BUBBER EDIT BEGIN - add request manager
+/obj/effect/statclick/requests
+	name = "Request manager"
+
+/obj/effect/statclick/requests/Click()
+	var/client/C = usr.client
+	if(!C?.holder)
+		return
+	GLOB.requests.ui_interact(usr)
+// BUBBER EDIT END
 
 #undef REQUEST_PRAYER
 #undef REQUEST_CENTCOM
