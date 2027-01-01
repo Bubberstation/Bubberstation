@@ -427,3 +427,23 @@
 
 /obj/item/clothing/suit/armor/vest/hop
 	worn_icon_teshari = 'modular_zubbers/icons/mob/clothing/suits/armor_teshari.dmi'
+
+/obj/item/clothing/suit/armor/durability/watermelon
+	worn_icon_digi = 'modular_zubbers/icons/mob/clothing/suits/armor_digi.dmi'
+
+/obj/item/clothing/suit/armor/durability/holymelon
+	worn_icon_digi = 'modular_zubbers/icons/mob/clothing/suits/armor_digi.dmi'
+
+/obj/item/clothing/suit/armor/durability/barrelmelon
+	worn_icon_digi = 'modular_zubbers/icons/mob/clothing/suits/armor_digi.dmi'
+
+/obj/item/clothing/suit/armor/vest/soviet
+	name = "refurbished soviet armored coat"
+	desc = "An outdated coat with an attached armor vest, originally used by conscripts to shield from the cold as much as weapons, now brought back up to wearable standards by the Nanotrasen Surplus Equipment Division!"
+	icon = 'icons/obj/clothing/suits/costume.dmi'
+	worn_icon = 'icons/mob/clothing/suits/costume.dmi'
+	icon_state = "soviet_suit"
+	body_parts_covered = CHEST|GROIN|ARMS
+	cold_protection = CHEST|GROIN|ARMS
+	min_cold_protection_temperature = FIRE_SUIT_MIN_TEMP_PROTECT
+	armor_type = /datum/armor/wintercoat_security

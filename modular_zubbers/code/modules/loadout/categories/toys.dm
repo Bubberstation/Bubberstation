@@ -147,6 +147,14 @@
 	name = "Extra Hot Moth Plush"
 	item_path = /obj/item/toy/plush/myrthel_plush
 
+/datum/loadout_item/toys/plush/hyutopi_plush
+	name = "Moonshine Moth Plush"
+	item_path = /obj/item/toy/plush/hyutopi_plush
+
+/datum/loadout_item/toys/plush/astra_plush
+	name = "Stardust Moth Plush"
+	item_path = /obj/item/toy/plush/astra_plush
+
 /datum/loadout_item/toys/plush/expie
 	name = "Experiment Plushie"
 	item_path = /obj/item/toy/plush/expie
@@ -166,6 +174,10 @@
 /datum/loadout_item/toys/plush/blue_synth
 	name = "Blue Synth Plushie"
 	item_path = /obj/item/toy/plush/blue_synth
+
+/datum/loadout_item/toys/plush/myra
+	name = "Noble Dragon-Shark Plushie"
+	item_path = /obj/item/toy/plush/myra
 
 /*
 *	SEX TOYS AND OTHER STUFF THAT NEEDS PREFS TO USE (otherwise fails to render on the character preview)

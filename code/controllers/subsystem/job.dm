@@ -544,6 +544,13 @@ SUBSYSTEM_DEF(job)
 	for(var/mob/dead/new_player/player in unassigned) //Players that wanted to back out but couldn't because they're antags (can you feel the edge case?)
 		if(!give_random_job(player))
 			if(!assign_role(player, get_job_type(overflow_role))) //If everything is already filled, make them an assistant
+				// BUBBER EDIT ADDITION BEGIN - STORYTELLER
+				// reject the player if they aren't actually valid to roll the antag
+				SSgamemode.drop_pending_antag(player.mind)
+				try_reject_player(player)
+				if(!(player in unassigned))
+					continue
+				// BUBBER EDIT ADDITION END - STORYTELLER
 				job_debug("DO: Forced antagonist could not be assigned any random job or the overflow role. divide_occupations failed.")
 				job_debug("---------------------------------------------------")
 				run_divide_occupation_pure = FALSE
@@ -721,6 +728,12 @@ SUBSYSTEM_DEF(job)
 		if(player.mind in ruleset.selected_minds)
 			job_debug("RJCT: Player unable to be rejected due to being selected by dynamic, Player: [player], Ruleset: [ruleset]")
 			return FALSE
+
+	// BUBBER EDIT ADDITION BEGIN - STORYTELLER
+	if(SSgamemode.is_pending_antag(player.mind))
+		job_debug("RJCT: Player unable to be rejected due to being selected by the storyteller, Player: [player]")
+		return FALSE
+	// BUBBER EDIT ADDITION END - STORYTELLER
 
 	job_debug("RJCT: Player rejected, Player: [player]")
 	unassigned -= player

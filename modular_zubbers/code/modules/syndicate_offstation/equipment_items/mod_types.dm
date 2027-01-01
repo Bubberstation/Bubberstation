@@ -58,7 +58,7 @@
 		high ranking employees, this MODsuit symbolizes Cybersun excellence and power. This one has been modified \
 		slightly to better protect the wearer from the harshness of Lavaland, where it's deployed. \
 		A tag on the core reads 'This is the most expensive piece of equipment you'll ever handle in your life, \
-		do NOT lose it.' -Ruggero"
+		do NOT lose it.'"
 	default_skin = "daimyo"
 	hardlight_color = CONTRACTOR_RED
 	armor_type = /datum/armor/mod_theme_daimyo

@@ -8,7 +8,7 @@
 
 	zone = BODY_ZONE_CHEST
 	slot = ORGAN_SLOT_EXTERNAL_FLUFF
-	organ_flags = ORGAN_UNREMOVABLE
+	organ_flags = ORGAN_EXTERNAL
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/fluff
 

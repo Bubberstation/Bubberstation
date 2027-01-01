@@ -89,3 +89,13 @@
 	name = "Stubby ALT"
 	icon_state = "stubbyalt"
 	icon = 'modular_zubbers/icons/customization/snouts.dmi'
+
+/datum/sprite_accessory/snouts/mammal/expie
+	name = "Expie"
+	icon_state = "expie"
+	icon = 'modular_zubbers/icons/customization/snouts.dmi'
+
+/datum/sprite_accessory/snouts/mammal/khanivore
+	name = "Khanivore"
+	icon_state = "khanivore"
+	icon = 'modular_zubbers/icons/customization/snouts.dmi'

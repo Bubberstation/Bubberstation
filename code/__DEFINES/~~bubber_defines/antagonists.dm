@@ -14,3 +14,8 @@
 #define OBJECTIVE_HELP_ESCAPE_TRAITOR_WEIGHT 30
 /// Chance to be forced to help a random person escape
 #define OBJECTIVE_HELP_ESCAPE_WEIGHT 10
+
+#define IS_WIREPRIEST(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/wire_corrupted/wire_priest))
+#define IS_WIRECORRUPTED(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/wire_corrupted))
+
+#define ANTAG_GROUP_WIREWEED "Wireweed Corrupted"
