@@ -92,14 +92,14 @@
 	plaintext_zone = "left chest-arm"
 
 /obj/item/bodypart/arm/left/moth/inner/Initialize(mapload)
-	name = "left chest-arm"
 	held_hand_offset =  new(
 		attached_part = src,
 		feature_key = OFFSET_HELD,
-		offset_x = list("north" = 2, "south" = -2, "east" = 2, "west" = -8),
+		offset_x = list("north" = 2, "south" = -2, "east" = 0, "west" = -6),
 		offset_y = list("south" = -12), // shhh
 	)
-	return ..()
+	. = ..()
+	name = "left chest-arm" // goes after the parent call, which names limbs by their (null) body zone
 
 /obj/item/bodypart/arm/left/moth/inner/drop_limb(special, dismembered, move_to_floor)
 	if(special)
@@ -116,14 +116,14 @@
 	plaintext_zone = "right chest-arm"
 
 /obj/item/bodypart/arm/right/moth/inner/Initialize(mapload)
-	name = "right chest-arm"
 	held_hand_offset = new (
 		attached_part = src,
 		feature_key = OFFSET_HELD,
-		offset_x = list("north" = -2, "south" = 2, "east" = 8, "west" = -2),
+		offset_x = list("north" = -2, "south" = 2, "east" = 6, "west" = 0),
 		offset_y = list("south" = -12),
 	)
-	return ..()
+	. = ..()
+	name = "right chest-arm"
 
 /obj/item/bodypart/arm/right/moth/inner/drop_limb(special, dismembered, move_to_floor)
 	if(special)
@@ -139,5 +139,5 @@
 		EXTERNAL_FRONT = BODY_FRONT_LAYER,
 	)
 	offset_location = UPPER_BODY
-	icon = 'icons/mob/human/species/moth/moth_arms.dmi'
+	icon = BODYPART_ICON_MOTH
 	icon_state = "m_moth_arms_generic"
