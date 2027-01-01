@@ -27,6 +27,8 @@
 	var/determined_mod = synth.has_status_effect(/datum/status_effect/determined) ? 0.5 : 1
 
 	var/word = pick("woozy","dizzy","hot","overheated")
+	if(synth.hardcrit_threshhold == 100 && modified_blood_volume == BLOOD_VOLUME_BAD to BLOOD_VOLUME_MAXIMUM )
+ 		synth.hardcrit_threshhold =  HEALTH_THRESHOLD_FULLCRIT
 	switch(modified_blood_volume)
 		// Way too much blood!
 		if(BLOOD_VOLUME_EXCESS to BLOOD_VOLUME_MAX_LETHAL)
@@ -36,14 +38,12 @@
 				synth.inflate_gib()
 		// Too much blood
 		if(BLOOD_VOLUME_MAXIMUM to BLOOD_VOLUME_EXCESS)
-			synth.hardcrit_threshold = HEALTH_THRESHOLD_FULLCRIT
 			if(SPT_PROB(5, seconds_per_tick))
 				to_chat(synth, span_warning("You feel terribly bloated and cold."))
 				synth.adjust_bodytemperature(-40 * determined_mod * seconds_per_tick)
 		// Low blood but not a big deal in the immediate
 		if(BLOOD_VOLUME_OKAY to BLOOD_VOLUME_SAFE)
 			synth.adjust_bodytemperature(1 * determined_mod)
-			synth.hardcrit_threshold = HEALTH_THRESHOLD_FULLCRIT
 			if(SPT_PROB(2.5, seconds_per_tick))
 				synth.set_eye_blur_if_lower(2 SECONDS * determined_mod)
 				if(prob(50))
@@ -55,7 +55,6 @@
 		// Pretty low blood, getting dangerous!
 		if(BLOOD_VOLUME_RISKY to BLOOD_VOLUME_OKAY)
 			synth.adjust_bodytemperature(8 * determined_mod)
-			synth.hardcrit_threshold = HEALTH_THRESHOLD_FULLCRIT
 			if(SPT_PROB(5, seconds_per_tick))
 				synth.set_eye_blur_if_lower(2 SECONDS * determined_mod)
 				synth.set_dizzy_if_lower(2 SECONDS * determined_mod)
@@ -68,7 +67,6 @@
 		// Very low blood, danger!!
 		if(BLOOD_VOLUME_BAD to BLOOD_VOLUME_RISKY)
 			synth.adjust_bodytemperature(13 * determined_mod)
-			synth.hardcrit_threshold = HEALTH_THRESHOLD_FULLCRIT
 			if(SPT_PROB(5, seconds_per_tick))
 				synth.set_eye_blur_if_lower(4 SECONDS * determined_mod)
 				synth.set_dizzy_if_lower(4 SECONDS * determined_mod)
