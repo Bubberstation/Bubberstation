@@ -59,6 +59,10 @@
 	)
 	var/list/robotic_styles
 
+/datum/preference_middleware/limbs_and_markings/reset_character()
+	preferences.augments = list()
+	preferences.augment_limb_styles = list()
+	preferences.body_markings = list()
 
 /datum/preference_middleware/limbs_and_markings/apply_to_human(mob/living/carbon/human/target, datum/preferences/preferences, visuals_only = FALSE)
 	target.dna.species.body_markings = LAZYCOPY(preferences.body_markings)

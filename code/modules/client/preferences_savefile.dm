@@ -356,6 +356,10 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 			if (preference.savefile_identifier != PREFERENCE_CHARACTER)
 				continue
 			value_cache -= preference.type
+		// BUBBER EDIT ADDITION START
+		for (var/datum/preference_middleware/preference_middleware as anything in middleware)
+			preference_middleware.reset_character()
+		// BUBBER EDIT ADDITION END
 		return FALSE
 
 	var/data_validity_integer = check_savedata_version(save_data)

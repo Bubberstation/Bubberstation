@@ -8,6 +8,9 @@ GLOBAL_DATUM_INIT(food_prefs_menu, /datum/food_prefs_menu, new)
 
 // Hahahaha, it LIVES!
 
+/datum/preference_middleware/food/reset_character()
+	preferences.food_preferences = list()
+
 /datum/preference_middleware/food/apply_to_human(mob/living/carbon/human/target, datum/preferences/preferences, visuals_only = FALSE)
 	if(!length(preferences.food_preferences) || isdummy(target))
 		return

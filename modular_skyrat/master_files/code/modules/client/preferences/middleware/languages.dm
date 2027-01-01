@@ -31,6 +31,20 @@
 	var/datum/language_holder/language_holder = target.get_language_holder()
 	language_holder.adjust_languages_to_prefs(preferences)
 
+/datum/preference_middleware/languages/reset_character()
+	preferences.languages = list()
+
+/datum/preference_middleware/languages/on_new_character(mob/user)
+	if(!length(preferences.languages))
+		set_default_languages()
+
+/datum/preference_middleware/languages/proc/set_default_languages()
+	preferences.languages = list()
+	var/datum/language_holder/lang_holder = preferences.get_adjusted_language_holder()
+	for(var/language in lang_holder.spoken_languages)
+		preferences.languages[language] = UNDERSTOOD_LANGUAGE | SPOKEN_LANGUAGE
+	qdel(lang_holder)
+
 /datum/preference_middleware/languages/get_ui_assets()
 	return list(
 		get_asset_datum(/datum/asset/spritesheet/languages),
