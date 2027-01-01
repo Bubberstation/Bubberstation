@@ -27,8 +27,9 @@
 	var/determined_mod = synth.has_status_effect(/datum/status_effect/determined) ? 0.5 : 1
 
 	var/word = pick("woozy","dizzy","hot","overheated")
-	if(synth.hardcrit_threshhold == 100 && modified_blood_volume == BLOOD_VOLUME_BAD to BLOOD_VOLUME_MAXIMUM )
- 		synth.hardcrit_threshhold =  HEALTH_THRESHOLD_FULLCRIT
+	if(synth.hardcrit_threshold == 100 && modified_blood_volume > BLOOD_VOLUME_BAD)
+		synth.hardcrit_threshold = HEALTH_THRESHOLD_FULLCRIT
+		synth.update_stat()
 	switch(modified_blood_volume)
 		// Way too much blood!
 		if(BLOOD_VOLUME_EXCESS to BLOOD_VOLUME_MAX_LETHAL)
@@ -80,10 +81,12 @@
 		if(BLOOD_VOLUME_SURVIVE to BLOOD_VOLUME_BAD)
 			if(SPT_PROB(7.5, seconds_per_tick))
 				synth.Unconscious(rand(1 SECONDS, 2 SECONDS))
+				synth.adjust_bodytemperature(50 * determined_mod)
 				to_chat(synth, span_userdanger("You black out for a moment as your pump draws all your power!"))
-		// Instantly die upon this threshold
+		// Instantly crit upon this threshold
 		if(-INFINITY to BLOOD_VOLUME_SURVIVE)
 			if(!HAS_TRAIT(synth, TRAIT_NODEATH))
 				synth.investigate_log("has entered crit from bloodloss.", INVESTIGATE_DEATHS)
 				//synth.death()
 				synth.hardcrit_threshold = 100
+				synth.update_stat()
