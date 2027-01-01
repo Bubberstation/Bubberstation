@@ -3,8 +3,9 @@
 	end_when = 999
 	announce_when = 1
 
-	/// Number of turfs needed in an area to spawn one droppod
-	var/turf_droppods_ratio = 50
+	/// minimum and maximum pods per wave
+	var/min_pods_per_wave = 2
+	var/max_pods_per_wave = 5
 	/// Lower and upper bounds of how many spawn waves to send in
 	var/spawn_wave_total_lower = 0
 	var/spawn_wave_total_upper = 0
@@ -26,21 +27,18 @@
 	var/max_droppods_per_wave = 5
 	/// Maximum number of boss pods to send in the final wave
 	var/max_boss_pods = 1
-	/// Helps calculate the time between droppod waves, multiplied against the current number of droppods
-	var/time_to_next_wave_droppod_factor = 5
-	/// Minimum time between droppods
-	var/min_time_between_droppod_waves = 3
-	/// When the next incident should happen
-	var/next_incidence_time = 0
-	/// When the next announcement should happen
-	var/next_announce_time = 0
-	/// Range of time to potentially announce the next wave (can be more or less than actual wave time)
-	var/min_announce_delay = -5
-	var/max_announce_delay = 3
-	/// how long to wait after announcement to start the event
-	var/start_delay = 6
+
+	/// Time between waves
+	var/time_between_waves = 50 SECONDS
+	/// Delay until first round hits
+	var/time_until_first_wave = 120 SECONDS
+	/// Randomized time in how soon/late the next wave announcement is
+	var/min_announcement_delay = -45 SECONDS
+	var/max_announcement_delay = -1 SECONDS
+	/// Time after last wave lands to announce that event is done
+	var/delay_until_announce_ending = 20 SECONDS
 	/// how long after the last wave to announce that it's over
-	var/end_announcement_delay = 4
+	var/end_announcement_delay = 30 SECONDS
 
 	/// Style of droppod to send
 	var/datum/pod_style/droppod_style
@@ -81,50 +79,25 @@
 		while(length(selected_spawn_areas) < number_waves_to_send)
 			selected_spawn_areas += pick(valid_spawn_areas)
 
-
 /datum/round_event/droppod_airraid/start()
-	next_announce_time = activeFor + start_delay
-	next_incidence_time = next_announce_time + rand(min_announce_delay, max_announce_delay)
+	schedule_next_wave(time_until_first_wave)
 
-/datum/round_event/droppod_airraid/proc/set_next_announce_time()
-	if(wave_to_announce <= length(selected_spawn_areas))
-		var/droppod_count = get_droppod_count()
-		next_announce_time = activeFor + calculate_time_to_next_wave(droppod_count) + rand(min_announce_delay, max_announce_delay)
-
-/datum/round_event/droppod_airraid/proc/set_next_incident_time()
+/datum/round_event/droppod_airraid/proc/schedule_next_wave(delay)
 	if(!is_event_over())
-		var/droppod_count = get_droppod_count()
-		next_incidence_time = activeFor + calculate_time_to_next_wave(droppod_count)
+		addtimer(CALLBACK(src, PROC_REF(send_droppod_wave)), delay)
+		addtimer(CALLBACK(src, PROC_REF(announce_wave)), delay + rand(min_announcement_delay, max_announcement_delay))
 	else
-		next_incidence_time = activeFor + end_announcement_delay
-
-/datum/round_event/droppod_airraid/tick()
-	if(!is_event_over())
-		if(activeFor == next_announce_time)
-			announce_wave()
-		if(activeFor == next_incidence_time)
-			send_droppod_wave()
-	else
-		//if there are announvements remaining, rapidfire them
-		if(wave_to_announce <= length(selected_spawn_areas))
-			announce_wave()
-		if(activeFor == next_incidence_time)
-			end_event()
+		addtimer(CALLBACK(src, PROC_REF(end_event)), end_announcement_delay)
 
 /datum/round_event/droppod_airraid/proc/is_event_over()
 	return current_wave > length(selected_spawn_areas)
 
 /datum/round_event/droppod_airraid/proc/announce_wave()
 	priority_announce(get_announce_wave_text())
-	after_wave_announce()
 
 /datum/round_event/droppod_airraid/proc/get_announce_wave_text()
 	var/area/myarea = selected_spawn_areas[wave_to_announce]
 	return "Drop Pod trajectories calculated enroute to: [myarea.name]"
-
-/datum/round_event/droppod_airraid/proc/after_wave_announce()
-	wave_to_announce++
-	set_next_announce_time()
 
 /datum/round_event/droppod_airraid/proc/send_droppod_wave()
 	var/list/droppod_list
@@ -149,7 +122,7 @@
 		. += generate_one_droppod()
 
 /datum/round_event/droppod_airraid/proc/get_droppod_count()
-	return min(ceil(get_current_wave().areasize / turf_droppods_ratio), max_droppods_per_wave)
+	return min(current_wave + min_pods_per_wave - 1, max_pods_per_wave)
 
 /datum/round_event/droppod_airraid/proc/get_current_wave() as /area
 	return selected_spawn_areas[current_wave]
@@ -199,11 +172,8 @@
 	var/static/mutable_appearance/target_appearance = mutable_appearance('icons/obj/supplypods_32x32.dmi', "LZ")
 	var/turf/ghost_target_turf = pick(get_area_turfs(get_current_wave()))
 	notify_ghosts("A droppod wave is attacking [get_current_wave().name]!", source = ghost_target_turf, header = "Invasion in progress", alert_overlay = target_appearance)
-	set_next_incident_time()
 	current_wave++
-
-/datum/round_event/droppod_airraid/proc/calculate_time_to_next_wave(current_droppod_count)
-	return current_droppod_count * time_to_next_wave_droppod_factor + min_time_between_droppod_waves
+	schedule_next_wave(time_between_waves)
 
 /datum/round_event/droppod_airraid/proc/end_event()
 	announce_end()

@@ -3,7 +3,7 @@
 	typepath = /datum/round_event/ghost_role/space_dragon
 	weight = 2
 	track = EVENT_TRACK_GHOSTSET
-	tags = list(TAG_COMBAT, TAG_CHAOTIC)
+	tags = list(TAG_COMBAT, TAG_CHAOTIC, TAG_RED_ALERT_THREAT)
 	max_occurrences = 1
 	min_players = 20
 	category = EVENT_CATEGORY_ENTITIES
