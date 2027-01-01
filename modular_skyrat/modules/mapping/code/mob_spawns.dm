@@ -38,6 +38,7 @@
 	uniform = /obj/item/clothing/under/rank/cargo/tech
 	shoes = /obj/item/clothing/shoes/laceup
 	id = /obj/item/card/id/advanced/chameleon/black/blackmarket
+	r_pocket = /obj/item/choice_beacon/bmd
 
 /datum/outfit/black_market/post_equip(mob/living/carbon/human/shady, visualsOnly)
 	handlebank(shady)
