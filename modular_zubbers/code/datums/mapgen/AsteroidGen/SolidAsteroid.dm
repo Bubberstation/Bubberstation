@@ -31,7 +31,9 @@
 	. = ..()
 	var/start_time = REALTIMEOFDAY
 
-	//for(var/turf/gen_turf as anything in turfs) // Time to generate
+	for(var/turf/gen_turf as anything in turfs) // Time to generate
+		var/turf_type = generate_turf_type(gen_turf)
+		gen_turf.ChangeTurf(turf_type)
 
 /// Actually checks if a turf is solid.
 /// Good ol' elipse
