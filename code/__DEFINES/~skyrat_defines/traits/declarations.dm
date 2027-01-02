@@ -87,9 +87,6 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 /// The trait that determines if someone has the oversized quirk.
 #define TRAIT_OVERSIZED "trait_oversized"
 
-/// Cargo Loader trait
-#define TRAIT_TRASHMAN "trait_trashman"
-
 /// Trait source for xeno innate abilities
 #define TRAIT_XENO_INNATE "xeno_innate"
 /// Trait source for something added BY a xeno ability
