@@ -18,6 +18,7 @@ type Data = {
   laws: string[];
   isDead: BooleanLike;
   restoring: BooleanLike;
+  scanning: BooleanLike;
   health: number;
   ejectable: BooleanLike;
 };
@@ -41,6 +42,7 @@ export const AiRestorerContent = (props) => {
     laws,
     isDead,
     restoring,
+    scanning,
     health,
     ejectable,
   } = data;
@@ -85,11 +87,17 @@ export const AiRestorerContent = (props) => {
               RECONSTRUCTION IN PROGRESS
             </Box>
           )}
+          {/* BUBBER ADDITION - Malf Remover */}
+          {!!scanning && (
+            <Box bold textAlign="center" fontSize="20px" color="average" mt={1}>
+              ANTIVIRUS SCAN IN PROGRESS
+            </Box>
+          )}
           <Button
             fluid
             icon="plus"
             content="Begin Reconstruction"
-            disabled={restoring}
+            disabled={restoring || scanning}
             mt={1}
             onClick={() => act('PRG_beginReconstruction')}
           />
@@ -98,7 +106,7 @@ export const AiRestorerContent = (props) => {
             fluid
             icon="bug"
             content="Run Dr. Moffson Antivirus"
-            disabled={restoring}
+            disabled={restoring || scanning}
             mt={1}
             onClick={() => act('PRG_Moffson')}
           />
