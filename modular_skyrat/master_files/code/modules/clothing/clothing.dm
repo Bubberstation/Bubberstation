@@ -25,7 +25,7 @@ GLOBAL_LIST_EMPTY(taur_clothing_icons)
  *
  * Add a `taur_type` here if you ever want to add different cropping options, for whatever reason.
  */
-/proc/generate_taur_clothing(index, icon/icon_to_process, icon_state, cropping_state)
+/proc/generate_taur_clothing(index, icon/icon_to_process, icon_state, cropping_state, is_digi = FALSE)
 	var/icon/taur_clothing_icon = icon("icon" = icon_to_process, "icon_state" = icon_state)
 	var/icon/taur_cropping_mask = icon("icon" = 'modular_skyrat/master_files/icons/mob/clothing/taur_masking_helpers.dmi', "icon_state" = cropping_state)
 	taur_clothing_icon.Blend(taur_cropping_mask, ICON_MULTIPLY)
@@ -50,14 +50,19 @@ GLOBAL_LIST_EMPTY(taur_clothing_icons)
  * we're operating on, if appropriate, to allow the caching of female-fitted uniforms.
  * * greyscale_colors - The colors of the icon if it was a greyscale one, to make this GAGS-compatible.
  * * cropping_state - The cropping mask to use to generate the icon.
+ * * cache_key - Optional explicit cache key. If null, one is generated from the
+ *   other arguments; make sure any cache-key dimensions (like `is_digi`) are included.
+ * * is_digi - Whether the wearer is digitigrade. Reserved for digi-specific cropping
+ *   masks; always include it in the cache key so digitigrade and plantigrade icons
+ *   can't collide.
  *
  * Returns a taur-compatible mutable_appearance!
  */
-/proc/wear_taur_version(icon_state, icon/icon_to_process, layer, female_type, greyscale_colors, cropping_state, cache_key = null)
+/proc/wear_taur_version(icon_state, icon/icon_to_process, layer, female_type, greyscale_colors, cropping_state, cache_key = null, is_digi = FALSE)
 	RETURN_TYPE(/mutable_appearance)
 
-	var/index = cache_key || "[icon_state]-[greyscale_colors]-[female_type]-[cropping_state]"
+	var/index = cache_key || "[icon_state]-[greyscale_colors]-[female_type]-[cropping_state]-[is_digi]"
 	var/icon/taur_clothing_icon = GLOB.taur_clothing_icons[index]
 	if(!taur_clothing_icon) 	//Create standing/laying icons if they don't exist
-		generate_taur_clothing(index, icon_to_process, icon_state, cropping_state)
+		generate_taur_clothing(index, icon_to_process, icon_state, cropping_state, is_digi)
 	return mutable_appearance(GLOB.taur_clothing_icons[index], layer = -layer)

@@ -2,6 +2,9 @@
 #define MAX_MATRIXED_COLORS 3
 /// Default value for alpha, making it fully opaque.
 #define ALPHA_OPAQUE 255
+/// Maps matrixed color layer names to their index in draw_color, so overlays can be
+/// colored by NAME instead of by creation position (which breaks on color gaps).
+#define MATRIXED_COLOR_INDEX_BY_NAME list("primary" = 1, "secondary" = 2, "tertiary" = 3)
 
 /datum/bodypart_overlay/mutant
 	/// Alpha value associated to the overlay, to be inherited from the parent limb.
@@ -16,6 +19,10 @@
 	/// A simple cache of what the last icon_states built were.
 	/// It's really only there to help with debugging what's happening.
 	var/list/last_built_icon_states
+	/// Color layer names ("primary"/"secondary"/"tertiary") used to build each matrixed
+	/// overlay, in creation order. Lets color_images() pick colors by name instead of by
+	/// position, so accessories with per-layer color gaps don't get silently mis-colored.
+	var/list/built_color_layer_names
 
 /**
  * Allows us to set the appearance from data that's located within the provided DNA,
@@ -113,6 +120,7 @@
 	var/gender = (limb?.limb_gender == FEMALE) ? "f" : "m"
 
 	overlay_indexes_to_color = list()
+	built_color_layer_names = list()
 	var/index = 1
 
 	var/mob/living/carbon/human/owner = limb?.owner
@@ -133,6 +141,7 @@
 				returned_images += color_layer_image
 
 				overlay_indexes_to_color += index
+				built_color_layer_names += sprite_datum.color_layer_names[color_index]
 				index++
 
 				if(mod_overlay)
@@ -195,10 +204,16 @@
 				overlay.color = islist(draw_color) ? draw_color[i] : draw_color
 
 			if(USE_MATRIXED_COLORS)
-				if (i > length(draw_color))
+				// Pick the color by the layer's NAME rather than positionally, so a sprite
+				// whose DMI has color gaps (e.g. primary+tertiary but no secondary) still
+				// gets the right colors instead of everything shifting down a slot.
+				var/color_name = built_color_layer_names[i]
+				var/color_slot = MATRIXED_COLOR_INDEX_BY_NAME[color_name] || i
+
+				if (color_slot > length(draw_color))
 					overlay.color = islist(draw_color) ? draw_color[length(draw_color)] : draw_color
 				else
-					overlay.color = islist(draw_color) ? draw_color[i] : draw_color
+					overlay.color = islist(draw_color) ? draw_color[color_slot] : draw_color
 				i++
 
 			else
@@ -309,3 +324,4 @@
 
 #undef MAX_MATRIXED_COLORS
 #undef ALPHA_OPAQUE
+#undef MATRIXED_COLOR_INDEX_BY_NAME
