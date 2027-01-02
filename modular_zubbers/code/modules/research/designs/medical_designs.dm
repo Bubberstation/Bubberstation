@@ -1,5 +1,5 @@
 /datum/design/empathic_sensor
-	name = "Empathic sensor implant"
+	name = "Empathic Sensor Implant"
 	desc = "An implant which allows one to intuit the thoughts of some."
 	build_type = PROTOLATHE | MECHFAB
 	materials = list(
@@ -19,7 +19,7 @@
 
 /datum/design/internal_wound_scanner
 	name = "Internal Wound Analyzer Chip"
-	desc = "A brain implanted wound analyzing chip"
+	desc = "A brain implanted wound analyzing chip."
 	build_type = PROTOLATHE | MECHFAB
 	materials = list(
 		/datum/material/iron =SHEET_MATERIAL_AMOUNT * 1.5,
@@ -30,6 +30,22 @@
 	build_path = /obj/item/organ/cyberimp/brain/wound_scanner
 	category = list(
 		RND_CATEGORY_CYBERNETICS + RND_SUBCATEGORY_CYBERNETICS_IMPLANTS_HEALTH
+	)
+	departmental_flags = DEPARTMENT_BITFLAG_MEDICAL | DEPARTMENT_BITFLAG_SCIENCE
+
+/datum/design/comms_signing_implant
+	name = "Signing Digitizer"
+	desc = "A brain implant that allows sign language to be used over comms."
+	build_type = PROTOLATHE | MECHFAB
+	materials = list(
+		/datum/material/iron =SHEET_MATERIAL_AMOUNT * 1.5,
+		/datum/material/glass =SHEET_MATERIAL_AMOUNT * 2,
+		/datum/material/silver = HALF_SHEET_MATERIAL_AMOUNT,
+		)
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
+	build_path = /obj/item/organ/cyberimp/brain/comms_signing
+	category = list(
+		RND_CATEGORY_CYBERNETICS + RND_SUBCATEGORY_CYBERNETICS_IMPLANTS_UTILITY
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_MEDICAL | DEPARTMENT_BITFLAG_SCIENCE
 
