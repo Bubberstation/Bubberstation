@@ -18,7 +18,7 @@
 
 /obj/item/hypospray/mkii
 	name = "hypospray Mk.II"
-	icon = 'modular_skyrat/modules/hyposprays/icons/hypokits.dmi'
+	icon = 'modular_skyrat/modules/hyposprays/icons/hyposprays.dmi'
 	icon_state = "hypo2"
 	greyscale_config = /datum/greyscale_config/hypospray_mkii
 	desc = "A new development from DeForest Medical, this hypospray takes 50-unit vials as the drug supply for easy swapping."
@@ -52,7 +52,7 @@
 	/// Used for GAGS-ified hypos.
 	var/gags_bodystate = "hypo2_normal"
 	/// The original icon file where our overlays reside.
-	var/original_icon = 'modular_skyrat/modules/hyposprays/icons/hypokits.dmi'
+	var/original_icon = 'modular_skyrat/modules/hyposprays/icons/hyposprays.dmi'
 
 /obj/item/hypospray/mkii/combat
 	name = "hypospray Mk.II combat"
