@@ -41,6 +41,7 @@
 			"access" = pack.access,
 			"contraband" = pack.order_flags & ORDER_CONTRABAND,
 			"contains" = pack.get_contents_ui_data(),
+			"subcategory" = pack.subcategory,
 		))
 	return list(
 		"version" = version,
