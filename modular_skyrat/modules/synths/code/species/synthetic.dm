@@ -101,6 +101,9 @@
 		if(prob(10))
 			to_chat(human, span_warning("Alert: Reagent processing unit is non-functional or missing. Systems clogging."))
 
+//BUBBER EDIT, SYNTH BLEEDING
+
+
 /datum/species/synthetic/spec_revival(mob/living/carbon/human/transformer)
 	switch_to_screen(transformer, "Console")
 	addtimer(CALLBACK(src, PROC_REF(switch_to_screen), transformer, saved_screen), 5 SECONDS)
@@ -112,6 +115,7 @@
 
 	RegisterSignal(human_who_gained_species, COMSIG_ATOM_EMAG_ACT, PROC_REF(on_emag_act))
 	RegisterSignal(human_who_gained_species, COMSIG_LIVING_LIFE, PROC_REF(on_life))
+	RegisterSignal(human_who_gained_species, COMSIG_HUMAN_ON_HANDLE_BLOOD, PROC_REF(synth_blood))
 
 	var/datum/action/sing_tones/sing_action = new
 	sing_action.Grant(human_who_gained_species)
@@ -172,6 +176,7 @@
 	. = ..()
 
 	UnregisterSignal(human, COMSIG_ATOM_EMAG_ACT)
+	UnregisterSignal(human, COMSIG_HUMAN_ON_HANDLE_BLOOD)
 
 	var/obj/item/organ/eyes/eyes = human.get_organ_slot(ORGAN_SLOT_EYES)
 

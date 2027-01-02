@@ -133,3 +133,14 @@
 		/obj/effect/spawner/random/gizmo = 2,
 	)
 	crate_name = "\improper Gizmo research crate"
+
+//bubber edit addition - synth bleeding
+/datum/supply_pack/science/oil
+	name = "Synthetic Coolant pack"
+	desc = "Four Jerrycans of oil for synthetic fluid replacements and an IV drip"
+	cost = CARGO_CRATE_VALUE * 7
+	contains = list(
+		/obj/item/reagent_containers/cup/jerrycan/oil = 4,
+		/obj/machinery/iv_drip = 1,
+	)
+	crate_name = "\improper Oil Crate"

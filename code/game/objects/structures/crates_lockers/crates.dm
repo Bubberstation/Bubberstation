@@ -530,3 +530,18 @@
 	do_sparks(1, TRUE, get_turf(src))
 	dump_contents()
 	qdel(src)
+
+// BUBBER EDIT ADDITION start - synth bleeding
+
+/obj/structure/closet/crate/science/oil
+	name = "Synthetic Coolant pack"
+	icon_state = "robo"
+	base_icon_state = "robo"
+
+/obj/structure/closet/crate/science/oil/PopulateContents()
+	..()
+	for(var/i in 1 to 4)
+		new /obj/item/reagent_containers/cup/jerrycan/oil(src)
+	new /obj/machinery/iv_drip(src)
+
+//bubber edit addition end

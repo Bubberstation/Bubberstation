@@ -18,6 +18,11 @@
 #define SYNTH_MEDIUM_BURN_MSG "charred"
 #define SYNTH_HEAVY_BURN_MSG "smoldering"
 
+/obj/item/bodypart
+
+	///this var locks bleeding to "TRAIT_SYNTHETIC," usually restricted to synths unless something has changed
+	var/synthetic_bleeding_only = FALSE
+
 // Synth bois!
 /obj/item/bodypart/head/synth
 	name = "android head"
@@ -52,7 +57,8 @@
 	medium_burn_msg = SYNTH_MEDIUM_BURN_MSG
 	heavy_burn_msg = SYNTH_HEAVY_BURN_MSG
 
-	biological_state = (BIO_ROBOTIC)
+	biological_state = (BIO_ROBOTIC|BIO_BLOODED)
+	synthetic_bleeding_only = TRUE
 
 	damage_examines = list(
 		BRUTE = ROBOTIC_BRUTE_EXAMINE_TEXT,
@@ -112,7 +118,8 @@
 	medium_burn_msg = SYNTH_MEDIUM_BURN_MSG
 	heavy_burn_msg = SYNTH_HEAVY_BURN_MSG
 
-	biological_state = (BIO_ROBOTIC)
+	biological_state = (BIO_ROBOTIC|BIO_BLOODED)
+	synthetic_bleeding_only = TRUE
 
 	damage_examines = list(
 		BRUTE = ROBOTIC_BRUTE_EXAMINE_TEXT,
@@ -191,7 +198,8 @@
 	medium_burn_msg = SYNTH_MEDIUM_BURN_MSG
 	heavy_burn_msg = SYNTH_HEAVY_BURN_MSG
 
-	biological_state = (BIO_ROBOTIC|BIO_JOINTED)
+	biological_state = (BIO_ROBOTIC|BIO_JOINTED|BIO_BLOODED)
+	synthetic_bleeding_only = TRUE
 
 	damage_examines = list(
 		BRUTE = ROBOTIC_BRUTE_EXAMINE_TEXT,
@@ -249,7 +257,8 @@
 	medium_burn_msg = SYNTH_MEDIUM_BURN_MSG
 	heavy_burn_msg = SYNTH_HEAVY_BURN_MSG
 
-	biological_state = (BIO_ROBOTIC|BIO_JOINTED)
+	biological_state = (BIO_ROBOTIC|BIO_JOINTED|BIO_BLOODED)
+	synthetic_bleeding_only = TRUE
 
 	damage_examines = list(
 		BRUTE = ROBOTIC_BRUTE_EXAMINE_TEXT,
@@ -307,7 +316,8 @@
 	medium_burn_msg = SYNTH_MEDIUM_BURN_MSG
 	heavy_burn_msg = SYNTH_HEAVY_BURN_MSG
 
-	biological_state = (BIO_ROBOTIC|BIO_JOINTED)
+	biological_state = (BIO_ROBOTIC|BIO_JOINTED|BIO_BLOODED)
+	synthetic_bleeding_only = TRUE
 
 	damage_examines = list(
 		BRUTE = ROBOTIC_BRUTE_EXAMINE_TEXT,
@@ -365,7 +375,8 @@
 	medium_burn_msg = SYNTH_MEDIUM_BURN_MSG
 	heavy_burn_msg = SYNTH_HEAVY_BURN_MSG
 
-	biological_state = (BIO_ROBOTIC|BIO_JOINTED)
+	biological_state = (BIO_ROBOTIC|BIO_JOINTED|BIO_BLOODED)
+	synthetic_bleeding_only = TRUE
 
 	damage_examines = list(
 		BRUTE = ROBOTIC_BRUTE_EXAMINE_TEXT,
