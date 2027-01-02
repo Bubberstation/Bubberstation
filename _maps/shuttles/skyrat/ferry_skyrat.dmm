@@ -40,15 +40,12 @@
 /obj/effect/turf_decal/caution{
 	dir = 4
 	},
-/turf/open/floor/iron/shuttle/ferry{
-	dir = 4;
-	icon_state = "floor"
-	},
+/turf/open/floor/iron/shuttle/ferry/floor1,
 /area/shuttle/transport)
 "gS" = (
 /obj/structure/fans/tiny/forcefield,
 /obj/machinery/door/airlock/grunge,
-/turf/open/floor/iron/shuttle/ferry,
+/turf/open/floor/iron/shuttle/ferry/floor,
 /area/shuttle/transport)
 "ht" = (
 /obj/structure/chair/comfy/shuttle{
@@ -70,10 +67,7 @@
 /turf/open/indestructible/plating,
 /area/shuttle/transport)
 "jP" = (
-/turf/open/floor/iron/shuttle/ferry{
-	dir = 4;
-	icon_state = "floor"
-	},
+/turf/open/floor/iron/shuttle/ferry/floor1,
 /area/shuttle/transport)
 "nC" = (
 /obj/structure/marker_beacon/burgundy,
@@ -92,38 +86,12 @@
 /obj/structure/window/reinforced/spawner/directional/south,
 /turf/open/floor/iron/shuttle/evac,
 /area/shuttle/transport)
-"rq" = (
-/obj/effect/turf_decal/stripes/white/line{
-	dir = 8;
-	color = "#ffff81"
-	},
-/obj/effect/turf_decal/caution{
-	dir = 4
-	},
-/turf/open/floor/iron/shuttle/ferry{
-	dir = 8;
-	icon_state = "floor"
-	},
-/area/shuttle/transport)
 "sk" = (
 /obj/structure/table/reinforced,
 /obj/item/folder,
 /obj/item/crowbar,
 /obj/machinery/light/no_nightlight/directional/east,
 /turf/open/floor/iron/shuttle/evac,
-/area/shuttle/transport)
-"tB" = (
-/obj/effect/turf_decal/stripes/white/line{
-	dir = 4;
-	color = "#ffff81"
-	},
-/obj/effect/turf_decal/caution{
-	dir = 8
-	},
-/turf/open/floor/iron/shuttle/ferry{
-	dir = 8;
-	icon_state = "floor"
-	},
 /area/shuttle/transport)
 "yF" = (
 /obj/machinery/light/no_nightlight/directional/east,
@@ -138,24 +106,8 @@
 	},
 /turf/closed/wall/mineral/plastitanium/darkpod/nodiagonal,
 /area/shuttle/transport)
-"By" = (
-/obj/structure/fans/tiny/forcefield{
-	dir = 8
-	},
-/obj/machinery/door/airlock/grunge,
-/turf/open/floor/iron/shuttle/ferry{
-	dir = 8;
-	icon_state = "floor"
-	},
-/area/shuttle/transport)
 "CC" = (
 /turf/closed/wall/mineral/titanium/nodiagonal,
-/area/shuttle/transport)
-"CM" = (
-/turf/open/floor/iron/shuttle/ferry{
-	dir = 8;
-	icon_state = "floor"
-	},
 /area/shuttle/transport)
 "Ed" = (
 /obj/effect/turf_decal/stripes/white/line{
@@ -182,10 +134,7 @@
 	name = "Bridge";
 	pixel_y = -3
 	},
-/turf/open/floor/iron/shuttle/ferry{
-	dir = 8;
-	icon_state = "floor"
-	},
+/turf/open/floor/iron/shuttle/ferry/floor1,
 /area/shuttle/transport)
 "El" = (
 /obj/machinery/light/no_nightlight/directional/west,
@@ -204,10 +153,7 @@
 /obj/effect/turf_decal/caution{
 	dir = 8
 	},
-/turf/open/floor/iron/shuttle/ferry{
-	dir = 4;
-	icon_state = "floor"
-	},
+/turf/open/floor/iron/shuttle/ferry/floor1,
 /area/shuttle/transport)
 "Hn" = (
 /obj/effect/turf_decal/stripes/white/line{
@@ -217,7 +163,7 @@
 /obj/effect/turf_decal/caution{
 	dir = 1
 	},
-/turf/open/floor/iron/shuttle/ferry,
+/turf/open/floor/iron/shuttle/ferry/floor1,
 /area/shuttle/transport)
 "Io" = (
 /obj/structure/chair/comfy/shuttle{
@@ -228,10 +174,7 @@
 	pixel_y = 24;
 	density = 0
 	},
-/turf/open/floor/iron/shuttle/ferry{
-	dir = 4;
-	icon_state = "floor"
-	},
+/turf/open/floor/iron/shuttle/ferry/floor1,
 /area/shuttle/transport)
 "Mr" = (
 /turf/closed/wall/mineral/titanium,
@@ -241,10 +184,7 @@
 	dir = 1;
 	color = "#ffff81"
 	},
-/turf/open/floor/iron/shuttle/ferry{
-	dir = 4;
-	icon_state = "floor"
-	},
+/turf/open/floor/iron/shuttle/ferry/floor1,
 /area/shuttle/transport)
 "Qg" = (
 /obj/structure/fans/tiny/forcefield{
@@ -257,10 +197,7 @@
 	port_direction = 4
 	},
 /obj/machinery/door/airlock/grunge,
-/turf/open/floor/iron/shuttle/ferry{
-	dir = 8;
-	icon_state = "floor"
-	},
+/turf/open/floor/iron/shuttle/ferry/sign1,
 /area/shuttle/transport)
 "Ql" = (
 /obj/machinery/power/shuttle_engine/heater{
@@ -301,10 +238,7 @@
 	dir = 8
 	},
 /obj/machinery/door/airlock/grunge,
-/turf/open/floor/iron/shuttle/ferry{
-	dir = 4;
-	icon_state = "floor"
-	},
+/turf/open/floor/iron/shuttle/ferry/sign1,
 /area/shuttle/transport)
 "UD" = (
 /obj/effect/turf_decal/bot,
@@ -334,7 +268,7 @@ CC
 CC
 CC
 Tk
-By
+Tk
 nC
 Fz
 YJ
@@ -347,7 +281,7 @@ Ed
 SQ
 fT
 go
-rq
+go
 El
 Ql
 zs
@@ -355,13 +289,13 @@ zs
 (3,1,1) = {"
 CC
 Io
-CM
+jP
 jP
 Ei
 ON
-CM
 jP
-CM
+jP
+jP
 Hn
 gS
 "}
@@ -373,7 +307,7 @@ SN
 oR
 UD
 GQ
-tB
+GQ
 yF
 Ql
 zs

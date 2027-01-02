@@ -43,3 +43,13 @@
 	/datum/material/iron = SHEET_MATERIAL_AMOUNT * 40,
 	/datum/material/titanium = SHEET_MATERIAL_AMOUNT * 40,
 	/datum/material/plasma = SHEET_MATERIAL_AMOUNT * 40)
+
+/obj/item/weaponcrafting/gunkit/nuclear
+	name = "advanced energy gun parts kit (lethal/nonlethal)"
+	desc = "A suitcase containing the necessary gun parts to transform a standard energy gun into an advanced energy gun."
+	custom_materials = list(
+		/datum/material/iron = SHEET_MATERIAL_AMOUNT * 5,
+		/datum/material/glass = SHEET_MATERIAL_AMOUNT,
+		/datum/material/uranium = SHEET_MATERIAL_AMOUNT * 1.5,
+		/datum/material/titanium = HALF_SHEET_MATERIAL_AMOUNT,
+	)

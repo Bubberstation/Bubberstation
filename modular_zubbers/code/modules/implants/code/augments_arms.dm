@@ -2,7 +2,9 @@
 /obj/item/organ/cyberimp/arm/toolkit/rope
 	name = "climbing hook implant"
 	desc = "An implanted grappling hook."
-	items_to_create = list(/obj/item/climbing_hook/implanted)
+
+/obj/item/organ/cyberimp/arm/toolkit/rope/get_init_items()
+	return list(/obj/item/climbing_hook/implanted)
 
 /obj/item/flashlight/seclite/implant
 	name = "implanted seclite"
@@ -17,22 +19,30 @@
 /obj/item/organ/cyberimp/arm/toolkit/seclite
 	name = "seclite implant"
 	desc = "An implanted model of seclite installed in the palm."
-	items_to_create = list(/obj/item/flashlight/seclite/implant)
+
+/obj/item/organ/cyberimp/arm/toolkit/seclite/get_init_items()
+	return list(/obj/item/flashlight/seclite/implant)
 
 /obj/item/organ/cyberimp/arm/toolkit/penfour
 	name = "four color pen implant"
 	desc = "A cybernetic fingertip replacement containing a four color pen."
-	items_to_create = list(/obj/item/pen/fourcolor)
+
+/obj/item/organ/cyberimp/arm/toolkit/penfour/get_init_items()
+	return list(/obj/item/pen/fourcolor)
 
 /obj/item/organ/cyberimp/arm/toolkit/tape_recorder
 	name = "universal recorder implant"
 	desc = "A tape recorder implanted within the forearm. Triple press button on wrist to quickly start and stop recording. Further controls on inside facing of casette slot panel."
-	items_to_create = list(/obj/item/taperecorder)
+
+/obj/item/organ/cyberimp/arm/toolkit/tape_recorder/get_init_items()
+	return list(/obj/item/taperecorder)
 
 /obj/item/organ/cyberimp/arm/toolkit/foamforce_implant
 	name = "donksoft pop-up blaster implant"
 	desc = "An implanted foam dart blaster from Donksoft. Do not aim at face. Do not use modified darts."
-	items_to_create = list(/obj/item/gun/ballistic/toy/foamforce_implant)
+
+/obj/item/organ/cyberimp/arm/toolkit/foamforce_implant/get_init_items()
+	return list(/obj/item/gun/ballistic/toy/foamforce_implant)
 
 //LEFT ARM IMPLANTS
 /obj/item/organ/cyberimp/arm/toolkit/power_cord/left_arm
@@ -107,7 +117,6 @@
 /obj/item/organ/cyberimp/arm/toolkit/armblade/shield
 	name = "S.A.Y.A. arm defense system implants"
 	desc = "Shield blade implants that allow user to block upcoming attacks at the cost of mobility and offense."
-	items_to_create = list(/obj/item/melee/implantarmblade/shield)
 	icon = 'modular_zubbers/icons/obj/implants/SAYA_armblade.dmi'
 	icon_state = "shield_mantis"
 
@@ -155,6 +164,9 @@
 	. = ..()
 	AddElement(/datum/element/manufacturer_examine, COMPANY_MURAMASA)
 
+/obj/item/organ/cyberimp/arm/toolkit/armblade/shield/get_init_items()
+	return list(/obj/item/melee/implantarmblade/shield)
+
 /obj/item/melee/implantarmblade/shield/attack_self(mob/living/user)
 	if(!user.has_status_effect(/datum/status_effect/shield_mantis_defense))
 		if(!dual_saya_check(user))//Checks for if you have two saya armblades in your hands
@@ -171,10 +183,12 @@
 
 /obj/item/melee/implantarmblade/shield/proc/dual_saya_check(mob/living/user)
 	var/equipped_shields = 0
-	for(var/obj/item/melee/implantarmblade/shield/saya in user.held_items)
+
+	for(var/obj/item/melee/implantarmblade/shield/saya in user.contents)
 		equipped_shields++
 		if(equipped_shields >= 2)
 			return TRUE
+
 	return FALSE
 
 /obj/item/melee/implantarmblade/shield/attack(mob/living/target, mob/living/user, list/modifiers, list/attack_modifiers)
@@ -202,7 +216,7 @@
 
 /datum/status_effect/shield_mantis_defense/on_apply()
 	. = ..()
-	for(var/obj/item/melee/implantarmblade/shield/saya in owner.held_items)
+	for(var/obj/item/melee/implantarmblade/shield/saya in owner.contents)
 		saya.block_chance += 50
 		active_sayas += saya
 	owner.add_movespeed_modifier(/datum/movespeed_modifier/shield_blades)
